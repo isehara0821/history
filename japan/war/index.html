@@ -72,10 +72,19 @@
 
     <section class="record-panel" aria-labelledby="records-title">
       <h2 id="records-title">合戦・政変一覧</h2>
+      <div class="record-filter-bar">
+        <input type="search" class="record-search-input" id="china-record-search" placeholder="名称・時代・関係人物で絞り込み" aria-label="合戦・政変検索">
+        <button type="button" class="favorite-filter-button" id="favorite-filter-toggle" aria-pressed="false">
+          <span class="fav-icon" aria-hidden="true">☆</span>
+          <span>お気に入りのみ</span>
+          <span class="fav-count-badge" id="favorite-count-badge">0</span>
+        </button>
+      </div>
       <div class="record-groups" id="record-list"></div>
       <p class="empty-records" id="empty-records">一覧を読み込んでいます。</p>
     </section>
   </main>
   <footer class="site-footer">日本の歴史ノート / 合戦・政変</footer>
+  <script id="initial-records" type="application/json">[{"fileName":"mieou_no_seihen.html","fields":{"name":"明応の政変","era":"室町時代","period":"1493（明応2）年","place":"","related":"足利義稙、細川政元、日野富子、伊勢貞宗・貞陸父子など","result":"足利義澄が第11代将軍に就任"},"oneLine":"1493（明応2）年に起こった、将軍廃立のクーデター。","overview":"","source":"","savedAt":"2026-11-22T13:40:51.860Z"}]</script>
 </body>
 </html>

@@ -75,10 +75,19 @@
 
     <section class="record-panel" aria-labelledby="records-title">
       <h2 id="records-title">人物一覧</h2>
+      <div class="record-filter-bar">
+        <input type="search" class="record-search-input" id="china-record-search" placeholder="人物名・氏・キーワードで絞り込み" aria-label="人物検索">
+        <button type="button" class="favorite-filter-button" id="favorite-filter-toggle" aria-pressed="false">
+          <span class="fav-icon" aria-hidden="true">☆</span>
+          <span>お気に入りのみ</span>
+          <span class="fav-count-badge" id="favorite-count-badge">0</span>
+        </button>
+      </div>
       <div class="record-groups" id="record-list"></div>
       <p class="empty-records" id="empty-records">一覧を読み込んでいます。</p>
     </section>
   </main>
   <footer class="site-footer">日本の歴史ノート / 人物</footer>
+  <script id="initial-records" type="application/json">[{"fileName":"ashikaga_nariuji.html","fields":{"name":"足利成氏","clan":"足利氏","aliases":"万寿王丸","life":"1434 - 1497","father":"足利持氏","mother":"簗田助良の姪","siblings":"義久、春王丸、安王丸","wife":"","children":""},"oneLine":"第5代鎌倉公方。享徳の乱を起こす。","overview":"","source":"","savedAt":"2026-11-23T10:38:12.850Z"},{"fileName":"agazawa_tomotsune.html","fields":{"name":"赤沢朝経","clan":"赤沢氏","aliases":"沢蔵軒宗益","life":"","father":"赤沢経隆","mother":"","siblings":"赤沢長経","wife":"","children":""},"oneLine":"細川政元の代表的な内衆の一人として、対畠山戦や大和経略で活躍した。","overview":"","source":"","savedAt":"2026-11-23T10:15:03.309Z"},{"fileName":"nikki_yoriaki.html","fields":{"name":"仁木頼章(工事中)","clan":"仁木氏","aliases":"","life":"1299 - ?","father":"仁木義勝","mother":"","siblings":"仁木義長","wife":"","children":""},"oneLine":"足利尊氏の執事として活躍","overview":"","source":"","savedAt":"2026-11-23T10:37:43.936Z"},{"fileName":"ashikaga_yoshihisa.html","fields":{"name":"足利義尚","clan":"足利氏","aliases":"","life":"1465 - 1489","father":"足利義政","mother":"日野富子","siblings":"義覚","wife":"正室：祥雲院、側室：徳大寺公有の娘","children":""},"oneLine":"室町幕府第9代将軍。鈎の陣で若くして亡くなる。","overview":"","source":"","savedAt":"2026-11-23T10:26:53.633Z"},{"fileName":"ashikaga_yoshizumi.html","fields":{"name":"足利義澄","clan":"足利氏","aliases":"清晃、義遐、義高、阿波御所","life":"1481年1月15日 - 1511年9月6日","father":"足利政知（堀越公方）","mother":"円満院（武者小路隆光の娘）","siblings":"茶々丸、義澄、潤童子","wife":"正室：日野阿子、側室：武衛娘（斯波義寛の娘、または六角高頼の娘","children":""},"oneLine":"室町幕府第11代将軍。明応の政変により、細川政元らによって将軍に擁立される。","overview":"","source":"","savedAt":"2026-11-23T10:26:40.225Z"},{"fileName":"matsura_mamoru.html","fields":{"name":"松浦守","clan":"松浦氏","aliases":"五郎次郎","life":"? - 弘治（1555～1558）年間","father":"","mother":"","siblings":"","wife":"","children":""},"oneLine":"和泉国上守護細川氏家臣で、和泉国上守護代。","overview":"","source":"","savedAt":"2026-11-23T10:37:31.450Z"},{"fileName":"saitou_motohaya.html","fields":{"name":"斎藤基速(工事中)","clan":"斎藤氏","aliases":"基躬（もとみ）","life":"1465 - 1489","father":"斎藤基雄","mother":"","siblings":"斎藤基時","wife":"","children":""},"oneLine":"室町幕府の奉行人。","overview":"","source":"","savedAt":"2026-11-23T10:36:55.466Z"}]</script>
 </body>
 </html>

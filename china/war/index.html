@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>戦い・政変 | 中国の歴史ノート</title>
+  <link rel="stylesheet" href="../../history.css">
+  <script src="../../history.js" defer></script>
+</head>
+<body class="theme-china" data-history-category="china-war">
+  <header class="site-header">
+    <a class="brand" href="../../index.html">歴史ノート</a>
+    <nav class="site-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="../person/index.html">人物</a>
+      <a href="../other/index.html">その他の出来事</a>
+    </nav>
+  </header>
+  <main class="page-wrap page-wrap-narrow">
+    <p class="eyebrow">CHINA / BATTLES &amp; POLITICAL EVENTS</p>
+    <h1>戦い・政変</h1>
+    <p class="lead">時代や王朝ごとのセクションに分けて、戦役や政変の経緯と結果を記録します。</p>
+
+    <section class="storage-panel" aria-label="保存先">
+      <div>
+        <button type="button" class="primary-button" id="choose-history-folder">戦い・政変フォルダーを選択</button>
+        <p class="storage-status" id="storage-status" role="status" aria-live="polite">C:\project\git\history\china\war を選択すると、新規作成・編集したHTMLを保存できます。</p>
+      </div>
+    </section>
+
+    <details class="entry-disclosure">
+      <summary>新しい戦い・政変を登録</summary>
+      <form class="entry-form" id="history-entry-form">
+      <fieldset>
+        <legend>戦い・政変情報</legend>
+        <div class="table-scroll">
+          <table class="entry-table">
+            <tbody>
+              <tr><th><label for="field-name">名称</label></th><td><input id="field-name" data-field="name" required></td></tr>
+              <tr>
+                <th><label for="field-era">時代・王朝</label></th>
+                <td>
+                  <select id="field-era" data-field="era" required>
+                    <option value="">時代を選択してください</option>
+                    <option value="夏・殷・西周">夏・殷・西周</option>
+                    <option value="春秋戦国時代">春秋戦国時代</option>
+                    <option value="秦">秦</option>
+                    <option value="前漢">前漢</option>
+                    <option value="新">新</option>
+                    <option value="後漢">後漢</option>
+                    <option value="三国">三国</option>
+                    <option value="西晋">西晋</option>
+                    <option value="東晋">東晋</option>
+                    <option value="五胡十六国">五胡十六国</option>
+                    <option value="南北朝">南北朝</option>
+                    <option value="隋">隋</option>
+                    <option value="唐">唐</option>
+                    <option value="五代十国">五代十国</option>
+                    <option value="北宋">北宋</option>
+                    <option value="南宋">南宋</option>
+                    <option value="元">元</option>
+                    <option value="明">明</option>
+                    <option value="清">清</option>
+                    <option value="中華民国">中華民国</option>
+                    <option value="中華人民共和国">中華人民共和国</option>
+                  </select>
+                </td>
+              </tr>
+              <tr><th><label for="field-dynasty">王朝・勢力詳細</label></th><td><input id="field-dynasty" data-field="dynasty" placeholder="例：南朝・陳 vs 北周"></td></tr>
+              <tr><th><label for="field-period">年代</label></th><td><input id="field-period" data-field="period"></td></tr>
+              <tr><th><label for="field-place">場所</label></th><td><input id="field-place" data-field="place"></td></tr>
+              <tr><th><label for="field-related">関係人物・勢力</label></th><td><input id="field-related" data-field="related"></td></tr>
+              <tr><th><label for="field-result">結果</label></th><td><input id="field-result" data-field="result"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </fieldset>
+      <div class="form-field">
+        <label for="record-one-line">一言</label>
+        <textarea id="record-one-line" data-one-line rows="2"></textarea>
+      </div>
+      <div class="form-field form-field-overview">
+        <label for="record-overview">概要</label>
+        <textarea id="record-overview" data-overview></textarea>
+        <p class="form-help">章タイトルにする行は、先頭に &lt;h&gt; を付けてください。</p>
+      </div>
+      <div class="form-field">
+        <label for="record-source">出典</label>
+        <textarea id="record-source" data-source></textarea>
+      </div>
+      <div class="file-name-row">
+        <div class="form-field">
+          <label for="record-filename">HTML名</label>
+          <input id="record-filename" data-filename required placeholder="chibi_battle">
+          <p class="form-help">拡張子 .html は自動で付きます。日本語、英数字、_、- が使えます。</p>
+        </div>
+        <div class="form-actions"><button type="submit" class="primary-button" id="submit-record">ページを作成</button></div>
+      </div>
+      </form>
+    </details>
+
+    <section class="record-panel" aria-labelledby="records-title">
+      <h2 id="records-title">戦い・政変一覧（時代・王朝別）</h2>
+      <div class="china-filter-bar">
+        <input type="search" class="china-search-input" id="china-record-search" placeholder="戦役名・勢力・関係人物で絞り込み" aria-label="戦い・政変検索">
+        <button type="button" class="favorite-filter-button" id="favorite-filter-toggle" aria-pressed="false">
+          <span class="fav-icon" aria-hidden="true">☆</span>
+          <span>お気に入りのみ</span>
+          <span class="fav-count-badge" id="favorite-count-badge">0</span>
+        </button>
+        <button type="button" class="secondary-button china-toggle-button" id="china-toggle-eras">すべて展開</button>
+      </div>
+      <nav class="china-era-nav" id="china-era-nav" aria-label="時代目次"></nav>
+      <div class="record-groups" id="record-list"></div>
+      <p class="empty-records" id="empty-records">一覧を読み込んでいます。</p>
+    </section>
+  </main>
+  <footer class="site-footer">中国の歴史ノート / 戦い・政変</footer>
+  <script id="initial-records" type="application/json">[{"fileName":"yubi_battle.html","fields":{"name":"玉壁の戦い","era":"南北朝","dynasty":"西魏 vs 東魏","period":"546年9月 - 11月（西魏：大統12年／東魏：武定4年）","place":"玉壁城（山西省運城市稷山県付近）","related":"西魏：韋孝寬、宇文泰、王思政／東魏：高歓、斛律金、祖孝徵（祖珽）、李業興、高澄、高洋","result":"西魏の防衛成功（東魏軍は50〜60日の攻城で数万の死傷者を出し撤退、翌正月高歓崩御）"},"oneLine":"大統12年（546年）秋、東魏の最高権力者・高歓（齊神武帝）は西魏への決定的な西進を企図し、山東の全軍を傾けて関中への東の玄関口にあたる玉壁城を数十里にわたり包囲した。","overview":"","source":"","savedAt":"2026-12-05T14:12:00.000Z"},{"fileName":"heqiao_battle.html","fields":{"name":"河橋の戦い","era":"南北朝","dynasty":"西魏 vs 東魏","period":"538年8月（西魏：大統4年／東魏：元象元年）","place":"洛陽北郊・河橋・邙山・河陰","related":"西魏：文帝（元宝炬）、宇文泰、達奚武、李穆、獨孤信、趙貴、賀拔勝、念賢／東魏：高歓、侯景、高敖曹（高昂）、莫多婁貸文、厙狄干、万俟受洛干","result":"痛み分け・東魏の洛陽奪回（西魏が高敖曹・莫多婁貸文を討取るも、濃霧で総撤退し東魏が金墉城を破壊）"},"oneLine":"大統3年（537年）10月の沙苑の戦いで大勝した西魏は、元季海と獨孤信を派遣して洛陽（金墉城）を奪還した。これに対する反撃として、翌大統4年（538年）7月、東魏は侯景・高敖曹（高昂）・厙狄干らの諸将に大軍を率いさせて金墉城を包囲し、東魏の実権を握る高歓（齊神武帝）も後方に続陣した。","overview":"","source":"","savedAt":"2026-12-05T14:12:00.000Z"},{"fileName":"shayuan_battle.html","fields":{"name":"沙苑の戦い","era":"南北朝","dynasty":"西魏 vs 東魏","period":"537年10月（西魏：大統3年／東魏：天平4年）","place":"沙苑・渭曲（陝西省渭南市大茘県付近）","related":"西魏：宇文泰、李弼、趙貴、于謹、達奚武、賀拔勝、王羆、王勵／東魏：高歓、高敖曹（高昂）、斛律金、侯景、薛琡","result":"西魏の大勝（東魏軍は器甲18万を放棄し潰走、西魏が捕虜7万を獲得し関中支配を確立）"},"oneLine":"大統3年（537年）正月、東魏の先鋒・竇泰を小関の戦いで破り、同年8月に弘農（陝州）を攻略した西魏の宰相・宇文泰に対し、東魏の最高指導者・高歓（齊神武帝）は10万（『北齊書』によれば20万）の大軍を自ら率いて蒲津から黄河を渡り、西魏の本拠地である関中への侵攻を開始した。","overview":"","source":"","savedAt":"2026-12-05T14:12:00.000Z"},{"fileName":"xiaoguan_battle.html","fields":{"name":"小関の戦い","era":"南北朝","dynasty":"西魏 vs 東魏","period":"537年正月（西魏：大統3年／東魏：天平4年）","place":"小関（陝西省渭南市潼関県付近）・蒲津・上洛","related":"西魏：宇文泰、李弼、宇文深、蘇綽、達奚武、泉企／東魏：高歓、竇泰、高敖曹（高昂）、薛孤延、杜弼、叱羅協","result":"西魏の決定的勝利（竇泰敗死・兵衆1万余捕虜、高歓・高敖曹撤退）"},"oneLine":"大統2年（東魏の天平3年、536年）に西北辺境の夏州・秦州を東魏に奪われて守勢に立たされていた西魏に対し、東魏の実権を握る高歓（齊神武帝）は同年12月、龍門・蒲坂（高歓本軍）、潼關（竇泰）、上洛（高敖曹・元暹）の三道から大軍を繰り出し、西魏を包囲・圧迫する大規模な西伐を開始した。","overview":"","source":"","savedAt":"2026-12-05T14:12:00.000Z"}]</script>
+</body>
+</html>
