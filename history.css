@@ -1,3 +1,5 @@
+@import url("https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css");
+
 :root {
   color-scheme: light;
   --forest: #1d3e31;
@@ -10,7 +12,7 @@
   --paper-light: #fcf8ed;
   --paper-shade: #eee5d2;
   --line: #d3c6a8;
-  font-family: "Yu Mincho", "YuMincho", "BIZ UDPMincho", "MS PMincho", serif;
+  font-family: "Yu Mincho", "YuMincho", "BIZ UDPMincho", "MS PMincho", "Jigmo", serif;
 }
 
 * { box-sizing: border-box; }
@@ -331,7 +333,7 @@ body.theme-china {
     repeating-linear-gradient(90deg, rgba(25, 77, 58, .03) 0 1px, transparent 1px 28px),
     repeating-linear-gradient(0deg, rgba(25, 77, 58, .03) 0 1px, transparent 1px 28px);
   color: var(--ink-china);
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "BIZ UDPMincho", "Noto Serif JP", "Noto Serif SC", "MS PMincho", serif;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "BIZ UDPMincho", "Noto Serif JP", "Noto Serif SC", "MS PMincho", "Jigmo", serif;
 }
 
 .theme-china .site-header {
@@ -811,7 +813,7 @@ a.china-timeline-chip.has-records:hover {
   border: 1px solid var(--line-china);
   background: #f8fbf8;
   color: var(--ink-china);
-  font-family: ui-monospace, "MS Gothic", "Osaka-Mono", "Noto Sans Mono CJK JP", monospace;
+  font-family: ui-monospace, "MS Gothic", "Osaka-Mono", "Noto Sans Mono CJK JP", "Jigmo", monospace;
   font-size: 12px;
   line-height: 1.55;
   overflow-x: auto;
