@@ -282,7 +282,8 @@ h2 { color: var(--forest); font-weight: 600; }
 }
 
 @media (max-width: 680px) {
-  body { font-size: 17px; }
+  body { font-size: calc(17px + 1pt); }
+  .history-card p, .category-card p { font-size: calc(12px + 1pt); }
   .site-header { align-items: flex-start; flex-direction: column; padding: 13px 20px; }
   .site-nav { gap: 7px 13px; }
   .page-wrap { margin: 16px 10px 28px; padding: 24px 16px 32px; }
@@ -844,11 +845,11 @@ a.china-timeline-chip.has-records:hover {
 
   .lead {
     margin-bottom: 20px;
-    font-size: 14px;
+    font-size: calc(14px + 1pt);
   }
 
   .notice {
-    font-size: 13px;
+    font-size: calc(13px + 1pt);
   }
 
   .entry-table tr,
@@ -879,12 +880,12 @@ a.china-timeline-chip.has-records:hover {
   .entry-page-table th {
     width: 105px;
     padding: 8px;
-    font-size: 13px;
+    font-size: calc(13px + 1pt);
   }
 
   .entry-page-table td {
     padding: 8px;
-    font-size: 14px;
+    font-size: calc(14px + 1pt);
   }
 
   .record-list a {
@@ -892,7 +893,7 @@ a.china-timeline-chip.has-records:hover {
   }
 
   .record-list p {
-    font-size: 13px;
+    font-size: calc(13px + 1pt);
   }
 
   .theme-china .site-nav a {
@@ -922,7 +923,7 @@ a.china-timeline-chip.has-records:hover {
   }
 
   .theme-china .category-card p {
-    font-size: 13px;
+    font-size: calc(13px + 1pt);
   }
 
   .china-era-nav {
@@ -986,7 +987,7 @@ a.china-timeline-chip.has-records:hover {
 
   .entry-diagram {
     padding: 10px;
-    font-size: 11px;
+    font-size: calc(11px + 1pt);
   }
 
   .theme-china .site-footer {
