@@ -54,15 +54,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   letter-spacing: .08em;
 }
 .brand::before {
-  display: grid;
+  display: inline-block;
   width: 34px;
   height: 34px;
-  place-items: center;
   border: 1px solid var(--bronze);
   border-radius: 50%;
-  color: #d4bd8c;
-  content: "史";
-  font-size: 16px;
+  background: #000 url("favicon.png") center / 82% no-repeat;
+  content: "";
 }
 .site-nav { display: flex; flex-wrap: wrap; gap: 7px 21px; }
 .site-nav a { padding: 4px 0; border-bottom: 1px solid transparent; color: #ded8c8; font-size: 11px; }
@@ -346,13 +344,10 @@ body.theme-china {
   width: 36px;
   height: 36px;
   border: 2px solid var(--gold-soft);
-  border-radius: 4px;
-  background: var(--vermilion);
+  border-radius: 50%;
+  background: #000 url("favicon.png") center / 82% no-repeat;
   box-shadow: inset 0 0 0 1px rgba(255, 245, 220, .35);
-  color: #fbf4df;
-  content: "史";
-  font-size: 17px;
-  font-weight: 700;
+  content: "";
 }
 
 .theme-china .site-nav a {

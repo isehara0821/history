@@ -307,6 +307,8 @@ function buildHistoryEntryHtml(template, record) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHistoryHtml(title)} | ${escapeHistoryHtml(template.categoryLabel)}</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
   <link rel="stylesheet" href="../../history.css">
   <script src="../../history.js" defer></script>
 </head>
