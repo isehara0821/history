@@ -176,6 +176,60 @@ const historyTemplates = {
       { key: "related", label: "関係人物・勢力" },
       { key: "significance", label: "意義・結果" }
     ]
+  },
+  "china-chronicle": {
+    directoryName: "chronicle",
+    regionLabel: "CHINA",
+    siteTitle: "中国の歴史ノート",
+    bodyClass: "theme-china",
+    brandHref: "../../index.html",
+    topNavHref: "../index.html",
+    topNavLabel: "中国史トップ",
+    categoryLabel: "編年体",
+    listHeading: "編年体一覧",
+    submitLabel: "年次ページを作成",
+    titleField: "name",
+    recordHrefPrefix: "",
+    returnHref: "index.html",
+    groupByEras: true,
+    sortByYearAsc: true,
+    allowEdit: true,
+    preloadPublished: true,
+    fields: [
+      { key: "name", label: "西暦・年" },
+      { key: "era", label: "時代・王朝" },
+      { key: "dynasty", label: "年号" },
+      { key: "ganzhi", label: "干支" },
+      { key: "monarch", label: "在位君主" },
+      { key: "ruler", label: "実権者" },
+      { key: "events", label: "主な出来事" }
+    ]
+  },
+  "china-genealogy": {
+    directoryName: "genealogy",
+    regionLabel: "CHINA",
+    siteTitle: "中国の歴史ノート",
+    bodyClass: "theme-china",
+    brandHref: "../../index.html",
+    topNavHref: "../index.html",
+    topNavLabel: "中国史トップ",
+    categoryLabel: "家系図",
+    listHeading: "家系図一覧",
+    submitLabel: "家系図ページを作成",
+    titleField: "name",
+    recordHrefPrefix: "",
+    returnHref: "index.html",
+    groupByEras: true,
+    allowEdit: true,
+    preloadPublished: true,
+    fields: [
+      { key: "name", label: "家系・氏族名" },
+      { key: "era", label: "時代・王朝" },
+      { key: "dynasty", label: "王朝・勢力詳細" },
+      { key: "origin", label: "本貫・出身" },
+      { key: "founder", label: "始祖・代表人物" },
+      { key: "related", label: "主な人物" }
+    ]
   }
 };
 
@@ -466,7 +520,7 @@ function setupHistoryDetailFavorite() {
   } catch {
     decodedPath = window.location.pathname.replace(/\\/g, "/");
   }
-  const match = decodedPath.match(/\/(china|japan)\/(person|war|other)\/([^/]+\.html)$/i);
+  const match = decodedPath.match(/\/(china|japan)\/(person|war|other|chronicle|genealogy)\/([^/]+\.html)$/i);
   if (!match) return;
 
   const region = match[1].toLowerCase();
@@ -559,7 +613,12 @@ function setupHistoryEditor() {
   const favoriteFilterButton = document.querySelector("#favorite-filter-toggle");
   const favoriteCountBadge = document.querySelector("#favorite-count-badge");
   const supportsFavorites =
-    category === "person" || category === "war" || category === "china-person" || category === "china-war";
+    category === "person" ||
+    category === "war" ||
+    category === "china-person" ||
+    category === "china-war" ||
+    category === "china-chronicle" ||
+    category === "china-genealogy";
   const canEditRecords = category === "person" || category === "war" || Boolean(template.allowEdit);
   const shouldPreloadPublished = category === "person" || category === "war" || Boolean(template.preloadPublished);
 
@@ -715,7 +774,20 @@ function setupHistoryEditor() {
     updateFavoriteFilterButton(favSet);
 
     recordList.replaceChildren();
-    const orderedRecords = [...records].reverse();
+    let orderedRecords = [...records].reverse();
+    if (template.sortByYearAsc) {
+      const parseChronicleYear = (rec) => {
+        const raw = `${(rec.fields && rec.fields.name) || ""} ${rec.fileName || ""}`;
+        const bcMatch = raw.match(/(?:紀元前|前|BC\s*|-)(\d+)/i);
+        if (bcMatch) return -Number(bcMatch[1]);
+        const adMatch = raw.match(/(\d+)/);
+        return adMatch ? Number(adMatch[1]) : Number.MAX_SAFE_INTEGER;
+      };
+      orderedRecords = [...records].sort((a, b) => {
+        const diff = parseChronicleYear(a) - parseChronicleYear(b);
+        return diff !== 0 ? diff : String(a.fileName || "").localeCompare(String(b.fileName || ""), "ja");
+      });
+    }
     const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
     const isFiltering = Boolean(query) || favoritesOnly;
     const filteredRecords = orderedRecords.filter((record) => {

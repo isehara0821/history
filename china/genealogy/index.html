@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家系図 | 中国の歴史ノート</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="../../history.css">
+  <script src="../../history.js" defer></script>
+</head>
+<body class="theme-china" data-history-category="china-genealogy">
+  <header class="site-header">
+    <a class="brand" href="../../index.html">歴史ノート</a>
+    <nav class="site-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="../person/index.html">人物</a>
+      <a href="../war/index.html">戦い・政変</a>
+      <a href="../chronicle/index.html">編年体</a>
+      <a href="../other/index.html">その他の出来事</a>
+    </nav>
+  </header>
+  <main class="page-wrap page-wrap-narrow">
+    <p class="eyebrow">CHINA / GENEALOGY</p>
+    <h1>家系図</h1>
+    <p class="lead">時代や王朝ごとのセクションに分けて、皇室や名族・豪族の系譜や親族関係を整理して記録します。</p>
+
+    <section class="storage-panel" aria-label="保存先">
+      <div>
+        <button type="button" class="primary-button" id="choose-history-folder">家系図フォルダーを選択</button>
+        <p class="storage-status" id="storage-status" role="status" aria-live="polite">C:\project\git\history\china\genealogy を選択すると、新規作成・編集したHTMLを保存できます。</p>
+      </div>
+    </section>
+
+    <details class="entry-disclosure">
+      <summary>新しい家系図を登録</summary>
+      <form class="entry-form" id="history-entry-form">
+      <fieldset>
+        <legend>家系図情報</legend>
+        <div class="table-scroll">
+          <table class="entry-table">
+            <tbody>
+              <tr><th><label for="field-name">家系・氏族名</label></th><td><input id="field-name" data-field="name" placeholder="例：司馬氏（西晋・東晋皇室）" required></td></tr>
+              <tr>
+                <th><label for="field-era">時代・王朝</label></th>
+                <td>
+                  <select id="field-era" data-field="era" required>
+                    <option value="">時代を選択してください</option>
+                    <option value="夏・殷・西周">夏・殷・西周</option>
+                    <option value="春秋戦国時代">春秋戦国時代</option>
+                    <option value="秦">秦</option>
+                    <option value="前漢">前漢</option>
+                    <option value="新">新</option>
+                    <option value="後漢">後漢</option>
+                    <option value="三国">三国</option>
+                    <option value="西晋">西晋</option>
+                    <option value="東晋">東晋</option>
+                    <option value="五胡十六国">五胡十六国</option>
+                    <option value="南北朝">南北朝</option>
+                    <option value="隋">隋</option>
+                    <option value="唐">唐</option>
+                    <option value="五代十国">五代十国</option>
+                    <option value="北宋">北宋</option>
+                    <option value="南宋">南宋</option>
+                    <option value="元">元</option>
+                    <option value="明">明</option>
+                    <option value="清">清</option>
+                    <option value="中華民国">中華民国</option>
+                    <option value="中華人民共和国">中華人民共和国</option>
+                  </select>
+                </td>
+              </tr>
+              <tr><th><label for="field-dynasty">王朝・勢力詳細</label></th><td><input id="field-dynasty" data-field="dynasty" placeholder="例：西晋・東晋"></td></tr>
+              <tr><th><label for="field-origin">本貫・出身</label></th><td><input id="field-origin" data-field="origin" placeholder="例：河内郡温県"></td></tr>
+              <tr><th><label for="field-founder">始祖・代表人物</label></th><td><input id="field-founder" data-field="founder"></td></tr>
+              <tr><th><label for="field-related">主な人物</label></th><td><input id="field-related" data-field="related"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </fieldset>
+      <div class="form-field">
+        <label for="record-one-line">一言</label>
+        <input id="record-one-line" data-one-line required>
+      </div>
+      <div class="form-field">
+        <label for="record-overview">概要・家系図</label>
+        <textarea id="record-overview" data-overview required></textarea>
+      </div>
+      <div class="form-field">
+        <label for="record-source">出典</label>
+        <input id="record-source" data-source>
+      </div>
+      <div class="form-field">
+        <label for="record-filename">HTMLファイル名</label>
+        <div class="file-name-row">
+          <input id="record-filename" data-filename placeholder="例：sima_clan">
+          <span class="file-name-suffix">.html</span>
+        </div>
+        <p class="form-help">未入力の場合は家系・氏族名から自動でファイル名を付けます。</p>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="primary-button" id="submit-record">家系図ページを作成</button>
+      </div>
+      </form>
+    </details>
+
+    <section class="record-panel" aria-labelledby="record-list-heading">
+      <h2 id="record-list-heading">家系図一覧（時代別）</h2>
+      <div class="china-list-controls">
+        <input type="search" id="china-record-search" class="china-search-input" placeholder="家系名・本貫・人物名で絞り込み..." aria-label="家系図を検索">
+        <button type="button" id="favorite-filter-toggle" class="favorite-filter-button" aria-pressed="false"><span class="fav-icon" aria-hidden="true">☆</span><span>お気に入りのみ</span><span class="fav-count-badge" id="favorite-count-badge">0</span></button>
+        <button type="button" id="china-toggle-eras" class="secondary-button china-toggle-button">すべての時代を開く</button>
+      </div>
+      <nav class="china-era-nav" id="china-era-nav" aria-label="時代目次"></nav>
+      <p class="empty-records" id="empty-records">まだ登録された家系図はありません。</p>
+      <div class="record-groups" id="record-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer">中国の歴史ノート / 家系図</footer>
+  <script id="initial-records" type="application/json">[{"fileName":"yao_clan.html","fields":{"name":"南安赤亭・姚氏 詳細家系図（後秦皇室・宗室系譜）","era":"五胡十六国","dynasty":"後秦"},"oneLine":"西羌の首長・姚弋仲から姚襄・後秦三代（姚萇・姚興・姚泓）および宗室諸将41名の系譜を、『晉書』『資治通鑑』に基づき接続線付きインタラクティブツリーで整理。","overview":"","source":"","savedAt":"2026-12-10T23:18:00.000Z"}]</script>
+</body>
+</html>
