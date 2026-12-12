@@ -1,0 +1,2978 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>安定烏氏 張氏 詳細家系図 — 晉書・資治通鑑 史料整理</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', 'Jigmo', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans JP', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-ochre-left: 2px solid var(--data-4);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #3d5a40;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Dashboard type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Component tokens */
+      --node-width: 172px;
+      --node-compact-width: 126px;
+      --focus-ring: 2px solid var(--focus);
+      --highlight-wash: #e5d8c8;
+      --cinnabar-wash: #efe0dc;
+      --moss-wash: #e1e6dd;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead / Title block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.22em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Section typography & dividers */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .section-block.first-section {
+      padding-top: 0;
+      border-top: none;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* KPI / Overview strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.cinnabar-spine {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card.moss-spine {
+      border-left: var(--rule-moss-left);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .kpi-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Controls bar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(200px, 1.3fr) minmax(180px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .text-input,
+    .select-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:hover,
+    .select-input:hover {
+      background: var(--surface-container-low);
+    }
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn[aria-pressed="true"],
+    .btn.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.btn-primary:hover {
+      background: var(--on-surface-variant);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Workspace: Tree + Inspector */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tree Stage */
+    .tree-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 24px;
+      height: 0;
+      display: inline-block;
+    }
+    .legend-swatch.line-child {
+      border-top: 2px solid var(--outline);
+    }
+    .legend-swatch.line-succession {
+      border-top: 3px solid var(--tertiary);
+    }
+    .legend-swatch.line-collateral {
+      border-top: 2px dashed var(--secondary);
+    }
+    .legend-swatch.line-spouse {
+      border-top: 1.5px solid var(--on-surface-variant);
+    }
+
+    .tree-viewport {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: visible;
+      min-height: 560px;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .tree-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      min-width: max-content;
+      padding: var(--space-sm) var(--space-md) var(--space-lg) var(--space-sm);
+    }
+    .tree-stage.compact-mode {
+      gap: var(--space-lg);
+    }
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+    .tree-edge {
+      fill: none;
+      transition: opacity var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .tree-edge.edge-child {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .tree-edge.edge-succession {
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+    }
+    .tree-edge.edge-collateral {
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 4;
+    }
+    .tree-edge.edge-spouse {
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.25;
+    }
+    .tree-edge.is-dimmed {
+      opacity: 0.16;
+    }
+    .tree-edge.is-highlighted {
+      opacity: 1;
+      stroke-width: 3;
+    }
+
+    /* Generation rows */
+    .gen-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .gen-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-right: var(--rule-linen);
+      padding-right: var(--space-sm);
+      line-height: 1.35;
+    }
+    .gen-label strong {
+      display: block;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .gen-nodes {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-lg);
+    }
+    .branch-group {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-md);
+      padding: var(--space-xs);
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+    .branch-group.no-border {
+      border-bottom: none;
+    }
+    .couple-cluster {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-md);
+    }
+
+    /* Tree Node Card */
+    .tree-node {
+      width: var(--node-width);
+      flex: 0 0 auto;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .tree-stage.compact-mode .tree-node {
+      width: var(--node-compact-width);
+    }
+    .tree-node.role-ruler {
+      border-left: 3px solid var(--tertiary);
+    }
+    .tree-node.role-consort {
+      border-left: 3px solid var(--secondary);
+      background: var(--background);
+    }
+    .tree-node.role-adoptive {
+      border-left: 3px dashed var(--secondary);
+    }
+    .tree-node.role-ancestor {
+      border-left: 3px solid var(--data-4);
+    }
+    .tree-node:hover {
+      background: var(--surface-container);
+    }
+    .tree-node.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .tree-node.is-connected {
+      background: var(--highlight-wash);
+    }
+    .tree-node.is-dimmed {
+      opacity: 0.28;
+    }
+    .node-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .node-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .node-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .role-ruler .node-badge {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--cinnabar-wash);
+    }
+    .role-consort .node-badge {
+      color: var(--secondary);
+      background: var(--moss-wash);
+    }
+    .node-zi {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .node-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .tree-stage.compact-mode .node-name {
+      font-size: 0.9375rem;
+    }
+    .node-posthumous {
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .node-office {
+      font-size: 0.75rem;
+      line-height: 1.35;
+      color: var(--on-surface-variant);
+    }
+    .tree-stage.compact-mode .node-office,
+    .tree-stage.compact-mode .node-zi {
+      display: none;
+    }
+
+    /* Inspector Panel */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inspector-name-block {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .inspector-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.625rem;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-alt {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .inspector-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .fact-cell-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .fact-cell-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .inspector-section {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      padding-bottom: 2px;
+      border-bottom: var(--rule-linen);
+    }
+    .relation-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .rel-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .rel-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .rel-chip-role {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+    }
+    .deeds-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+    .quote-box {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .quote-source {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+    }
+
+    /* Related figures card grid */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .person-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .person-card:hover {
+      background: var(--surface-container);
+    }
+    .person-card.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .person-card.cat-loyal { border-left: var(--rule-moss-left); }
+    .person-card.cat-rival { border-left: var(--rule-cinnabar-left); }
+    .person-card.cat-hermit { border-left: var(--rule-ochre-left); }
+    .person-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .person-card-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .person-card-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+    }
+    .cat-rival .person-card-tag {
+      color: var(--tertiary);
+    }
+    .person-card-office {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .person-card-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.lineage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.lineage-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.lineage-table tbody tr {
+      border-bottom: var(--rule-linen);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.lineage-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    table.lineage-table tbody tr.is-selected {
+      background: var(--highlight-wash);
+    }
+    table.lineage-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .table-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Historiography notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .note-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .note-box h3 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .note-box p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1080px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .inspector-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 760px) {
+      .controls-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.12em;
+      }
+      .gen-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .gen-label {
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        padding-right: 0;
+        padding-bottom: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <main class="page-grid">
+    <!-- Title Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">晉書 巻086・資治通鑑 巻086–104 依拠</p>
+        <h1 class="display">安定烏氏 張氏 詳細家系図</h1>
+        <p class="subhead-moss">前涼の開祖・張軌から末代・張天錫に至る五世の世系、字・諡号・官爵・事績、および河西の股肱・大族・政敵の相関整理</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">涼州世系録</div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="section-block first-section" aria-label="系譜概観">
+      <div class="kpi-grid">
+        <div class="washi-card cinnabar-spine">
+          <span class="kpi-label">系譜世代</span>
+          <div class="kpi-value">五世（七層）</div>
+          <div class="kpi-note">遠祖張耳・父温より第五世諸子まで</div>
+        </div>
+        <div class="washi-card">
+          <span class="kpi-label">本宗・后妃・仮子</span>
+          <div class="kpi-value" id="kpi-tree-count">26項目</div>
+          <div class="kpi-note">涼州牧・西平公・涼王・后妃・賜姓仮子</div>
+        </div>
+        <div class="washi-card moss-spine">
+          <span class="kpi-label">河西関連人物</span>
+          <div class="kpi-value" id="kpi-rel-count">27項目</div>
+          <div class="kpi-note">股肱謀主・大族・政敵・隠士・同名注記</div>
+        </div>
+        <div class="washi-card">
+          <span class="kpi-label">依拠典籍</span>
+          <div class="kpi-value">晉書・通鑑</div>
+          <div class="kpi-note">晉書巻8, 60, 86, 94, 96 / 通鑑巻86–104</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="section-block" aria-label="検索・表示制御">
+      <div class="controls-panel">
+        <div class="field-group">
+          <label class="field-label" for="search-input">人物・字・諡号・官職で検索</label>
+          <input class="text-input" id="search-input" type="search" placeholder="例：張軌、士彥、謝艾、西平公、忠成…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="focus-filter">ツリー強調・系統絞込</label>
+          <select class="select-input" id="focus-filter" onchange="handleFocusFilter(this.value)">
+            <option value="all">すべて表示（全親族・配偶・仮子）</option>
+            <option value="rulers">涼州統治者・継嗣ルートのみ強調</option>
+            <option value="consorts">后妃・母后・寵妾を強調</option>
+            <option value="adoptive">傍系・賜姓仮子を強調</option>
+          </select>
+        </div>
+        <div class="control-actions">
+          <button type="button" class="btn" id="btn-compact" aria-pressed="false" onclick="toggleCompactTree(this)">図幅コンパクト切替</button>
+          <button type="button" class="btn" id="btn-reset" onclick="resetFilters()">表示初期化</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Tree + Inspector -->
+    <section class="section-block" aria-label="接続線付き詳細家系図">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">接続線付きツリー版 家系図</h2>
+          <p class="section-sub">各人物カードをクリックすると、親族接続線が強調され右側の人物詳細カルテに字・諡号・官職・事績・史料原文が表示されます。</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Tree Canvas Panel -->
+        <div class="tree-panel">
+          <div class="legend-bar" aria-label="接続線の凡例">
+            <span class="legend-item"><span class="legend-swatch line-child"></span>実子・親子</span>
+            <span class="legend-item"><span class="legend-swatch line-succession"></span>涼州統治・継承</span>
+            <span class="legend-item"><span class="legend-swatch line-collateral"></span>叔父・従弟・賜姓仮子</span>
+            <span class="legend-item"><span class="legend-swatch line-spouse"></span>配偶・母后・寵妾</span>
+          </div>
+
+          <div class="tree-viewport" id="tree-viewport" tabindex="0" aria-label="安定烏氏 張氏 家系図ツリー">
+            <div class="tree-stage" id="tree-stage">
+              <svg class="tree-svg" id="tree-connectors" aria-hidden="true"></svg>
+
+              <!-- Tier 0: Ancestor -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>遠祖</strong>漢代</div>
+                <div class="gen-nodes">
+                  <div class="branch-group no-border">
+                    <div class="tree-node role-ancestor" id="node-zhang_er" data-id="zhang_er" data-cat="ancestor">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_er')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">十七世祖</span>
+                        </div>
+                        <div class="node-name">張耳</div>
+                        <div class="node-office">漢・常山景王</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tier 1: Father & Uncle -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>父祖の代</strong>晋初</div>
+                <div class="gen-nodes">
+                  <div class="branch-group no-border">
+                    <div class="tree-node role-ancestor" id="node-zhang_wen" data-id="zhang_wen" data-cat="ancestor">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_wen')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">軌の父</span>
+                        </div>
+                        <div class="node-name">張溫</div>
+                        <div class="node-office">太官令</div>
+                      </button>
+                    </div>
+                    <div class="tree-node role-ancestor" id="node-zhang_xi" data-id="zhang_xi" data-cat="collateral">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_xi')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">軌の叔父</span>
+                        </div>
+                        <div class="node-name">張錫</div>
+                        <div class="node-office">五品官（泰始初授軌）</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tier 2: Generation 1 -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>第一世</strong>301–314</div>
+                <div class="gen-nodes">
+                  <div class="branch-group no-border">
+                    <div class="tree-node role-ruler" id="node-zhang_gui" data-id="zhang_gui" data-cat="ruler">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_gui')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">初代</span>
+                          <span class="node-zi">字 士彥</span>
+                        </div>
+                        <div class="node-name">張軌</div>
+                        <div class="node-posthumous">諡：武公</div>
+                        <div class="node-office">涼州刺史・安西將軍・安樂鄉侯</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tier 3: Generation 2 -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>第二世</strong>314–324</div>
+                <div class="gen-nodes">
+                  <div class="branch-group no-border">
+                    <div class="tree-node role-ruler" id="node-zhang_shi" data-id="zhang_shi" data-cat="ruler">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_shi')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">二代</span>
+                          <span class="node-zi">通鑑：實</span>
+                        </div>
+                        <div class="node-name">張寔</div>
+                        <div class="node-office">西中郎將・中督護</div>
+                      </button>
+                    </div>
+                    <div class="tree-node role-ruler" id="node-zhang_mao" data-id="zhang_mao" data-cat="ruler">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_mao')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">三代</span>
+                        </div>
+                        <div class="node-name">張茂</div>
+                        <div class="node-posthumous">諡：成烈王</div>
+                        <div class="node-office">涼州牧（白帢入棺を遺命）</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tier 4: Generation 3 -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>第三世</strong>324–346</div>
+                <div class="gen-nodes">
+                  <div class="branch-group no-border">
+                    <div class="couple-cluster">
+                      <div class="tree-node role-consort" id="node-yan_shi" data-id="yan_shi" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('yan_shi')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">駿 嫡母</span>
+                          </div>
+                          <div class="node-name">嚴氏</div>
+                          <div class="node-office">大王太后</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-ruler" id="node-zhang_jun" data-id="zhang_jun" data-cat="ruler">
+                        <button type="button" class="node-btn" onclick="selectPerson('zhang_jun')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">四代</span>
+                          </div>
+                          <div class="node-name">張駿</div>
+                          <div class="node-posthumous">諡：西平忠成公</div>
+                          <div class="node-office">大都督・大將軍・假涼王</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-consort" id="node-ma_shi" data-id="ma_shi" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('ma_shi')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">母后</span>
+                          </div>
+                          <div class="node-name">馬氏</div>
+                          <div class="node-office">王太后（駿母／重華母）</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tier 5: Generation 4 -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>第四世</strong>346–376</div>
+                <div class="gen-nodes">
+                  <div class="branch-group">
+                    <div class="couple-cluster">
+                      <div class="tree-node role-ruler" id="node-zhang_chonghua" data-id="zhang_chonghua" data-cat="ruler">
+                        <button type="button" class="node-btn" onclick="selectPerson('zhang_chonghua')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">五代</span>
+                          </div>
+                          <div class="node-name">張重華</div>
+                          <div class="node-posthumous">諡：敬烈（昭・桓）</div>
+                          <div class="node-office">太尉・涼州牧・西平公</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-consort" id="node-pei_shi" data-id="pei_shi" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('pei_shi')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">重華妃</span>
+                          </div>
+                          <div class="node-name">裴氏</div>
+                          <div class="node-office">重華妃（祚に殺さる）</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="branch-group">
+                    <div class="couple-cluster">
+                      <div class="tree-node role-ruler" id="node-zhang_zuo" data-id="zhang_zuo" data-cat="ruler">
+                        <button type="button" class="node-btn" onclick="selectPerson('zhang_zuo')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">七代・称王</span>
+                          </div>
+                          <div class="node-name">張祚</div>
+                          <div class="node-posthumous">年号：和平</div>
+                          <div class="node-office">長寧侯→涼公→涼王</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-consort" id="node-xin_shi" data-id="xin_shi" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('xin_shi')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">祚の后</span>
+                          </div>
+                          <div class="node-name">辛氏</div>
+                          <div class="node-office">涼王后</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="branch-group">
+                    <div class="couple-cluster">
+                      <div class="tree-node role-consort" id="node-liu_meiren" data-id="liu_meiren" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('liu_meiren')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">天錫母</span>
+                          </div>
+                          <div class="node-name">劉美人</div>
+                          <div class="node-office">太妃</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-ruler" id="node-zhang_tianxi" data-id="zhang_tianxi" data-cat="ruler">
+                        <button type="button" class="node-btn" onclick="selectPerson('zhang_tianxi')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">九代・末主</span>
+                          </div>
+                          <div class="node-name">張天錫</div>
+                          <div class="node-posthumous">異記：天賜</div>
+                          <div class="node-office">大將軍・涼州牧・西平公</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-consort" id="node-yan_xue" data-id="yan_xue" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('yan_xue')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">寵妾</span>
+                          </div>
+                          <div class="node-name">閻氏・薛氏</div>
+                          <div class="node-office">天錫妾（病篤く自刎）</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="branch-group no-border">
+                    <div class="tree-node" id="node-zhang_xian" data-id="zhang_xian" data-cat="collateral">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_xian')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">從弟</span>
+                        </div>
+                        <div class="node-name">張憲</div>
+                        <div class="node-office">從事中郎（天錫に切諫）</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tier 6: Generation 5 -->
+              <div class="gen-row">
+                <div class="gen-label"><strong>第五世</strong>353–</div>
+                <div class="gen-nodes">
+                  <!-- Branch A: Chonghua's sons -->
+                  <div class="branch-group">
+                    <div class="tree-node role-ruler" id="node-zhang_yaoling" data-id="zhang_yaoling" data-cat="ruler">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_yaoling')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">六代</span>
+                          <span class="node-zi">字 元舒</span>
+                        </div>
+                        <div class="node-name">張耀靈</div>
+                        <div class="node-posthumous">私諡：哀公</div>
+                        <div class="node-office">西平公→涼寧侯</div>
+                      </button>
+                    </div>
+                    <div class="couple-cluster">
+                      <div class="tree-node role-ruler" id="node-zhang_xuanjing" data-id="zhang_xuanjing" data-cat="ruler">
+                        <button type="button" class="node-btn" onclick="selectPerson('zhang_xuanjing')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">八代</span>
+                          </div>
+                          <div class="node-name">張玄靚</div>
+                          <div class="node-posthumous">諡：沖公</div>
+                          <div class="node-office">大將軍・涼州牧・西平公</div>
+                        </button>
+                      </div>
+                      <div class="tree-node role-consort" id="node-guo_shi" data-id="guo_shi" data-cat="consort">
+                        <button type="button" class="node-btn" onclick="selectPerson('guo_shi')">
+                          <div class="node-meta-row">
+                            <span class="node-badge">玄靚庶母</span>
+                          </div>
+                          <div class="node-name">郭氏</div>
+                          <div class="node-office">太妃（天錫誅殺を図る）</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Branch B: Zuo's sons -->
+                  <div class="branch-group">
+                    <div class="tree-node" id="node-zhang_taihe" data-id="zhang_taihe" data-cat="collateral">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_taihe')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">祚の太子</span>
+                        </div>
+                        <div class="node-name">張太和</div>
+                        <div class="node-office">太子（和平元年立）</div>
+                      </button>
+                    </div>
+                    <div class="tree-node" id="node-zhang_tingjian" data-id="zhang_tingjian" data-cat="collateral">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_tingjian')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">祚の子</span>
+                        </div>
+                        <div class="node-name">張庭堅</div>
+                        <div class="node-office">建康侯</div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Branch C: Tianxi's sons & adoptive sons -->
+                  <div class="branch-group no-border">
+                    <div class="tree-node" id="node-zhang_dahuai" data-id="zhang_dahuai" data-cat="collateral">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_dahuai')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">元世子</span>
+                        </div>
+                        <div class="node-name">張大懷</div>
+                        <div class="node-office">世子→廃され高昌公</div>
+                      </button>
+                    </div>
+                    <div class="tree-node" id="node-zhang_dayu" data-id="zhang_dayu" data-cat="collateral">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_dayu')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">世子</span>
+                        </div>
+                        <div class="node-name">張大豫</div>
+                        <div class="node-office">嬖子・世子</div>
+                      </button>
+                    </div>
+                    <div class="tree-node role-adoptive" id="node-zhang_dayi" data-id="zhang_dayi" data-cat="adoptive">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_dayi')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">賜姓仮子</span>
+                          <span class="node-zi">梁景</span>
+                        </div>
+                        <div class="node-name">張大奕</div>
+                        <div class="node-office">安定の人・参政</div>
+                      </button>
+                    </div>
+                    <div class="tree-node role-adoptive" id="node-zhang_dacheng" data-id="zhang_dacheng" data-cat="adoptive">
+                      <button type="button" class="node-btn" onclick="selectPerson('zhang_dacheng')">
+                        <div class="node-meta-row">
+                          <span class="node-badge">賜姓仮子</span>
+                          <span class="node-zi">劉肅</span>
+                        </div>
+                        <div class="node-name">張大誠</div>
+                        <div class="node-office">右將軍・敦煌の人・参政</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biographical Inspector Panel -->
+        <aside class="inspector-panel" id="inspector-panel" aria-live="polite" aria-label="人物詳細カルテ">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Related Figures: Retainers, Clans, Rivals, Hermits, Homonyms -->
+    <section class="section-block" aria-label="河西の関連人物・臣僚・政敵">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">関連人物（股肱・大族・政敵・隠士・同名注記）</h2>
+          <p class="section-sub">『晉書』『資治通鑑』の前涼関連記事に現れる主要人物。カードを選択すると上部の詳細カルテに表示されます。</p>
+        </div>
+        <div class="filter-tabs" role="group" aria-label="関連人物区分フィルタ">
+          <button type="button" class="btn" id="rel-tab-all" aria-pressed="true" onclick="filterRelated('all', this)">全員 (27)</button>
+          <button type="button" class="btn" id="rel-tab-loyal" aria-pressed="false" onclick="filterRelated('loyal', this)">股肱・忠臣・使節 (16)</button>
+          <button type="button" class="btn" id="rel-tab-rival" aria-pressed="false" onclick="filterRelated('rival', this)">大族・権臣・政敵 (6)</button>
+          <button type="button" class="btn" id="rel-tab-hermit" aria-pressed="false" onclick="filterRelated('hermit', this)">隠士・予言・同名注記 (5)</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="related-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Complete Reference Table -->
+    <section class="section-block" aria-label="安定烏氏 張氏 世系対照一覧表">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">安定烏氏 張氏 官爵・諡号・出典一覧表</h2>
+          <p class="section-sub">行をクリックすると家系図と人物詳細カルテが連動して選択されます。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="lineage-table">
+          <thead>
+            <tr>
+              <th>世代・続柄</th>
+              <th>氏名</th>
+              <th>字・異表記</th>
+              <th>諡号・私諡</th>
+              <th>主な官職・封爵</th>
+              <th>主な事績</th>
+              <th>出典</th>
+            </tr>
+          </thead>
+          <tbody id="lineage-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Historiography Notes -->
+    <section class="section-block" aria-label="史料異同・読解注記">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">『晉書』と『資治通鑑』の史料異同・読解上の注意</h2>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <article class="note-box">
+          <h3>1. 「張寔」と「張實」の表記差</h3>
+          <p>張軌の長子は『晉書』巻86では「張寔」と記される一方、『資治通鑑』巻86・88・95では「張實」と表記されます。また、末代・張天錫も『晉書』巻86本文の一部に「天賜」と表記される箇所があり、同書巻96の「張天錫」と同一人物を指します。</p>
+        </article>
+        <article class="note-box">
+          <h3>2. 馬氏の続柄に関する両書の差異</h3>
+          <p>『資治通鑑』巻97では、張駿の死後に張重華が「嫡母嚴氏為大王太后，母馬氏為王太后」と尊んだとあり、馬氏を張駿の生母（重華の祖母）と位置づけます。これに対し『晉書』巻86は「重華母馬氏」と記しており、両書の間で世代記述に相違が見られます。</p>
+        </article>
+        <article class="note-box">
+          <h3>3. 称王・年号改元と晋室への名分</h3>
+          <p>張茂は「吾が官は王命に非ず」として白帢入棺を遺命し、張駿は後趙からの九錫を拒みつつ河西で「假涼王」と称し五殿を建てました。後に張祚が「和平」と改元し自ら涼王・天子礼楽を用うと、郎中丁琪は「武公以來世々臣節を守り晉室を奉ず」と諫めて斬られました。</p>
+        </article>
+        <article class="note-box">
+          <h3>4. ソース中の「同名異人」に注意</h3>
+          <p>『資治通鑑』巻88で劉聰が二女（徽光・麗光）を貴人に納れた「舅子・輔漢將軍張實」は、同巻の西中郎將・張實（張軌の子）とは別人です。また『晉書』巻8で興寧年間に江州督護趙毗を殺し桓沖に斬られた「姚襄故將張駿」も、前涼の西平忠成公・張駿（346年没）とは別人です。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>依拠史料：『晉書』（巻8, 60, 86, 94, 96, 115, 117, 126）・『資治通鑑』（巻86, 88, 93, 94, 95, 97, 99, 101, 104）</span>
+      <span>安定烏氏 張氏 詳細家系図（接続線付きツリー版）</span>
+    </footer>
+  </main>
+
+  <script>
+    const PEOPLE = {
+      zhang_er: {
+        id: 'zhang_er',
+        inTree: true,
+        category: 'ancestor',
+        categoryLabel: '遠祖',
+        gen: '遠祖（漢代）',
+        name: '張耳',
+        alt: '',
+        zi: '—',
+        posthumous: '景王',
+        offices: '漢・常山景王',
+        shortNote: '安定烏氏 張氏の遠祖（張軌は十七世孫）',
+        relations: [
+          { role: '十七世孫', id: 'zhang_gui', label: '張軌' }
+        ],
+        deeds: [
+          '漢代の常山景王。安定烏氏の張氏はその末裔とされ、張軌が十七世孫にあたる。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張軌伝', text: `「張軌，字士彥，安定烏氏人，漢常山景王耳十七代孫也。」` }
+        ]
+      },
+      zhang_wen: {
+        id: 'zhang_wen',
+        inTree: true,
+        category: 'ancestor',
+        categoryLabel: '父祖',
+        gen: '父祖の代',
+        name: '張溫',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '太官令',
+        shortNote: '張軌の父。家世々孝廉にして儒学を以て顕わる',
+        relations: [
+          { role: '祖', id: 'zhang_er', label: '張耳' },
+          { role: '弟', id: 'zhang_xi', label: '張錫' },
+          { role: '子', id: 'zhang_gui', label: '張軌' }
+        ],
+        deeds: [
+          '家系は代々孝廉を出し、儒学を以て知られた。官は太官令に至る。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張軌伝', text: `「家世孝廉，以儒學顯。父溫，為太官令。」` }
+        ]
+      },
+      zhang_xi: {
+        id: 'zhang_xi',
+        inTree: true,
+        category: 'collateral',
+        categoryLabel: '一族',
+        gen: '父祖の代',
+        name: '張錫',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '五品官',
+        shortNote: '張軌の叔父。泰始初年に五品の官を軌に授く',
+        relations: [
+          { role: '兄', id: 'zhang_wen', label: '張溫' },
+          { role: '甥', id: 'zhang_gui', label: '張軌' }
+        ],
+        deeds: [
+          '西晋・泰始初年、自らの官爵（官五品）を甥の張軌に譲り授けた。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張軌伝', text: `「泰始初，受叔父錫官五品。」` }
+        ]
+      },
+      zhang_gui: {
+        id: 'zhang_gui',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（初代）',
+        gen: '第一世',
+        name: '張軌',
+        alt: '',
+        zi: '士彥',
+        posthumous: '武公',
+        offices: '太子舍人・散騎常侍・征西軍司・護羌校尉・涼州刺史・安西將軍・安樂鄉侯',
+        shortNote: '前涼の開祖。河西に拠り学校を興し姑臧（臥龍城）を大城す',
+        relations: [
+          { role: '遠祖', id: 'zhang_er', label: '張耳' },
+          { role: '父', id: 'zhang_wen', label: '張溫' },
+          { role: '叔父', id: 'zhang_xi', label: '張錫' },
+          { role: '長子', id: 'zhang_shi', label: '張寔（實）' },
+          { role: '次子', id: 'zhang_mao', label: '張茂' },
+          { role: '股肱', id: 'song_pei', label: '宋配' },
+          { role: '長史', id: 'wang_rong', label: '王融' },
+          { role: '政敵', id: 'zhang_yue_zhen', label: '張越・張鎮' }
+        ],
+        deeds: [
+          '少にして明敏好学。皇甫謐と親交し宜陽の女幾山に隠居、張華に「二品之精」と評さる。',
+          '時局の混乱を見て河西に拠るを志し、筮して「霸者兆也」を得て永寧初（301年）に護羌校尉・涼州刺史となる。',
+          '鮮卑を討破し、宋配・陰充・氾瑗・陰澹を股肱として学校を立て、崇文祭酒を置き郷射礼を修む。',
+          '永興中、鮮卑の若羅拔能を宋配に討たせて大破し、安西將軍・安樂鄉侯（邑千戶）に封ぜられ、臥龍城（姑臧）を大城す。',
+          '晉昌の張越・張鎮・曹祛らの廃立陰謀を、王融・孟暢の諫止と武威太守張琠・張坦の忠節、長子張寔・令狐亞らの活躍で鎮圧。',
+          '主簿馬魴の進言を納れ、秦王（愍帝）を尊輔して關中へ援軍を派遣した。後に「武公」と称さる。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張軌伝', text: `「軌以時方多難，陰圖據河西，筮之，遇《泰》之《觀》，乃投策喜曰：『霸者兆也。』於是求為涼州。……永甯初，出為護羌校尉、涼州刺史。」` },
+          { ref: '資治通鑑 巻088', text: `「涼州主簿馬魴說張軌：『宜命將出師，翼戴帝室。』軌從之，馳檄關中，共尊輔秦王……」` }
+        ]
+      },
+      zhang_shi: {
+        id: 'zhang_shi',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（二代）',
+        gen: '第二世',
+        name: '張寔',
+        alt: '『資治通鑑』表記：張實',
+        zi: '—',
+        posthumous: '—',
+        offices: '中督護・西中郎將',
+        shortNote: '張軌の長子。張鎮・曹祛を討平し、關中救援の中軍を率いる',
+        relations: [
+          { role: '父', id: 'zhang_gui', label: '張軌' },
+          { role: '弟', id: 'zhang_mao', label: '張茂' },
+          { role: '子', id: 'zhang_jun', label: '張駿' },
+          { role: '配偶候補', id: 'yan_shi', label: '嚴氏（駿嫡母）' },
+          { role: '関連', id: 'linghu_ya', label: '令狐亞' }
+        ],
+        deeds: [
+          '張軌の危機に際し京師より帰還して中督護となり、張鎮を降し曹祛を破羌の戦いで斬った。',
+          '建興中、西中郎將として中軍三萬を率い関中へ出撃、険に拠って涼州兵を拒んだ秦州刺史裴苞を撃破。',
+          '父軌の後を継ぎ、弟の張茂とともに河右を保據した。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻086・088', text: `「會軌長子實自京師還，乃以實爲中督護，將兵討鎭。……秦州刺史裴苞據險以拒涼州兵，張實、宋配等擊破之。」` },
+          { ref: '資治通鑑 巻095', text: `「初，張軌及二子寔、茂，雖保據河右，而軍旅之事無歲無之。」` }
+        ]
+      },
+      zhang_mao: {
+        id: 'zhang_mao',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（三代）',
+        gen: '第二世',
+        name: '張茂',
+        alt: '',
+        zi: '—',
+        posthumous: '成烈王（前趙劉曜による贈諡）',
+        offices: '涼州保據（太宰追贈〔前趙〕）',
+        shortNote: '張軌の次子。「白帢を以て入棺し朝服を用うるな」と遺命す',
+        relations: [
+          { role: '父', id: 'zhang_gui', label: '張軌' },
+          { role: '兄', id: 'zhang_shi', label: '張寔（實）' },
+          { role: '甥・嗣子', id: 'zhang_jun', label: '張駿' },
+          { role: '長史', id: 'fan_yi_ma_mo', label: '氾禕・馬謨' }
+        ],
+        deeds: [
+          '兄・張寔の後に河右を保據し、軍旅絶えぬ乱世を支えた。',
+          '太寧二年（324年）五月甲申、病篤きに際し世子張駿の手を執って「吾が家は世々孝友忠順を以て著稱す、これを失うなかれ」と涙ながらに託す。',
+          '「吾が官は王命に非ず、死せば白帢を以て入棺し、朝服を以て斂むる勿かれ」と遺命して薨去。前趙主劉曜より太宰・成烈王を贈られた。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻093', text: `「張茂疾病，執世子駿手泣曰：『吾家世以孝友忠順著稱，今雖天下大亂，汝奉承之，不可失也。』且下令曰：『吾官非王命，苟以集事，豈敢榮之！死之日，當以白帢入棺，勿以朝服斂。』」` }
+        ]
+      },
+      yan_shi: {
+        id: 'yan_shi',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '后妃・母后',
+        gen: '第二・三世間',
+        name: '嚴氏',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '大王太后（張駿の嫡母）',
+        shortNote: '張駿の嫡母。張重華の代に大王太后に尊さる',
+        relations: [
+          { role: '嫡子', id: 'zhang_jun', label: '張駿' },
+          { role: '並称', id: 'ma_shi', label: '馬氏' }
+        ],
+        deeds: [
+          '張駿の嫡母。永和二年（346年）張駿が薨じ張重華が継ぐと、王太后馬氏と並び「大王太后」に尊封された。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻097', text: `「尊嫡母嚴氏為大王太后，母馬氏為王太后。」` }
+        ]
+      },
+      ma_shi: {
+        id: 'ma_shi',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '后妃・母后',
+        gen: '第三・四世間',
+        name: '馬氏',
+        alt: '出典により「駿母」または「重華母」と記さる',
+        zi: '—',
+        posthumous: '—',
+        offices: '王太后',
+        shortNote: '王太后。重華没後に張祚と通じ耀靈廃立を許す',
+        relations: [
+          { role: '子（通鑑）', id: 'zhang_jun', label: '張駿' },
+          { role: '子（晉書）', id: 'zhang_chonghua', label: '張重華' },
+          { role: '私通・擁立', id: 'zhang_zuo', label: '張祚' },
+          { role: '廃位対象', id: 'zhang_yaoling', label: '張耀靈' }
+        ],
+        deeds: [
+          '『資治通鑑』巻97では張駿の母として重華即位時に王太后に尊され、『晉書』巻86では「重華母馬氏」と記される。',
+          '張重華の没後、長寧侯張祚と私通（晉書「先烝」、通鑑「先得幸」）し、趙長・尉緝らの議に従って幼主・張耀靈を廃し張祚を立てることを許した。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張耀靈伝', text: `「祚先烝重華母馬氏，馬氏遂從緝議，命廢耀靈為涼甯侯而立祚。」` },
+          { ref: '資治通鑑 巻097・099', text: `「尊嫡母嚴氏為大王太后，母馬氏為王太后。」「張祚先得幸於重華之母馬氏，馬氏許之……」` }
+        ]
+      },
+      zhang_jun: {
+        id: 'zhang_jun',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（四代）',
+        gen: '第三世',
+        name: '張駿',
+        alt: '※晉書巻08の「姚襄故將張駿」は同名異人',
+        zi: '—',
+        posthumous: '西平忠成公',
+        offices: '大將軍・涼州牧・西平公・上大將軍・涼王（前趙授）・大都督・大將軍・假涼王',
+        shortNote: '前涼最盛期の賢君。西域を服属させ三州を置き五殿を造る',
+        relations: [
+          { role: '父', id: 'zhang_shi', label: '張寔（實）' },
+          { role: '叔父', id: 'zhang_mao', label: '張茂' },
+          { role: '嫡母', id: 'yan_shi', label: '嚴氏' },
+          { role: '母', id: 'ma_shi', label: '馬氏' },
+          { role: '長系・兄', id: 'zhang_zuo', label: '張祚' },
+          { role: '世子', id: 'zhang_chonghua', label: '張重華' },
+          { role: '末子', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '将軍', id: 'yang_xuan', label: '楊宣' }
+        ],
+        deeds: [
+          '張茂の遺命を受け、氾禕・馬謨らにより大將軍・涼州牧・西平公に推戴さる（前趙劉曜よりは涼王を拝す）。',
+          '前趙滅亡に乗じて河南地を狄道まで収復。後趙（石勒）の孟毅がもたらした九錫を臣となるを恥じて拒否。',
+          '庶政を勤修し民富み兵強く「賢君」と称され、楊宣を遣わして龜茲・鄯善・焉耆を降し、于闐等の西域諸国が姑臧に朝貢。',
+          '姑臧南に五殿（南城・宗廟・宮殿）を営み、領土を涼州（重華）・河州（張瓘）・沙州（楊宣）の三州に分置して自ら假涼王と称し、官属みな臣と称す。',
+          '永和二年（346年）五月丙戌に薨去。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻095・097', text: `「駿勤修庶政，總御文武，咸得其用，民富兵強，遠近稱之，以為賢君。……駿自稱大都督、大將軍、假涼王，督攝三州……官員皆仿天朝而微變其名。」` },
+          { ref: '晉書 巻060', text: `「先時，靖行見姑臧城南石地，曰：『此後當起宮殿。』至張駿，於其地立南城，起宗廟，建宮殿焉。」` }
+        ]
+      },
+      zhang_chonghua: {
+        id: 'zhang_chonghua',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（五代）',
+        gen: '第四世',
+        name: '張重華',
+        alt: '',
+        zi: '—',
+        posthumous: '敬烈（東晉穆帝賜諡）／私諡：昭公→桓公',
+        offices: '涼州刺史・使持節・大都督・太尉・護羌校尉・涼州牧・西平公・假涼王',
+        shortNote: '張駿の世子。在位11年・27歳で卒。謝艾を用いるも趙長らが跋扈',
+        relations: [
+          { role: '父', id: 'zhang_jun', label: '張駿' },
+          { role: '母（晉書）', id: 'ma_shi', label: '馬氏' },
+          { role: '妃', id: 'pei_shi', label: '裴氏' },
+          { role: '兄', id: 'zhang_zuo', label: '張祚' },
+          { role: '弟', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '子', id: 'zhang_yaoling', label: '張耀靈' },
+          { role: '子', id: 'zhang_xuanjing', label: '張玄靚' },
+          { role: '忠臣', id: 'xie_ai', label: '謝艾' },
+          { role: '寵臣', id: 'zhao_chang_wei_ji', label: '趙長・尉緝' }
+        ],
+        deeds: [
+          '父駿の三州分置に際し涼州刺史となり、永和二年に父を継いで大都督・太尉・涼州牧・西平公・假涼王を称す。',
+          '在位十一年、享年二十七で急逝。私諡は昭公（のち桓公）、東晉穆帝より敬烈と賜諡さる。',
+          '生前の寵臣・趙長や尉緝が兄の張祚と結託していたため、死後に遺児耀靈が廃される禍因となった。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張重華・耀靈伝', text: `「將受詔，未及而卒，時年二十七。在位十一年。私諡曰昭公，後改曰桓公，穆帝賜諡曰敬烈。」` },
+          { ref: '資治通鑑 巻097', text: `「官屬上世子重華為使持節、大都督、太尉、護羌校尉、涼州牧、西平公、假涼王……」` }
+        ]
+      },
+      pei_shi: {
+        id: 'pei_shi',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '后妃',
+        gen: '第四世',
+        name: '裴氏',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '張重華妃',
+        shortNote: '重華の妃。張祚の簒奪後に謝艾とともに殺害さる',
+        relations: [
+          { role: '夫', id: 'zhang_chonghua', label: '張重華' },
+          { role: '殺害者', id: 'zhang_zuo', label: '張祚' }
+        ],
+        deeds: [
+          '張重華の妃。張祚が志を得て淫虐を恣にするや、重華の忠臣・謝艾とともに殺害された。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻099', text: `「祚既得志，恣為淫虐，殺重華妃裴氏及謝艾。」` }
+        ]
+      },
+      zhang_zuo: {
+        id: 'zhang_zuo',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（七代・称王）',
+        gen: '第四世',
+        name: '張祚',
+        alt: '',
+        zi: '—',
+        posthumous: '—（年号：和平）',
+        offices: '長寧侯→持節・督中外諸軍・撫軍將軍・輔政→涼公→涼王（自称）',
+        shortNote: '耀靈の伯父。初めて涼王を称して改元するも宋混・張瓘に弑さる',
+        relations: [
+          { role: '父', id: 'zhang_jun', label: '張駿' },
+          { role: '弟', id: 'zhang_chonghua', label: '張重華' },
+          { role: '弟', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '王后', id: 'xin_shi', label: '辛氏' },
+          { role: '子（太子）', id: 'zhang_taihe', label: '張太和' },
+          { role: '子', id: 'zhang_tingjian', label: '張庭堅' },
+          { role: '甥・被害者', id: 'zhang_yaoling', label: '張耀靈' },
+          { role: '討伐者', id: 'song_hun_zhang_guan', label: '宋混・張瓘' }
+        ],
+        deeds: [
+          '長寧侯。性格は傾巧で内外に取り入り、趙長・尉緝と異姓兄弟を結び、重華の母馬氏と私通した。',
+          '重華の遺令を偽って輔政となり、甥の張耀靈を廃して涼公を称し、裴氏・謝艾を殺害、さらに楊秋胡を遣わして耀靈を殺害させた。',
+          '永和十年（354年）正月、初めて自ら涼王と称し「和平元年」と改元、天子の礼楽を用いる。尚書馬岌を免官にし、直諫した郎中丁琪を斬った。',
+          '淫虐により中外離心し、やがて宋混・張瓘により弑殺された。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻099', text: `「春，正月，張祚自稱涼王，改建興四十二年為和平元年。……置百官，郊祀天地，用天子禮樂。」` },
+          { ref: '晉書 巻008・086', text: `「宋混、張瓘弑張祚，而立耀靈弟玄靚為大將軍、涼州牧……」` }
+        ]
+      },
+      xin_shi: {
+        id: 'xin_shi',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '后妃',
+        gen: '第四世',
+        name: '辛氏',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '王后（張祚の妻）',
+        shortNote: '張祚の涼王僭称時に王后に立てらる',
+        relations: [
+          { role: '夫', id: 'zhang_zuo', label: '張祚' },
+          { role: '子', id: 'zhang_taihe', label: '張太和' }
+        ],
+        deeds: [
+          '永和十年（354年）正月、張祚が涼王を自称した際に王后に立てられた。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻099', text: `「立妻辛氏為王后，子太和為太子……」` }
+        ]
+      },
+      liu_meiren: {
+        id: 'liu_meiren',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '后妃・母后',
+        gen: '第四世',
+        name: '劉美人',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '太妃（張天錫の母）',
+        shortNote: '張天錫の母。天錫自立時に太妃に尊さる。隠士郭瑀が喪に弔問',
+        relations: [
+          { role: '子', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '弔問', id: 'guo_yu', label: '郭瑀' }
+        ],
+        deeds: [
+          '張天錫の生母。天錫が玄靚を弑して自立した際に太妃に尊された。',
+          '後に卒し、天錫に徴されて姑臧に至った南山の隠士・郭瑀は括髪して入弔し三踊して南山に還った。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻101', text: `「尊母劉美人曰太妃。」` },
+          { ref: '晉書 巻094 郭瑀伝', text: `「及至姑臧，值天錫母卒，瑀括髮入弔，三踊而出，還於南山。」` }
+        ]
+      },
+      zhang_tianxi: {
+        id: 'zhang_tianxi',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（九代・末主）',
+        gen: '第四世',
+        name: '張天錫',
+        alt: '『晉書』巻86本文の一部に「天賜」と誤記あり',
+        zi: '—',
+        posthumous: '—',
+        offices: '長寧侯・使持節・大都督・大將軍・涼州牧・西平公',
+        shortNote: '前涼最後の君主。玄靚を弑し18歳で立つも前秦・苻堅に滅ぼさる',
+        relations: [
+          { role: '父', id: 'zhang_jun', label: '張駿' },
+          { role: '母', id: 'liu_meiren', label: '劉美人' },
+          { role: '兄', id: 'zhang_chonghua', label: '張重華' },
+          { role: '兄', id: 'zhang_zuo', label: '張祚' },
+          { role: '從弟', id: 'zhang_xian', label: '張憲' },
+          { role: '寵妾', id: 'yan_xue', label: '閻氏・薛氏' },
+          { role: '元世子', id: 'zhang_dahuai', label: '張大懷' },
+          { role: '世子', id: 'zhang_dayu', label: '張大豫' },
+          { role: '賜姓仮子', id: 'zhang_dayi', label: '張大奕（梁景）' },
+          { role: '賜姓仮子', id: 'zhang_dacheng', label: '張大誠（劉肅）' },
+          { role: '甥・被害者', id: 'zhang_xuanjing', label: '張玄靚' }
+        ],
+        deeds: [
+          '張祚の代に長寧侯に封ぜらる。興寧元年（363年）、劉肅らの勧めにより甥の玄靚を弑して18歳で自立、使持節・大都督・大將軍・涼州牧・西平公と称し建康に請命す。',
+          '張邕誅殺に功のあった梁景・劉肅に張姓を賜って仮子（大奕・大誠）とし政事に参画させたため人情怨懼、従弟・張憲の切諫も納れず、声色に荒む。',
+          '前秦・苻堅の連年の侵攻を懼れ、桓溫と通盟して韓博・康妙を派遣し、また南山の隠士郭瑀を徴した。',
+          '病篤き際、寵妾の閻氏・薛氏が自刎したため回復後に夫人礼で葬る。最終的に前秦の討伐を受け河西百年・前涼の支配は滅亡した。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻101・104', text: `「天錫使肅等夜帥兵入宮，弒玄靚，宣言暴卒，謚曰沖公。天錫自稱使持節、大都督、大將軍、涼州牧、西平公，時年十八。」` },
+          { ref: '晉書 巻086 張天錫伝', text: `「自天錫之嗣事也，連年地震山崩……而天錫荒於聲色，不恤政事。」` }
+        ]
+      },
+      yan_xue: {
+        id: 'yan_xue',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '寵妾',
+        gen: '第四世',
+        name: '閻氏・薛氏',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '張天錫の妾（没後に夫人礼にて葬らる）',
+        shortNote: '天錫の病篤きに際し他人の妻とならじと誓って自刎す',
+        relations: [
+          { role: '夫', id: 'zhang_tianxi', label: '張天錫' }
+        ],
+        deeds: [
+          'ともに張天錫に寵愛された。天錫が病に臥した際「吾が死後、他人の妻となるべけんや」と問われると、「死して地下に灑掃し二志なし」と誓う。',
+          '天錫の病篤きに及んで二人とも自刎した。後に病の癒えた天錫は深く追悼し、夫人の礼を以て葬った。'
+        ],
+        sources: [
+          { ref: '晉書 巻096 列女伝', text: `「及其疾篤，二姬皆自刎。天錫疾瘳，追悼之，以夫人禮葬焉。」` }
+        ]
+      },
+      zhang_xian: {
+        id: 'zhang_xian',
+        inTree: true,
+        category: 'collateral',
+        categoryLabel: '一族（從弟）',
+        gen: '第四世',
+        name: '張憲',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '從事中郎',
+        shortNote: '天錫の従弟。梁景・劉肅の専政を切諫するも容れられず',
+        relations: [
+          { role: '從兄', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '弾劾対象', id: 'zhang_dayi', label: '張大奕（梁景）' },
+          { role: '弾劾対象', id: 'zhang_dacheng', label: '張大誠（劉肅）' }
+        ],
+        deeds: [
+          '張天錫の従弟で官は從事中郎。梁景・劉肅らが仮子として政事を専断し人情が怨懼するを憂え、天錫に切諫したが納れられなかった。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張天錫伝', text: `「人情怨懼，從弟從事中郎憲切諫，不納。」` }
+        ]
+      },
+      zhang_yaoling: {
+        id: 'zhang_yaoling',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（六代）',
+        gen: '第五世',
+        name: '張耀靈',
+        alt: '',
+        zi: '元舒',
+        posthumous: '哀公（私諡）',
+        offices: '大司馬・校尉・刺史・西平公→涼寧侯',
+        shortNote: '重華の子。10歳で嗣ぐも伯父張祚に廃され東苑で殺害さる',
+        relations: [
+          { role: '父', id: 'zhang_chonghua', label: '張重華' },
+          { role: '弟', id: 'zhang_xuanjing', label: '張玄靚' },
+          { role: '伯父・殺害者', id: 'zhang_zuo', label: '張祚' },
+          { role: '実行者', id: 'yang_qiuhu', label: '楊秋胡' }
+        ],
+        deeds: [
+          '年十歳にして父重華の跡を継ぎ、大司馬・校尉・刺史・西平公と称す。',
+          '伯父の張祚が趙長・尉緝および重華母馬氏と結んで「幼少で国難に堪えず」と称し、涼寧侯に廃された。',
+          'ほどなく張祚の命を受けた楊秋胡により東苑で害され、沙坑に埋められた。私諡は哀公。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張耀靈伝', text: `「耀靈字元舒。年十歲嗣事……命廢耀靈為涼甯侯而立祚。祚尋使楊秋胡害耀靈于東苑，埋之於沙坑，私諡曰哀公。」` }
+        ]
+      },
+      zhang_xuanjing: {
+        id: 'zhang_xuanjing',
+        inTree: true,
+        category: 'ruler',
+        categoryLabel: '歴代君主（八代）',
+        gen: '第五世',
+        name: '張玄靚',
+        alt: '',
+        zi: '—',
+        posthumous: '沖公',
+        offices: '涼武侯→大將軍・涼州牧・西平公',
+        shortNote: '耀靈の弟。張祚弑殺後に擁立され晋に帰順も叔父天錫に弑さる',
+        relations: [
+          { role: '父', id: 'zhang_chonghua', label: '張重華' },
+          { role: '兄', id: 'zhang_yaoling', label: '張耀靈' },
+          { role: '庶母', id: 'guo_shi', label: '郭氏' },
+          { role: '叔父・殺害者', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '擁立者', id: 'song_hun_zhang_guan', label: '宋混・張瓘' },
+          { role: '実行者', id: 'zhang_dacheng', label: '劉肅（張大誠）' }
+        ],
+        deeds: [
+          '張祚の代に涼武侯に封ぜられる。宋混・張瓘が張祚を弑した後、大將軍・涼州牧に立てられ東晉に使者を遣わして来降した。',
+          '叔父・張天錫の専政に対し、庶母郭太妃と張欽らが天錫誅殺を図り失敗すると、懼れて位を天錫に譲ろうとしたが天錫は受けず。',
+          '興寧元年閏月、天錫の命を受けた劉肅らの夜襲により宮中で弑殺され、暴卒と公表された。諡は沖公。'
+        ],
+        sources: [
+          { ref: '晉書 巻008', text: `「宋混、張瓘弑張祚，而立耀靈弟玄靚為大將軍、涼州牧，遣使來降。」` },
+          { ref: '資治通鑑 巻101', text: `「玄靚懼，以位讓天錫，天錫不受。……天錫使肅等夜帥兵入宮，弒玄靚，宣言暴卒，謚曰沖公。」` }
+        ]
+      },
+      guo_shi: {
+        id: 'guo_shi',
+        inTree: true,
+        category: 'consort',
+        categoryLabel: '后妃・太妃',
+        gen: '第五世（庶母）',
+        name: '郭氏',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '太妃（張玄靚の庶母）',
+        shortNote: '張欽らと結び張天錫の誅殺を図るも漏洩して失敗',
+        relations: [
+          { role: '庶子', id: 'zhang_xuanjing', label: '張玄靚' },
+          { role: '同志', id: 'zhang_qin', label: '張欽' }
+        ],
+        deeds: [
+          '張玄靚の祖母が卒した後に太妃に尊された。張天錫の専政を憎み、大臣の張欽らと天錫誅殺を謀ったが、事露見して張欽らは皆殺された。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻101', text: `「尊庶母郭氏為太妃。郭氏以張天錫專政，與大臣張欽等謀誅之。事洩，欽等皆死。」` }
+        ]
+      },
+      zhang_taihe: {
+        id: 'zhang_taihe',
+        inTree: true,
+        category: 'collateral',
+        categoryLabel: '宗室（張祚系）',
+        gen: '第五世',
+        name: '張太和',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '太子（張祚の太子）',
+        shortNote: '張祚の子。和平元年（354年）太子に立てらる',
+        relations: [
+          { role: '父', id: 'zhang_zuo', label: '張祚' },
+          { role: '母', id: 'xin_shi', label: '辛氏' },
+          { role: '弟', id: 'zhang_tingjian', label: '張庭堅' }
+        ],
+        deeds: [
+          '永和十年（354年）正月、父・張祚が涼王を自称して和平元年と改元した際に太子に立てられた。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻099', text: `「立妻辛氏為王后，子太和為太子……」` }
+        ]
+      },
+      zhang_tingjian: {
+        id: 'zhang_tingjian',
+        inTree: true,
+        category: 'collateral',
+        categoryLabel: '宗室（張祚系）',
+        gen: '第五世',
+        name: '張庭堅',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '建康侯',
+        shortNote: '張祚の子。和平元年、建康侯に封ぜらる',
+        relations: [
+          { role: '父', id: 'zhang_zuo', label: '張祚' },
+          { role: '兄', id: 'zhang_taihe', label: '張太和' }
+        ],
+        deeds: [
+          '張祚が涼王を称した際、弟の張天錫（長寧侯）らとともに建康侯に封ぜられた。'
+        ],
+        sources: [
+          { ref: '資治通鑑 巻099', text: `「封弟天錫為長寧侯，子庭堅為建康侯……」` }
+        ]
+      },
+      zhang_dahuai: {
+        id: 'zhang_dahuai',
+        inTree: true,
+        category: 'collateral',
+        categoryLabel: '宗室（張天錫系）',
+        gen: '第五世',
+        name: '張大懷',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '世子→高昌公',
+        shortNote: '天錫の元の世子。廃されて高昌公に降さる',
+        relations: [
+          { role: '父', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '弟', id: 'zhang_dayu', label: '張大豫' }
+        ],
+        deeds: [
+          '張天錫の諸子はみな名に「大」を冠した。大懷はもと世子であったが、天錫の寵愛が張大豫に移ったため廃され、高昌公に降封された。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張天錫伝', text: `「廢大懷為高昌公，更立嬖子大豫為世子……」` }
+        ]
+      },
+      zhang_dayu: {
+        id: 'zhang_dayu',
+        inTree: true,
+        category: 'collateral',
+        categoryLabel: '宗室（張天錫系）',
+        gen: '第五世',
+        name: '張大豫',
+        alt: '',
+        zi: '—',
+        posthumous: '—',
+        offices: '世子',
+        shortNote: '天錫の嬖子。兄大懷に代わって世子に立てらる',
+        relations: [
+          { role: '父', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '兄', id: 'zhang_dahuai', label: '張大懷' }
+        ],
+        deeds: [
+          '張天錫の愛子（嬖子）。兄の大懷が高昌公に廃された後、代わって世子に立てられた。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張天錫伝', text: `「更立嬖子大豫為世子，景、肅等俱參政事。」` }
+        ]
+      },
+      zhang_dayi: {
+        id: 'zhang_dayi',
+        inTree: true,
+        category: 'adoptive',
+        categoryLabel: '賜姓仮子',
+        gen: '第五世（仮子）',
+        name: '張大奕',
+        alt: '本名：梁景（安定の人）',
+        zi: '大奕（改字）',
+        posthumous: '—',
+        offices: '政事参画（天錫の側近）',
+        shortNote: '門冑出身で天錫と総角より昵懇。張邕誅殺の功で張氏を賜姓',
+        relations: [
+          { role: '養父', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '同輩', id: 'zhang_dacheng', label: '張大誠（劉肅）' },
+          { role: '諫止者', id: 'zhang_xian', label: '張憲' }
+        ],
+        deeds: [
+          'もと安定の人・梁景。門冑を以て総角より張天錫と友昵であった。',
+          '張邕誅殺に功績を立てたため、天錫より深く徳とされて張氏を賜姓され、天錫の諸子と同じ「大」字を冠して大奕と改字、己の子（仮子）として政事に参画した。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 張天錫伝', text: `「初，安定梁景、敦煌劉肅並以門冑，總角與天錫友昵。張邕之誅，肅、景有勳，天錫深德之賜姓張氏，又改其字，以為己子。天錫諸子皆以大為字，故景曰大奕，肅曰大誠。」` }
+        ]
+      },
+      zhang_dacheng: {
+        id: 'zhang_dacheng',
+        inTree: true,
+        category: 'adoptive',
+        categoryLabel: '賜姓仮子',
+        gen: '第五世（仮子）',
+        name: '張大誠',
+        alt: '本名：劉肅（敦煌の人）',
+        zi: '大誠（改字）',
+        posthumous: '—',
+        offices: '右將軍・政事参画',
+        shortNote: '玄靚弑殺を勧め実行。張邕誅殺の功で張氏を賜姓さる',
+        relations: [
+          { role: '養父', id: 'zhang_tianxi', label: '張天錫' },
+          { role: '同輩', id: 'zhang_dayi', label: '張大奕（梁景）' },
+          { role: '被害者', id: 'zhang_xuanjing', label: '張玄靚' }
+        ],
+        deeds: [
+          'もと敦煌の人・劉肅。門冑出身で総角より張天錫と親交があった。',
+          '興寧元年、右將軍として天錫に自立を勧め、自ら兵を率いて夜宮中に入り張玄靚を弑殺した。',
+          '張邕誅殺の功により張氏を賜姓され「大誠」と改字、梁景とともに仮子として政事を専断し国人の怨懼を招いた。'
+        ],
+        sources: [
+          { ref: '晉書 巻086 / 資治通鑑 巻101', text: `「右將軍劉肅等勸天錫自立。閏月，天錫使肅等夜帥兵入宮，弒玄靚……」「故景曰大奕，肅曰大誠。」` }
+        ]
+      },
+
+      /* Related figures (Non-tree grid) */
+      song_pei: {
+        id: 'song_pei', inTree: false, relCat: 'loyal', relLabel: '股肱・忠臣',
+        name: '宋配', alt: '', zi: '—', posthumous: '—',
+        offices: '司馬・前鋒督護',
+        shortNote: '張軌の股肱謀主。鮮卑若羅拔能を斬り、曹祛・裴苞を撃破す。',
+        relations: [{ role: '主君', id: 'zhang_gui', label: '張軌' }, { role: '同戦', id: 'zhang_shi', label: '張寔（實）' }],
+        deeds: [
+          '陰充・氾瑗・陰澹とともに張軌の股肱謀主となる。',
+          '永興中、鮮卑の若羅拔能を討ち斬り十餘萬口を俘とする大功を立てた。',
+          '張寔に従い曹祛を破羌に討ち、また前鋒督護として步騎二萬を率い関中へ進軍して秦州刺史裴苞を破った。'
+        ],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻088', text: `「以宋配、陰充、氾瑗、陰澹為股肱謀主……軌遣司馬宋配擊之，斬拔能，俘十餘萬口。」` }]
+      },
+      yin_chong_etc: {
+        id: 'yin_chong_etc', inTree: false, relCat: 'loyal', relLabel: '股肱・謀主',
+        name: '陰充・氾瑗・陰澹', alt: '', zi: '—', posthumous: '—',
+        offices: '張軌の股肱謀主',
+        shortNote: '宋配とともに張軌の河西統治を支えた初期の重臣たち。',
+        relations: [{ role: '主君', id: 'zhang_gui', label: '張軌' }],
+        deeds: ['張軌が涼州に赴任した際、宋配とともに股肱謀主として登用され、河西の文治と秩序構築を支えた。'],
+        sources: [{ ref: '晉書 巻086 張軌伝', text: `「以宋配、陰充、氾瑗、陰澹為股肱謀主，徵九郡冑子五百人，立學校……」` }]
+      },
+      wang_rong: {
+        id: 'wang_rong', inTree: false, relCat: 'loyal', relLabel: '股肱・忠臣',
+        name: '王融・孟暢', alt: '', zi: '—', posthumous: '—',
+        offices: '長史（王融）・參軍（孟暢）',
+        shortNote: '張鎮の廃位檄文を踏み折り、引退を望む張軌を諫止して戒厳す。',
+        relations: [{ role: '主君', id: 'zhang_gui', label: '張軌' }, { role: '敵対', id: 'zhang_yue_zhen', label: '張鎮・張越' }],
+        deeds: ['張鎮らが張軌廃位の檄を送り、軌が退位して宜陽へ帰老しようとすると、二人は檄文を踏み折って闔を押し開き「張鎮兄弟の凶逆を誅すべき」と諫言・戒厳した。'],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻086', text: `「長史王融、參軍孟暢蹋折鎮檄，排闔諫曰：『晉室多故，人神塗炭，實賴明公撫寧西夏。』」` }]
+      },
+      zhang_dian_tan: {
+        id: 'zhang_dian_tan', inTree: false, relCat: 'loyal', relLabel: '忠臣・太守',
+        name: '張琠・張坦', alt: '', zi: '—', posthumous: '—',
+        offices: '武威太守（張琠）・使者（張坦）',
+        shortNote: '子・張坦を京師に馳せ、張軌を旱苗の膏雨に喩えて留任を上表す。',
+        relations: [{ role: '主君', id: 'zhang_gui', label: '張軌' }, { role: '同軍', id: 'zhang_shi', label: '張寔（實）' }],
+        deeds: [
+          '武威太守張琠は子の張坦を京師に急派し、涼州の民が張軌を慕うさまを「慈母・旱苗の膏雨」と上表して交代を阻止。',
+          '関中救援の際には胡騎二萬を率いて張寔に続いた。'
+        ],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻086・088', text: `「武威太守張琠遣子坦馳詣京，表曰：『……百姓之愛臣軌，若旱苗之得膏雨。』」` }]
+      },
+      yang_dan: {
+        id: 'yang_dan', inTree: false, relCat: 'loyal', relLabel: '忠臣・治中',
+        name: '楊澹', alt: '', zi: '—', posthumous: '—',
+        offices: '治中',
+        shortNote: '長安へ馳せ、自らの耳を盤上に割いて張軌の冤罪を訴う。',
+        relations: [{ role: '主君', id: 'zhang_gui', label: '張軌' }],
+        deeds: ['朝廷が張鎮・曹祛らの上疏を信じて侍中袁瑜を新たな涼州刺史に任じようとした際、長安に馳せて盤上で自らの耳を割き、張軌の誣告を訴えた。'],
+        sources: [{ ref: '資治通鑑 巻086', text: `「治中楊澹馳詣長安，割耳盤上，訴軌之被誣。」` }]
+      },
+      linghu_ya: {
+        id: 'linghu_ya', inTree: false, relCat: 'loyal', relLabel: '忠臣・主簿',
+        name: '令狐亞', alt: '', zi: '—', posthumous: '—',
+        offices: '太府主簿',
+        shortNote: '張鎮の外甥。先んじて鎮に利害を説き流涕帰罪せしむ。',
+        relations: [{ role: '舅（敵対）', id: 'zhang_yue_zhen', label: '張鎮' }, { role: '協力', id: 'zhang_shi', label: '張寔（實）' }],
+        deeds: ['張鎮の姉妹の子（外甥）。張寔の出陣に先立って鎮のもとへ赴き安危と成敗を諭し、鎮をして「人我を誤れり」と流涕帰罪させた。'],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻086', text: `「遣鎮外甥太府主簿令狐亞前喻鎮……鎮流涕曰：『人誤我也！』乃詣實歸罪。」` }]
+      },
+      ma_fang: {
+        id: 'ma_fang', inTree: false, relCat: 'loyal', relLabel: '謀臣・主簿',
+        name: '馬魴', alt: '', zi: '—', posthumous: '—',
+        offices: '主簿',
+        shortNote: '張軌に「宜しく将を命じ師を出し、帝室を翼戴すべし」と説く。',
+        relations: [{ role: '主君', id: 'zhang_gui', label: '張軌' }],
+        deeds: ['張軌に諸郡へ出師して長安の秦王（愍帝）を奉戴するよう進言し、涼州の勤王出兵を実現させた。'],
+        sources: [{ ref: '資治通鑑 巻088', text: `「涼州主簿馬魴說張軌：『宜命將出師，翼戴帝室。』」` }]
+      },
+      fan_yi_ma_mo: {
+        id: 'fan_yi_ma_mo', inTree: false, relCat: 'loyal', relLabel: '重臣・長史',
+        name: '氾禕・馬謨', alt: '', zi: '—', posthumous: '—',
+        offices: '左長史（氾禕）・右長史（馬謨）',
+        shortNote: '張茂薨後、姑臧滞在の愍帝使者史淑を介して張駿に拝命。',
+        relations: [{ role: '旧主', id: 'zhang_mao', label: '張茂' }, { role: '新主', id: 'zhang_jun', label: '張駿' }],
+        deeds: ['張茂の薨去に際し、姑臧にいた愍帝の使者史淑を通じ、張駿に大將軍・涼州牧・西平公を拝させ境内を赦した。'],
+        sources: [{ ref: '資治通鑑 巻093', text: `「左長史汜禕、右長史馬謨等使淑拜駿大將軍、涼州牧、西平公……」` }]
+      },
+      yang_xuan: {
+        id: 'yang_xuan', inTree: false, relCat: 'loyal', relLabel: '将軍・刺史',
+        name: '楊宣', alt: '', zi: '—', posthumous: '—',
+        offices: '西胡校尉・沙州刺史',
+        shortNote: '張駿の命で亀茲・鄯善を伐ち、新設の沙州刺史となる。',
+        relations: [{ role: '主君', id: 'zhang_jun', label: '張駿' }],
+        deeds: ['張駿のもとで西域へ遠征して龜茲・鄯善を討ち西域諸国の朝貢を促し、三州分置に際して敦煌等三郡を管轄する沙州刺史に任ぜられた。'],
+        sources: [{ ref: '資治通鑑 巻095・097', text: `「駿遣將楊宣伐龜茲、鄯善……分敦煌等三郡及西域都護等三營為沙州，以西胡校尉楊宣為刺史。」` }]
+      },
+      xie_ai: {
+        id: 'xie_ai', inTree: false, relCat: 'loyal', relLabel: '忠臣・名将',
+        name: '謝艾', alt: '', zi: '—', posthumous: '—',
+        offices: '張重華の重臣',
+        shortNote: '張重華に重用さるも、張祚の簒奪後に裴氏とともに殺害さる。',
+        relations: [{ role: '旧主', id: 'zhang_chonghua', label: '張重華' }, { role: '殺害者', id: 'zhang_zuo', label: '張祚' }],
+        deeds: ['張重華の忠臣。張祚が耀靈を廃して実権を握ると、重華妃の裴氏とともに張祚に殺害された。'],
+        sources: [{ ref: '資治通鑑 巻099', text: `「祚既得志，恣為淫虐，殺重華妃裴氏及謝艾。」` }]
+      },
+      ma_ji: {
+        id: 'ma_ji', inTree: false, relCat: 'loyal', relLabel: '忠臣・尚書',
+        name: '馬岌', alt: '', zi: '—', posthumous: '—',
+        offices: '尚書',
+        shortNote: '張祚の涼王僭称を切諫し、罪に坐して免官さる。',
+        relations: [{ role: '諫止対象', id: 'zhang_zuo', label: '張祚' }],
+        deeds: ['永和十年正月、張祚が涼王を自称して天子の礼楽を用いるのを切諫したが、聴き入れられず免官となった。'],
+        sources: [{ ref: '資治通鑑 巻099', text: `「尚書馬岌切諫，坐免官。」` }]
+      },
+      ding_qi: {
+        id: 'ding_qi', inTree: false, relCat: 'loyal', relLabel: '忠臣・郎中',
+        name: '丁琪', alt: '', zi: '—', posthumous: '—',
+        offices: '郎中',
+        shortNote: '「武公以來世々臣節を守る」と張祚を直諫し闕下に斬らる。',
+        relations: [{ role: '諫止対象', id: 'zhang_zuo', label: '張祚' }],
+        deeds: ['馬岌に続いて張祚を諫め、「武公以來五十餘年、晉室を奉ずる故に四遠が帰向するのだ。今自尊せば中外離心せん」と直言、怒った祚により闕下で斬られた。'],
+        sources: [{ ref: '資治通鑑 巻099', text: `「郎中丁琪復諫曰：『我自武公以來，世守臣節……』祚大怒，斬之於闕下。」` }]
+      },
+      lun_qian: {
+        id: 'lun_qian', inTree: false, relCat: 'loyal', relLabel: '使節・司馬',
+        name: '綸騫', alt: '', zi: '—', posthumous: '—',
+        offices: '司馬',
+        shortNote: '張天錫の命で建康に赴き請命し、御史俞歸を東還せしむ。',
+        relations: [{ role: '主君', id: 'zhang_tianxi', label: '張天錫' }],
+        deeds: ['張天錫が自立した際、司馬として建康へ派遣され東晉朝廷に冊命を請い、御史俞歸を東へ送還した。'],
+        sources: [{ ref: '資治通鑑 巻101', text: `「遣司馬綸騫奉章詣建康請命，並送御史俞歸東還。」` }]
+      },
+      zhang_ning_ma_rui: {
+        id: 'zhang_ning_ma_rui', inTree: false, relCat: 'loyal', relLabel: '将軍',
+        name: '張寧・馬芮', alt: '', zi: '—', posthumous: '—',
+        offices: '典軍將軍（張寧）・中堅將軍（馬芮）',
+        shortNote: '張天錫に従い、東晉三公との対苻堅盟誓に参列。',
+        relations: [{ role: '主君', id: 'zhang_tianxi', label: '張天錫' }],
+        deeds: ['苻堅の侵攻に備え、天錫が壇を立て牲を刑して東晉三公と遙かに盟誓した際に従った重臣たち。'],
+        sources: [{ ref: '晉書 巻086 張天錫伝', text: `「率典軍將軍張甯、中堅將軍馬芮等，遙與晉三公盟誓……」` }]
+      },
+      han_bo: {
+        id: 'han_bo', inTree: false, relCat: 'loyal', relLabel: '使節・中郎',
+        name: '韓博・康妙', alt: '', zi: '—', posthumous: '—',
+        offices: '從事中郎（韓博）・奮節將軍（康妙）',
+        shortNote: '桓溫への使者。韓博が刁彝の嘲りを機智で切り返す。',
+        relations: [{ role: '主君', id: 'zhang_tianxi', label: '張天錫' }],
+        deeds: [
+          '天錫の使者として桓溫へ表と盟文を届けた。',
+          '大会の席で桓溫の司馬刁彝が「韓盧（名犬）の後裔か」と嘲ると、韓博は「短尾なる者が刁（犬と似る字形・短尾の犬）である」とやり返し満座を感嘆させた。'
+        ],
+        sources: [{ ref: '晉書 巻086 張天錫伝', text: `「博曰：『明公脫未之思，短尾者則為刁也。』一坐推歎焉。」` }]
+      },
+      zong_chang: {
+        id: 'zong_chang', inTree: false, relCat: 'loyal', relLabel: '涼州士族',
+        name: '宗敞', alt: '', zi: '—', posthumous: '—',
+        offices: '涼州別駕',
+        shortNote: '後涼・南涼期まで活躍した涼州の名士。「張氏頹基」を上疏す。',
+        relations: [],
+        deeds: [
+          '前涼滅亡後の涼州別駕。王尚を弁護する上疏で「自張氏頹基，德風絕而莫扇」と張氏の治世を回顧した。',
+          '後に禿髮傉檀に涼州統治策を問われた際、段懿・孟禕・張昶（涼國之舊胤）らの起用を説いた。'
+        ],
+        sources: [{ ref: '晉書 巻117・126', text: `「涼州別駕宗敞……上疏理尚曰：……自張氏頹基，德風絕而莫扇……」「張昶，涼國之舊胤……」` }]
+      },
+
+      /* Rivals & Coup makers */
+      zhang_yue_zhen: {
+        id: 'zhang_yue_zhen', inTree: false, relCat: 'rival', relLabel: '涼州大族・政敵',
+        name: '張越・張鎮', alt: '兄：張鎮／弟：張越', zi: '—', posthumous: '—',
+        offices: '隴西内史・梁州刺史（張越）',
+        shortNote: '晉昌の涼州大族。「張氏霸涼」の讖言を自任し張軌廃位を図る。',
+        relations: [{ role: '敵対', id: 'zhang_gui', label: '張軌' }, { role: '外甥', id: 'linghu_ya', label: '令狐亞' }],
+        deeds: [
+          '「張氏霸涼」の讖言を自らの才力に応ずるものと信じ、張越は病と称して河西に帰り、兄張鎮・曹祛・麹佩を遣わして張軌廃位を図った。',
+          '令狐亞に諭された張鎮は功曹魯連を斬って張寔に帰罪、張越は鄴へ逃亡し涼州は定まった。'
+        ],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻086', text: `「晉昌張越，涼州大族，讖言張氏霸涼，自以才力應之……乃遣兄鎮及曹祛、麹佩移檄廢軌……」` }]
+      },
+      cao_qu_qu_pei: {
+        id: 'cao_qu_qu_pei', inTree: false, relCat: 'rival', relLabel: '叛乱者',
+        name: '曹祛・麹佩', alt: '', zi: '—', posthumous: '—',
+        offices: '張越・張鎮の党与',
+        shortNote: '張軌廃位に加担するも、張寔らの討伐を受け曹祛は破羌に斬らる。',
+        relations: [{ role: '主謀', id: 'zhang_yue_zhen', label: '張越・張鎮' }, { role: '討伐者', id: 'zhang_shi', label: '張寔（實）' }],
+        deeds: ['張鎮とともに張軌廃位の檄を発し軍司杜耽を推そうとしたが、張寔・宋配・田迥らに敗れ、曹祛は破羌で斬られた。'],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻086', text: `「寔詭道出浩亹，戰於破羌。軌斬祛及牙門田囂。」` }]
+      },
+      zhao_chang_wei_ji: {
+        id: 'zhao_chang_wei_ji', inTree: false, relCat: 'rival', relLabel: '権臣・寵臣',
+        name: '趙長・尉緝', alt: '', zi: '—', posthumous: '—',
+        offices: '右長史（趙長）・張重華寵臣',
+        shortNote: '張祚と異姓兄弟を結び、重華の遺令を偽って張耀靈を廃す。',
+        relations: [{ role: '旧主', id: 'zhang_chonghua', label: '張重華' }, { role: '結託', id: 'zhang_zuo', label: '張祚' }],
+        deeds: ['張重華の寵臣でありながら張祚と異姓兄弟を結び、重華没後に遺令を矯めて張祚を輔政となし、耀靈廃位と張祚擁立を主導した。'],
+        sources: [{ ref: '晉書 巻086 / 資治通鑑 巻099', text: `「初與重華寵臣趙長、尉緝等結異姓兄弟。長等矯稱重華遺令，以祚為持節……輔政。」` }]
+      },
+      yang_qiuhu: {
+        id: 'yang_qiuhu', inTree: false, relCat: 'rival', relLabel: '刺客・執行役',
+        name: '楊秋胡', alt: '', zi: '—', posthumous: '—',
+        offices: '張祚の部下',
+        shortNote: '張祚の命により、廃された張耀靈を東苑で殺害し沙坑に埋む。',
+        relations: [{ role: '命令者', id: 'zhang_zuo', label: '張祚' }, { role: '被害者', id: 'zhang_yaoling', label: '張耀靈' }],
+        deeds: ['涼寧侯に落とされた10歳前後の張耀靈を東苑で殺害し、沙坑に埋めた。'],
+        sources: [{ ref: '晉書 巻086 張耀靈伝', text: `「祚尋使楊秋胡害耀靈于東苑，埋之於沙坑……」` }]
+      },
+      song_hun_zhang_guan: {
+        id: 'song_hun_zhang_guan', inTree: false, relCat: 'rival', relLabel: '政変主導者',
+        name: '宋混・張瓘', alt: '', zi: '—', posthumous: '—',
+        offices: '寧戎校尉・河州刺史（張瓘）',
+        shortNote: '張祚を弑殺し、耀靈の弟・張玄靚を大將軍・涼州牧に擁立す。',
+        relations: [{ role: '討伐対象', id: 'zhang_zuo', label: '張祚' }, { role: '擁立', id: 'zhang_xuanjing', label: '張玄靚' }],
+        deeds: [
+          '張瓘は張駿の三州分置時に河州刺史に任ぜられた重鎮。',
+          '昇平初年頃、淫虐を極めた張祚を宋混とともに弑殺し、張玄靚を擁立して東晉へ使者を送った。'
+        ],
+        sources: [{ ref: '晉書 巻008 / 資治通鑑 巻097', text: `「宋混、張瓘弑張祚，而立耀靈弟玄靚為大將軍、涼州牧，遣使來降。」` }]
+      },
+      zhang_qin: {
+        id: 'zhang_qin', inTree: false, relCat: 'rival', relLabel: '大臣・敗死',
+        name: '張欽・張邕', alt: '張欽（玄靚臣）／張邕（天錫期に誅殺）', zi: '—', posthumous: '—',
+        offices: '大臣（張欽）',
+        shortNote: '張欽は郭太妃と天錫誅殺を図り敗死。張邕の誅殺で梁景・劉肅が台頭。',
+        relations: [{ role: '共謀', id: 'guo_shi', label: '郭氏' }, { role: '対立', id: 'zhang_tianxi', label: '張天錫' }],
+        deeds: [
+          '張欽は玄靚の庶母郭太妃と組んで張天錫の誅殺を謀ったが漏洩し一派ともども殺された。',
+          '張邕は後に天錫によって誅殺され、その功により梁景（張大奕）・劉肅（張大誠）が張氏を賜姓された。'
+        ],
+        sources: [{ ref: '資治通鑑 巻101 / 晉書 巻086', text: `「郭氏以張天錫專政，與大臣張欽等謀誅之。事洩，欽等皆死。」「張邕之誅，肅、景有勳……」` }]
+      },
+
+      /* Hermits, Prophets, Homonyms */
+      guo_yu: {
+        id: 'guo_yu', inTree: false, relCat: 'hermit', relLabel: '隠士',
+        name: '郭瑀', alt: '', zi: '—', posthumous: '—',
+        offices: '南山の隠士（孟公明が徴す）',
+        shortNote: '張天錫の礼徴を「翔鴻を籠に入れんや」と逃れ、門人を救うため姑臧へ赴く。',
+        relations: [{ role: '徴召者', id: 'zhang_tianxi', label: '張天錫' }, { role: '弔問対象', id: 'liu_meiren', label: '劉美人' }],
+        deeds: [
+          '張天錫が使者孟公明に蒲輪玄纁を以て礼徴した際、翔鴻を指して「此の鳥を籠にすべけんや」と逃げ隠れた。',
+          '使者が門人を拘束したため「隠居行義して門人に害を及ぼさんや」と出仕を決意し、姑臧で天錫の母の死に遭い括髪入弔して南山へ帰った。'
+        ],
+        sources: [{ ref: '晉書 巻094 隠逸伝', text: `「張天錫遣使者孟公明持節，以蒲輪玄纁備禮徵之……瑀指翔鴻以示之曰：『此鳥也，安可籠哉！』」` }]
+      },
+      hou_jin: {
+        id: 'hou_jin', inTree: false, relCat: 'hermit', relLabel: '予言者（漢末）',
+        name: '侯瑾', alt: '', zi: '—', posthumous: '—',
+        offices: '漢末の博士（敦煌の人）',
+        shortNote: '「城西の泉水竭き雙闕起これば霸者出でん」と予言し張氏で成就。',
+        relations: [{ role: '成就', id: 'zhang_gui', label: '張軌' }],
+        deeds: ['漢末に門人へ姑臧の城西に雙闕が建ち覇者が現れると予言。魏の嘉平中に学館・雙闕が築かれ、張軌が河西に覇を唱えて的中した。'],
+        sources: [{ ref: '晉書 巻086 張軌伝', text: `「初，漢末博士敦煌侯瑾謂其門人曰：『後城西泉水當竭，有雙闕起其上……中有霸者出焉。』……至是，張氏遂霸河西。」` }]
+      },
+      suo_jing: {
+        id: 'suo_jing', inTree: false, relCat: 'hermit', relLabel: '予見者（敦煌）',
+        name: '索靖', alt: '晉書巻60では「靖」と記さる', zi: '—', posthumous: '—',
+        offices: '西晋の将・太宰参軍等の祖',
+        shortNote: '姑臧城南の石地を見て「後に宮殿起きん」と予見、張駿が実現。',
+        relations: [{ role: '実現', id: 'zhang_jun', label: '張駿' }],
+        deeds: ['かつて姑臧城南の石地を見て「此の後當に宮殿を起こすべし」と予見し、後に張駿がその地に南城・宗廟・宮殿を建てた。'],
+        sources: [{ ref: '晉書 巻060', text: `「先時，靖行見姑臧城南石地，曰：『此後當起宮殿。』至張駿，於其地立南城，起宗廟，建宮殿焉。」` }]
+      },
+      homonym_zhang_shi: {
+        id: 'homonym_zhang_shi', inTree: false, relCat: 'hermit', relLabel: '同名異人注記',
+        name: '張實（漢主劉聰の舅子）', alt: '二女：徽光・麗光', zi: '—', posthumous: '—',
+        offices: '前趙（漢）・輔漢將軍',
+        shortNote: '通鑑巻88に同巻並記さるも、張軌の子・張寔（實）とは別人。',
+        relations: [{ role: '混同注意', id: 'zhang_shi', label: '張寔（實）' }],
+        deeds: [
+          '『資治通鑑』巻88（313年）にて、前趙の漢主劉聰が太后張氏の意により「其の舅子・輔漢將軍張實」の二女・徽光と麗光を貴人に納れた記事がある。',
+          '同巻の後半に登場する涼州張軌の長子「西中郎將・張實（寔）」とは別人であり、家系図上で混同せぬよう注意が必要。'
+        ],
+        sources: [{ ref: '資治通鑑 巻088', text: `「聰納其舅子輔漢將軍張實二女徽光、麗光為貴人，太后張氏之意也。」` }]
+      },
+      homonym_zhang_jun: {
+        id: 'homonym_zhang_jun', inTree: false, relCat: 'hermit', relLabel: '同名異人注記',
+        name: '張駿（姚襄の故將）', alt: '', zi: '—', posthumous: '—',
+        offices: '姚襄の故将',
+        shortNote: '晉書巻8（興寧年間）に登場する反乱者。前涼の張駿とは別人。',
+        relations: [{ role: '混同注意', id: 'zhang_jun', label: '張駿（忠成公）' }],
+        deeds: [
+          '『晉書』巻8（哀帝興寧年間）にて、江州督護趙毗を殺し武昌を焼いて叛し、江州刺史桓沖に討斬された「姚襄故將張駿」の記述がある。',
+          '永和二年（346年）に没した前涼の賢君・張駿（西平忠成公）とは完全な同名異人である。'
+        ],
+        sources: [{ ref: '晉書 巻008', text: `「十一月，姚襄故將張駿殺江州督護趙毗，焚武昌，略府藏以叛，江州刺史桓沖討斬之。」` }]
+      }
+    };
+
+    const TREE_EDGES = [
+      /* Ancestor & Parent-Child & Succession */
+      { from: 'zhang_er', to: 'zhang_wen', type: 'child', busRatio: 0.45 },
+      { from: 'zhang_wen', to: 'zhang_xi', type: 'collateral', horizontal: true },
+      { from: 'zhang_wen', to: 'zhang_gui', type: 'child', busRatio: 0.5 },
+
+      /* Gen 1 -> Gen 2 */
+      { from: 'zhang_gui', to: 'zhang_shi', type: 'succession', busRatio: 0.46 },
+      { from: 'zhang_gui', to: 'zhang_mao', type: 'succession', busRatio: 0.46 },
+
+      /* Gen 2 -> Gen 3 */
+      { from: 'zhang_shi', to: 'zhang_jun', type: 'succession', busRatio: 0.48 },
+      { from: 'zhang_mao', to: 'zhang_jun', type: 'collateral', busRatio: 0.56 },
+
+      /* Gen 3 Spouses / Mothers */
+      { from: 'yan_shi', to: 'zhang_jun', type: 'spouse', horizontal: true },
+      { from: 'zhang_jun', to: 'ma_shi', type: 'spouse', horizontal: true },
+
+      /* Gen 3 -> Gen 4 */
+      { from: 'zhang_jun', to: 'zhang_chonghua', type: 'succession', busRatio: 0.46 },
+      { from: 'zhang_jun', to: 'zhang_zuo', type: 'child', busRatio: 0.46 },
+      { from: 'zhang_jun', to: 'zhang_tianxi', type: 'child', busRatio: 0.46 },
+
+      /* Gen 4 Spouses / Cousin */
+      { from: 'zhang_chonghua', to: 'pei_shi', type: 'spouse', horizontal: true },
+      { from: 'zhang_zuo', to: 'xin_shi', type: 'spouse', horizontal: true },
+      { from: 'liu_meiren', to: 'zhang_tianxi', type: 'spouse', horizontal: true },
+      { from: 'zhang_tianxi', to: 'yan_xue', type: 'spouse', horizontal: true },
+      { from: 'zhang_tianxi', to: 'zhang_xian', type: 'collateral', topArch: true },
+
+      /* Gen 4 -> Gen 5 */
+      { from: 'zhang_chonghua', to: 'zhang_yaoling', type: 'succession', busRatio: 0.40 },
+      { from: 'zhang_chonghua', to: 'zhang_xuanjing', type: 'succession', busRatio: 0.40 },
+      { from: 'zhang_xuanjing', to: 'guo_shi', type: 'spouse', horizontal: true },
+
+      { from: 'zhang_zuo', to: 'zhang_taihe', type: 'child', busRatio: 0.50 },
+      { from: 'zhang_zuo', to: 'zhang_tingjian', type: 'child', busRatio: 0.50 },
+
+      { from: 'zhang_tianxi', to: 'zhang_dahuai', type: 'child', busRatio: 0.58 },
+      { from: 'zhang_tianxi', to: 'zhang_dayu', type: 'child', busRatio: 0.58 },
+      { from: 'zhang_tianxi', to: 'zhang_dayi', type: 'collateral', busRatio: 0.58 },
+      { from: 'zhang_tianxi', to: 'zhang_dacheng', type: 'collateral', busRatio: 0.58 }
+    ];
+
+    const STATE = {
+      selectedId: 'zhang_gui',
+      searchQuery: '',
+      focusFilter: 'all',
+      relatedCategory: 'all',
+      compactMode: false
+    };
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function selectPerson(id, shouldScrollToTree) {
+      if (!PEOPLE[id]) return;
+      STATE.selectedId = id;
+      renderInspector();
+      applyTreeHighlight();
+      renderRelatedGrid();
+      renderTable();
+
+      if (shouldScrollToTree && PEOPLE[id].inTree) {
+        const node = document.getElementById(`node-${id}`);
+        if (node) {
+          node.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+    }
+
+    function renderInspector() {
+      const panel = document.getElementById('inspector-panel');
+      if (!panel) return;
+      const p = PEOPLE[STATE.selectedId];
+      if (!p) return;
+
+      const badgeLabel = p.inTree ? p.categoryLabel : p.relLabel;
+      const genText = p.gen ? p.gen : '関連人物・史料注記';
+
+      let relHtml = '';
+      if (p.relations && p.relations.length > 0) {
+        relHtml = p.relations.map(function (r) {
+          return `<button type="button" class="rel-chip" onclick="selectPerson('${r.id}', true)"><span class="rel-chip-role">${escapeHtml(r.role)}</span><span>${escapeHtml(r.label)}</span></button>`;
+        }).join('');
+      } else {
+        relHtml = `<span style="font-size:0.8125rem;color:var(--on-surface-variant);">記載なし</span>`;
+      }
+
+      const deedsHtml = p.deeds.map(function (d) {
+        return `<li>${escapeHtml(d)}</li>`;
+      }).join('');
+
+      const sourcesHtml = p.sources.map(function (s) {
+        return `<div class="quote-box"><span class="quote-source">${escapeHtml(s.ref)}</span>${escapeHtml(s.text)}</div>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div class="inspector-kicker">
+          <span>${escapeHtml(badgeLabel)}</span>
+          <span>${escapeHtml(genText)}</span>
+        </div>
+        <div class="inspector-name-block">
+          <h3 class="inspector-name">${escapeHtml(p.name)}</h3>
+          ${p.alt ? `<p class="inspector-alt">${escapeHtml(p.alt)}</p>` : ''}
+        </div>
+        <div class="inspector-facts">
+          <div>
+            <span class="fact-cell-label">字</span>
+            <span class="fact-cell-val">${escapeHtml(p.zi || '—')}</span>
+          </div>
+          <div>
+            <span class="fact-cell-label">諡号・私諡</span>
+            <span class="fact-cell-val">${escapeHtml(p.posthumous || '—')}</span>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <span class="fact-cell-label">主な官職・封爵</span>
+            <span class="fact-cell-val">${escapeHtml(p.offices || '—')}</span>
+          </div>
+        </div>
+        <div class="inspector-section">
+          <h4 class="inspector-heading">親族・関連人物</h4>
+          <div class="relation-chips">${relHtml}</div>
+        </div>
+        <div class="inspector-section">
+          <h4 class="inspector-heading">主な事績</h4>
+          <ul class="deeds-list">${deedsHtml}</ul>
+        </div>
+        <div class="inspector-section">
+          <h4 class="inspector-heading">出典史料</h4>
+          ${sourcesHtml}
+        </div>
+      `;
+    }
+
+    function getConnectedIds(centerId) {
+      const set = new Set();
+      set.add(centerId);
+      TREE_EDGES.forEach(function (edge) {
+        if (edge.from === centerId) set.add(edge.to);
+        if (edge.to === centerId) set.add(edge.from);
+      });
+      return set;
+    }
+
+    function matchesSearch(person, q) {
+      if (!q) return true;
+      const lower = q.toLowerCase();
+      const hay = [
+        person.name,
+        person.alt || '',
+        person.zi || '',
+        person.posthumous || '',
+        person.offices || '',
+        person.shortNote || ''
+      ].join(' ').toLowerCase();
+      return hay.indexOf(lower) !== -1;
+    }
+
+    function matchesFocusFilter(cat, filterVal) {
+      if (filterVal === 'all') return true;
+      if (filterVal === 'rulers') return cat === 'ruler' || cat === 'ancestor';
+      if (filterVal === 'consorts') return cat === 'consort' || cat === 'ruler';
+      if (filterVal === 'adoptive') return cat === 'adoptive' || cat === 'collateral' || cat === 'ruler';
+      return true;
+    }
+
+    function applyTreeHighlight() {
+      const connected = getConnectedIds(STATE.selectedId);
+      const hasSearch = STATE.searchQuery.trim().length > 0;
+      const nodes = document.querySelectorAll('.tree-node');
+
+      nodes.forEach(function (node) {
+        const id = node.getAttribute('data-id');
+        const cat = node.getAttribute('data-cat');
+        const p = PEOPLE[id];
+        const btn = node.querySelector('.node-btn');
+
+        node.classList.remove('is-selected', 'is-connected', 'is-dimmed');
+
+        if (id === STATE.selectedId) {
+          node.classList.add('is-selected');
+          if (btn) btn.setAttribute('aria-pressed', 'true');
+        } else {
+          if (btn) btn.setAttribute('aria-pressed', 'false');
+        }
+
+        const filterPass = matchesFocusFilter(cat, STATE.focusFilter);
+        const searchPass = p ? matchesSearch(p, STATE.searchQuery.trim()) : true;
+
+        if (hasSearch || STATE.focusFilter !== 'all') {
+          if (!filterPass || !searchPass) {
+            if (id !== STATE.selectedId) node.classList.add('is-dimmed');
+          } else if (connected.has(id) && id !== STATE.selectedId) {
+            node.classList.add('is-connected');
+          }
+        } else if (PEOPLE[STATE.selectedId] && PEOPLE[STATE.selectedId].inTree) {
+          if (connected.has(id) && id !== STATE.selectedId) {
+            node.classList.add('is-connected');
+          }
+        }
+      });
+
+      drawConnectors();
+    }
+
+    function drawConnectors() {
+      const stage = document.getElementById('tree-stage');
+      const svg = document.getElementById('tree-connectors');
+      if (!stage || !svg) return;
+
+      const width = stage.scrollWidth;
+      const height = stage.scrollHeight;
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.style.width = `${width}px`;
+      svg.style.height = `${height}px`;
+
+      const stageRect = stage.getBoundingClientRect();
+      const selId = STATE.selectedId;
+      const paths = [];
+
+      TREE_EDGES.forEach(function (edge) {
+        const fromEl = document.getElementById(`node-${edge.from}`);
+        const toEl = document.getElementById(`node-${edge.to}`);
+        if (!fromEl || !toEl) return;
+
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+
+        let d = '';
+        if (edge.topArch) {
+          const x1 = (r1.left + r1.width / 2) - stageRect.left;
+          const y1 = r1.top - stageRect.top;
+          const x2 = (r2.left + r2.width / 2) - stageRect.left;
+          const y2 = r2.top - stageRect.top;
+          const archY = Math.min(y1, y2) - 16;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x1.toFixed(1)} ${archY.toFixed(1)} L ${x2.toFixed(1)} ${archY.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else if (edge.horizontal) {
+          const leftRect = r1.left <= r2.left ? r1 : r2;
+          const rightRect = r1.left <= r2.left ? r2 : r1;
+          const x1 = leftRect.right - stageRect.left;
+          const y1 = (leftRect.top + leftRect.height / 2) - stageRect.top;
+          const x2 = rightRect.left - stageRect.left;
+          const y2 = (rightRect.top + rightRect.height / 2) - stageRect.top;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else {
+          const x1 = (r1.left + r1.width / 2) - stageRect.left;
+          const y1 = r1.bottom - stageRect.top;
+          const x2 = (r2.left + r2.width / 2) - stageRect.left;
+          const y2 = r2.top - stageRect.top;
+          const ratio = edge.busRatio || 0.5;
+          const midY = y1 + (y2 - y1) * ratio;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x1.toFixed(1)} ${midY.toFixed(1)} L ${x2.toFixed(1)} ${midY.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        }
+
+        const isSelConnected = (edge.from === selId || edge.to === selId);
+        const clsList = ['tree-edge', `edge-${edge.type}`];
+        if (PEOPLE[selId] && PEOPLE[selId].inTree) {
+          if (isSelConnected) {
+            clsList.push('is-highlighted');
+          } else {
+            clsList.push('is-dimmed');
+          }
+        }
+
+        paths.push(`<path class="${clsList.join(' ')}" d="${d}" />`);
+      });
+
+      svg.innerHTML = paths.join('');
+    }
+
+    function renderRelatedGrid() {
+      const grid = document.getElementById('related-grid');
+      if (!grid) return;
+
+      const list = Object.values(PEOPLE).filter(function (p) {
+        if (p.inTree) return false;
+        if (STATE.relatedCategory !== 'all' && p.relCat !== STATE.relatedCategory) return false;
+        return matchesSearch(p, STATE.searchQuery.trim());
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">検索条件に一致する関連人物は見つかりませんでした。「表示初期化」で全件表示に戻せます。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(function (p) {
+        const selectedCls = p.id === STATE.selectedId ? 'is-selected' : '';
+        const catCls = `cat-${p.relCat}`;
+        return `
+          <button type="button" class="person-card ${catCls} ${selectedCls}" onclick="selectPerson('${p.id}', false)">
+            <div class="person-card-head">
+              <span class="person-card-name">${escapeHtml(p.name)}</span>
+              <span class="person-card-tag">${escapeHtml(p.relLabel)}</span>
+            </div>
+            <div class="person-card-office">${escapeHtml(p.offices)}</div>
+            <p class="person-card-desc">${escapeHtml(p.shortNote)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('lineage-tbody');
+      if (!tbody) return;
+
+      const treeMembers = Object.values(PEOPLE).filter(function (p) {
+        if (!p.inTree) return false;
+        return matchesSearch(p, STATE.searchQuery.trim());
+      });
+
+      if (treeMembers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">条件に一致する張氏宗室・後妃の記録はありません。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = treeMembers.map(function (p) {
+        const isSel = p.id === STATE.selectedId ? 'is-selected' : '';
+        const ziDisplay = p.alt ? `${p.zi}（${p.alt}）` : p.zi;
+        const relSummary = p.relations.slice(0, 3).map(function (r) {
+          return `${r.role}：${r.label}`;
+        }).join('／');
+        const srcSummary = p.sources.map(function (s) {
+          return s.ref;
+        }).join('・');
+
+        return `
+          <tr class="${isSel}" onclick="selectPerson('${p.id}', true)">
+            <td>${escapeHtml(p.gen)}<br><span style="font-size:0.75rem;color:var(--secondary);">${escapeHtml(p.categoryLabel)}</span></td>
+            <td class="table-name">${escapeHtml(p.name)}</td>
+            <td>${escapeHtml(ziDisplay)}</td>
+            <td>${escapeHtml(p.posthumous)}</td>
+            <td>${escapeHtml(p.offices)}</td>
+            <td>${escapeHtml(p.shortNote)}<br><span style="font-size:0.75rem;color:var(--on-surface-variant);">${escapeHtml(relSummary)}</span></td>
+            <td style="font-family:var(--font-label);font-size:0.75rem;color:var(--on-surface-variant);">${escapeHtml(srcSummary)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function handleSearchInput(val) {
+      STATE.searchQuery = val || '';
+      applyTreeHighlight();
+      renderRelatedGrid();
+      renderTable();
+    }
+
+    function handleFocusFilter(val) {
+      STATE.focusFilter = val || 'all';
+      applyTreeHighlight();
+    }
+
+    function filterRelated(cat, btnEl) {
+      STATE.relatedCategory = cat;
+      const tabs = document.querySelectorAll('.filter-tabs .btn');
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+      renderRelatedGrid();
+    }
+
+    function toggleCompactTree(btnEl) {
+      const stage = document.getElementById('tree-stage');
+      if (!stage) return;
+      STATE.compactMode = !STATE.compactMode;
+      if (STATE.compactMode) {
+        stage.classList.add('compact-mode');
+        if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+      } else {
+        stage.classList.remove('compact-mode');
+        if (btnEl) btnEl.setAttribute('aria-pressed', 'false');
+      }
+      requestAnimationFrame(drawConnectors);
+    }
+
+    function resetFilters() {
+      STATE.searchQuery = '';
+      STATE.focusFilter = 'all';
+      STATE.relatedCategory = 'all';
+      STATE.compactMode = false;
+
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      const filterEl = document.getElementById('focus-filter');
+      if (filterEl) filterEl.value = 'all';
+      const compactBtn = document.getElementById('btn-compact');
+      if (compactBtn) compactBtn.setAttribute('aria-pressed', 'false');
+      const stage = document.getElementById('tree-stage');
+      if (stage) stage.classList.remove('compact-mode');
+
+      const tabs = document.querySelectorAll('.filter-tabs .btn');
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-pressed', t.id === 'rel-tab-all' ? 'true' : 'false');
+      });
+
+      selectPerson('zhang_gui', false);
+    }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawConnectors, 80);
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderInspector();
+      renderRelatedGrid();
+      renderTable();
+      applyTreeHighlight();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          requestAnimationFrame(drawConnectors);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

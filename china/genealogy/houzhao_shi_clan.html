@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>後趙 石氏詳細家系図｜『晉書』『資治通鑑』典拠</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper-bright: #f9f7f2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --tertiary-wash: #f3e4e1;
+      --secondary-wash: #e4eae2;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', 'Jigmo', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Dashboard / Explorer type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Title block */
+    .title-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+    }
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Top KPI summary grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .washi-card .card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0;
+    }
+    .washi-card .card-note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Controls bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-subtle {
+      border-color: var(--outline-variant);
+      background: var(--background);
+    }
+    .btn-subtle.is-active {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .search-input {
+      min-height: 44px;
+      min-width: 220px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-paper-bright);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+
+    /* Main Workspace: Tree + Dossier */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .tree-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 28px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+    .legend-reign-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      height: 18px;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+    }
+
+    .tree-viewport {
+      position: relative;
+      width: 100%;
+      overflow: auto;
+      background: var(--surface-paper-bright);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 540px;
+    }
+
+    .tree-scale-box {
+      position: relative;
+    }
+
+    .tree-canvas {
+      position: relative;
+      width: 1220px;
+      padding: var(--space-md) var(--space-md) var(--space-lg) var(--space-md);
+      transform-origin: top left;
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* SVG connector styles */
+    .edge-blood {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .edge-adopt {
+      fill: none;
+      stroke: var(--secondary);
+      stroke-width: 1.6;
+      stroke-dasharray: 5 4;
+    }
+    .edge-spouse {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.25;
+    }
+    .edge-maternal {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 1.35;
+      stroke-dasharray: 2 3;
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .edge-clan {
+      fill: none;
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.25;
+      stroke-dasharray: 2 4;
+    }
+    .edge-dimmed {
+      opacity: 0.16;
+    }
+    .edge-highlighted {
+      stroke: var(--tertiary);
+      stroke-width: 2.25;
+      opacity: 1;
+    }
+
+    /* Tree generational structure */
+    .tree-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .gen-row {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+    }
+    .gen-tag {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      writing-mode: vertical-rl;
+      user-select: none;
+    }
+
+    /* Gen 1: Root */
+    .gen-1 {
+      justify-content: center;
+      padding-left: 28px;
+    }
+
+    /* Gen 2: Zhou Hezhu + Wang & Kou Mi */
+    .gen-2 {
+      padding-left: 28px;
+      display: grid;
+      grid-template-columns: 380px 48px 1fr;
+      align-items: start;
+    }
+    .gen-2-left {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .gen-2-right {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Gen 3: Shi Le + Liu & Shi Hu + Consorts */
+    .gen-3 {
+      padding-left: 28px;
+      display: grid;
+      grid-template-columns: 380px 48px 1fr;
+      align-items: start;
+    }
+    .gen-3-left {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 22px;
+    }
+    .gen-3-right {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .consort-rack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 470px;
+      padding: 8px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .consort-rack-title {
+      width: 100%;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    /* Gen 4: Sons of Le (left) & Sons of Hu (right) */
+    .gen-4 {
+      padding-left: 28px;
+      display: grid;
+      grid-template-columns: 380px 48px 1fr;
+      align-items: start;
+    }
+    .branch-block {
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+    .sub-row-le-1 {
+      display: grid;
+      grid-template-columns: repeat(3, 118px);
+      gap: 13px;
+    }
+    .sub-row-le-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 118px);
+      gap: 13px;
+      padding-left: 65px;
+    }
+    .sub-row-hu-1 {
+      display: grid;
+      grid-template-columns: repeat(6, 118px);
+      gap: 11px;
+    }
+    .sub-row-hu-2 {
+      display: grid;
+      grid-template-columns: repeat(6, 118px);
+      gap: 11px;
+    }
+
+    .son-with-spouse {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    /* Gen 5: Grandsons */
+    .gen-5 {
+      padding-left: 28px;
+      display: grid;
+      grid-template-columns: 380px 48px 1fr;
+      align-items: start;
+    }
+    .gen-5-right {
+      display: grid;
+      grid-template-columns: repeat(6, 118px);
+      gap: 11px;
+    }
+
+    /* Zone B: Collateral Clan */
+    .zone-divider {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-left: 28px;
+    }
+    .zone-divider-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .zone-divider-note {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .gen-clan {
+      padding-left: 28px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: -16px;
+    }
+
+    /* Person Node Cards */
+    .node-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out), outline-color var(--dur-micro) var(--ease-out);
+    }
+    .node-card:hover {
+      background: var(--surface-container);
+    }
+    .node-card.is-selected {
+      background: var(--surface-container-high);
+      outline: 2px solid var(--tertiary);
+      outline-offset: 1px;
+    }
+    .node-card.is-related {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+    .node-card.is-dimmed {
+      opacity: 0.32;
+    }
+    .node-card.is-search-hit {
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+    }
+    .node-card.type-emperor {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .node-card.type-adopted {
+      border-left: var(--rule-moss-left);
+    }
+    .node-card.type-consort {
+      width: auto;
+      min-width: 96px;
+      padding: 6px 8px;
+      background: var(--surface-paper-bright);
+    }
+    .node-card.type-spouse-mini {
+      padding: 5px 8px;
+      background: var(--surface-paper-bright);
+      border-left-width: 1px;
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+    .node-badge {
+      font-family: var(--font-label);
+      font-size: 0.625rem;
+      font-weight: 500;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .node-badge.is-reign {
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      padding: 0 3px;
+      border-radius: var(--rounded);
+    }
+    .node-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .node-title {
+      font-size: 0.6875rem;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .node-fate {
+      font-family: var(--font-label);
+      font-size: 0.625rem;
+      color: var(--tertiary);
+      margin-top: 3px;
+    }
+    .node-fate.is-neutral {
+      color: var(--secondary);
+    }
+
+    /* Dossier Panel */
+    .dossier-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dossier-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .dossier-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .dossier-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dossier-alias {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .dossier-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .dossier-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 2px 6px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper-bright);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .dossier-tag.is-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--tertiary-wash);
+    }
+    .dossier-section-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .dossier-relations {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rel-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+    }
+    .rel-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      min-width: 56px;
+    }
+    .rel-chip {
+      min-height: 32px;
+      padding: 2px 8px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper-bright);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .rel-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .dossier-bio {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .dossier-quote {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper-bright);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      font-size: 0.84375rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+    .dossier-source-cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+    }
+
+    /* Supporting Reference Sections */
+    .section-block {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .note-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      height: 100%;
+    }
+    .note-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .note-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+    .note-card .note-meta {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    @container (min-width: 460px) {
+      .note-card-inner {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: var(--space-md);
+        align-items: start;
+      }
+    }
+
+    /* Chronology Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .kiln-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .kiln-table tbody td.year-col {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .sources-footer {
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .sources-footer p {
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1080px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .title-header {
+        flex-direction: row;
+        gap: var(--space-sm);
+      }
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="title-header">
+      <div>
+        <p class="title-kicker">五胡十六国・後趙政権（三一九年—三五一年）｜ 晉書・資治通鑑 典拠</p>
+        <h1 class="display-title">後趙 石氏詳細家系図</h1>
+        <p class="subhead-moss">上党武郷の羯族・石勒の建国から、従子にして養子たる石虎の覇業、そして諸子相剋と石閔台頭に至る一族の系譜</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">後趙石氏世系</div>
+    </header>
+
+    <!-- Summary Strip -->
+    <section class="summary-grid" aria-label="系譜の概要指標">
+      <div class="washi-card">
+        <span class="card-label">収録人物・項目数</span>
+        <p class="card-value">43項目</p>
+        <p class="card-note">本宗5世代33項目・宗室将帥等10名</p>
+      </div>
+      <div class="washi-card">
+        <span class="card-label">後趙の王・天王在位</span>
+        <p class="card-value">5代</p>
+        <p class="card-note">石勒 → 石弘 → 石虎 → 石世 → 石遵</p>
+      </div>
+      <div class="washi-card">
+        <span class="card-label">趙王称制〜石氏諸王の乱</span>
+        <p class="card-value">319–349+</p>
+        <p class="card-note">太興2年称王〜石遵即位・石沖敗死</p>
+      </div>
+      <div class="washi-card">
+        <span class="card-label">一次典拠史料</span>
+        <p class="card-value">2部対照</p>
+        <p class="card-note">『晉書』載記・列伝 ／ 『資治通鑑』</p>
+      </div>
+    </section>
+
+    <!-- Interactive Controls -->
+    <section class="controls-bar" aria-label="家系図の絞り込みと表示設定">
+      <div class="control-group">
+        <span class="control-label">系統・主題フィルタ</span>
+        <div class="button-row" id="filter-buttons">
+          <button type="button" class="btn is-active" data-filter="all" onclick="setBranchFilter('all')">全系統</button>
+          <button type="button" class="btn" data-filter="le" onclick="setBranchFilter('le')">石勒直系</button>
+          <button type="button" class="btn" data-filter="hu" onclick="setBranchFilter('hu')">石虎直系</button>
+          <button type="button" class="btn" data-filter="succession" onclick="setBranchFilter('succession')">皇位継承線</button>
+          <button type="button" class="btn" data-filter="clan" onclick="setBranchFilter('clan')">宗室・仮子・同姓</button>
+          <button type="button" class="btn" data-filter="tragic" onclick="setBranchFilter('tragic')">廃殺・戦死・誅滅</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="search-input">人物名・字・封号を検索</label>
+        <input id="search-input" class="search-input" type="search" placeholder="例：石勒、季龍、鄭櫻桃、冉閔" oninput="handleSearch(this.value)">
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">ツリー表示倍率</span>
+        <div class="button-row" id="zoom-buttons">
+          <button type="button" class="btn btn-subtle" data-zoom="0.72" onclick="setZoom(0.72)">72%</button>
+          <button type="button" class="btn btn-subtle" data-zoom="0.88" onclick="setZoom(0.88)">88%</button>
+          <button type="button" class="btn btn-subtle is-active" data-zoom="1" onclick="setZoom(1)">100%</button>
+          <button type="button" class="btn btn-subtle" data-zoom="fit" onclick="fitTreeToViewport()">枠幅に合わせる</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Explorer Workspace -->
+    <section class="workspace-grid" aria-label="対話型家系図と人物詳伝">
+      <div class="tree-panel">
+        <!-- Legend -->
+        <div class="legend-bar" aria-label="接続線・記号の凡例">
+          <span class="legend-item">
+            <svg class="legend-swatch" viewBox="0 0 28 12" aria-hidden="true">
+              <line x1="0" y1="6" x2="28" y2="6" class="edge-blood" />
+            </svg>
+            <span>実親子関係</span>
+          </span>
+          <span class="legend-item">
+            <svg class="legend-swatch" viewBox="0 0 28 12" aria-hidden="true">
+              <line x1="0" y1="6" x2="28" y2="6" class="edge-adopt" />
+            </svg>
+            <span>養子・仮子（周曷朱→虎 / 虎→閔）</span>
+          </span>
+          <span class="legend-item">
+            <svg class="legend-swatch" viewBox="0 0 28 12" aria-hidden="true">
+              <line x1="0" y1="4" x2="28" y2="4" class="edge-spouse" />
+              <line x1="0" y1="8" x2="28" y2="8" class="edge-spouse" />
+            </svg>
+            <span>婚姻（配偶）</span>
+          </span>
+          <span class="legend-item">
+            <svg class="legend-swatch" viewBox="0 0 28 12" aria-hidden="true">
+              <line x1="0" y1="6" x2="28" y2="6" class="edge-clan" />
+            </svg>
+            <span>宗室・冒姓・同姓宗室</span>
+          </span>
+          <span class="legend-item">
+            <span class="legend-reign-badge">第1代</span>
+            <span>王・天王・皇帝位継承</span>
+          </span>
+        </div>
+
+        <!-- Scrollable Tree Viewport -->
+        <div class="tree-viewport" id="tree-viewport">
+          <div class="tree-scale-box" id="tree-scale-box">
+            <div class="tree-canvas" id="tree-canvas">
+              <svg class="tree-svg" id="tree-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+              <div class="tree-content">
+                <!-- Generation 1 -->
+                <div class="gen-row gen-1">
+                  <span class="gen-tag">第一世代｜始祖</span>
+                  <div style="width: 190px;">
+                    <button type="button" class="node-card" data-node-id="yeyiyu" onclick="selectPerson('yeyiyu')">
+                      <span class="node-top"><span class="node-badge">追尊・宣王</span></span>
+                      <span class="node-name">耶奕于（石邪）</span>
+                      <span class="node-title">部落小率・勒と虎の祖父</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Generation 2 -->
+                <div class="gen-row gen-2">
+                  <span class="gen-tag">第二世代｜父祖</span>
+                  <div class="gen-2-left">
+                    <div style="width: 162px;">
+                      <button type="button" class="node-card" data-node-id="zhouhezhu" onclick="selectPerson('zhouhezhu')">
+                        <span class="node-top"><span class="node-badge">追尊・元王</span></span>
+                        <span class="node-name">周曷朱（石周）</span>
+                        <span class="node-title">勒の父・虎を幼時に養子</span>
+                      </button>
+                    </div>
+                    <div style="width: 146px;">
+                      <button type="button" class="node-card" data-node-id="wangshi" onclick="selectPerson('wangshi')">
+                        <span class="node-top"><span class="node-badge">皇太后</span></span>
+                        <span class="node-name">王氏（勒母）</span>
+                        <span class="node-title">勒の生母・幼年の虎を庇護</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div></div>
+                  <div class="gen-2-right">
+                    <div style="width: 170px;">
+                      <button type="button" class="node-card" data-node-id="koumi" onclick="selectPerson('koumi')">
+                        <span class="node-top"><span class="node-badge">虎の実父</span></span>
+                        <span class="node-name">寇覓</span>
+                        <span class="node-title">石虎の実父（勒の叔父筋）</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Generation 3 -->
+                <div class="gen-row gen-3">
+                  <span class="gen-tag">第三世代｜建国</span>
+                  <div class="gen-3-left">
+                    <div style="width: 172px;">
+                      <button type="button" class="node-card type-emperor" data-node-id="shile" onclick="selectPerson('shile')">
+                        <span class="node-top">
+                          <span class="node-badge is-reign">第1代</span>
+                          <span class="node-badge">開祖</span>
+                        </span>
+                        <span class="node-name">石勒（世龍）</span>
+                        <span class="node-title">趙王・大趙天王（行皇帝事）</span>
+                        <span class="node-fate is-neutral">病没（333年）</span>
+                      </button>
+                    </div>
+                    <div style="width: 144px;">
+                      <button type="button" class="node-card" data-node-id="liushi_le" onclick="selectPerson('liushi_le')">
+                        <span class="node-top"><span class="node-badge">王后</span></span>
+                        <span class="node-name">劉氏（勒妻）</span>
+                        <span class="node-title">王后・のち崇訓宮へ遷さる</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div></div>
+                  <div class="gen-3-right">
+                    <div style="width: 178px;">
+                      <button type="button" class="node-card type-emperor" data-node-id="shihu" onclick="selectPerson('shihu')">
+                        <span class="node-top">
+                          <span class="node-badge is-reign">第3代</span>
+                          <span class="node-badge">勒従子/養弟</span>
+                        </span>
+                        <span class="node-name">石虎（季龍）</span>
+                        <span class="node-title">丞相・魏王・大趙天王</span>
+                        <span class="node-fate is-neutral">病没（349年）</span>
+                      </button>
+                    </div>
+                    <div class="consort-rack" id="hu-consorts">
+                      <span class="consort-rack-title">石虎の主な后妃（クリックで詳細・母子線を表示）</span>
+                      <button type="button" class="node-card type-consort" data-node-id="guoshi" onclick="selectPerson('guoshi')">
+                        <span class="node-name">郭氏</span>
+                        <span class="node-title">前妻（郭榮妹）</span>
+                        <span class="node-fate">虎に殺さる</span>
+                      </button>
+                      <button type="button" class="node-card type-consort" data-node-id="cuishi" onclick="selectPerson('cuishi')">
+                        <span class="node-name">崔氏</span>
+                        <span class="node-title">清河崔氏女</span>
+                        <span class="node-fate">讒により被殺</span>
+                      </button>
+                      <button type="button" class="node-card type-consort" data-node-id="zhengshi" onclick="selectPerson('zhengshi')">
+                        <span class="node-name">鄭氏（櫻桃）</span>
+                        <span class="node-title">皇后→皇太后</span>
+                        <span class="node-fate is-neutral">邃・遵の母</span>
+                      </button>
+                      <button type="button" class="node-card type-consort" data-node-id="dushi" onclick="selectPerson('dushi')">
+                        <span class="node-name">杜氏</span>
+                        <span class="node-title">昭儀→皇后</span>
+                        <span class="node-fate is-neutral">宣の母</span>
+                      </button>
+                      <button type="button" class="node-card type-consort" data-node-id="liushi_hu" onclick="selectPerson('liushi_hu')">
+                        <span class="node-name">劉氏（安定公主）</span>
+                        <span class="node-title">劉曜女・皇太后</span>
+                        <span class="node-fate">世の母・遵に被殺</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Generation 4 -->
+                <div class="gen-row gen-4">
+                  <span class="gen-tag">第四世代｜諸子</span>
+
+                  <!-- Left Branch: Shi Le's Sons -->
+                  <div class="branch-block" id="le-branch">
+                    <div class="sub-row-le-1">
+                      <button type="button" class="node-card" data-node-id="shixing" onclick="selectPerson('shixing')">
+                        <span class="node-top"><span class="node-badge">長子</span></span>
+                        <span class="node-name">石興</span>
+                        <span class="node-title">世子</span>
+                        <span class="node-fate is-neutral">早世</span>
+                      </button>
+                      <button type="button" class="node-card type-emperor" data-node-id="shihong" onclick="selectPerson('shihong')">
+                        <span class="node-top"><span class="node-badge is-reign">第2代</span></span>
+                        <span class="node-name">石弘（大雅）</span>
+                        <span class="node-title">太子・嗣位趙主</span>
+                        <span class="node-fate">虎に実権剥奪</span>
+                      </button>
+                      <button type="button" class="node-card" data-node-id="shihong_qin" onclick="selectPerson('shihong_qin')">
+                        <span class="node-top"><span class="node-badge">勒子</span></span>
+                        <span class="node-name">石宏</span>
+                        <span class="node-title">秦王・大單于</span>
+                      </button>
+                    </div>
+                    <div class="sub-row-le-2">
+                      <button type="button" class="node-card" data-node-id="shibin_le" onclick="selectPerson('shibin_le')">
+                        <span class="node-top"><span class="node-badge">勒子※</span></span>
+                        <span class="node-name">石斌</span>
+                        <span class="node-title">太原王→章武王</span>
+                      </button>
+                      <button type="button" class="node-card" data-node-id="shihui" onclick="selectPerson('shihui')">
+                        <span class="node-top"><span class="node-badge">末子</span></span>
+                        <span class="node-name">石恢</span>
+                        <span class="node-title">南陽王</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div></div>
+
+                  <!-- Right Branch: Shi Hu's Sons & Adopted Son -->
+                  <div class="branch-block" id="hu-branch">
+                    <div class="sub-row-hu-1">
+                      <div class="son-with-spouse">
+                        <button type="button" class="node-card" data-node-id="shisui" onclick="selectPerson('shisui')">
+                          <span class="node-top"><span class="node-badge">長子・廢太子</span></span>
+                          <span class="node-name">石邃</span>
+                          <span class="node-title">齊王→皇太子</span>
+                          <span class="node-fate">虎に廃殺（337年）</span>
+                        </button>
+                        <button type="button" class="node-card type-spouse-mini" data-node-id="zhangshi_sui" onclick="selectPerson('zhangshi_sui')">
+                          <span class="node-name">妃 張氏</span>
+                          <span class="node-fate">邃と同棺埋殺</span>
+                        </button>
+                      </div>
+
+                      <button type="button" class="node-card" data-node-id="shixuan" onclick="selectPerson('shixuan')">
+                        <span class="node-top"><span class="node-badge">母 杜氏</span></span>
+                        <span class="node-name">石宣</span>
+                        <span class="node-title">河間王→皇太子</span>
+                        <span class="node-fate is-neutral">韜と権力抗争</span>
+                      </button>
+
+                      <button type="button" class="node-card" data-node-id="shitao" onclick="selectPerson('shitao')">
+                        <span class="node-top"><span class="node-badge">虎子</span></span>
+                        <span class="node-name">石韜</span>
+                        <span class="node-title">樂安王→秦公・太尉</span>
+                        <span class="node-fate is-neutral">宣と二政分権</span>
+                      </button>
+
+                      <div class="son-with-spouse">
+                        <button type="button" class="node-card type-emperor" data-node-id="shizun" onclick="selectPerson('shizun')">
+                          <span class="node-top"><span class="node-badge is-reign">第5代</span></span>
+                          <span class="node-name">石遵</span>
+                          <span class="node-title">彭城公→皇帝</span>
+                          <span class="node-fate is-neutral">母 鄭氏・349年即位</span>
+                        </button>
+                        <button type="button" class="node-card type-spouse-mini" data-node-id="zhangshi_zun" onclick="selectPerson('zhangshi_zun')">
+                          <span class="node-name">皇后 張氏</span>
+                          <span class="node-title">石遵の皇后</span>
+                        </button>
+                      </div>
+
+                      <button type="button" class="node-card type-emperor" data-node-id="shishi" onclick="selectPerson('shishi')">
+                        <span class="node-top"><span class="node-badge is-reign">第4代</span></span>
+                        <span class="node-name">石世</span>
+                        <span class="node-title">齊公→皇帝（33日）</span>
+                        <span class="node-fate">遵に廃殺（349年）</span>
+                      </button>
+
+                      <button type="button" class="node-card" data-node-id="shichong" onclick="selectPerson('shichong')">
+                        <span class="node-top"><span class="node-badge">薊鎮守</span></span>
+                        <span class="node-name">石沖</span>
+                        <span class="node-title">太保</span>
+                        <span class="node-fate">挙兵敗れ賜死</span>
+                      </button>
+                    </div>
+
+                    <div class="sub-row-hu-2">
+                      <button type="button" class="node-card" data-node-id="shijian" onclick="selectPerson('shijian')">
+                        <span class="node-top"><span class="node-badge">虎子</span></span>
+                        <span class="node-name">石鑒</span>
+                        <span class="node-title">義陽公・侍中</span>
+                      </button>
+
+                      <button type="button" class="node-card" data-node-id="shibao" onclick="selectPerson('shibao')">
+                        <span class="node-top"><span class="node-badge">虎子</span></span>
+                        <span class="node-name">石苞</span>
+                        <span class="node-title">樂平公・大司馬</span>
+                      </button>
+
+                      <button type="button" class="node-card" data-node-id="shibin_hu" onclick="selectPerson('shibin_hu')">
+                        <span class="node-top"><span class="node-badge">虎子※</span></span>
+                        <span class="node-name">石斌</span>
+                        <span class="node-title">燕公（武略あり）</span>
+                      </button>
+
+                      <button type="button" class="node-card" data-node-id="shikun" onclick="selectPerson('shikun')">
+                        <span class="node-top"><span class="node-badge">虎子</span></span>
+                        <span class="node-name">石琨</span>
+                        <span class="node-title">大將軍</span>
+                      </button>
+
+                      <button type="button" class="node-card" data-node-id="shirong" onclick="selectPerson('shirong')">
+                        <span class="node-top"><span class="node-badge">諸子・将</span></span>
+                        <span class="node-name">石栄</span>
+                        <span class="node-title">李城で石遵に参画</span>
+                      </button>
+
+                      <button type="button" class="node-card type-adopted" data-node-id="shimin" onclick="selectPerson('shimin')">
+                        <span class="node-top"><span class="node-badge">養子・冉氏</span></span>
+                        <span class="node-name">石閔（冉閔）</span>
+                        <span class="node-title">武興公・錄尚書事</span>
+                        <span class="node-fate">慕容恪に敗死</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Generation 5 -->
+                <div class="gen-row gen-5">
+                  <span class="gen-tag">第五世代｜諸孫</span>
+                  <div></div>
+                  <div></div>
+                  <div class="gen-5-right">
+                    <div style="grid-column: 1;">
+                      <button type="button" class="node-card" data-node-id="sui_children" onclick="selectPerson('sui_children')">
+                        <span class="node-top"><span class="node-badge">邃の子女</span></span>
+                        <span class="node-name">男女二十六人</span>
+                        <span class="node-fate">父邃と同棺埋殺</span>
+                      </button>
+                    </div>
+                    <div style="grid-column: 3;">
+                      <button type="button" class="node-card" data-node-id="shiyan" onclick="selectPerson('shiyan')">
+                        <span class="node-top"><span class="node-badge">斌の子</span></span>
+                        <span class="node-name">石衍</span>
+                        <span class="node-title">皇太子（遵擁立）</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Zone B Divider -->
+                <div class="zone-divider" id="clan-divider">
+                  <h2 class="zone-divider-title">宗室諸王・同族将帥・仮姓・同姓宗室（直系未詳）</h2>
+                  <span class="zone-divider-note">『晉書』・『資治通鑑』に現れる石氏一門及び宗室待遇の人物</span>
+                </div>
+
+                <!-- Zone B Grid -->
+                <div class="gen-row gen-clan" id="clan-grid">
+                  <button type="button" class="node-card" data-node-id="shisheng" onclick="selectPerson('shisheng')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石生</span>
+                    <span class="node-title">河東王・関中鎮守</span>
+                    <span class="node-fate">反虎挙兵・麾下に斬らる</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shilang" onclick="selectPerson('shilang')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石朗</span>
+                    <span class="node-title">洛陽鎮将</span>
+                    <span class="node-fate">反虎敗死（刖・斬）</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shikan" onclick="selectPerson('shikan')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石堪</span>
+                    <span class="node-title">彭城王（劉曜生擒）</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shiting" onclick="selectPerson('shiting')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石挺</span>
+                    <span class="node-title">梁王・侍中</span>
+                    <span class="node-fate">潼関戦死（333年）</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shizhan" onclick="selectPerson('shizhan')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石瞻</span>
+                    <span class="node-title">将帥（蘭陵等攻略）</span>
+                    <span class="node-fate">高候戦死（328年）</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shita" onclick="selectPerson('shita')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石他</span>
+                    <span class="node-title">征虜→征東將軍</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shining" onclick="selectPerson('shining')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石寧</span>
+                    <span class="node-title">中書監・征西將軍</span>
+                  </button>
+                  <button type="button" class="node-card" data-node-id="shiguang" onclick="selectPerson('shiguang')">
+                    <span class="node-top"><span class="node-badge">宗室</span></span>
+                    <span class="node-name">石光</span>
+                    <span class="node-title">幽州刺史（薊守備）</span>
+                    <span class="node-fate is-neutral">懦弱により召還</span>
+                  </button>
+                  <button type="button" class="node-card type-adopted" data-node-id="shicong" onclick="selectPerson('shicong')">
+                    <span class="node-top"><span class="node-badge">冒姓（もと晋人）</span></span>
+                    <span class="node-name">石聰</span>
+                    <span class="node-title">汲郡内史・將軍</span>
+                    <span class="node-fate">降晋図り虎に誅殺</span>
+                  </button>
+                  <button type="button" class="node-card type-adopted" data-node-id="shipu" onclick="selectPerson('shipu')">
+                    <span class="node-top"><span class="node-badge">同姓宗室待遇</span></span>
+                    <span class="node-name">石樸（玄真）</span>
+                    <span class="node-title">西晋石苞曾孫・司徒</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dossier Panel -->
+      <aside class="dossier-panel" id="dossier-panel" aria-live="polite" aria-label="選択人物の詳細伝記と典拠">
+        <div class="dossier-header">
+          <p class="dossier-kicker" id="dossier-kicker">第1代・建国者</p>
+          <h2 class="dossier-name" id="dossier-name">石勒</h2>
+          <p class="dossier-alias" id="dossier-alias">字：世龍 ／ 初名：㔨 ／ 出身：上党武郷の羯人</p>
+          <div class="dossier-status-row" id="dossier-badges"></div>
+        </div>
+
+        <div>
+          <h3 class="dossier-section-title">系譜上の関係（クリックで移動）</h3>
+          <div class="dossier-relations" id="dossier-relations"></div>
+        </div>
+
+        <div>
+          <h3 class="dossier-section-title">事績と人物像</h3>
+          <p class="dossier-bio" id="dossier-bio"></p>
+        </div>
+
+        <div>
+          <h3 class="dossier-section-title">史料典拠</h3>
+          <blockquote class="dossier-quote">
+            <span id="dossier-quote-text"></span>
+            <cite class="dossier-source-cite" id="dossier-source-cite"></cite>
+          </blockquote>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Historiographical Notes -->
+    <section class="section-block" aria-labelledby="notes-heading">
+      <div>
+        <h2 class="section-title" id="notes-heading">史料対照上の重要論点と系譜の異同</h2>
+        <p class="section-sub">『晉書』と『資治通鑑』の間で見られる続柄・表記・人物同定の相違および宗室制度の特質を整理します。</p>
+      </div>
+      <div class="card-grid">
+        <div class="card-wrapper">
+          <article class="note-card">
+            <span class="note-meta">論点 01｜續柄の二重性</span>
+            <h3>石虎は石勒の「従子」かつ「養弟」</h3>
+            <p>『晉書』巻106は、石季龍（虎）の祖父を「邪（耶奕于）」、実父を「寇覓」とし、本来は石勒の従子（または従弟・甥筋）にあたると記します。しかし石勒の父である「朱（周曷朱）」が幼い季龍を養って実子としたため、記録によっては「勒の弟」とも称されました。</p>
+          </article>
+        </div>
+        <div class="card-wrapper">
+          <article class="note-card">
+            <span class="note-meta">論点 02｜避諱による表記差</span>
+            <h3>「石季龍」と「石虎」の使い分け</h3>
+            <p>唐代に編纂された『晉書』は、唐の高祖・李淵の祖父である太祖・李虎の諱（虎）を避けるため、石虎をすべて字の「石季龍」と表記しています（巻106冒頭に「名犯太祖廟諱，故稱字焉」と明記）。一方、北宋の『資治通鑑』は実名の「石虎」を用いています。</p>
+          </article>
+        </div>
+        <div class="card-wrapper">
+          <article class="note-card">
+            <span class="note-meta">論点 03｜史料間の人物異同</span>
+            <h3>「石斌」は勒の子か、虎の子か</h3>
+            <p>『晉書』巻105および『資治通鑑』巻94–95では、咸和5年に太原王（のち章武王）へ封ぜられた「石斌」を石勒の子と明記します。しかし『資治通鑑』巻98および『晉書』巻107では、石虎の後継候補「燕公斌」（その子・石衍が石遵の皇太子）が虎の子として登場しており、史料上の同名異人または養子・所生の混同が存在します。</p>
+          </article>
+        </div>
+        <div class="card-wrapper">
+          <article class="note-card">
+            <span class="note-meta">論点 04｜宗室の拡張構造</span>
+            <h3>仮子・冒姓・同姓の包摂</h3>
+            <p>後趙の石氏宗室は血縁に限られません。漢人の名族・石苞の曾孫である石樸は「同姓かつ河北出身」を理由に宗室へ迎えられて司徒となり、もと晋人である石聰も姓を冒して石氏を名乗りました。さらに陳午を破った際に得た冉瞻（石閔）を虎が養子とし、のちに石氏滅亡の主因となりました。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Succession & Conflict Chronology Table -->
+    <section class="section-block" aria-labelledby="timeline-heading">
+      <div>
+        <h2 class="section-title" id="timeline-heading">皇位継承と一族内訌の主要年表</h2>
+        <p class="section-sub">提供史料に基づく後趙の建国・権力移行・骨肉相剋の推移。</p>
+      </div>
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>年次（西暦）</th>
+              <th>主要人物</th>
+              <th>事象・継承と内訌</th>
+              <th>典拠</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="year-col">太興2年（319）</td>
+              <td>石勒・石虎</td>
+              <td>石勒が趙王を称し元年を改元。張賓を大執法とし、石季龍を單于元輔・都督禁衛諸軍事に任ず。</td>
+              <td>『晉書』巻105・『晉書』巻6</td>
+            </tr>
+            <tr>
+              <td class="year-col">咸和3年（328）</td>
+              <td>石勒・石虎・石瞻</td>
+              <td>高候で石虎が前趙・劉曜に大敗し石瞻戦死。石勒が親征して洛陽西陽門で劉曜を破り石堪がこれを生擒。</td>
+              <td>『晉書』巻105・『資治通鑑』巻94</td>
+            </tr>
+            <tr>
+              <td class="year-col">咸和5年（330）</td>
+              <td>石勒・石弘・石虎</td>
+              <td>石勒が趙天王を僭号。耶奕于を宣王、周曷朱を元王と追尊し、弘を太子、宏・斌・恢・虎・生・堪・挺らを封王。</td>
+              <td>『晉書』巻105・『資治通鑑』巻94</td>
+            </tr>
+            <tr>
+              <td class="year-col">咸和8年（333）</td>
+              <td>石勒・石弘・石虎・石生・石朗・石挺</td>
+              <td>石勒没し子・石弘嗣位。石虎が丞相・魏王・大單于となり実権掌握。石生・石朗が討虎挙兵するも敗死し、石挺も潼関で戦死。石聰は降晋を謀り誅殺。</td>
+              <td>『晉書』巻7・『資治通鑑』巻95</td>
+            </tr>
+            <tr>
+              <td class="year-col">咸康3年（337）</td>
+              <td>石虎・石邃・石宣</td>
+              <td>石虎が大趙天王を称す。太子石邃が父殺しを謀り発覚、廃されて張氏及び男女26人と共に一棺に埋められ誅殺。石宣が皇太子となる。</td>
+              <td>『資治通鑑』巻95</td>
+            </tr>
+            <tr>
+              <td class="year-col">咸康〜永和期（338–348）</td>
+              <td>石宣・石韜・石閔・石鑒・石苞</td>
+              <td>慕容皝との戦いで石閔一軍のみ全う。太子宣と秦公韜が二政分権して対立し、宣の讒謀で王波と四子が冤死。長安では石鑒の苛政を受け石苞が代わる。</td>
+              <td>『資治通鑑』巻96・97</td>
+            </tr>
+            <tr>
+              <td class="year-col">永和5年（349）</td>
+              <td>石虎・石世・石遵・石沖・石衍</td>
+              <td>石虎が末子・齊公世を太子として没し、世が即位（在位33日）。石遵が李城より石閔らを率いて鄴に入り張豺を斬って即位、世と劉太后を殺害。石沖の討伐軍を石閔らが平棘で撃破。</td>
+              <td>『晉書』巻107・『資治通鑑』巻98</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <p><strong>主な典拠史料：</strong>『晉書』巻6（元帝紀）、巻7（成帝紀）、巻33（石苞伝附・石樸）、巻104・105（石勒載記上下・石弘）、巻106・107（石季龍載記上下・石世・石遵）、巻110（慕容儁載記）／『資治通鑑』巻91〜98。</p>
+      <p><strong>注記：</strong>人物の続柄・官爵・末路は上記提供史料の記述に厳密に基づいて構成しています（石鑒・石祗の即位や後趙最終盤の推移など提供史料に未収録の事項は補記を控え、史料間の異同は注記欄に明示しました）。</p>
+    </footer>
+  </main>
+
+  <script>
+    const PERSONS = {
+      yeyiyu: {
+        id: `yeyiyu`,
+        name: `耶奕于（石邪）`,
+        alias: `追尊諡号：宣王 ／ 族属：匈奴別部羌渠之冑・上党武郷羯人`,
+        kicker: `第一世代｜始祖（追尊）`,
+        branch: [`all`, `le`, `hu`, `succession`],
+        badges: [{ text: `始祖`, type: `default` }, { text: `宣王（330年追尊）`, type: `default` }],
+        relations: {
+          children: [`zhouhezhu`, `koumi`]
+        },
+        bio: `石勒および石虎（季龍）の祖父。上党武郷に居住した羯人で、もとは匈奴別部・羌渠の末裔にあたる部落の小率（小首長）でした。咸和5年（330年）に孫の石勒が大趙天王を称した際、「宣王」と追尊されました。`,
+        quote: `其先匈奴別部羌渠之冑。祖耶奕于，父周曷朱，一名乞冀加，並為部落小率。……尊其祖邪曰宣王，父周曰元王。`,
+        source: `『晉書』巻104・105 載記第四・五／巻106「祖曰邪」`
+      },
+      zhouhezhu: {
+        id: `zhouhezhu`,
+        name: `周曷朱（石周）`,
+        alias: `一名：乞冀加 ／ 『晉書』巻106表記：朱 ／ 追尊諡号：元王`,
+        kicker: `第二世代｜石勒の実父・石虎の養父`,
+        branch: [`all`, `le`, `hu`, `succession`, `clan`],
+        badges: [{ text: `元王（330年追尊）`, type: `default` }, { text: `石虎を養子とす`, type: `default` }],
+        relations: {
+          parents: [`yeyiyu`],
+          spouses: [`wangshi`],
+          children: [`shile`],
+          adoptedChildren: [`shihu`]
+        },
+        bio: `耶奕于の子で、石勒の実父。部落の小率でしたが、気性が粗暴であったため配下の胡人たちが服さず、常に子の石勒に代わって部族を統率させました。また、幼い石季龍（虎）を引き取って自分の子として養育したため、石虎は石勒の「弟」とも「従子」とも呼ばれることになりました。330年に「元王」と追尊されました。`,
+        quote: `曷朱性凶粗，不為羣胡所附，每使勒代己督攝，部胡愛信之。／勒父朱幼而子季龍，故或稱勒弟焉。`,
+        source: `『晉書』巻104 載記第四／巻106 載記第六`
+      },
+      wangshi: {
+        id: `wangshi`,
+        name: `王氏（石勒の母）`,
+        alias: `尊号：皇太后`,
+        kicker: `第二世代｜石勒の生母`,
+        branch: [`all`, `le`, `hu`],
+        badges: [{ text: `皇太后`, type: `default` }],
+        relations: {
+          spouses: [`zhouhezhu`],
+          children: [`shile`],
+          adoptedChildren: [`shihu`]
+        },
+        bio: `石勒の生母。永興年間の戦乱で石季龍（虎）と共に勒と生き別れた後、劉琨によって当時17歳の季龍と共に葛陂の石勒のもとへ送り届けられました。季龍が弾弓で人を射るなど乱暴を働き、勒が殺害しようとした際、「快牛は子牛の時に車を壊すもの、今は耐えよ」と諭して命を救いました。のちに皇太后となり、程遐の言葉にも「中山王（虎）は皇太后に養われた」と記されています。`,
+        quote: `後劉琨送勒母王及季龍于葛陂，時年十七矣。……勒白王將殺之，王曰：「快牛為犢子時，多能破車，汝當小忍之。」`,
+        source: `『晉書』巻106 載記第六／巻105 載記第五`
+      },
+      koumi: {
+        id: `koumi`,
+        name: `寇覓`,
+        alias: `石虎の実父`,
+        kicker: `第二世代｜石虎の実父`,
+        branch: [`all`, `hu`, `succession`],
+        badges: [{ text: `石虎実父`, type: `default` }],
+        relations: {
+          parents: [`yeyiyu`],
+          children: [`shihu`]
+        },
+        bio: `石季龍（石虎）の実父。『晉書』巻106に「石季龍，勒之從子也……祖曰邪，父曰寇覓」と記されています。実子の虎が幼いうちに周曷朱（朱）の養子となったため、石虎は血縁上は勒の従子（または従弟）にあたります。`,
+        quote: `石季龍，勒之從子也……祖曰邪，父曰寇覓。勒父朱幼而子季龍，故或稱勒弟焉。`,
+        source: `『晉書』巻106 載記第六`
+      },
+      shile: {
+        id: `shile`,
+        name: `石勒`,
+        alias: `字：世龍 ／ 初名：㔨 ／ 称号：趙王→大趙天王（行皇帝事）`,
+        kicker: `第三世代｜後趙初代君主（在位 319年—333年）`,
+        branch: [`all`, `le`, `succession`],
+        badges: [{ text: `第1代趙天王`, type: `cinnabar` }, { text: `333年病没`, type: `default` }],
+        relations: {
+          parents: [`zhouhezhu`, `wangshi`],
+          spouses: [`liushi_le`],
+          children: [`shixing`, `shihong`, `shihong_qin`, `shibin_le`, `shihui`]
+        },
+        bio: `後趙の創業者。14歳で洛陽へ商販に出た際、上東門で嘯く姿を見た王衍に「天下の患となろう」と見抜かれました。王浚を薊で斬って華北に勢力を築き、太興2年（319年）に趙王を称し、張賓を大執法に重用。咸和3年（328年）には洛陽決戦に親征して前趙・劉曜を破り生け捕りにし、咸和5年（330年）に大趙天王を僭号しました。晩年、程遐・徐光から石虎の野心を除けと再三泣いて諫められましたが、「伊尹・霍光の任を委ねる」と聞き入れず、死後に簒奪を招きました。`,
+        quote: `勒曰：「今天下未安，大雅沖幼，宜得強輔。中山王骨肉至親，有佐命之功，方當委以伊、霍之任，何至如卿所言！」`,
+        source: `『晉書』巻104・105 載記第四・五／『資治通鑑』巻92〜95`
+      },
+      liushi_le: {
+        id: `liushi_le`,
+        name: `劉氏（石勒の王后）`,
+        alias: `王后→皇太后`,
+        kicker: `第三世代｜石勒の正室`,
+        branch: [`all`, `le`],
+        badges: [{ text: `王后・皇太后`, type: `default` }],
+        relations: {
+          spouses: [`shile`]
+        },
+        bio: `咸和5年（330年）、石勒が大趙天王を称した際に王后に立てられました。勒の没後、石虎が丞相・魏王として実権を掌握すると、太子宮を「崇訓宮」と改名した上で、太后劉氏以下をそこへ移住させ、後宮の宮人や車馬をことごとく丞相府に奪いました。`,
+        quote: `立其妻劉氏為王后，世子弘為太子。／更命太子宮曰崇訓宮，太后劉氏以下皆徙居之。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻95`
+      },
+      shixing: {
+        id: `shixing`,
+        name: `石興`,
+        alias: `石勒の世子`,
+        kicker: `第四世代｜石勒の長子`,
+        branch: [`all`, `le`],
+        badges: [{ text: `世子`, type: `default` }, { text: `早世`, type: `default` }],
+        relations: {
+          parents: [`shile`, `liushi_le`]
+        },
+        bio: `石勒の世子に立てられていましたが、石勒の趙王時代に早世しました。これにより弟の石弘が代わって世子となり、中領軍を領しました。`,
+        quote: `先是，勒世子興死，至是，立子弘為世子，領中領軍。`,
+        source: `『晉書』巻105 載記第五`
+      },
+      shihong: {
+        id: `shihong`,
+        name: `石弘`,
+        alias: `字：大雅 ／ 舅：程遐`,
+        kicker: `第四世代｜後趙第2代（即位 333年）`,
+        branch: [`all`, `le`, `succession`],
+        badges: [{ text: `第2代趙主`, type: `cinnabar` }, { text: `虎に実権剥奪`, type: `cinnabar` }],
+        relations: {
+          parents: [`shile`, `liushi_le`]
+        },
+        bio: `石勒の第二子。幼くして孝行に厚く恭謙で、杜嘏に経書・續咸に律を学び、文詠や儒素の士を愛しました。父勒は「将家の子のようでない」と案じ、徐光や舅の程遐は石虎を警戒して早く兵権を奪うよう訴えました。勒没後に即位するも、石虎に丞相・魏王・大單于および九錫を授けざるを得ず、勒時代の旧臣はすべて閑職に追われ、石虎の側近が朝廷を掌握しました。`,
+        quote: `弘字大雅，勒之第二子也。……八月，趙主弘以中山王虎為丞相、魏王、大單于，加九錫……勒文武舊臣，皆補散任。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻94・95`
+      },
+      shihong_qin: {
+        id: `shihong_qin`,
+        name: `石宏`,
+        alias: `封爵：秦王`,
+        kicker: `第四世代｜石勒の諸子`,
+        branch: [`all`, `le`],
+        badges: [{ text: `秦王・大單于`, type: `default` }],
+        relations: {
+          parents: [`shile`, `liushi_le`]
+        },
+        bio: `咸和5年（330年）、石勒が趙天王を僭号した際、持節・散騎常侍・都督中外諸軍事・驃騎大將軍・大單于を授けられ、秦王に封ぜられました。`,
+        quote: `署其子宏持節、散騎常侍、都督中外諸軍事、驃騎大將軍、大單于，封秦王。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻94`
+      },
+      shibin_le: {
+        id: `shibin_le`,
+        name: `石斌（石勒子）`,
+        alias: `封爵：太原王→平原王→章武王`,
+        kicker: `第四世代｜石勒の諸子（※虎子との異同あり）`,
+        branch: [`all`, `le`],
+        badges: [{ text: `太原王→章武王`, type: `default` }, { text: `史料異同注記`, type: `default` }],
+        relations: {
+          parents: [`shile`, `liushi_le`]
+        },
+        bio: `咸和5年（330年）、左衛將軍から太原王に封ぜられ（『晉書』巻105・『資治通鑑』巻94）、石弘のもとで石虎が魏王となった際には平原王から章武王に徙封されました（『資治通鑑』巻95）。なお後の巻98・『晉書』巻107では石虎の子「燕公斌」も現れ、史料上の異同・重複があります。`,
+        quote: `左衛將軍斌太原王……徙平原王斌為章武王。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻94・95`
+      },
+      shihui: {
+        id: `shihui`,
+        name: `石恢`,
+        alias: `封爵：南陽王`,
+        kicker: `第四世代｜石勒の末子`,
+        branch: [`all`, `le`],
+        badges: [{ text: `南陽王`, type: `default` }],
+        relations: {
+          parents: [`shile`, `liushi_le`]
+        },
+        bio: `石勒の末子（「小子恢」）。咸和5年（330年）に輔國將軍・南陽王に封ぜられました。`,
+        quote: `小子恢為輔國將軍、南陽王。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻94`
+      },
+      shihu: {
+        id: `shihu`,
+        name: `石虎（石季龍）`,
+        alias: `字：季龍（『晉書』では唐太祖李虎の避諱により字を使用）`,
+        kicker: `第三世代｜後趙第3代 大趙天王（337年称制—349年没）`,
+        branch: [`all`, `hu`, `succession`],
+        badges: [{ text: `第3代大趙天王`, type: `cinnabar` }, { text: `魏王・大單于`, type: `default` }],
+        relations: {
+          parents: [`koumi`],
+          adoptedParents: [`zhouhezhu`, `wangshi`],
+          spouses: [`guoshi`, `cuishi`, `zhengshi`, `dushi`, `liushi_hu`],
+          children: [`shisui`, `shixuan`, `shitao`, `shizun`, `shishi`, `shichong`, `shijian`, `shibao`, `shibin_hu`, `shikun`, `shirong`],
+          adoptedChildren: [`shimin`]
+        },
+        bio: `石勒の従子にして養弟。身長七尺五寸、勇猛無比の猛将として十三州を平定し後趙の版図を築きましたが、降城の士女を容赦なく坑殺し功ある味方をも密かに謀殺する残虐な性格でした。大單于の位を勒の子・弘に奪われたことを深く恨み、勒の死後に実権を簒奪して咸康3年（337年）大趙天王を称しました。40余万を動員した過酷な宮殿造営を行う一方、長子邃・次子宣を相次いで誅殺。「純灰三斛で腸を洗いたい、なぜ20を過ぎると父を殺す悪子ばかり生むのか」と嘆いて10歳の末子・石世を太子とし、349年に没しました。`,
+        quote: `虎曰：「吾欲以純灰三斛自滌其腸，何為專生惡子，年逾二十輒欲殺父！今世方十歲，比其二十，吾已老矣。」`,
+        source: `『晉書』巻106・107 載記第六・七／『資治通鑑』巻94〜98`
+      },
+      guoshi: {
+        id: `guoshi`,
+        name: `郭氏（郭榮の妹）`,
+        alias: `石虎の前妻`,
+        kicker: `第三世代｜石虎の前妻`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `虎に殺害`, type: `cinnabar` }],
+        relations: {
+          spouses: [`shihu`]
+        },
+        bio: `将軍・郭榮の妹。石勒が石季龍（虎）のために娶らせた正室でしたが、季龍が優僮（俳優の美少年）である鄭櫻桃を寵愛し、そのために殺害されました。`,
+        quote: `為娉將軍郭榮妹為妻。季龍寵惑優僮鄭櫻桃而殺郭氏，更納清河崔氏女，櫻桃又譖而殺之。`,
+        source: `『晉書』巻106 載記第六`
+      },
+      cuishi: {
+        id: `cuishi`,
+        name: `崔氏（清河崔氏女）`,
+        alias: `石虎の継室`,
+        kicker: `第三世代｜石虎の継妻`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `讒言により被殺`, type: `cinnabar` }],
+        relations: {
+          spouses: [`shihu`]
+        },
+        bio: `郭氏が殺害された後、名門・清河崔氏から迎えられた妻。しかし同じく鄭櫻桃の讒言を受け、石虎に殺害されました。`,
+        quote: `更納清河崔氏女，櫻桃又譖而殺之。`,
+        source: `『晉書』巻106 載記第六`
+      },
+      zhengshi: {
+        id: `zhengshi`,
+        name: `鄭氏（鄭櫻桃）`,
+        alias: `魏王后→天王皇后→東海太妃→皇太后`,
+        kicker: `第三世代｜石虎の皇后（邃・遵の母）`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `天王皇后→皇太后`, type: `default` }],
+        relations: {
+          spouses: [`shihu`],
+          children: [`shisui`, `shizun`]
+        },
+        bio: `石虎が魏王・大趙天王を称した際に皇后に立てられました。長子・石邃が反乱の挙動に出た際に使者を送って叱責しましたが、邃はその使者を殺害。邃が廃殺された際、鄭氏も東海太妃へ落とされました。のち実子の石遵が即位すると皇太后に尊ばれました。`,
+        quote: `其母鄭氏聞之，私遣中人誚讓邃；邃怒，殺之。……廢鄭后為東海太妃。／尊其母鄭氏為皇太后。`,
+        source: `『資治通鑑』巻95／『晉書』巻107 載記第七`
+      },
+      dushi: {
+        id: `dushi`,
+        name: `杜氏（杜昭儀）`,
+        alias: `杜昭儀→天王皇后`,
+        kicker: `第三世代｜石虎の皇后（石宣の母）`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `天王皇后`, type: `default` }],
+        relations: {
+          spouses: [`shihu`],
+          children: [`shixuan`]
+        },
+        bio: `もと杜昭儀。太子・石邃が廃殺され、実子の石宣が天王皇太子に立てられたのに伴い、鄭氏に代わって天王皇后となりました。永和3年（347年）には近郊で先蠶を祀っています。`,
+        quote: `立其子宣為天王皇太子，宣母杜昭儀為天王皇后。／永和三年……其妻杜氏祠先蠶於近郊。`,
+        source: `『資治通鑑』巻95／『晉書』巻107 載記第七`
+      },
+      liushi_hu: {
+        id: `liushi_hu`,
+        name: `劉氏（安定公主）`,
+        alias: `前趙・劉曜の幼女 ／ 劉昭儀→皇后→皇太后→太妃`,
+        kicker: `第三世代｜石虎の皇后（石世の母）`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `皇太后→太妃`, type: `default` }, { text: `石遵に殺害`, type: `cinnabar` }],
+        relations: {
+          spouses: [`shihu`],
+          children: [`shishi`]
+        },
+        bio: `前趙の皇帝・劉曜の幼女（安定公主）。石虎が上邽を落とした際、張豺が獲て虎に献上し、寵愛を受けて齊公世を生みました。虎の没後、世が即位すると皇太后として臨朝しましたが、張豺の専横に反発した石遵が鄴へ迫ると、恐れて遵を丞相・九錫に任じました。しかし遵は即位後に劉氏を太妃へ落とし、まもなく石世と共に殺害しました。`,
+        quote: `張豺獲前趙主曜幼女安定公主，有殊色，納于虎，虎嬖之，生齊公世。……廢劉氏為太妃，尋皆殺之。`,
+        source: `『資治通鑑』巻98／『晉書』巻107 載記第七`
+      },
+      shisui: {
+        id: `shisui`,
+        name: `石邃`,
+        alias: `小字：阿鐵 ／ 封爵：齊王→魏太子→天王皇太子`,
+        kicker: `第四世代｜石虎の長子（337年廃殺）`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `廃皇太子`, type: `cinnabar` }, { text: `父虎に殺害`, type: `cinnabar` }],
+        relations: {
+          parents: [`shihu`, `zhengshi`],
+          spouses: [`zhangshi_sui`],
+          children: [`sui_children`]
+        },
+        bio: `石虎が「阿鐵を殺す道理などない」と語るほど当初寵愛された太子でしたが、美姫を飾らせては首を斬り血を洗って盤に載せ客と観賞し肉を煮て食らう狂気に走りました。父から度々鞭打たれた恨みから「冒頓の事（父殺し）」を企み、母・鄭氏の使者や虎が遣わした女尚書を斬ったため、咸康3年（337年）庶人に落とされ、その夜、妃張氏および男女26人と一つの棺に埋められて処刑されました。`,
+        quote: `虎大怒，廢邃為庶人。其夜，殺邃及其妃張氏，並男女二十六人同埋於一棺；誅其宮臣支黨二百餘人。`,
+        source: `『資治通鑑』巻95`
+      },
+      zhangshi_sui: {
+        id: `zhangshi_sui`,
+        name: `張氏（石邃の妃）`,
+        alias: `皇太子妃`,
+        kicker: `第四世代｜石邃の配偶者`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `邃と同棺埋殺`, type: `cinnabar` }],
+        relations: {
+          spouses: [`shisui`],
+          children: [`sui_children`]
+        },
+        bio: `太子・石邃の妃。咸康3年（337年）7月、石邃が廃殺された夜、邃および男女26人とともに一つの棺に埋められて処刑されました。`,
+        quote: `其夜，殺邃及其妃張氏，並男女二十六人同埋於一棺。`,
+        source: `『資治通鑑』巻95`
+      },
+      sui_children: {
+        id: `sui_children`,
+        name: `男女二十六人（邃の子女）`,
+        alias: `石邃の諸子・諸女`,
+        kicker: `第五世代｜石邃の子女`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `同棺埋殺（337年）`, type: `cinnabar` }],
+        relations: {
+          parents: [`shisui`, `zhangshi_sui`]
+        },
+        bio: `咸康3年（337年）7月、父・石邃の廃殺に伴い、張氏と共に男女26人が一つの棺に埋められて殺害されました。`,
+        quote: `殺邃及其妃張氏，並男女二十六人同埋於一棺。`,
+        source: `『資治通鑑』巻95`
+      },
+      shixuan: {
+        id: `shixuan`,
+        name: `石宣`,
+        alias: `封爵：河間王→河間公→天王皇太子`,
+        kicker: `第四世代｜石虎の次子・皇太子`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `天王皇太子`, type: `default` }],
+        relations: {
+          parents: [`shihu`, `dushi`]
+        },
+        bio: `母は杜昭儀。兄・石邃に憎まれていましたが、邃の廃殺後に天王皇太子に立てられました。弟の秦公・石韜と交互に尚書奏事を決裁する権力を与えられ、韜と激しく対立。厳寒の冬に宮材を伐採させたことを領軍・王朗に諫められると恨みを抱き、太史令・趙攬に天変の厄除けとして「王姓の貴臣」を処罰するよう進言させ、結果として無実の中書監・王波とその4子が腰斬されました。`,
+        quote: `虎以秦公韜為太尉，與太子宣迭日省可尚書奏事，專決賞刑，不復啟白。`,
+        source: `『資治通鑑』巻95・96・97`
+      },
+      shitao: {
+        id: `shitao`,
+        name: `石韜`,
+        alias: `封爵：樂安王→秦公・太尉`,
+        kicker: `第四世代｜石虎の諸子`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `秦公・太尉`, type: `default` }],
+        relations: {
+          parents: [`shihu`]
+        },
+        bio: `前鋒將軍・司隸校尉・樂安王を経て、太尉・秦公に封ぜられました。父虎の寵愛を受け、太子・石宣と交代で尚書奏事を決裁して賞罰を専断しました。司徒・申鐘は「二政分権は必ず禍の階段となる」と強く諫めましたが、石虎は聞き入れませんでした。`,
+        quote: `申鐘諫曰：「……二政分權，鮮不階禍。愛之不以道，適所以害之也。」虎不聽。`,
+        source: `『資治通鑑』巻95・96`
+      },
+      shizun: {
+        id: `shizun`,
+        name: `石遵`,
+        alias: `封爵：齊王→彭城公→左右丞相→皇帝`,
+        kicker: `第四世代｜後趙第5代皇帝（349年即位）`,
+        branch: [`all`, `hu`, `succession`],
+        badges: [{ text: `第5代皇帝`, type: `cinnabar` }, { text: `母 鄭氏`, type: `default` }],
+        relations: {
+          parents: [`shihu`, `zhengshi`],
+          spouses: [`zhangshi_zun`]
+        },
+        bio: `石虎の子、母は鄭氏。文徳ありと太尉・張舉に皇太子候補に推されましたが、張豺の讒言で退けられました。虎没後の石世即位時は河内に屯していましたが、秦・洛から帰還した姚弋仲・苻洪・石閔らに李城で擁立され、9万の軍で鄴へ進軍。張豺を斬って三族を滅ぼし、劉太后の令を偽って即位しました。石世と劉太后を殺し、兄または弟の石沖の討伐軍を破りましたが、石閔の言を入れて蒲洪の都督を罷免したために蒲洪が離反し、太武殿の火災や鄴城に血の雨が降る怪異が続きました。`,
+        quote: `于是貫甲曜兵，入自鳳陽門，升于太武前殿……斬張豺于平樂市，夷其三族。……僭即尊位於太武前殿。`,
+        source: `『晉書』巻107 載記第七／『資治通鑑』巻95・98`
+      },
+      zhangshi_zun: {
+        id: `zhangshi_zun`,
+        name: `張氏（石遵の皇后）`,
+        alias: `皇后`,
+        kicker: `第四世代｜石遵の配偶者`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `皇后`, type: `default` }],
+        relations: {
+          spouses: [`shizun`]
+        },
+        bio: `石遵が太武前殿で尊位を僭称した際、皇后に立てられました。同時に遵の生母・鄭氏が皇太后に尊ばれています。`,
+        quote: `尊其母鄭氏為皇太后，其妻張氏為皇后。`,
+        source: `『晉書』巻107 載記第七`
+      },
+      shishi: {
+        id: `shishi`,
+        name: `石世`,
+        alias: `封爵：齊公→皇太子→皇帝→譙王`,
+        kicker: `第四世代｜後趙第4代皇帝（在位33日・349年被殺）`,
+        branch: [`all`, `hu`, `succession`, `tragic`],
+        badges: [{ text: `第4代皇帝（33日）`, type: `cinnabar` }, { text: `石遵に被殺`, type: `cinnabar` }],
+        relations: {
+          parents: [`shihu`, `liushi_hu`]
+        },
+        bio: `母は前趙・劉曜の娘である安定公主（劉氏）。張豺の画策と、当時10歳ゆえ成人して父殺しを謀る頃には自分が老いているという石虎の思惑から、大司農・曹莫の反対を押し切って太子に立てられました。虎の死後に即位し劉太后が臨朝しましたが、張豺が権力を独占して反発を買い、わずか33日で石遵に鄴を奪われて譙王に廃封され、まもなく殺害されました。`,
+        quote: `封世為譙王，邑萬戶待以不臣之禮，廢劉氏為太妃，尋皆殺之。世凡立三十三日。`,
+        source: `『晉書』巻107 載記第七／『資治通鑑』巻98`
+      },
+      shichong: {
+        id: `shichong`,
+        name: `石沖`,
+        alias: `官職：太保（薊鎮守）`,
+        kicker: `第四世代｜石虎の諸子（挙兵敗死）`,
+        branch: [`all`, `hu`, `tragic`],
+        badges: [{ text: `太保`, type: `default` }, { text: `平棘敗死・賜死`, type: `cinnabar` }],
+        relations: {
+          parents: [`shihu`]
+        },
+        bio: `石遵即位時に太保となり薊に鎮していました。しかし遵が先帝の命を受けた石世を殺して自立したことに憤り、5万（常山に至って10余万）の兵を率いて南下。一時遵の赦書を見て退こうとしましたが、将軍・陳暹の勧めを受けて決戦に臨み、石閔・李農の精卒10万に平棘で大敗。元氏で捕らえられて死を賜り、士卒3万余人が坑殺されました。`,
+        quote: `戰于平棘，沖師大敗，獲沖於元氏，賜死，坑其士卒三萬餘人。`,
+        source: `『晉書』巻107 載記第七`
+      },
+      shijian: {
+        id: `shijian`,
+        name: `石鑒`,
+        alias: `封爵：代王→義陽公 ／ 官職：左右丞相・侍中`,
+        kicker: `第四世代｜石虎の諸子`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `義陽公・侍中`, type: `default` }],
+        relations: {
+          parents: [`shihu`]
+        },
+        bio: `代王を経て義陽公。永和元年（345年）に関中を鎮した際、労役と賦税が過酷で、文武官の長い髪を抜いて冠纓や宮人に与える暴政を敷いたため、長史の報告を受けた父虎により鄴へ召還されました。石世即位時に左右丞相、石遵即位時には侍中に任ぜられました。`,
+        quote: `趙義陽公鑒鎮關中，役煩賦重，文武有長髮者，輒拔為冠纓，餘以給宮人。……虎徵鑒還鄴。`,
+        source: `『資治通鑑』巻95・97／『晉書』巻107 載記第七`
+      },
+      shibao: {
+        id: `shibao`,
+        name: `石苞`,
+        alias: `封爵：樂平王→樂平公 ／ 官職：大司馬`,
+        kicker: `第四世代｜石虎の諸子`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `樂平公・大司馬`, type: `default` }],
+        relations: {
+          parents: [`shihu`]
+        },
+        bio: `樂平王を経て樂平公。永和元年（345年）、石鑒に代わって長安を鎮し、雍・洛・秦・并州の16万人を徴発して長安の未央宮を修築しました。のち石遵が即位した際には大司馬に任ぜられました。`,
+        quote: `以樂平公苞代鎮長安。發雍、洛、秦、并州十六萬人治長安未央宮。／石苞為大司馬。`,
+        source: `『資治通鑑』巻95・97／『晉書』巻107 載記第七`
+      },
+      shibin_hu: {
+        id: `shibin_hu`,
+        name: `石斌（石虎子・燕公）`,
+        alias: `封爵：燕公`,
+        kicker: `第四世代｜石虎の諸子（※勒子との異同あり）`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `燕公`, type: `default` }, { text: `子・石衍が太子に`, type: `default` }],
+        relations: {
+          parents: [`shihu`],
+          children: [`shiyan`]
+        },
+        bio: `石虎が後継の皇太子を議した際、太尉・張舉から「燕公斌には武略がある」と推薦されましたが、張豺に「母が賤しく、かつ過去に過ちがあった」と退けられました（『資治通鑑』巻98）。のちに石遵が即位した際、この石斌の子である石衍が皇太子に立てられています（『晉書』巻107）。`,
+        quote: `太尉張舉曰：「燕公斌有武略，彭城公遵有文德，惟陛下所擇。」……以石斌子衍為皇太子。`,
+        source: `『資治通鑑』巻98／『晉書』巻107 載記第七`
+      },
+      shiyan: {
+        id: `shiyan`,
+        name: `石衍`,
+        alias: `皇太子`,
+        kicker: `第五世代｜石斌の子`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `皇太子（遵擁立）`, type: `default` }],
+        relations: {
+          parents: [`shibin_hu`]
+        },
+        bio: `燕公・石斌の子。永和5年（349年）、叔父にあたる石遵が石世を廃して即位した際、皇太子に立てられました。`,
+        quote: `以石斌子衍為皇太子。`,
+        source: `『晉書』巻107 載記第七`
+      },
+      shikun: {
+        id: `shikun`,
+        name: `石琨`,
+        alias: `官職：大將軍`,
+        kicker: `第四世代｜石虎の諸子`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `大將軍`, type: `default` }],
+        relations: {
+          parents: [`shihu`]
+        },
+        bio: `石遵が即位した際、石沖（太保）・石苞（大司馬）らと並んで大將軍に任ぜられました。`,
+        quote: `石沖為太保，石苞為大司馬，石琨為大將軍。`,
+        source: `『晉書』巻107 載記第七`
+      },
+      shirong: {
+        id: `shirong`,
+        name: `石栄`,
+        alias: `将帥`,
+        kicker: `第四世代｜石虎の諸子・宗室`,
+        branch: [`all`, `hu`],
+        badges: [{ text: `李城擁立に参画`, type: `default` }],
+        relations: {
+          parents: [`shihu`]
+        },
+        bio: `石虎の死後、姚弋仲・苻洪・石閔・王午らと共に秦・洛を平定して凱旋する途上、李城で石遵と出会い、上白の包囲と張豺の専横を討つため鄴へ進軍するよう石遵を推戴しました。`,
+        quote: `姚弋仲、苻洪、石閔、劉甯及武衛王鸞、寧西王午、石榮、王鐵、立義將軍段勤等既平秦、洛，班師而歸，遇遵于李城。`,
+        source: `『晉書』巻107 載記第七`
+      },
+      shimin: {
+        id: `shimin`,
+        name: `石閔（冉閔）`,
+        alias: `本姓：冉 ／ 名：瞻 ／ 封爵：武興公`,
+        kicker: `第四世代｜石虎の養子（のち冉魏を建国）`,
+        branch: [`all`, `hu`, `clan`, `tragic`],
+        badges: [{ text: `養子（本姓 冉）`, type: `default` }, { text: `龍城で斬らる`, type: `cinnabar` }],
+        relations: {
+          adoptedParents: [`shihu`]
+        },
+        bio: `內黃の人で本姓は冉、名は瞻。石勒が陳午を破った際に捕らえられ、石虎に命じて養子とされました。驍勇善戦にして策略に優れ、虎から諸孫並みに愛されました。前燕・慕容皝の棘城攻めで趙軍が総崩れとなる中、遊擊將軍・石閔の一軍のみ無傷で帰還。早くから蒲洪の脅威を見抜いて排除を進言し、石遵を擁立して輔國大將軍・錄尚書事となり、平棘で石沖を撃破しました。のちに自立（冉魏）するも、慕容恪に泒水で敗れて捕らえられ、龍城で斬られました。`,
+        quote: `閔名瞻，內黃人，本姓冉，趙主勒破陳午，獲之，命虎養以為子。閔驍勇善戰，多策略。虎愛之，比於諸孫。`,
+        source: `『資治通鑑』巻96・98／『晉書』巻107・110`
+      },
+      shisheng: {
+        id: `shisheng`,
+        name: `石生`,
+        alias: `封爵：河東王 ／ 自称：秦州刺史`,
+        kicker: `宗室諸王｜関中鎮守・討虎挙兵`,
+        branch: [`all`, `clan`, `tragic`],
+        badges: [{ text: `河東王`, type: `default` }, { text: `麾下に斬らる（333年）`, type: `cinnabar` }],
+        relations: {},
+        bio: `許・潁を攻略し洛陽（金墉）を守備して劉曜の軍を凌ぎ、咸和5年（330年）河東王に封ぜられました。のち関中を鎮しましたが、石勒の没後に石虎が専横を極めると、洛陽の石朗と呼応して討虎の兵を挙げ、秦州刺史を称して東晋に降を請いました。部将・郭權が潼関で石挺を破ったものの、鮮卑が虎に内応したため長安を棄てて鶏頭山に隠れ、配下に斬られて石虎に降りました。`,
+        quote: `生不知挺已死，懼，單騎奔長安。……生遂棄長安，匿於雞頭山。……生麾下斬生以降。`,
+        source: `『晉書』巻7・105／『資治通鑑』巻93・94・95`
+      },
+      shilang: {
+        id: `shilang`,
+        name: `石朗`,
+        alias: `洛陽鎮将`,
+        kicker: `宗室｜洛陽鎮守・討虎挙兵`,
+        branch: [`all`, `clan`, `tragic`],
+        badges: [{ text: `宗室`, type: `default` }, { text: `刖られ斬首（333年）`, type: `cinnabar` }],
+        relations: {},
+        bio: `洛陽を鎮守していた宗室。石勒の没後、石虎が丞相・魏王として専権を振るうのを見て、関中の河東王・石生と共に石虎討伐の兵を挙げました。しかし歩騎7万を率いて自ら攻め寄せた石虎に金墉を陥落させられ、捕らえられて足を斬られた（刖）うえで斬首されました。`,
+        quote: `趙河東王生鎮關中，石朗鎮洛陽。冬，十月，生、朗皆舉兵以討丞相虎……金墉潰，獲朗，刖而斬之。`,
+        source: `『晉書』巻7／『資治通鑑』巻95`
+      },
+      shikan: {
+        id: `shikan`,
+        name: `石堪`,
+        alias: `封爵：彭城王`,
+        kicker: `宗室諸王｜洛陽決戦の功臣`,
+        branch: [`all`, `clan`],
+        badges: [{ text: `彭城王`, type: `default` }],
+        relations: {},
+        bio: `石聰と共に淮水を渡って壽春を落とし、東晋の祖約を敗走させて2万余戸を虜獲。さらに咸和3年（328年）の洛陽決戦では精騎8千を率いて前趙軍の前鋒を突き、大敗して逃れる皇帝・劉曜を生け捕りにして軍中に徇えました。この功により咸和5年（330年）彭城王に封ぜられました。`,
+        quote: `曜軍大潰，石堪執曜，送之以徇於軍。……石堪彭城王。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻94`
+      },
+      shiting: {
+        id: `shiting`,
+        name: `石挺`,
+        alias: `封爵：梁王 ／ 官職：左軍→侍中・前鋒大都督`,
+        kicker: `宗室諸王｜潼関で戦死`,
+        branch: [`all`, `clan`, `tragic`],
+        badges: [{ text: `梁王`, type: `default` }, { text: `潼関戦死（333年）`, type: `cinnabar` }],
+        relations: {},
+        bio: `曹嶷討伐の左軍を経て、咸和5年（330年）に侍中・梁王に封ぜられました。石勒の没後、石虎による河東王・石生討伐において前鋒大都督として長安へ向かいましたが、潼関で石生の将・郭權および鮮卑軍と激突して敗れ、左長史・劉隗と共に戦死しました。`,
+        quote: `以梁王挺為前鋒大都督。……權與挺戰於潼關，大破之，挺及丞相左長史劉隗皆死。`,
+        source: `『晉書』巻105 載記第五／『資治通鑑』巻95`
+      },
+      shizhan: {
+        id: `shizhan`,
+        name: `石瞻`,
+        alias: `将帥`,
+        kicker: `宗室｜高候で戦死`,
+        branch: [`all`, `clan`, `tragic`],
+        badges: [{ text: `宗室将帥`, type: `default` }, { text: `高候戦死（328年）`, type: `cinnabar` }],
+        relations: {},
+        bio: `咸和元年（326年）、邾および蘭陵石城を攻略。しかし咸和3年（328年）、蒲阪救援に北上した前趙の劉曜と石虎が高候で激突した際、後趙軍の大敗のなかで斬られて戦死しました。`,
+        quote: `及於高候，與虎戰，大破之，斬石瞻；枕屍二百餘里。`,
+        source: `『資治通鑑』巻93・94`
+      },
+      shita: {
+        id: `shita`,
+        name: `石他`,
+        alias: `官職：征虜將軍→征東將軍`,
+        kicker: `宗室｜辺境征討の将`,
+        branch: [`all`, `clan`],
+        badges: [{ text: `征東將軍`, type: `default` }],
+        relations: {},
+        bio: `祖逖の死後、東晋の辺境を侵して王師を酂西に破り、将軍・衛榮を捕らえて帰還しました。のちに征東將軍となり、曹嶷討伐と並行して河西の羌胡を撃ちました。`,
+        quote: `勒征虜石他敗王師於酂西，執將軍衛榮而歸。……以石他為征東將軍，擊羌胡於河西。`,
+        source: `『晉書』巻105 載記第五`
+      },
+      shining: {
+        id: `shining`,
+        name: `石寧`,
+        alias: `官職：中書監・征西將軍`,
+        kicker: `宗室｜涼州遠征軍`,
+        branch: [`all`, `clan`],
+        badges: [{ text: `中書監・征西將軍`, type: `default` }],
+        relations: {},
+        bio: `永和3年（347年）、石虎により中書監から征西將軍に任ぜられ、并州・司州の兵を率いて麻秋らの後詰として前涼の張重華討伐に出征し、金城太守・張沖を降伏させました。`,
+        quote: `以中書監石寧為征西將軍，率并、司州兵為麻秋等後繼。……重華金城太守張沖又以郡降石寧。`,
+        source: `『晉書』巻107 載記第七`
+      },
+      shiguang: {
+        id: `shiguang`,
+        name: `石光`,
+        alias: `官職：幽州刺史`,
+        kicker: `宗室｜薊城守備`,
+        branch: [`all`, `clan`],
+        badges: [{ text: `幽州刺史`, type: `default` }, { text: `懦弱により召還`, type: `default` }],
+        relations: {},
+        bio: `幽州刺史として薊城を守備していましたが、前燕王・慕容皝の奇襲を受けた際、数万の兵を擁しながら城門を閉ざして出撃せず、高陽に至るまで3万余家を略奪されました。これにより懦弱の罪に問われて鄴へ召還されました。`,
+        quote: `趙幽州刺史石光擁兵數萬，閉城不敢出。……石光坐懦弱徵還。`,
+        source: `『資治通鑑』巻96`
+      },
+      shicong: {
+        id: `shicong`,
+        name: `石聰`,
+        alias: `本姓：晋人（冒姓して石氏を称す） ／ 官職：汲郡内史等`,
+        kicker: `仮姓宗室｜東晋内応を謀り被殺`,
+        branch: [`all`, `clan`, `tragic`],
+        badges: [{ text: `冒姓（もと晋人）`, type: `default` }, { text: `虎に誅殺（333年）`, type: `cinnabar` }],
+        relations: {},
+        bio: `本来は晋人でしたが姓を冒して石氏を名乗りました。汲郡内史などとして李矩・郭默を破り、壽春攻略や洛陽決戦でも武功を立てました。しかし石勒の没後、石虎に反発して譙を以て東晋へ降ろうと密使を送ったため、東晋の援軍・喬球の到着前に石虎に誅殺されました。`,
+        quote: `趙將石聰及譙郡太守彭彪，各遣使來降。聰本晉人，冒姓石氏。朝廷遣督護喬球將兵救之，未至，聰等為虎所誅。`,
+        source: `『資治通鑑』巻95／『晉書』巻7・105`
+      },
+      shipu: {
+        id: `shipu`,
+        name: `石樸`,
+        alias: `字：玄真 ／ 出身：渤海石氏（西晋大司馬・石苞の曾孫）`,
+        kicker: `同姓宗室待遇｜後趙司徒`,
+        branch: [`all`, `clan`],
+        badges: [{ text: `同姓宗室待遇`, type: `default` }, { text: `司徒`, type: `default` }],
+        relations: {},
+        bio: `西晋の開国功臣・石苞（渤海南皮の人）の曾孫。謹厚な人柄で胡地に没しましたが、石勒が「自分と同じ石姓であり、共に河北の出である」として宗室に引き入れて特別に優寵し、官位は司徒に至りました。`,
+        quote: `苞曾孫樸字玄真，為人謹厚，無他材藝，沒於胡。石勒以與樸同姓，俱出河北，引樸為宗室，特加優寵，位至司徒。`,
+        source: `『晉書』巻33 石苞伝附`
+      }
+    };
+
+    const REL_LABELS = {
+      parents: `父・母`,
+      adoptedParents: `養父・養母`,
+      spouses: `配偶者`,
+      children: `実子・子女`,
+      adoptedChildren: `養子・仮子`
+    };
+
+    let selectedId = `shile`;
+    let activeFilter = `all`;
+    let searchQuery = ``;
+    let currentScale = 1;
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    function getCenter(el, rootRect, scale) {
+      const r = el.getBoundingClientRect();
+      return {
+        left: (r.left - rootRect.left) / scale,
+        right: (r.right - rootRect.left) / scale,
+        top: (r.top - rootRect.top) / scale,
+        bottom: (r.bottom - rootRect.top) / scale,
+        cx: ((r.left + r.right) / 2 - rootRect.left) / scale,
+        cy: ((r.top + r.bottom) / 2 - rootRect.top) / scale,
+        w: r.width / scale,
+        h: r.height / scale
+      };
+    }
+
+    function getNodeBox(nodeId, rootRect, scale) {
+      const el = document.querySelector(`[data-node-id="${nodeId}"]`);
+      if (!el) return null;
+      return getCenter(el, rootRect, scale);
+    }
+
+    function createPath(d, cls, edgeNodes) {
+      const path = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+      path.setAttribute(`d`, d);
+      path.setAttribute(`class`, cls);
+      if (edgeNodes && edgeNodes.length) {
+        path.dataset.nodes = edgeNodes.join(`,`);
+      }
+      return path;
+    }
+
+    function drawTreeConnectors() {
+      const svg = getEl(`tree-svg`);
+      const canvas = getEl(`tree-canvas`);
+      if (!svg || !canvas) return;
+
+      const rootRect = canvas.getBoundingClientRect();
+      const s = currentScale || 1;
+      svg.setAttribute(`viewBox`, `0 0 ${canvas.offsetWidth} ${canvas.offsetHeight}`);
+      svg.innerHTML = ``;
+
+      const b = {};
+      Object.keys(PERSONS).forEach(function(id) {
+        b[id] = getNodeBox(id, rootRect, s);
+      });
+
+      // 1. Gen 1 (yeyiyu) -> Gen 2 (zhouhezhu, koumi)
+      if (b.yeyiyu && b.zhouhezhu && b.koumi) {
+        const busY = (b.yeyiyu.bottom + b.zhouhezhu.top) / 2;
+        svg.appendChild(createPath(`M ${b.yeyiyu.cx} ${b.yeyiyu.bottom} L ${b.yeyiyu.cx} ${busY}`, `edge-blood`, [`yeyiyu`, `zhouhezhu`, `koumi`]));
+        svg.appendChild(createPath(`M ${b.zhouhezhu.cx} ${busY} L ${b.koumi.cx} ${busY}`, `edge-blood`, [`yeyiyu`, `zhouhezhu`, `koumi`]));
+        svg.appendChild(createPath(`M ${b.zhouhezhu.cx} ${busY} L ${b.zhouhezhu.cx} ${b.zhouhezhu.top}`, `edge-blood`, [`yeyiyu`, `zhouhezhu`]));
+        svg.appendChild(createPath(`M ${b.koumi.cx} ${busY} L ${b.koumi.cx} ${b.koumi.top}`, `edge-blood`, [`yeyiyu`, `koumi`]));
+      }
+
+      // 2. Gen 2 spouse: zhouhezhu == wangshi
+      if (b.zhouhezhu && b.wangshi) {
+        const y1 = b.zhouhezhu.cy - 2;
+        const y2 = b.zhouhezhu.cy + 2;
+        svg.appendChild(createPath(`M ${b.zhouhezhu.right} ${y1} L ${b.wangshi.left} ${y1} M ${b.zhouhezhu.right} ${y2} L ${b.wangshi.left} ${y2}`, `edge-spouse`, [`zhouhezhu`, `wangshi`]));
+
+        // Bloodline drop to Shi Le
+        if (b.shile) {
+          const midX = (b.zhouhezhu.right + b.wangshi.left) / 2;
+          const busY = (b.zhouhezhu.bottom + b.shile.top) / 2;
+          svg.appendChild(createPath(`M ${midX} ${y2} L ${midX} ${busY} L ${b.shile.cx} ${busY} L ${b.shile.cx} ${b.shile.top}`, `edge-blood`, [`zhouhezhu`, `wangshi`, `shile`]));
+        }
+
+        // Adoption dashed line: zhouhezhu -> shihu
+        if (b.shihu) {
+          const adoptY = ((b.zhouhezhu.bottom + (b.shile ? b.shile.top : b.shihu.top)) / 2) - 8;
+          const startX = b.zhouhezhu.cx + 30;
+          const endX = b.shihu.cx - 32;
+          svg.appendChild(createPath(`M ${startX} ${b.zhouhezhu.bottom} L ${startX} ${adoptY} L ${endX} ${adoptY} L ${endX} ${b.shihu.top}`, `edge-adopt`, [`zhouhezhu`, `wangshi`, `shihu`]));
+        }
+      }
+
+      // 3. koumi -> shihu (bloodline)
+      if (b.koumi && b.shihu) {
+        const midY = (b.koumi.bottom + b.shihu.top) / 2 + 6;
+        svg.appendChild(createPath(`M ${b.koumi.cx} ${b.koumi.bottom} L ${b.koumi.cx} ${midY} L ${b.shihu.cx} ${midY} L ${b.shihu.cx} ${b.shihu.top}`, `edge-blood`, [`koumi`, `shihu`]));
+      }
+
+      // 4. Gen 3 spouse: shile == liushi_le & drop to Le's 5 sons
+      if (b.shile && b.liushi_le) {
+        const y1 = b.shile.cy - 2;
+        const y2 = b.shile.cy + 2;
+        svg.appendChild(createPath(`M ${b.shile.right} ${y1} L ${b.liushi_le.left} ${y1} M ${b.shile.right} ${y2} L ${b.liushi_le.left} ${y2}`, `edge-spouse`, [`shile`, `liushi_le`]));
+
+        const leSons1 = [`shixing`, `shihong`, `shihong_qin`];
+        const leSons2 = [`shibin_le`, `shihui`];
+        if (b.shixing && b.shihong_qin && b.shibin_le && b.shihui) {
+          const midX = (b.shile.right + b.liushi_le.left) / 2;
+          const busY1 = b.shixing.top - 20;
+          svg.appendChild(createPath(`M ${midX} ${y2} L ${midX} ${busY1}`, `edge-blood`, [`shile`, `liushi_le`, ...leSons1, ...leSons2]));
+          svg.appendChild(createPath(`M ${b.shixing.cx} ${busY1} L ${b.shihong_qin.cx} ${busY1}`, `edge-blood`, [`shile`, ...leSons1]));
+          leSons1.forEach(function(id) {
+            svg.appendChild(createPath(`M ${b[id].cx} ${busY1} L ${b[id].cx} ${b[id].top}`, `edge-blood`, [`shile`, id]));
+          });
+
+          // Drop down to Le Row 4b cleanly through gap between shixing and shihong
+          const gutterX = (b.shixing.right + b.shihong.left) / 2;
+          const busY2 = b.shibin_le.top - 18;
+          svg.appendChild(createPath(`M ${gutterX} ${busY1} L ${gutterX} ${busY2}`, `edge-blood`, [`shile`, ...leSons2]));
+          svg.appendChild(createPath(`M ${b.shibin_le.cx} ${busY2} L ${b.shihui.cx} ${busY2}`, `edge-blood`, [`shile`, ...leSons2]));
+          leSons2.forEach(function(id) {
+            svg.appendChild(createPath(`M ${b[id].cx} ${busY2} L ${b[id].cx} ${b[id].top}`, `edge-blood`, [`shile`, id]));
+          });
+        }
+      }
+
+      // 5. Gen 3: shihu == hu-consorts & drop to Hu's 11 sons + 1 adopted son
+      const consortsRack = getEl(`hu-consorts`);
+      if (b.shihu && consortsRack) {
+        const rackBox = getCenter(consortsRack, rootRect, s);
+        const y1 = b.shihu.cy - 2;
+        const y2 = b.shihu.cy + 2;
+        svg.appendChild(createPath(`M ${b.shihu.right} ${y1} L ${rackBox.left} ${y1} M ${b.shihu.right} ${y2} L ${rackBox.left} ${y2}`, `edge-spouse`, [`shihu`, `guoshi`, `cuishi`, `zhengshi`, `dushi`, `liushi_hu`]));
+
+        const huRow1 = [`shisui`, `shixuan`, `shitao`, `shizun`, `shishi`, `shichong`];
+        const huRow2 = [`shijian`, `shibao`, `shibin_hu`, `shikun`, `shirong`, `shimin`];
+        if (b.shisui && b.shichong && b.shijian && b.shimin) {
+          const dropX = b.shihu.cx + 12;
+          const busY1 = b.shisui.top - 22;
+          svg.appendChild(createPath(`M ${dropX} ${b.shihu.bottom} L ${dropX} ${busY1}`, `edge-blood`, [`shihu`, ...huRow1, ...huRow2]));
+          svg.appendChild(createPath(`M ${b.shisui.cx} ${busY1} L ${b.shichong.cx} ${busY1}`, `edge-blood`, [`shihu`, ...huRow1]));
+          huRow1.forEach(function(id) {
+            svg.appendChild(createPath(`M ${b[id].cx} ${busY1} L ${b[id].cx} ${b[id].top}`, `edge-blood`, [`shihu`, id]));
+          });
+
+          // Vertical trunk through center gap between shitao and shizun down to Row 4b
+          const centerGapX = (b.shitao.right + b.shizun.left) / 2;
+          const busY2 = b.shijian.top - 18;
+          svg.appendChild(createPath(`M ${centerGapX} ${busY1} L ${centerGapX} ${busY2}`, `edge-blood`, [`shihu`, ...huRow2]));
+          // Solid bus to biological sons (shijian .. shirong)
+          svg.appendChild(createPath(`M ${b.shijian.cx} ${busY2} L ${b.shirong.cx} ${busY2}`, `edge-blood`, [`shihu`, `shijian`, `shibao`, `shibin_hu`, `shikun`, `shirong`]));
+          [`shijian`, `shibao`, `shibin_hu`, `shikun`, `shirong`].forEach(function(id) {
+            svg.appendChild(createPath(`M ${b[id].cx} ${busY2} L ${b[id].cx} ${b[id].top}`, `edge-blood`, [`shihu`, id]));
+          });
+          // Dashed adoption extension to shimin
+          svg.appendChild(createPath(`M ${b.shirong.cx} ${busY2} L ${b.shimin.cx} ${busY2} L ${b.shimin.cx} ${b.shimin.top}`, `edge-adopt`, [`shihu`, `shimin`]));
+        }
+      }
+
+      // 6. Spouse links inside son-with-spouse & Gen 5 drops
+      if (b.shisui && b.zhangshi_sui) {
+        svg.appendChild(createPath(`M ${b.shisui.cx - 4} ${b.shisui.bottom} L ${b.shisui.cx - 4} ${b.zhangshi_sui.top} M ${b.shisui.cx + 4} ${b.shisui.bottom} L ${b.shisui.cx + 4} ${b.zhangshi_sui.top}`, `edge-spouse`, [`shisui`, `zhangshi_sui`]));
+      }
+      if (b.shizun && b.zhangshi_zun) {
+        svg.appendChild(createPath(`M ${b.shizun.cx - 4} ${b.shizun.bottom} L ${b.shizun.cx - 4} ${b.zhangshi_zun.top} M ${b.shizun.cx + 4} ${b.shizun.bottom} L ${b.shizun.cx + 4} ${b.zhangshi_zun.top}`, `edge-spouse`, [`shizun`, `zhangshi_zun`]));
+      }
+
+      // Gen 5: shisui + zhangshi_sui -> sui_children (routed down left gutter of Hu branch)
+      if (b.zhangshi_sui && b.sui_children && b.shijian) {
+        const gutterX = b.shijian.left - 12;
+        const turnY = b.zhangshi_sui.bottom + 14;
+        const busY5 = b.sui_children.top - 16;
+        svg.appendChild(createPath(`M ${b.zhangshi_sui.cx} ${b.zhangshi_sui.bottom} L ${b.zhangshi_sui.cx} ${turnY} L ${gutterX} ${turnY} L ${gutterX} ${busY5} L ${b.sui_children.cx} ${busY5} L ${b.sui_children.cx} ${b.sui_children.top}`, `edge-blood`, [`shisui`, `zhangshi_sui`, `sui_children`]));
+      }
+
+      // Gen 5: shibin_hu -> shiyan
+      if (b.shibin_hu && b.shiyan) {
+        svg.appendChild(createPath(`M ${b.shibin_hu.cx} ${b.shibin_hu.bottom} L ${b.shiyan.cx} ${b.shiyan.top}`, `edge-blood`, [`shibin_hu`, `shiyan`]));
+      }
+
+      // 7. Maternal links (revealed when mother or son is selected)
+      const maternalPairs = [
+        [`zhengshi`, `shisui`],
+        [`zhengshi`, `shizun`],
+        [`dushi`, `shixuan`],
+        [`liushi_hu`, `shishi`]
+      ];
+      maternalPairs.forEach(function(pair) {
+        const m = b[pair[0]];
+        const c = b[pair[1]];
+        if (m && c) {
+          const midY = m.bottom + 18;
+          svg.appendChild(createPath(`M ${m.cx} ${m.bottom} L ${m.cx} ${midY} L ${c.cx + 22} ${midY} L ${c.cx + 22} ${c.top}`, `edge-maternal`, pair));
+        }
+      });
+
+      // 8. Zone B dotted connector from Gen 1/3 along left margin to clan grid
+      const clanGrid = getEl(`clan-grid`);
+      if (b.yeyiyu && clanGrid) {
+        const cgBox = getCenter(clanGrid, rootRect, s);
+        const leftLaneX = 16;
+        const topY = b.yeyiyu.cy;
+        const targetY = cgBox.top - 6;
+        svg.appendChild(createPath(`M ${b.yeyiyu.left} ${topY} L ${leftLaneX} ${topY} L ${leftLaneX} ${targetY} L ${cgBox.left + 40} ${targetY}`, `edge-clan`, [`yeyiyu`, `shisheng`, `shilang`, `shikan`, `shiting`, `shizhan`, `shita`, `shining`, `shiguang`, `shicong`, `shipu`]));
+      }
+
+      applyVisualState();
+    }
+
+    function getConnectedIds(id) {
+      const p = PERSONS[id];
+      if (!p) return new Set();
+      const set = new Set([id]);
+      Object.keys(p.relations || {}).forEach(function(key) {
+        (p.relations[key] || []).forEach(function(relId) {
+          set.add(relId);
+        });
+      });
+      return set;
+    }
+
+    function applyVisualState() {
+      const cards = document.querySelectorAll(`[data-node-id]`);
+      const connected = selectedId ? getConnectedIds(selectedId) : new Set();
+      const q = searchQuery.trim().toLowerCase();
+
+      cards.forEach(function(card) {
+        const id = card.dataset.nodeId;
+        const p = PERSONS[id];
+        if (!p) return;
+
+        card.classList.remove(`is-selected`, `is-related`, `is-dimmed`, `is-search-hit`);
+
+        const matchesFilter = activeFilter === `all` || (p.branch && p.branch.indexOf(activeFilter) !== -1);
+        const matchesSearch = !q || (
+          p.name.toLowerCase().indexOf(q) !== -1 ||
+          p.alias.toLowerCase().indexOf(q) !== -1 ||
+          p.bio.toLowerCase().indexOf(q) !== -1
+        );
+
+        if (id === selectedId) {
+          card.classList.add(`is-selected`);
+        } else if (connected.has(id)) {
+          card.classList.add(`is-related`);
+        }
+
+        if (q) {
+          if (matchesSearch) {
+            card.classList.add(`is-search-hit`);
+          } else {
+            card.classList.add(`is-dimmed`);
+          }
+        } else if (!matchesFilter) {
+          card.classList.add(`is-dimmed`);
+        }
+      });
+
+      const paths = document.querySelectorAll(`#tree-svg path`);
+      paths.forEach(function(path) {
+        path.classList.remove(`edge-highlighted`, `edge-dimmed`);
+        const nodeList = (path.dataset.nodes || ``).split(`,`).filter(Boolean);
+        const touchesSelected = selectedId && nodeList.indexOf(selectedId) !== -1;
+
+        if (path.classList.contains(`edge-maternal`)) {
+          if (touchesSelected) {
+            path.classList.add(`edge-highlighted`);
+          }
+          return;
+        }
+
+        if (touchesSelected) {
+          path.classList.add(`edge-highlighted`);
+        } else if (activeFilter !== `all` || q) {
+          const anyActive = nodeList.some(function(nid) {
+            const c = document.querySelector(`[data-node-id="${nid}"]`);
+            return c && !c.classList.contains(`is-dimmed`);
+          });
+          if (!anyActive) {
+            path.classList.add(`edge-dimmed`);
+          }
+        }
+      });
+    }
+
+    function renderDossier(id) {
+      const p = PERSONS[id];
+      if (!p) return;
+
+      const kickerEl = getEl(`dossier-kicker`);
+      const nameEl = getEl(`dossier-name`);
+      const aliasEl = getEl(`dossier-alias`);
+      const badgesEl = getEl(`dossier-badges`);
+      const relsEl = getEl(`dossier-relations`);
+      const bioEl = getEl(`dossier-bio`);
+      const quoteEl = getEl(`dossier-quote-text`);
+      const sourceEl = getEl(`dossier-source-cite`);
+
+      if (kickerEl) kickerEl.textContent = p.kicker;
+      if (nameEl) nameEl.textContent = p.name;
+      if (aliasEl) aliasEl.textContent = p.alias;
+      if (bioEl) bioEl.textContent = p.bio;
+      if (quoteEl) quoteEl.textContent = `「${p.quote}」`;
+      if (sourceEl) sourceEl.textContent = p.source;
+
+      if (badgesEl) {
+        badgesEl.innerHTML = ``;
+        (p.badges || []).forEach(function(b) {
+          const span = document.createElement(`span`);
+          span.className = b.type === `cinnabar` ? `dossier-tag is-cinnabar` : `dossier-tag`;
+          span.textContent = b.text;
+          badgesEl.appendChild(span);
+        });
+      }
+
+      if (relsEl) {
+        relsEl.innerHTML = ``;
+        let hasRel = false;
+        Object.keys(REL_LABELS).forEach(function(key) {
+          const list = (p.relations && p.relations[key]) || [];
+          if (!list.length) return;
+          hasRel = true;
+          const row = document.createElement(`div`);
+          row.className = `rel-row`;
+          const lbl = document.createElement(`span`);
+          lbl.className = `rel-label`;
+          lbl.textContent = REL_LABELS[key];
+          row.appendChild(lbl);
+
+          list.forEach(function(targetId) {
+            const target = PERSONS[targetId];
+            if (!target) return;
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `rel-chip`;
+            btn.textContent = target.name;
+            btn.onclick = function() {
+              selectPerson(targetId, true);
+            };
+            row.appendChild(btn);
+          });
+          relsEl.appendChild(row);
+        });
+        if (!hasRel) {
+          const note = document.createElement(`p`);
+          note.className = `dossier-alias`;
+          note.textContent = `提供史料上、直系父母・子女の明記なし（宗室・仮姓・同姓宗室）`;
+          relsEl.appendChild(note);
+        }
+      }
+    }
+
+    function selectPerson(id, shouldScroll) {
+      if (!PERSONS[id]) return;
+      selectedId = id;
+      renderDossier(id);
+      applyVisualState();
+
+      if (shouldScroll) {
+        const el = document.querySelector(`[data-node-id="${id}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: `smooth`, block: `nearest`, inline: `nearest` });
+        }
+      }
+    }
+
+    function setBranchFilter(filterKey) {
+      activeFilter = filterKey;
+      const btns = document.querySelectorAll(`#filter-buttons .btn`);
+      btns.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.filter === filterKey);
+      });
+      applyVisualState();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val || ``;
+      applyVisualState();
+    }
+
+    function applyScale(scale, activeBtnKey) {
+      const canvas = getEl(`tree-canvas`);
+      const scaleBox = getEl(`tree-scale-box`);
+      if (!canvas || !scaleBox) return;
+
+      currentScale = scale;
+      canvas.style.transform = `scale(${scale})`;
+      scaleBox.style.width = `${canvas.offsetWidth * scale}px`;
+      scaleBox.style.height = `${canvas.offsetHeight * scale}px`;
+
+      const btns = document.querySelectorAll(`#zoom-buttons .btn`);
+      btns.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.zoom === String(activeBtnKey));
+      });
+
+      requestAnimationFrame(drawTreeConnectors);
+    }
+
+    function setZoom(scale) {
+      applyScale(scale, scale);
+    }
+
+    function fitTreeToViewport() {
+      const viewport = getEl(`tree-viewport`);
+      const canvas = getEl(`tree-canvas`);
+      if (!viewport || !canvas) return;
+      const avail = viewport.clientWidth - 36;
+      const targetScale = Math.max(0.45, Math.min(1, Number((avail / canvas.offsetWidth).toFixed(2))));
+      applyScale(targetScale, `fit`);
+    }
+
+    window.addEventListener(`DOMContentLoaded`, function() {
+      renderDossier(selectedId);
+
+      const viewport = getEl(`tree-viewport`);
+      const canvas = getEl(`tree-canvas`);
+      if (viewport && canvas && viewport.clientWidth < canvas.offsetWidth + 32) {
+        fitTreeToViewport();
+      } else {
+        applyScale(1, 1);
+      }
+
+      if (window.ResizeObserver && canvas) {
+        const ro = new ResizeObserver(function() {
+          requestAnimationFrame(drawTreeConnectors);
+        });
+        ro.observe(canvas);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          requestAnimationFrame(drawTreeConnectors);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

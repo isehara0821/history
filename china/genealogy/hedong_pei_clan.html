@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>河東聞喜 裴氏 世系図 — 接続線付き詳細家系図</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --tertiary-wash: #f4e8e4;
+      --secondary-wash: #e5ebe3;
+
+      /* Fonts (Japanese coverage listed smoothly with Kiln typography) */
+      --font-headline: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Jigmo', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Hiragino Kaku Gothic ProN', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Dashboard / Data Explorer type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Hanko Seal */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .doc-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Summary KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .section-block:first-of-type {
+      padding-top: 0;
+      border-top: none;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .search-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input:focus {
+      background: var(--background);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Legend & Status strip */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-line {
+      width: 24px;
+      height: 0;
+      display: inline-block;
+    }
+    .legend-line.solid { border-top: 2px solid var(--outline); }
+    .legend-line.dashed { border-top: 2px dashed var(--on-surface-variant); }
+    .legend-line.moss { border-top: 2px dashed var(--secondary); }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .legend-swatch.happei {
+      background: var(--secondary-wash);
+      border-left: 3px solid var(--secondary);
+    }
+    .legend-swatch.active {
+      background: var(--tertiary-wash);
+      border-left: 3px solid var(--tertiary);
+    }
+    .match-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Workspace: Tree + Inspector */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @media (min-width: 1240px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) 360px;
+      }
+      .inspector-panel {
+        position: sticky;
+        top: var(--space-lg);
+      }
+    }
+
+    /* Tree Viewport & Canvas */
+    .tree-shell {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+    }
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+    }
+    .selected-mini {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .selected-mini strong {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .tree-viewport {
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: var(--space-lg) var(--space-md);
+      position: relative;
+      background: var(--background);
+    }
+    .tree-stage {
+      position: relative;
+      min-width: 1020px;
+      width: 100%;
+    }
+    .tree-shell.is-compact .tree-stage {
+      min-width: 820px;
+    }
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tree-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 52px repeat(8, minmax(108px, 1fr));
+      column-gap: var(--space-sm);
+      row-gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .tree-shell.is-compact .tree-grid {
+      grid-template-columns: 44px repeat(8, minmax(84px, 1fr));
+      column-gap: var(--space-xs);
+      row-gap: var(--space-lg);
+    }
+
+    .gen-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-xs);
+      border-right: var(--rule-linen);
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .gen-label span {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .band-divider {
+      grid-column: 1 / -1;
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Node Cards */
+    .node-slot {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .tree-node {
+      width: 100%;
+      max-width: 164px;
+      min-height: 78px;
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tree-node:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .tree-node.is-happei {
+      background: var(--secondary-wash);
+      border-left: var(--rule-moss-left);
+    }
+    .tree-node.is-reference {
+      background: var(--background);
+      border: 1px dashed var(--outline-variant);
+      border-left: 2px dashed var(--on-surface-variant);
+    }
+    .tree-node.is-selected {
+      background: var(--tertiary-wash);
+      border-color: var(--tertiary);
+      border-left: var(--rule-cinnabar-left);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .tree-node.is-related:not(.is-selected) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .tree-node.is-dimmed {
+      opacity: 0.25;
+    }
+    .tree-shell.is-compact .tree-node {
+      min-height: 68px;
+      padding: 6px 8px;
+    }
+
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .node-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .tree-shell.is-compact .node-name {
+      font-size: 0.9rem;
+    }
+    .node-zi {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .node-role {
+      font-size: 0.75rem;
+      line-height: 1.35;
+      color: var(--on-surface-variant);
+    }
+    .tree-shell.is-compact .node-role {
+      font-size: 0.6875rem;
+    }
+    .node-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: 1px 5px;
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+    .tree-node.is-selected .node-tag {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* SVG Edges */
+    .edge-path {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .edge-path.is-dashed {
+      stroke: var(--on-surface-variant);
+      stroke-dasharray: 4 3;
+    }
+    .edge-path.is-adoption {
+      stroke: var(--secondary);
+      stroke-dasharray: 5 3;
+    }
+    .edge-path.is-dimmed {
+      opacity: 0.16;
+    }
+    .edge-path.is-highlighted {
+      stroke: var(--tertiary);
+      stroke-width: 2.25;
+      opacity: 1;
+    }
+    .edge-label-bg {
+      fill: var(--background);
+      opacity: 0.92;
+    }
+    .edge-label-text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .edge-label-text.is-highlighted {
+      fill: var(--tertiary);
+      font-weight: 600;
+    }
+    .edge-label-group.is-hidden {
+      display: none;
+    }
+
+    /* Dossier Inspector Panel */
+    .inspector-panel {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dossier-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .dossier-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .dossier-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .dossier-name {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dossier-zi {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .dossier-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .square-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+    }
+    .square-tag.is-focal {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--tertiary-wash);
+    }
+
+    .dossier-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    @container (min-width: 340px) {
+      .dossier-meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .meta-cell {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .meta-cell-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+    .meta-cell-val {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .dossier-section-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .dossier-bio {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .rel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .rel-chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .rel-chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .rel-chip-role {
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    .quote-box {
+      background: var(--background);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .quote-classical {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Eight Pei Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    .kiln-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .kiln-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .kiln-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    .kiln-table tbody tr.is-active-row {
+      background: var(--tertiary-wash);
+    }
+    .table-person-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Historical Context Pillars */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .pillar-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll hint for narrower containers */
+    .scroll-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    @media (max-width: 1120px) {
+      .scroll-hint { display: inline; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .doc-header {
+        flex-direction: row;
+        gap: var(--space-sm);
+      }
+      .controls-bar {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .washi-card {
+        padding: var(--space-md);
+      }
+      .inspector-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <main class="page-grid">
+    <header class="doc-header">
+      <div>
+        <div class="doc-kicker">河東郡聞喜県 ／ 漢魏両晋〜十六国 世族譜</div>
+        <h1 class="display-title">河東聞喜 裴氏 世系図</h1>
+        <p class="subhead-moss">後漢の尚書令・裴茂を祖とし、西晋の名臣・裴秀と「八裴方八王」の清流諸賢を輩出した名門士族の接続線付き詳細家系図</p>
+      </div>
+      <div class="seal-stamp" aria-label="河東聞喜裴氏印">河東聞喜・裴氏</div>
+    </header>
+
+    <section class="kpi-grid" aria-label="系譜概要指標">
+      <div class="washi-card">
+        <div class="meta-label">収録人物（本宗・支流・外戚）</div>
+        <div class="value" id="kpi-total">22名</div>
+        <div class="note">直系6世・別支・参考姻戚</div>
+      </div>
+      <div class="washi-card">
+        <div class="meta-label">八裴方八王（同時代対比）</div>
+        <div class="value">8対</div>
+        <div class="note">裴徽・楷・康・綽・瓚・遐・頠・邈</div>
+      </div>
+      <div class="washi-card">
+        <div class="meta-label">活動時代と展開</div>
+        <div class="value">後漢〜東晋</div>
+        <div class="note">洛陽・南渡（建康）・後趙・涼州</div>
+      </div>
+      <div class="washi-card">
+        <div class="meta-label">典拠史料</div>
+        <div class="value">晉書・通鑑</div>
+        <div class="note">晉書 卷35中心／全9巻横断</div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="家系図操作と探索">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">接続線付き詳細家系図</h2>
+          <p class="section-sub">各人物カードを選択すると、右（狭画面では下部）の人物詳細譜が更新され、親族関係と系譜上の接続線が強調表示されます。</p>
+        </div>
+        <span class="scroll-hint">※ 横幅が狭い場合は図表内を左右にスクロールできます</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="search-input">人物名・字・官職・語句で検索</label>
+          <input id="search-input" class="search-input" type="search" placeholder="例：裴秀、王導、杜姥、石季龍" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <span class="field-label">系統・分類フィルタ</span>
+          <div class="btn-row" role="group" aria-label="系統フィルタ">
+            <button type="button" class="btn is-active" data-filter="all" onclick="setFilter('all', this)">すべて表示</button>
+            <button type="button" class="btn" data-filter="main" onclick="setFilter('main', this)">本宗（茂・潛・秀・頠）</button>
+            <button type="button" class="btn" data-filter="pure" onclick="setFilter('pure', this)">清流・南渡（徽・楷・綽・遐・穆）</button>
+            <button type="button" class="btn" data-filter="north" onclick="setFilter('north', this)">北朝・諸流（憲・挹・㲄・盾・邵・苞・敏）</button>
+            <button type="button" class="btn" data-filter="happei" onclick="setFilter('happei', this)">八裴のみ強調</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="toggle-edge-labels-btn" onclick="toggleEdgeLabels()">続柄ラベル: 表示中</button>
+          <button type="button" class="btn btn-secondary" id="toggle-compact-btn" onclick="toggleCompactMode()">表示幅: 標準</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExplorer()">選択・検索を初期化</button>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="legend-item"><span class="legend-line solid" aria-hidden="true"></span>直系親子・兄弟（提供史料に明記）</span>
+          <span class="legend-item"><span class="legend-line dashed" aria-hidden="true"></span>一門支流・附伝連繋（『晉書』同伝所見）</span>
+          <span class="legend-item"><span class="legend-line moss" aria-hidden="true"></span>養嗣・外戚連繋</span>
+          <span class="legend-item"><span class="legend-swatch happei" aria-hidden="true"></span>八裴（八王と対比）</span>
+          <span class="legend-item"><span class="legend-swatch active" aria-hidden="true"></span>選択中・強調系統</span>
+        </div>
+        <span class="match-status" id="match-status">全22名を表示中</span>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="tree-shell" id="tree-shell">
+          <div class="tree-toolbar">
+            <div class="selected-mini" id="selected-mini">
+              <span>選択中:</span>
+              <strong id="mini-name">裴秀（字 季彥）</strong>
+              <span id="mini-role">清陽亭侯・後進の領袖</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="focus-lineage-btn" onclick="focusLineageFromSelected(this)">関連系統のみ強調</button>
+            </div>
+          </div>
+
+          <div class="tree-viewport" id="tree-viewport">
+            <div class="tree-stage" id="tree-stage">
+              <svg class="tree-svg" id="tree-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+              <div class="tree-grid" id="tree-grid">
+                <!-- Generation rows & nodes injected by script -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" id="inspector-panel" aria-label="人物詳細譜">
+          <!-- Populated dynamically -->
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="八裴方八王 対照表">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">「八裴方八王」対照一覧（『晉書』卷三十五）</h2>
+          <p class="section-sub">魏晋の世に並び称された裴氏と王氏の名流八対。行をクリックすると上の家系図で該当人物を選択します。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table" id="happei-table">
+          <thead>
+            <tr>
+              <th scope="col">対比番号</th>
+              <th scope="col">八裴（河東 裴氏）</th>
+              <th scope="col">系譜・主な官位</th>
+              <th scope="col">比肩する八王（王氏）</th>
+              <th scope="col">史料上の評・事績</th>
+            </tr>
+          </thead>
+          <tbody id="happei-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="歴史的展開">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">史料に見る河東裴氏の歴史的展開</h2>
+          <p class="section-sub">『晉書』『資治通鑑』の記述から読み解く、魏晋・五胡十六国・東晋における一族の分岐</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="washi-card">
+          <h3 class="pillar-title">1. 曹魏から西晋への飛躍と政争</h3>
+          <p class="pillar-text">後漢の尚書令・裴茂を祖とし、子の裴潛・裴徽が魏晋の名門としての基盤を固めた。潛の子・裴秀は曹爽に仕えた後、司馬昭（文帝）の幕下で軍国の大政を担い「後進の領袖」と称され、徽の系統の裴楷も「質直」をもって武帝に容れられた。秀の子・裴頠は張華とともに西晋朝政の重鎮となったが、永康元年に趙王倫・孫秀の政変により命を落とした。</p>
+        </article>
+        <article class="washi-card">
+          <h3 class="pillar-title">2. 清談の気風と江左への南渡</h3>
+          <p class="pillar-text">裴楷・裴綽・裴遐の系統は「清通」「玄理」を体現し、当時の清談界を牽引した。裴遐は東海王越の主簿となって子・毗に害されたが、その娘・裴穆（太尉・王衍の外孫）は南渡して杜乂に嫁ぎ、成恭皇后を生んで廣德縣君・杜姥と敬称された。また裴邵（字 道期）は安東将軍時代の司馬睿の幕下で王導と深く交わり、王導が後年まで偲ぶ存在となった。</p>
+        </article>
+        <article class="washi-card">
+          <h3 class="pillar-title">3. 華北残留と五胡諸政権での命運</h3>
+          <p class="pillar-text">永嘉の乱で洛陽が陥落すると、裴楷の子・裴憲は幽州の王浚を破った石勒に抜擢され、石虎の世に司徒・太傅・安定郡公にまで昇った。しかし二子の裴挹・裴㲄が誣告によって誅殺され、同族の裴峙の子・裴邁を養嗣とした。ほかにも秦州で涼州軍を阻んだ裴苞や、南涼の涼州で「中州之令族」に数えられた裴敏など、各地に一族の足跡が残る。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>典拠：『晉書』卷三（武帝紀）・卷三十二（后妃下）・卷三十五（裴秀・裴頠・裴楷・裴憲伝）・卷三十六（張華伝）・卷五十九（趙王倫伝）・卷九十三（杜乂伝）・卷一百四（石勒載記）・卷一百二十六（禿髮傉檀載記）、『資治通鑑』卷八十八</span>
+      <span>河東聞喜 裴氏 世系譜</span>
+    </footer>
+  </main>
+
+  <script>
+    const PEOPLE = {
+      pei_mao: {
+        id: `pei_mao`,
+        name: `裴茂`,
+        zi: `—`,
+        gen: 1,
+        genLabel: `一世・漢`,
+        row: 1,
+        col: 3,
+        span: 2,
+        branch: `main`,
+        isHappei: false,
+        title: `後漢 尚書令`,
+        shortRole: `後漢 尚書令（始祖）`,
+        period: `後漢末`,
+        happeiMatch: ``,
+        bio: `河東郡聞喜県の人。後漢の尚書令を務めた。子の裴潛（曹魏の尚書令）・裴徽（秀の叔父）を経て、魏晋を通じて繁栄を極めた河東裴氏の祖として『晉書』裴秀伝の冒頭に記される。`,
+        quote: `裴秀，字季彥，河東聞喜人也。祖茂，漢尚書令。父潛，魏尚書令。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_qian`, role: `子` },
+          { id: `pei_hui`, role: `子（秀の叔父）` }
+        ]
+      },
+      pei_qian: {
+        id: `pei_qian`,
+        name: `裴潛`,
+        zi: `—`,
+        gen: 2,
+        genLabel: `二世・魏`,
+        row: 2,
+        col: 1,
+        span: 1,
+        branch: `main`,
+        isHappei: false,
+        title: `曹魏 尚書令・清陽亭侯`,
+        shortRole: `魏 尚書令・清陽亭侯`,
+        period: `曹魏`,
+        happeiMatch: ``,
+        bio: `裴茂の子、裴秀の父。曹魏において尚書令に至り、清陽亭侯に封じられた。子の裴秀がその爵位・清陽亭侯を襲封している。`,
+        quote: `父潛，魏尚書令……爽乃辟為掾，襲父爵清陽亭侯。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_mao`, role: `父` },
+          { id: `pei_hui`, role: `兄弟` },
+          { id: `pei_xiu`, role: `子` }
+        ]
+      },
+      pei_hui: {
+        id: `pei_hui`,
+        name: `裴徽`,
+        zi: `—`,
+        gen: 2,
+        genLabel: `二世・魏`,
+        row: 2,
+        col: 4,
+        span: 2,
+        branch: `pure`,
+        isHappei: true,
+        title: `曹魏の名流（八裴：王祥に比す）`,
+        shortRole: `秀の叔父・八裴（比王祥）`,
+        period: `曹魏`,
+        happeiMatch: `王祥`,
+        bio: `裴秀の叔父。当時きわめて高い盛名を有し、邸宅には賓客が絶えなかった。十余歳の裴秀を訪ねる人々もみなまず徽のもとへ詣でた後に秀に会ったという。「八裴方八王」では太保・王祥に比肩する存在として筆頭に挙げられている。`,
+        quote: `叔父徽有盛名，賓客甚眾。秀年十餘歲，有詣徽者，出則過秀……八裴方八王：徽比王祥。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_mao`, role: `父` },
+          { id: `pei_qian`, role: `兄弟` },
+          { id: `pei_xiu`, role: `甥` },
+          { id: `pei_kai`, role: `一門（楷）` },
+          { id: `pei_kang`, role: `一門（康）` },
+          { id: `pei_chuo`, role: `一門（綽）` }
+        ]
+      },
+      pei_xiu: {
+        id: `pei_xiu`,
+        name: `裴秀`,
+        zi: `季彥`,
+        gen: 3,
+        genLabel: `三世・晋初`,
+        row: 3,
+        col: 1,
+        span: 1,
+        branch: `main`,
+        isHappei: false,
+        title: `清陽亭侯・安東／衛將軍司馬・散騎常侍`,
+        shortRole: `清陽亭侯・後進の領袖`,
+        period: `曹魏末〜西晋初`,
+        happeiMatch: ``,
+        bio: `裴潛の子。八歳で文章を能くし、十余歳の頃に叔父・裴徽を訪ねた客がみな秀に起立して敬意を示したため、卑母の出ゆえに冷遇していた嫡母・宣氏も態度を改めた。「後進領袖有裴秀」と評され、毌丘儉の推挙で曹爽に仕え、父の清陽亭侯を襲封。爽の誅滅後に免官されるも、司馬昭（文帝）の安東司馬・衛將軍司馬として軍国の政務に深く参画し、散騎常侍に遷った。`,
+        quote: `時人為之語曰：「後進領袖有裴秀。」……歷文帝安東及衛將軍司馬，軍國之政，多見信納。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_qian`, role: `父` },
+          { id: `pei_hui`, role: `叔父` },
+          { id: `pei_kai`, role: `従弟` },
+          { id: `pei_wei`, role: `子` }
+        ]
+      },
+      pei_kang: {
+        id: `pei_kang`,
+        name: `裴康`,
+        zi: `仲豫`,
+        gen: 3,
+        genLabel: `三世・晋初`,
+        row: 3,
+        col: 2,
+        span: 2,
+        branch: `pure`,
+        isHappei: true,
+        title: `魏晋名流（八裴：王綏に比す）`,
+        shortRole: `八裴（比王綏）・王導旧好`,
+        period: `西晋`,
+        happeiMatch: `王綏`,
+        bio: `字は仲豫。「八裴方八王」において王綏に比せられた人物。東晋の丞相・王導は長子の字が康と同じ「仲豫」であったことから、旧交を重んじて子の字を「敬豫」に改めたという逸話が『晉書』に記されている。`,
+        quote: `導子仲豫與康同字，導思舊好，乃改為敬豫焉。……康比王綏。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_hui`, role: `先代一門` },
+          { id: `pei_kai`, role: `兄弟` },
+          { id: `pei_dun`, role: `附伝（盾）` },
+          { id: `pei_shao`, role: `附伝（邵）` }
+        ]
+      },
+      pei_kai: {
+        id: `pei_kai`,
+        name: `裴楷`,
+        zi: `—`,
+        gen: 3,
+        genLabel: `三世・西晋`,
+        row: 3,
+        col: 5,
+        span: 2,
+        branch: `pure`,
+        isHappei: true,
+        title: `西晋名臣（八裴：王衍に比す）`,
+        shortRole: `八裴（比王衍）・清通`,
+        period: `西晋`,
+        happeiMatch: `王衍`,
+        bio: `裴秀の従弟。幼くして機知に優れ、「清通」と目された晋代の名臣。晋武帝（司馬炎）が直言を好んで人材を登用した際、劉毅とともに「質直（実直）」な人柄をもって容れられた。「八裴方八王」では王衍（王夷甫）に比肩すると称された。`,
+        quote: `劉毅、裴楷以質直見容……楷則機神幼發，目以清通。……楷比王衍。`,
+        source: `『晉書』卷三 帝紀第三・卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_xiu`, role: `従兄` },
+          { id: `pei_kang`, role: `兄弟` },
+          { id: `pei_chuo`, role: `弟` },
+          { id: `pei_zan`, role: `一門（瓚）` },
+          { id: `pei_xian`, role: `子` }
+        ]
+      },
+      pei_chuo: {
+        id: `pei_chuo`,
+        name: `裴綽`,
+        zi: `季舒`,
+        gen: 3,
+        genLabel: `三世・西晋`,
+        row: 3,
+        col: 8,
+        span: 1,
+        branch: `pure`,
+        isHappei: true,
+        title: `黃門侍郎・長水校尉（八裴：王澄に比す）`,
+        shortRole: `黃門侍郎・八裴（比王澄）`,
+        period: `西晋`,
+        happeiMatch: `王澄`,
+        bio: `裴楷の弟。字は季舒。器宇が広大おおらかであり、黃門侍郎・長水校尉に至った。「八裴方八王」では王澄に比せられ、子に玄理で名高い裴遐、孫に成恭皇后の生母となる裴穆（杜姥）がいる。`,
+        quote: `楷弟綽，字季舒，器宇宏曠，官至黃門侍郎、長水校尉。……綽比王澄。`,
+        source: `『晉書』卷三十二・卷三十五`,
+        relations: [
+          { id: `pei_kai`, role: `兄` },
+          { id: `pei_xia`, role: `子` },
+          { id: `pei_mu`, role: `孫女` }
+        ]
+      },
+      pei_wei: {
+        id: `pei_wei`,
+        name: `裴頠`,
+        zi: `—`,
+        gen: 4,
+        genLabel: `四世・西晋`,
+        row: 4,
+        col: 1,
+        span: 1,
+        branch: `main`,
+        isHappei: true,
+        title: `西晋重臣（八裴：王戎に比す）`,
+        shortRole: `八裴（比王戎）・永康元年遇害`,
+        period: `西晋（惠帝期）`,
+        happeiMatch: `王戎`,
+        bio: `裴秀の子。史評に「頠は清規有りて家を承け來り媚ぶ」と讃えられ、「八裴方八王」では王戎に比せられた。賈后が太子を廃した後の政変で、趙王倫と孫秀は張華と裴頠が権力を動かさせぬ重臣であると畏れ、永康元年に張華とともに裴頠を誅殺した。`,
+        quote: `以華、頠不可移，難與圖權……及張華、裴頠之被誅也，倫、秀以宿憾收系兄弟。`,
+        source: `『晉書』卷三十五・卷三十六・卷五十九・卷六十`,
+        relations: [
+          { id: `pei_xiu`, role: `父` }
+        ]
+      },
+      pei_dun: {
+        id: `pei_dun`,
+        name: `裴盾`,
+        zi: `—`,
+        gen: 4,
+        genLabel: `四世・西晋末`,
+        row: 4,
+        col: 2,
+        span: 1,
+        branch: `north`,
+        isHappei: false,
+        title: `裴氏一門（裴邵の兄）`,
+        shortRole: `裴邵の兄（『晉書』附伝）`,
+        period: `西晋末`,
+        happeiMatch: ``,
+        bio: `『晉書』卷三十五に「盾弟邵，字道期」として名が見える裴氏一門の人物。弟の裴邵は元帝（司馬睿）や王導と親交を結んだ。`,
+        quote: `盾弟邵，字道期。元帝為安東將軍，以邵為長史。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_kang`, role: `一門` },
+          { id: `pei_shao`, role: `弟` }
+        ]
+      },
+      pei_shao: {
+        id: `pei_shao`,
+        name: `裴邵`,
+        zi: `道期`,
+        gen: 4,
+        genLabel: `四世・晋末`,
+        row: 4,
+        col: 3,
+        span: 1,
+        branch: `north`,
+        isHappei: false,
+        title: `安東長史・散騎常侍・東中郎將`,
+        shortRole: `字 道期・東中郎將・王導深交`,
+        period: `西晋末`,
+        happeiMatch: ``,
+        bio: `裴盾の弟。元帝（司馬睿）が安東將軍の時、邵が長史、王導が司馬となり、二人は深い交わりを結んだ。太子中庶子・散騎常侍・都督揚州江西淮北諸軍事・東中郎將を歴任し、東海王越に従って項へ出陣し軍中に卒した。王導は司空就任時、「裴道期と劉王喬が在世ならば、吾独り此の位に登るを得ざらん」と嘆じた。`,
+        quote: `元帝為安東將軍，以邵為長史，王導為司馬，二人相與為深交……隨越出項，而卒於軍中。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_dun`, role: `兄` },
+          { id: `pei_kang`, role: `一門` }
+        ]
+      },
+      pei_zan: {
+        id: `pei_zan`,
+        name: `裴瓚`,
+        zi: `—`,
+        gen: 4,
+        genLabel: `四世・西晋`,
+        row: 4,
+        col: 4,
+        span: 1,
+        branch: `pure`,
+        isHappei: true,
+        title: `西晋名流（八裴：王敦に比す）`,
+        shortRole: `八裴（比王敦）`,
+        period: `西晋`,
+        happeiMatch: `王敦`,
+        bio: `「八裴方八王」において王敦に比肩すると評された裴氏一門の名流（『晉書』卷三十五）。`,
+        quote: `八裴方八王：徽比王祥，楷比王衍，康比王綏，綽比王澄，瓚比王敦……`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_kai`, role: `一門` },
+          { id: `pei_xian`, role: `一門` }
+        ]
+      },
+      pei_xian: {
+        id: `pei_xian`,
+        name: `裴憲`,
+        zi: `—`,
+        gen: 4,
+        genLabel: `四世・後趙`,
+        row: 4,
+        col: 5,
+        span: 3,
+        branch: `north`,
+        isHappei: false,
+        title: `後趙 右光祿大夫・司徒・太傅・安定郡公`,
+        shortRole: `太傅・安定郡公（仕後趙）`,
+        period: `西晋末〜後趙`,
+        happeiMatch: ``,
+        bio: `裴楷の子。石勒が王浚を滅ぼした際、荀綽とともに抜擢されて車服を与えられ、石季龍（石虎）の代にはいっそう礼重された。実務の功績で名を立てずとも朝廷で玄黙を保ち、高い徳望によって重んじられた。二子・挹と㲄が誣告で誅された際は連座して免官されたが、程なく右光祿大夫・司徒・太傅・安定郡公に復し、石氏のもとで卒した。`,
+        quote: `擢荀綽、裴憲，資給車服……但以德重名高，動見尊禮。竟卒于石氏，以族人峙子邁為嗣。`,
+        source: `『晉書』卷三十五 列傳第五・卷一百四`,
+        relations: [
+          { id: `pei_kai`, role: `父` },
+          { id: `pei_yi`, role: `子` },
+          { id: `pei_hu`, role: `子` },
+          { id: `pei_mai`, role: `養嗣` }
+        ]
+      },
+      pei_xia: {
+        id: `pei_xia`,
+        name: `裴遐`,
+        zi: `—`,
+        gen: 4,
+        genLabel: `四世・西晋末`,
+        row: 4,
+        col: 8,
+        span: 1,
+        branch: `pure`,
+        isHappei: true,
+        title: `東海王越 主簿（八裴：王導に比す）`,
+        shortRole: `東海王主簿・八裴（比王導）`,
+        period: `西晋末`,
+        happeiMatch: `王導`,
+        bio: `裴綽の子、太尉・王衍（王夷甫）の外孫。玄理の談論に優れ、声調は琴瑟のように澄みわたり、郭象との議論で一座を感服させた。周馥の酒宴で囲碁中に司馬から引き倒されても顔色を変えず碁を続けた虚和の士。東海王越の主簿となったが、越の子・毗に害された。男子はなく、娘の裴穆のみが渡江した。`,
+        quote: `綽子遐，善言玄理，音辭清暢，泠然若琴瑟……東海王越引為主簿，後為越子毗所害。`,
+        source: `『晉書』卷三十二・卷三十五`,
+        relations: [
+          { id: `pei_chuo`, role: `父` },
+          { id: `ref_wang_yan`, role: `妻父（外祖系）` },
+          { id: `pei_mu`, role: `女` }
+        ]
+      },
+      pei_yi: {
+        id: `pei_yi`,
+        name: `裴挹`,
+        zi: `—`,
+        gen: 5,
+        genLabel: `五世・後趙`,
+        row: 5,
+        col: 5,
+        span: 1,
+        branch: `north`,
+        isHappei: false,
+        title: `後趙の文士（裴憲 長子）`,
+        shortRole: `文才知名・石季龍に誅`,
+        period: `後趙（石虎期）`,
+        happeiMatch: ``,
+        bio: `裴憲の子。弟の裴㲄とともに文才をもって知られた。兄弟ともに豪侠で酒を嗜み人物批評を好んだことから河間の邢魚と反目し、段遼のもとへ走った邢魚の虚偽の密告によって、弟・㲄とともに石季龍に誅殺された。`,
+        quote: `憲有二子：挹、㲄，並以文才知名……挹、㲄俱豪俠耽酒，好臧否人物……季龍悉誅挹、㲄。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_xian`, role: `父` },
+          { id: `pei_hu`, role: `弟` }
+        ]
+      },
+      pei_hu: {
+        id: `pei_hu`,
+        name: `裴㲄`,
+        zi: `—`,
+        gen: 5,
+        genLabel: `五世・後趙`,
+        row: 5,
+        col: 6,
+        span: 1,
+        branch: `north`,
+        isHappei: false,
+        title: `後趙 太子中庶子・散騎常侍`,
+        shortRole: `太子中庶子・散騎常侍`,
+        period: `後趙（石虎期）`,
+        happeiMatch: ``,
+        bio: `裴憲の子、裴挹の弟。石季龍に仕えて太子中庶子・散騎常侍となった。㲄の馬を盗み段遼へ逃亡した邢魚が捕らわれた際、「㲄に命じられて季龍の鮮卑襲撃を知らせた」と誣告したことが季龍の段遼遠征計画と合致したため、兄の挹とともに誅殺された。`,
+        quote: `㲄仕季龍為太子中庶子、散騎常侍……魚誣㲄使己以季龍當襲鮮卑，告之為備……季龍悉誅挹、㲄。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_xian`, role: `父` },
+          { id: `pei_yi`, role: `兄` }
+        ]
+      },
+      pei_mai: {
+        id: `pei_mai`,
+        name: `裴邁`,
+        zi: `—`,
+        gen: 5,
+        genLabel: `五世・養嗣`,
+        row: 5,
+        col: 7,
+        span: 1,
+        branch: `north`,
+        isHappei: false,
+        title: `裴憲の養嗣（族人 裴峙の子）`,
+        shortRole: `裴憲の後を嗣ぐ`,
+        period: `後趙`,
+        happeiMatch: ``,
+        bio: `裴憲の実子である挹・㲄が石季龍に誅殺された後、憲の没後に祭祀を継ぐため、同族の裴峙の子・邁が養嗣として立てられた。`,
+        quote: `竟卒于石氏，以族人峙子邁為嗣。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_xian`, role: `養父` },
+          { id: `pei_zhi`, role: `実父` }
+        ]
+      },
+      pei_mu: {
+        id: `pei_mu`,
+        name: `裴穆`,
+        zi: `—`,
+        gen: 5,
+        genLabel: `五世・東晋`,
+        row: 5,
+        col: 8,
+        span: 1,
+        branch: `pure`,
+        isHappei: false,
+        title: `高安鄉君 → 廣德縣君（杜姥）`,
+        shortRole: `廣德縣君・杜姥（南渡）`,
+        period: `東晋（成帝〜孝武帝期）`,
+        happeiMatch: ``,
+        bio: `長水校尉・裴綽の孫、太傅主簿・裴遐の娘、太尉・王衍の外孫。父・遐が害されて兄弟がなく、穆のみが渡江して杜乂に嫁ぎ、成恭皇后を生んだ。寡居して礼を守り皇后を養育し、咸康初に高安鄉君、孝武帝の寧康二年に廣德縣君に封じられた。長寿で人々に「杜姥」と呼ばれ、南掖門外の邸宅は「杜姥宅」と称された。`,
+        quote: `裴氏名穆，長水校尉綽孫，太傅主簿遐女，太尉王夷甫外孫。中表之美，高於當世……唯穆渡江，遂享榮慶，立第南掖門外，世所謂杜姥宅云。`,
+        source: `『晉書』卷三十二 列傳第二・卷九十三`,
+        relations: [
+          { id: `pei_xia`, role: `父` },
+          { id: `pei_chuo`, role: `祖父` },
+          { id: `ref_wang_yan`, role: `外祖父` },
+          { id: `ref_du_yi`, role: `夫` },
+          { id: `du_queen`, role: `女` }
+        ]
+      },
+      pei_zhi: {
+        id: `pei_zhi`,
+        name: `裴峙`,
+        zi: `—`,
+        gen: 6,
+        genLabel: `別支・実父`,
+        row: 6,
+        col: 7,
+        span: 1,
+        branch: `north`,
+        isHappei: false,
+        title: `河東裴氏族人（裴邁の実父）`,
+        shortRole: `族人（裴邁の実父）`,
+        period: `西晋末〜後趙`,
+        happeiMatch: ``,
+        bio: `河東裴氏の同族。裴憲の実子・挹と㲄が石季龍に誅殺されたため、峙の子・裴邁が憲の後嗣となった。`,
+        quote: `以族人峙子邁為嗣。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_mai`, role: `子` },
+          { id: `pei_xian`, role: `族人` }
+        ]
+      },
+      du_queen: {
+        id: `du_queen`,
+        name: `成恭皇后 杜氏`,
+        zi: `陵陽（諱）`,
+        gen: 6,
+        genLabel: `六世・外戚`,
+        row: 6,
+        col: 8,
+        span: 1,
+        branch: `pure`,
+        isHappei: false,
+        isReference: true,
+        title: `東晋 成帝 皇后`,
+        shortRole: `東晋 成帝皇后（外戚）`,
+        period: `東晋（成帝期）`,
+        happeiMatch: ``,
+        bio: `杜乂と裴穆の間に生まれた娘で、東晋・成帝の皇后。父・杜乂の早世後、母・裴穆によって礼儀正しく養育された。孝武帝の寧康二年、外祖・母系を顕彰し母の裴穆が廣德縣君に追封・崇進された。`,
+        quote: `早卒，無男，生后而乂終，妻裴氏嫠居養后，以禮自防，甚有德音。`,
+        source: `『晉書』卷三十二・卷九十三`,
+        relations: [
+          { id: `pei_mu`, role: `母` },
+          { id: `ref_du_yi`, role: `父` },
+          { id: `pei_xia`, role: `外祖父` }
+        ]
+      },
+      pei_miao: {
+        id: `pei_miao`,
+        name: `裴邈`,
+        zi: `—`,
+        gen: 7,
+        genLabel: `諸流・八裴`,
+        row: 7,
+        col: 1,
+        span: 2,
+        branch: `pure`,
+        isHappei: true,
+        title: `魏晋名流（八裴：王玄雲に比す）`,
+        shortRole: `八裴（比王玄雲）`,
+        period: `魏晋`,
+        happeiMatch: `王玄雲`,
+        bio: `『晉書』卷三十五「八裴方八王」に列せられる裴氏の名流で、王玄雲に比肩すると評された。`,
+        quote: `頠比王戎，邈比王玄雲。`,
+        source: `『晉書』卷三十五 列傳第五`,
+        relations: [
+          { id: `pei_kai`, role: `八裴同列` },
+          { id: `pei_wei`, role: `八裴同列` }
+        ]
+      },
+      pei_bao: {
+        id: `pei_bao`,
+        name: `裴苞`,
+        zi: `—`,
+        gen: 7,
+        genLabel: `諸流・西晋末`,
+        row: 7,
+        col: 3,
+        span: 2,
+        branch: `north`,
+        isHappei: false,
+        title: `西晋 秦州刺史`,
+        shortRole: `秦州刺史（通鑑卷88）`,
+        period: `永嘉年間（311年前後）`,
+        happeiMatch: ``,
+        bio: `西晋末の秦州刺史。険要に拠って涼州兵の進軍を拒んだが、張實・宋配らの軍に撃破され、柔凶塢へ逃れた（『資治通鑑』卷八十八）。`,
+        quote: `秦州刺史裴苞據險以拒涼州兵，張實、宋配等擊破之，苞奔柔凶塢。`,
+        source: `『資治通鑑』卷八十八`,
+        relations: []
+      },
+      pei_min: {
+        id: `pei_min`,
+        name: `裴敏`,
+        zi: `—`,
+        gen: 7,
+        genLabel: `諸流・涼州`,
+        row: 7,
+        col: 5,
+        span: 2,
+        branch: `north`,
+        isHappei: false,
+        title: `南涼 涼州令族（「中州之令族」）`,
+        shortRole: `中州之令族（南涼・涼州）`,
+        period: `五胡十六国（南涼）`,
+        happeiMatch: ``,
+        bio: `南涼の禿髮傉檀が姑臧（涼州）へ入城した際、別駕の宗敞が涼州の宿望・令族を挙げて進言した中で「裴敏・馬輔、中州之令族」と紹介された。中原の裴氏が河西にも名門として存続していたことを物語る。`,
+        quote: `斐敏、馬輔，中州之令族；張昶，涼國之舊胤……`,
+        source: `『晉書』卷一百二十六 禿髮傉檀載記`,
+        relations: []
+      },
+      ref_wang_yan: {
+        id: `ref_wang_yan`,
+        name: `王衍（王夷甫）`,
+        zi: `夷甫`,
+        gen: 7,
+        genLabel: `参考・外戚`,
+        row: 7,
+        col: 7,
+        span: 1,
+        branch: `pure`,
+        isHappei: false,
+        isReference: true,
+        title: `西晋 太尉（八王の一・裴穆の外祖父）`,
+        shortRole: `参考：太尉・裴穆の外祖父`,
+        period: `西晋`,
+        happeiMatch: `裴楷`,
+        bio: `琅邪王氏の重鎮（八王では裴楷に比せらる）。『晉書』卷三十二に、裴穆は「太尉王夷甫の外孫」であり「中表之美、當世に高し」と特記されており、裴氏と王氏の緊密な通婚を示す。`,
+        quote: `裴氏名穆，長水校尉綽孫，太傅主簿遐女，太尉王夷甫外孫。`,
+        source: `『晉書』卷三十二・卷三十五・卷一百四`,
+        relations: [
+          { id: `pei_xia`, role: `姻戚（遐）` },
+          { id: `pei_mu`, role: `外孫女` },
+          { id: `pei_kai`, role: `八裴対比` }
+        ]
+      },
+      ref_du_yi: {
+        id: `ref_du_yi`,
+        name: `杜乂`,
+        zi: `弘理`,
+        gen: 7,
+        genLabel: `参考・姻戚`,
+        row: 7,
+        col: 8,
+        span: 1,
+        branch: `pure`,
+        isHappei: false,
+        isReference: true,
+        title: `東晋 當陽侯・丹陽丞（裴穆の夫）`,
+        shortRole: `参考：當陽侯・裴穆の夫`,
+        period: `東晋`,
+        happeiMatch: ``,
+        bio: `鎮南将軍・杜預の孫、杜錫の子。美姿容で江左に盛名があり、王羲之や桓彝・蔡謨に重んじられた。裴穆を娶って成恭皇后を生み、早世した。追贈金紫光祿大夫、諡は穆。`,
+        quote: `杜乂，字弘理，成恭皇后父……妻裴氏嫠居養后……桓彝亦曰：「衛玠神清，杜乂形清。」`,
+        source: `『晉書』卷九十三 外戚傳`,
+        relations: [
+          { id: `pei_mu`, role: `妻` },
+          { id: `du_queen`, role: `女` }
+        ]
+      }
+    };
+
+    const EDGES = [
+      { from: `pei_mao`, to: `pei_qian`, type: `solid`, label: `子` },
+      { from: `pei_mao`, to: `pei_hui`, type: `solid`, label: `子` },
+      { from: `pei_qian`, to: `pei_xiu`, type: `solid`, label: `子` },
+      { from: `pei_xiu`, to: `pei_wei`, type: `solid`, label: `子` },
+      { from: `pei_hui`, to: `pei_kang`, type: `dashed`, label: `一門` },
+      { from: `pei_hui`, to: `pei_kai`, type: `dashed`, label: `一門` },
+      { from: `pei_hui`, to: `pei_chuo`, type: `dashed`, label: `一門` },
+      { from: `pei_kang`, to: `pei_dun`, type: `dashed`, label: `附伝` },
+      { from: `pei_dun`, to: `pei_shao`, type: `sibling`, label: `弟` },
+      { from: `pei_kai`, to: `pei_zan`, type: `dashed`, label: `一門` },
+      { from: `pei_kai`, to: `pei_xian`, type: `solid`, label: `子` },
+      { from: `pei_xian`, to: `pei_yi`, type: `solid`, label: `子` },
+      { from: `pei_xian`, to: `pei_hu`, type: `solid`, label: `子` },
+      { from: `pei_xian`, to: `pei_mai`, type: `adoption`, label: `養嗣` },
+      { from: `pei_zhi`, to: `pei_mai`, type: `adoption`, label: `実父` },
+      { from: `pei_chuo`, to: `pei_xia`, type: `solid`, label: `子` },
+      { from: `pei_xia`, to: `pei_mu`, type: `solid`, label: `女` },
+      { from: `pei_mu`, to: `du_queen`, type: `adoption`, label: `母・女` }
+    ];
+
+    const HAPPEI_PAIRS = [
+      { num: `一`, peiId: `pei_hui`, peiName: `裴徽`, lineage: `裴秀の叔父`, wang: `王祥`, note: `盛名高く賓客常に満つ` },
+      { num: `二`, peiId: `pei_kai`, peiName: `裴楷`, lineage: `裴秀の従弟`, wang: `王衍`, note: `機神幼発・清通、武帝に質直を見容さる` },
+      { num: `三`, peiId: `pei_kang`, peiName: `裴康`, lineage: `裴楷の兄（字 仲豫）`, wang: `王綏`, note: `王導が旧好を思い子名を敬豫と改む` },
+      { num: `四`, peiId: `pei_chuo`, peiName: `裴綽`, lineage: `裴楷の弟・長水校尉`, wang: `王澄`, note: `器宇宏曠、子に裴遐・孫に裴穆` },
+      { num: `五`, peiId: `pei_zan`, peiName: `裴瓚`, lineage: `裴氏一門`, wang: `王敦`, note: `八裴方八王の一角` },
+      { num: `六`, peiId: `pei_xia`, peiName: `裴遐`, lineage: `裴綽の子・東海王主簿`, wang: `王導`, note: `玄理に長け音辞琴瑟の如し、虚和の性` },
+      { num: `七`, peiId: `pei_wei`, peiName: `裴頠`, lineage: `裴秀の子`, wang: `王戎`, note: `清規を承け朝廷を輔翼、張華と共に遇害` },
+      { num: `八`, peiId: `pei_miao`, peiName: `裴邈`, lineage: `裴氏一門`, wang: `王玄雲`, note: `八裴方八王の末座に列す` }
+    ];
+
+    const GEN_HEADERS = [
+      { row: 1, title: `一世`, sub: `後漢` },
+      { row: 2, title: `二世`, sub: `曹魏` },
+      { row: 3, title: `三世`, sub: `魏晋` },
+      { row: 4, title: `四世`, sub: `両晋` },
+      { row: 5, title: `五世`, sub: `晋・趙` },
+      { row: 6, title: `六世`, sub: `別・外戚` },
+      { row: 7, title: `諸流`, sub: `参考` }
+    ];
+
+    let state = {
+      selectedId: `pei_xiu`,
+      filter: `all`,
+      search: ``,
+      showEdgeLabels: true,
+      compactMode: false,
+      lineageFocusOnly: false
+    };
+
+    function getConnectedIds(targetId) {
+      const set = new Set([targetId]);
+      const p = PEOPLE[targetId];
+      if (!p) return set;
+
+      // Immediate declared relations
+      if (Array.isArray(p.relations)) {
+        p.relations.forEach(function (rel) {
+          set.add(rel.id);
+        });
+      }
+
+      // Direct ancestors and descendants via EDGES
+      const upQueue = [targetId];
+      const downQueue = [targetId];
+      const visitedUp = new Set([targetId]);
+      const visitedDown = new Set([targetId]);
+
+      while (upQueue.length > 0) {
+        const cur = upQueue.shift();
+        EDGES.forEach(function (e) {
+          if (e.to === cur && !visitedUp.has(e.from)) {
+            visitedUp.add(e.from);
+            set.add(e.from);
+            upQueue.push(e.from);
+          }
+          if (e.type === `sibling` && e.from === cur) set.add(e.to);
+          if (e.type === `sibling` && e.to === cur) set.add(e.from);
+        });
+      }
+      while (downQueue.length > 0) {
+        const cur = downQueue.shift();
+        EDGES.forEach(function (e) {
+          if (e.from === cur && !visitedDown.has(e.to)) {
+            visitedDown.add(e.to);
+            set.add(e.to);
+            downQueue.push(e.to);
+          }
+        });
+      }
+      return set;
+    }
+
+    function matchesFilterAndSearch(person) {
+      let filterPass = true;
+      if (state.filter === `main`) filterPass = person.branch === `main`;
+      else if (state.filter === `pure`) filterPass = person.branch === `pure`;
+      else if (state.filter === `north`) filterPass = person.branch === `north`;
+      else if (state.filter === `happei`) filterPass = person.isHappei === true;
+
+      let searchPass = true;
+      const q = state.search.trim().toLowerCase();
+      if (q.length > 0) {
+        const hay = `${person.name} ${person.zi} ${person.title} ${person.shortRole} ${person.happeiMatch} ${person.bio} ${person.source}`.toLowerCase();
+        searchPass = hay.indexOf(q) !== -1;
+      }
+
+      if (state.lineageFocusOnly) {
+        const connected = getConnectedIds(state.selectedId);
+        return filterPass && searchPass && connected.has(person.id);
+      }
+
+      return filterPass && searchPass;
+    }
+
+    function renderTreeNodes() {
+      const grid = document.getElementById(`tree-grid`);
+      if (!grid) return;
+
+      let html = ``;
+      const renderedRows = new Set();
+
+      // Render rows 1..6, divider, then row 7
+      for (let r = 1; r <= 7; r++) {
+        if (r === 7) {
+          html += `<div class="band-divider" style="grid-row: 7;"><span>一門諸流・外戚・参考人物（『晉書』『資治通鑑』）</span><span>同時代連繋</span></div>`;
+        }
+        const gridRow = r === 7 ? 8 : r;
+        const gMeta = GEN_HEADERS[r - 1];
+        if (!renderedRows.has(r)) {
+          renderedRows.add(r);
+          html += `<div class="gen-label" style="grid-column: 1; grid-row: ${gridRow};">${gMeta.title}<span>${gMeta.sub}</span></div>`;
+        }
+
+        Object.keys(PEOPLE).forEach(function (id) {
+          const p = PEOPLE[id];
+          if (p.row !== r) return;
+          const colStart = p.col + 1; // offset by 1 for gen-label column
+          const colEnd = colStart + p.span;
+          const classes = [`tree-node`];
+          if (p.isHappei) classes.push(`is-happei`);
+          if (p.isReference) classes.push(`is-reference`);
+          if (p.id === state.selectedId) classes.push(`is-selected`);
+
+          const tagText = p.isHappei
+            ? `八裴・比${p.happeiMatch}`
+            : (p.isReference ? `参考・外戚` : p.genLabel);
+
+          const ziHtml = p.zi && p.zi !== `—` ? `<span class="node-zi">字 ${p.zi}</span>` : ``;
+
+          html += `
+            <div class="node-slot" style="grid-column: ${colStart} / ${colEnd}; grid-row: ${gridRow};">
+              <button type="button" class="${classes.join(` `)}" id="node-${p.id}" data-person-id="${p.id}" onclick="selectPerson('${p.id}')" aria-pressed="${p.id === state.selectedId ? `true` : `false`}">
+                <div class="node-top">
+                  <span class="node-name">${p.name}</span>
+                  ${ziHtml}
+                </div>
+                <div class="node-role">${p.shortRole}</div>
+                <span class="node-tag">${tagText}</span>
+              </button>
+            </div>
+          `;
+        });
+      }
+
+      grid.innerHTML = html;
+      updateVisualStates();
+    }
+
+    function updateVisualStates() {
+      const connected = getConnectedIds(state.selectedId);
+      let activeMatches = 0;
+
+      Object.keys(PEOPLE).forEach(function (id) {
+        const p = PEOPLE[id];
+        const el = document.getElementById(`node-${id}`);
+        if (!el) return;
+
+        const isSelected = id === state.selectedId;
+        const isRelated = connected.has(id);
+        const matches = matchesFilterAndSearch(p);
+
+        if (matches) activeMatches++;
+
+        el.classList.toggle(`is-selected`, isSelected);
+        el.classList.toggle(`is-related`, isRelated && !isSelected);
+        el.classList.toggle(`is-dimmed`, !matches);
+        el.setAttribute(`aria-pressed`, isSelected ? `true` : `false`);
+      });
+
+      const statusEl = document.getElementById(`match-status`);
+      if (statusEl) {
+        if (state.filter === `all` && !state.search.trim() && !state.lineageFocusOnly) {
+          statusEl.textContent = `全22名を表示中`;
+        } else {
+          statusEl.textContent = `該当・強調: ${activeMatches}名 / 全22名`;
+        }
+      }
+
+      const sel = PEOPLE[state.selectedId];
+      const miniName = document.getElementById(`mini-name`);
+      const miniRole = document.getElementById(`mini-role`);
+      if (sel && miniName && miniRole) {
+        miniName.textContent = sel.zi && sel.zi !== `—` ? `${sel.name}（字 ${sel.zi}）` : sel.name;
+        miniRole.textContent = sel.title;
+      }
+
+      renderHappeiTable();
+      drawTreeEdges();
+    }
+
+    function drawTreeEdges() {
+      const stage = document.getElementById(`tree-stage`);
+      const svg = document.getElementById(`tree-svg`);
+      if (!stage || !svg) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const width = stage.scrollWidth;
+      const height = stage.scrollHeight;
+      if (width === 0 || height === 0) return;
+
+      svg.setAttribute(`viewBox`, `0 0 ${width} ${height}`);
+      svg.setAttribute(`width`, String(width));
+      svg.setAttribute(`height`, String(height));
+
+      while (svg.firstChild) {
+        svg.removeChild(svg.firstChild);
+      }
+
+      const ns = `http://www.w3.org/2000/svg`;
+      const connected = getConnectedIds(state.selectedId);
+
+      EDGES.forEach(function (edge) {
+        const fromEl = document.getElementById(`node-${edge.from}`);
+        const toEl = document.getElementById(`node-${edge.to}`);
+        if (!fromEl || !toEl) return;
+
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+
+        let d = ``;
+        let lx = 0;
+        let ly = 0;
+
+        if (edge.type === `sibling`) {
+          const x1 = r1.right - stageRect.left;
+          const y1 = r1.top - stageRect.top + r1.height / 2;
+          const x2 = r2.left - stageRect.left;
+          const y2 = r2.top - stageRect.top + r2.height / 2;
+          d = `M ${x1} ${y1} L ${x2} ${y2}`;
+          lx = (x1 + x2) / 2;
+          ly = (y1 + y2) / 2;
+        } else if (r1.top > r2.bottom) {
+          // Upward connection (e.g., 実父 裴峙 -> 養嗣 裴邁)
+          const x1 = r1.left - stageRect.left + r1.width / 2;
+          const y1 = r1.top - stageRect.top;
+          const x2 = r2.left - stageRect.left + r2.width / 2;
+          const y2 = r2.bottom - stageRect.top;
+          const midY = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`;
+          lx = (x1 + x2) / 2;
+          ly = midY;
+        } else {
+          // Standard downward parent -> child / branch connection
+          const x1 = r1.left - stageRect.left + r1.width / 2;
+          const y1 = r1.bottom - stageRect.top;
+          const x2 = r2.left - stageRect.left + r2.width / 2;
+          const y2 = r2.top - stageRect.top;
+          const midY = y1 + (y2 - y1) * 0.46;
+          d = `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`;
+          lx = x2;
+          ly = midY + (y2 - midY) * 0.48;
+          if (Math.abs(x1 - x2) < 4) {
+            lx = x1;
+            ly = (y1 + y2) / 2;
+          }
+        }
+
+        const isBothConnected = connected.has(edge.from) && connected.has(edge.to) && (edge.from === state.selectedId || edge.to === state.selectedId || (PEOPLE[state.selectedId] && !PEOPLE[state.selectedId].isReference));
+        const isDirectSelected = edge.from === state.selectedId || edge.to === state.selectedId;
+        const fromMatch = matchesFilterAndSearch(PEOPLE[edge.from]);
+        const toMatch = matchesFilterAndSearch(PEOPLE[edge.to]);
+        const isDimmed = !(fromMatch && toMatch);
+
+        const path = document.createElementNS(ns, `path`);
+        path.setAttribute(`d`, d);
+        let pClass = `edge-path`;
+        if (edge.type === `dashed`) pClass += ` is-dashed`;
+        if (edge.type === `adoption`) pClass += ` is-adoption`;
+        if (isDirectSelected || (isBothConnected && state.lineageFocusOnly)) pClass += ` is-highlighted`;
+        if (isDimmed) pClass += ` is-dimmed`;
+        path.setAttribute(`class`, pClass);
+        svg.appendChild(path);
+
+        if (edge.label) {
+          const g = document.createElementNS(ns, `g`);
+          g.setAttribute(`class`, state.showEdgeLabels ? `edge-label-group` : `edge-label-group is-hidden`);
+
+          const labelW = edge.label.length * 11 + 10;
+          const rect = document.createElementNS(ns, `rect`);
+          rect.setAttribute(`x`, String(lx - labelW / 2));
+          rect.setAttribute(`y`, String(ly - 9));
+          rect.setAttribute(`width`, String(labelW));
+          rect.setAttribute(`height`, `18`);
+          rect.setAttribute(`rx`, `2`);
+          rect.setAttribute(`class`, `edge-label-bg`);
+
+          const text = document.createElementNS(ns, `text`);
+          text.setAttribute(`x`, String(lx));
+          text.setAttribute(`y`, String(ly));
+          text.setAttribute(`class`, isDirectSelected ? `edge-label-text is-highlighted` : `edge-label-text`);
+          text.textContent = edge.label;
+
+          g.appendChild(rect);
+          g.appendChild(text);
+          svg.appendChild(g);
+        }
+      });
+    }
+
+    function renderInspector() {
+      const panel = document.getElementById(`inspector-panel`);
+      const p = PEOPLE[state.selectedId];
+      if (!panel || !p) return;
+
+      const branchNames = {
+        main: `本宗（裴茂・裴潛・裴秀系）`,
+        pure: `清流・南渡系（裴徽・裴楷・裴綽系）`,
+        north: `北朝・諸流（裴憲・裴盾・諸州系）`
+      };
+
+      const happeiBadge = p.isHappei
+        ? `<span class="square-tag is-focal">八裴方八王：比${p.happeiMatch}</span>`
+        : ``;
+      const refBadge = p.isReference
+        ? `<span class="square-tag">参考・外戚ノード</span>`
+        : `<span class="square-tag">${p.genLabel}</span>`;
+      const branchBadge = `<span class="square-tag">${branchNames[p.branch] || `河東裴氏`}</span>`;
+
+      let relHtml = ``;
+      if (p.relations && p.relations.length > 0) {
+        relHtml = p.relations.map(function (rel) {
+          const target = PEOPLE[rel.id];
+          if (!target) return ``;
+          return `
+            <button type="button" class="rel-chip-btn" onclick="selectPerson('${target.id}')">
+              <span class="rel-chip-role">${rel.role}</span>
+              <span>${target.name}</span>
+            </button>
+          `;
+        }).join(``);
+      } else {
+        relHtml = `<span style="font-size:0.8125rem;color:var(--on-surface-variant);">提供史料中に直結する続柄の明記なし（同族・同時代人物として収録）</span>`;
+      }
+
+      panel.innerHTML = `
+        <div class="dossier-header">
+          <div class="dossier-kicker">人物詳細譜 ／ 河東聞喜 裴氏</div>
+          <div class="dossier-name-row">
+            <h3 class="dossier-name">${p.name}</h3>
+            ${p.zi && p.zi !== `—` ? `<span class="dossier-zi">字 ${p.zi}</span>` : ``}
+          </div>
+          <div class="dossier-badges">
+            ${refBadge}
+            ${happeiBadge}
+            ${branchBadge}
+          </div>
+        </div>
+
+        <div class="dossier-meta-grid">
+          <div class="meta-cell">
+            <div class="meta-cell-label">官職・爵位・称号</div>
+            <div class="meta-cell-val">${p.title}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-cell-label">活躍時代</div>
+            <div class="meta-cell-val">${p.period}</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="dossier-section-title">史伝・事績</h4>
+          <p class="dossier-bio">${p.bio}</p>
+        </div>
+
+        <div>
+          <h4 class="dossier-section-title">関連人物（クリックで移動）</h4>
+          <div class="rel-links">${relHtml}</div>
+        </div>
+
+        <div class="quote-box">
+          <p class="quote-classical">${p.quote}</p>
+          <div class="quote-source">典拠：${p.source}</div>
+        </div>
+      `;
+    }
+
+    function renderHappeiTable() {
+      const tbody = document.getElementById(`happei-tbody`);
+      if (!tbody) return;
+
+      tbody.innerHTML = HAPPEI_PAIRS.map(function (row) {
+        const isActive = state.selectedId === row.peiId;
+        return `
+          <tr class="${isActive ? `is-active-row` : ``}" onclick="selectPersonAndScroll('${row.peiId}')" tabindex="0" onkeydown="handleTableRowKey(event, '${row.peiId}')">
+            <td style="font-family:var(--font-label);">第${row.num}</td>
+            <td class="table-person-name">${row.peiName}</td>
+            <td>${row.lineage}</td>
+            <td class="table-person-name">${row.wang}</td>
+            <td>${row.note}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function selectPerson(id) {
+      if (!PEOPLE[id]) return;
+      state.selectedId = id;
+      renderInspector();
+      updateVisualStates();
+    }
+
+    function selectPersonAndScroll(id) {
+      selectPerson(id);
+      const node = document.getElementById(`node-${id}`);
+      if (node) {
+        node.scrollIntoView({ behavior: `smooth`, block: `nearest`, inline: `center` });
+      }
+    }
+
+    function handleTableRowKey(event, id) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectPersonAndScroll(id);
+      }
+    }
+
+    function setFilter(filterKey, btnEl) {
+      state.filter = filterKey;
+      const buttons = document.querySelectorAll(`[data-filter]`);
+      buttons.forEach(function (b) {
+        b.classList.toggle(`is-active`, b === btnEl);
+      });
+      updateVisualStates();
+    }
+
+    function handleSearchInput(val) {
+      state.search = val || ``;
+      updateVisualStates();
+    }
+
+    function toggleEdgeLabels() {
+      state.showEdgeLabels = !state.showEdgeLabels;
+      const btn = document.getElementById(`toggle-edge-labels-btn`);
+      if (btn) {
+        btn.textContent = state.showEdgeLabels ? `続柄ラベル: 表示中` : `続柄ラベル: 非表示`;
+      }
+      drawTreeEdges();
+    }
+
+    function toggleCompactMode() {
+      state.compactMode = !state.compactMode;
+      const shell = document.getElementById(`tree-shell`);
+      const btn = document.getElementById(`toggle-compact-btn`);
+      if (shell) shell.classList.toggle(`is-compact`, state.compactMode);
+      if (btn) btn.textContent = state.compactMode ? `表示幅: 俯瞰` : `表示幅: 標準`;
+      requestAnimationFrame(drawTreeEdges);
+    }
+
+    function focusLineageFromSelected(btnEl) {
+      state.lineageFocusOnly = !state.lineageFocusOnly;
+      const btn = btnEl || document.getElementById(`focus-lineage-btn`);
+      if (btn) {
+        btn.classList.toggle(`is-active`, state.lineageFocusOnly);
+        btn.textContent = state.lineageFocusOnly ? `全体表示に戻す` : `関連系統のみ強調`;
+      }
+      updateVisualStates();
+    }
+
+    function resetExplorer() {
+      state.filter = `all`;
+      state.search = ``;
+      state.lineageFocusOnly = false;
+      state.selectedId = `pei_xiu`;
+
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput) searchInput.value = ``;
+
+      const buttons = document.querySelectorAll(`[data-filter]`);
+      buttons.forEach(function (b) {
+        b.classList.toggle(`is-active`, b.getAttribute(`data-filter`) === `all`);
+      });
+
+      const focusBtn = document.getElementById(`focus-lineage-btn`);
+      if (focusBtn) {
+        focusBtn.classList.remove(`is-active`);
+        focusBtn.textContent = `関連系統のみ強調`;
+      }
+
+      renderInspector();
+      updateVisualStates();
+    }
+
+    function init() {
+      renderTreeNodes();
+      renderInspector();
+      renderHappeiTable();
+
+      const stage = document.getElementById(`tree-stage`);
+      if (stage && typeof ResizeObserver !== `undefined`) {
+        const ro = new ResizeObserver(function () {
+          drawTreeEdges();
+        });
+        ro.observe(stage);
+      }
+
+      window.addEventListener(`resize`, function () {
+        requestAnimationFrame(drawTreeEdges);
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          requestAnimationFrame(drawTreeEdges);
+        });
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, init);
+  </script>
+</body>
+</html>

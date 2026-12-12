@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="kiln">
+<title>陳郡陽夏 袁氏 詳細家系図（接続線付きツリー版）</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln Style Tokens */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  --font-headline: 'Shippori Mincho', 'Jigmo', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.14em;
+
+  /* 2. Shared Tokens */
+  --positive: #4a5d46;
+  --warning: #8a6f48;
+  --focus: #1c1b18;
+
+  /* Type scale (Dashboard / Data Explorer) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --micro-size: 0.6875rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Title Block & Hanko Stamp */
+.title-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-linen);
+}
+.title-meta {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  margin: 0 0 var(--space-xs) 0;
+}
+.display {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--on-surface);
+  margin: 0;
+}
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0 0;
+  max-width: 68ch;
+}
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--label-size);
+  letter-spacing: 0.12em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* KPI Summary Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.washi-card .kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.washi-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin: 0;
+}
+.washi-card .note {
+  color: var(--secondary);
+  font-size: var(--label-size);
+  font-weight: 500;
+  margin: var(--space-xs) 0 0 0;
+  line-height: 1.45;
+}
+
+/* Controls Bar */
+.controls-panel {
+  background: var(--surface-container-low);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.controls-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.control-label {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-sumi);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.filter-btn:hover {
+  background: var(--surface-container);
+}
+.filter-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.swatch {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--rounded);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.swatch-all { background: var(--on-surface); }
+.swatch-gui { background: var(--data-1); }
+.swatch-you { background: var(--data-2); }
+.swatch-dan { background: var(--data-3); }
+.swatch-alt { background: var(--data-4); }
+.filter-btn.is-active .swatch-all,
+.filter-btn.is-active .swatch-dan {
+  background: var(--on-primary);
+}
+
+.search-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: flex-end;
+}
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 240px;
+}
+.search-input {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+.action-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.action-btn:hover {
+  background: var(--surface-container-high);
+}
+.action-btn.is-pressed {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-linen);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.legend-line {
+  width: 1.75rem;
+  height: 0;
+  border-top: 2px solid var(--on-surface);
+  display: inline-block;
+}
+.legend-line-dashed {
+  border-top-style: dashed;
+  border-top-color: var(--secondary);
+}
+.legend-line-collateral {
+  border-top-style: dotted;
+  border-top-color: var(--data-4);
+}
+.status-readout {
+  margin-left: auto;
+  font-family: var(--font-label);
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* Main Workspace: Tree + Inspector */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+.section-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md) 0;
+}
+
+/* Tree Viewport */
+.tree-panel {
+  container-type: inline-size;
+  border: var(--rule-linen);
+  background: var(--background);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.tree-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-bottom: var(--rule-linen);
+}
+.tree-toolbar-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+.tree-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: var(--space-lg);
+  background: var(--background);
+}
+
+/* Tree Stage: explicit 8-column generational matrix */
+.tree-stage {
+  position: relative;
+  min-width: 1060px;
+  display: grid;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-md);
+}
+.tree-stage.is-compact {
+  gap: var(--space-lg);
+}
+.tree-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+
+.gen-row {
+  display: grid;
+  grid-template-columns: 7.25rem repeat(8, minmax(112px, 1fr));
+  gap: var(--space-sm);
+  align-items: stretch;
+  position: static;
+  z-index: 2;
+}
+.gen-label {
+  border-left: var(--rule-sumi-left);
+  padding: var(--space-sm) var(--space-sm);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+.gen-num {
+  font-family: var(--font-label);
+  font-size: var(--micro-size);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.gen-era {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--label-size);
+  line-height: 1.3;
+  color: var(--on-surface);
+}
+
+/* Column Span Helpers for Grid */
+.c-2-3 { grid-column: 2 / 4; }
+.c-2-5 { grid-column: 2 / 6; }
+.c-3-4 { grid-column: 3 / 5; }
+.c-4-5 { grid-column: 4 / 6; }
+.c-4 { grid-column: 4 / 5; }
+.c-5 { grid-column: 5 / 6; }
+.c-6-7 { grid-column: 6 / 8; }
+.c-8 { grid-column: 8 / 9; }
+.c-9 { grid-column: 9 / 10; }
+.c-8-9 { grid-column: 8 / 10; }
+
+/* Person Node Card */
+.tree-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-left: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  min-height: 92px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+.tree-stage.is-compact .tree-node {
+  min-height: 76px;
+  padding: var(--space-xs) var(--space-sm);
+}
+.tree-node:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.tree-node.is-selected {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+.tree-node.is-dimmed {
+  opacity: 0.25;
+}
+.tree-node.is-search-hit {
+  box-shadow: inset 0 0 0 2px var(--tertiary);
+}
+.tree-node.is-placeholder {
+  background: var(--background);
+  border-style: dashed;
+}
+
+/* Lineage Stripe Colors */
+.tree-node[data-branch="gui"] { border-left-color: var(--data-1); }
+.tree-node[data-branch="you"] { border-left-color: var(--data-2); }
+.tree-node[data-branch="dan"] { border-left-color: var(--data-3); }
+.tree-node[data-branch="alt"] { border-left-color: var(--data-4); }
+.tree-node[data-branch="root"] { border-left-color: var(--outline); }
+
+.node-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+.node-branch-tag {
+  font-family: var(--font-label);
+  font-size: var(--micro-size);
+  font-weight: 500;
+  color: var(--secondary);
+}
+.tree-node[data-branch="you"] .node-branch-tag { color: var(--data-2); }
+.tree-node[data-branch="dan"] .node-branch-tag { color: var(--on-surface-variant); }
+.tree-node[data-branch="alt"] .node-branch-tag { color: var(--data-4); }
+
+.node-src-tag {
+  font-family: var(--font-label);
+  font-size: var(--micro-size);
+  color: var(--on-surface-variant);
+}
+.node-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+.node-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+.node-zi {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.node-office {
+  font-size: var(--label-size);
+  line-height: 1.35;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* Supplementary Nodes Strip inside Tree Panel */
+.supp-section {
+  border-top: var(--rule-sumi);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+}
+.supp-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.supp-desc {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md) 0;
+}
+.supp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Inspector Panel */
+.inspector-panel {
+  container-type: inline-size;
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-top: var(--rule-linen);
+  border-right: var(--rule-linen);
+  border-bottom: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+@container (max-width: 420px) {
+  .inspector-panel {
+    padding: var(--space-md);
+  }
+  .inspector-name {
+    font-size: var(--headline-size);
+  }
+}
+.inspector-head {
+  border-bottom: var(--rule-linen);
+  padding-bottom: var(--space-md);
+}
+.inspector-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.inspector-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.inspector-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.inspector-zi {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  color: var(--on-surface-variant);
+}
+.inspector-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.catalog-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-linen);
+  background: var(--background);
+  color: var(--secondary);
+  border-radius: var(--rounded);
+}
+.catalog-tag.is-cinnabar {
+  color: var(--tertiary);
+  border-color: var(--tertiary);
+}
+
+.inspector-block h3 {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.inspector-block p {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: 1.65;
+  color: var(--on-surface);
+}
+.rel-list {
+  display: grid;
+  gap: var(--space-xs);
+}
+.rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+}
+.rel-role {
+  font-family: var(--font-label);
+  color: var(--on-surface-variant);
+  min-width: 4.5rem;
+}
+.rel-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.rel-jump-btn:hover {
+  background: var(--surface-container-high);
+}
+
+.office-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.office-chip {
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+}
+
+.quote-box {
+  background: var(--background);
+  border-left: 2px solid var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.quote-source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+}
+.quote-text {
+  font-family: var(--font-headline);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  color: var(--on-surface);
+  margin: 0;
+}
+.caveat-box {
+  background: var(--surface-container);
+  border-left: 2px solid var(--tertiary);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  line-height: 1.55;
+}
+
+/* Secondary Sections: Master Table & Comparative Synthesis */
+.section-divider {
+  border-top: var(--rule-linen);
+  padding-top: var(--space-xl);
+}
+.table-wrap {
+  overflow-x: auto;
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+}
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--label-size);
+}
+.ledger-table thead th {
+  font-family: var(--font-label);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-sumi);
+  background: var(--surface-container-low);
+  white-space: nowrap;
+}
+.ledger-table tbody tr {
+  border-bottom: var(--rule-linen);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.ledger-table tbody tr:last-child {
+  border-bottom: none;
+}
+.ledger-table tbody tr:hover {
+  background: var(--surface-container-low);
+}
+.ledger-table tbody tr.is-selected-row {
+  background: var(--surface-container);
+}
+.ledger-table td {
+  padding: var(--space-sm) var(--space-md);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.td-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--body-size);
+  white-space: nowrap;
+  color: var(--on-surface);
+}
+.td-mono {
+  font-family: var(--font-label);
+  white-space: nowrap;
+  color: var(--secondary);
+}
+
+.branch-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.branch-card-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.branch-card-body {
+  margin: 0;
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+.sources-footer {
+  border-top: var(--rule-linen);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  display: grid;
+  gap: var(--space-sm);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.sources-footer h2 {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1080px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .title-header {
+    flex-direction: row;
+    gap: var(--space-sm);
+  }
+  .controls-panel {
+    padding: var(--space-md);
+  }
+  .search-field {
+    min-width: 100%;
+  }
+  .status-readout {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+<div class="page-grid">
+
+  <!-- Masthead / Title Block -->
+  <header class="title-header">
+    <div>
+      <p class="title-meta">GENEALOGICAL EXPLORER · 晉書 / 資治通鑑 典拠</p>
+      <h1 class="display">陳郡陽夏 袁氏 詳細家系図</h1>
+      <p class="subhead-moss">曹魏・袁渙から東晋の瓌系・猷系・準＝耽系、および別系統（朗＝悅之・侃＝奧・同時代袁氏）まで — 接続線付きツリーと一次史料典拠</p>
+    </div>
+    <div class="seal-stamp" aria-label="陳郡陽夏・袁氏系譜">陳郡陽夏・袁氏系譜</div>
+  </header>
+
+  <!-- Summary KPIs -->
+  <section class="kpi-grid" aria-label="系譜の概況">
+    <article class="washi-card">
+      <p class="kicker">収録人物数</p>
+      <p class="value">18名</p>
+      <p class="note">直系・傍系15名（不詳世代・未収録注記含む）＋同時代・他郡参考3名</p>
+    </article>
+    <article class="washi-card">
+      <p class="kicker">世代深度</p>
+      <p class="value">6世代</p>
+      <p class="note">第1世代（魏・袁渙）〜第6世代（東晋末・袁山松／袁宏）</p>
+    </article>
+    <article class="washi-card">
+      <p class="kicker">主要系統構成</p>
+      <p class="value">3支流 + 別流</p>
+      <p class="note">瓌系（長合郷侯）・猷系（文苑）・準＝耽系・朗＝悅之系</p>
+    </article>
+    <article class="washi-card">
+      <p class="kicker">典拠史料</p>
+      <p class="value">晉書 / 通鑑</p>
+      <p class="note">『晉書』卷8・52・75・79・83・92・95・98／『資治通鑑』卷98・112</p>
+    </article>
+  </section>
+
+  <!-- Controls & Legend -->
+  <section class="controls-panel" aria-label="系統フィルタと検索">
+    <div class="controls-top">
+      <div class="filter-group">
+        <span class="control-label">系統で絞り込み</span>
+        <div class="btn-row" role="group" aria-label="系統フィルタ">
+          <button type="button" class="filter-btn is-active" id="btn-branch-all" onclick="setBranchFilter('all')">
+            <span class="swatch swatch-all" aria-hidden="true"></span>すべて表示
+          </button>
+          <button type="button" class="filter-btn" id="btn-branch-gui" onclick="setBranchFilter('gui')">
+            <span class="swatch swatch-gui" aria-hidden="true"></span>瓌系（長合郷侯・平蜀・呉郡）
+          </button>
+          <button type="button" class="filter-btn" id="btn-branch-you" onclick="setBranchFilter('you')">
+            <span class="swatch swatch-you" aria-hidden="true"></span>猷系（侍中・文苑・東征賦）
+          </button>
+          <button type="button" class="filter-btn" id="btn-branch-dan" onclick="setBranchFilter('dan')">
+            <span class="swatch swatch-dan" aria-hidden="true"></span>準・耽系（経学・歴陽・名士）
+          </button>
+          <button type="button" class="filter-btn" id="btn-branch-alt" onclick="setBranchFilter('alt')">
+            <span class="swatch swatch-alt" aria-hidden="true"></span>別系統・同時代関連
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-field">
+          <label class="control-label" for="search-input">人物名・字・官職・事績で検索</label>
+          <input type="text" id="search-input" class="search-input" placeholder="例：袁宏、彥道、湘西伯、招魂葬" oninput="setSearchQuery(this.value)">
+        </div>
+        <button type="button" class="action-btn" id="btn-compact" onclick="toggleCompactMode()">標準／コンパクト切替</button>
+        <button type="button" class="action-btn" onclick="resetFilters()">条件リセット</button>
+      </div>
+    </div>
+
+    <div class="legend-strip">
+      <span class="legend-item"><span class="legend-line" aria-hidden="true"></span>実線：提供史料内で直接確認された親子・兄弟関係</span>
+      <span class="legend-item"><span class="legend-line legend-line-dashed" aria-hidden="true"></span>破線：孫記載による中間世代介在／抜粋中略箇所</span>
+      <span class="legend-item"><span class="legend-line legend-line-collateral" aria-hidden="true"></span>点線：從祖などの傍系関係</span>
+      <span class="status-readout" id="status-readout">表示中：全18名</span>
+    </div>
+  </section>
+
+  <!-- Main Workspace: Connected Family Tree + Person Inspector -->
+  <main class="workspace-grid">
+    <section class="tree-panel" aria-label="接続線付き家系図ツリー">
+      <div class="tree-toolbar">
+        <span class="tree-toolbar-title">接続線付き系譜ツリー（第1世代〜第6世代）</span>
+        <span class="control-label">各人物カードをクリックすると右側に官職・事績・原文典拠を表示します</span>
+      </div>
+
+      <div class="tree-scroll" id="tree-scroll">
+        <div class="tree-stage" id="tree-stage">
+          <svg class="tree-connectors" id="tree-connectors" aria-hidden="true"></svg>
+
+          <!-- Generation 1 -->
+          <div class="gen-row">
+            <div class="gen-label">
+              <span class="gen-num">GEN 01</span>
+              <span class="gen-era">曹魏・起点</span>
+            </div>
+            <button type="button" class="tree-node c-2-5" data-id="yuan_huan" data-branch="root" onclick="selectPerson('yuan_huan')">
+              <div class="node-top">
+                <span class="node-branch-tag">陽夏袁氏・祖</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁渙</span>
+              </div>
+              <div class="node-office">魏・郎中令（瓌・猷の曾祖）</div>
+            </button>
+
+            <button type="button" class="tree-node c-8" data-id="yuan_kan" data-branch="alt" onclick="selectPerson('yuan_kan')">
+              <div class="node-top">
+                <span class="node-branch-tag">別系統・外戚</span>
+                <span class="node-src-tag">晉書 卷75</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁侃</span>
+              </div>
+              <div class="node-office">陳郡袁氏・王濟の外祖</div>
+            </button>
+
+            <button type="button" class="tree-node c-9" data-id="yuan_ao" data-branch="alt" onclick="selectPerson('yuan_ao')">
+              <div class="node-top">
+                <span class="node-branch-tag">別系統・弟</span>
+                <span class="node-src-tag">晉書 卷75</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁奧</span>
+              </div>
+              <div class="node-office">陳郡袁氏・袁侃の弟</div>
+            </button>
+          </div>
+
+          <!-- Generation 2 -->
+          <div class="gen-row">
+            <div class="gen-label">
+              <span class="gen-num">GEN 02</span>
+              <span class="gen-era">魏晋交代期</span>
+            </div>
+            <button type="button" class="tree-node is-placeholder c-2-5" data-id="yuan_huan_son" data-branch="root" onclick="selectPerson('yuan_huan_son')">
+              <div class="node-top">
+                <span class="node-branch-tag">世代記録</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">（袁渙の子・諱不詳）</span>
+              </div>
+              <div class="node-office">早卒（瓌・猷の祖父）</div>
+            </button>
+
+            <button type="button" class="tree-node c-6-7" data-id="yuan_zhun" data-branch="dan" onclick="selectPerson('yuan_zhun')">
+              <div class="node-top">
+                <span class="node-branch-tag">準・耽系</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁準</span>
+                <span class="node-zi">字：孝尼</span>
+              </div>
+              <div class="node-office">給事中・注『喪服經』（瓌の從祖）</div>
+            </button>
+          </div>
+
+          <!-- Generation 3 -->
+          <div class="gen-row">
+            <div class="gen-label">
+              <span class="gen-num">GEN 03</span>
+              <span class="gen-era">西晋期</span>
+            </div>
+            <button type="button" class="tree-node is-placeholder c-2-5" data-id="yuan_gui_father" data-branch="root" onclick="selectPerson('yuan_gui_father')">
+              <div class="node-top">
+                <span class="node-branch-tag">世代記録</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">（瓌・猷の父・諱不詳）</span>
+              </div>
+              <div class="node-office">早卒（母が江淮へ避乱）</div>
+            </button>
+
+            <button type="button" class="tree-node c-6-7" data-id="yuan_chong" data-branch="dan" onclick="selectPerson('yuan_chong')">
+              <div class="node-top">
+                <span class="node-branch-tag">準・耽系</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁沖</span>
+                <span class="node-zi">字：景玄</span>
+              </div>
+              <div class="node-office">光祿勳</div>
+            </button>
+
+            <button type="button" class="tree-node c-8-9" data-id="yuan_lang" data-branch="alt" onclick="selectPerson('yuan_lang')">
+              <div class="node-top">
+                <span class="node-branch-tag">別系統・陽夏</span>
+                <span class="node-src-tag">晉書 卷75</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁朗</span>
+              </div>
+              <div class="node-office">給事中（陳郡陽夏人）</div>
+            </button>
+          </div>
+
+          <!-- Generation 4 -->
+          <div class="gen-row">
+            <div class="gen-label">
+              <span class="gen-num">GEN 04</span>
+              <span class="gen-era">永嘉南渡・東晋中興</span>
+            </div>
+            <button type="button" class="tree-node c-2-3" data-id="yuan_gui" data-branch="gui" onclick="selectPerson('yuan_gui')">
+              <div class="node-top">
+                <span class="node-branch-tag">瓌系</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁瓌</span>
+                <span class="node-zi">字：山甫</span>
+              </div>
+              <div class="node-office">長合鄉侯・國子祭酒・散騎常侍</div>
+            </button>
+
+            <button type="button" class="tree-node c-4-5" data-id="yuan_you" data-branch="you" onclick="selectPerson('yuan_you')">
+              <div class="node-top">
+                <span class="node-branch-tag">猷系</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁猷</span>
+                <span class="node-zi">字：申甫</span>
+              </div>
+              <div class="node-office">武康令・侍中・衛尉卿</div>
+            </button>
+
+            <button type="button" class="tree-node c-6-7" data-id="yuan_dan" data-branch="dan" onclick="selectPerson('yuan_dan')">
+              <div class="node-top">
+                <span class="node-branch-tag">準・耽系</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁耽</span>
+                <span class="node-zi">字：彥道</span>
+              </div>
+              <div class="node-office">秭歸男・建威將軍・歷陽太守</div>
+            </button>
+
+            <button type="button" class="tree-node c-8-9" data-id="yuan_yuezhi" data-branch="alt" onclick="selectPerson('yuan_yuezhi')">
+              <div class="node-top">
+                <span class="node-branch-tag">別系統・陽夏</span>
+                <span class="node-src-tag">晉書 卷75</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁悅之</span>
+                <span class="node-zi">字：元禮</span>
+              </div>
+              <div class="node-office">謝玄參軍・司馬道子に親任・見誅</div>
+            </button>
+          </div>
+
+          <!-- Generation 5 -->
+          <div class="gen-row">
+            <div class="gen-label">
+              <span class="gen-num">GEN 05</span>
+              <span class="gen-era">東晋中期</span>
+            </div>
+            <button type="button" class="tree-node c-2-3" data-id="yuan_qiao" data-branch="gui" onclick="selectPerson('yuan_qiao')">
+              <div class="node-top">
+                <span class="node-branch-tag">瓌系</span>
+                <span class="node-src-tag">通鑑 卷98</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁喬</span>
+              </div>
+              <div class="node-office">龍驤將軍・湘西伯（平蜀の功）</div>
+            </button>
+
+            <button type="button" class="tree-node c-4-5" data-id="yuan_xu" data-branch="you" onclick="selectPerson('yuan_xu')">
+              <div class="node-top">
+                <span class="node-branch-tag">猷系</span>
+                <span class="node-src-tag">晉書 卷92</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁勖</span>
+              </div>
+              <div class="node-office">臨汝令（宏の父・猷の子世代）</div>
+            </button>
+
+            <button type="button" class="tree-node c-6-7" data-id="yuan_zhi" data-branch="dan" onclick="selectPerson('yuan_zhi')">
+              <div class="node-top">
+                <span class="node-branch-tag">準・耽系</span>
+                <span class="node-src-tag">晉書 卷83</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁質</span>
+              </div>
+              <div class="node-office">袁耽の子（※抜粋は「子質」で中略）</div>
+            </button>
+          </div>
+
+          <!-- Generation 6 -->
+          <div class="gen-row">
+            <div class="gen-label">
+              <span class="gen-num">GEN 06</span>
+              <span class="gen-era">東晋後期〜末期</span>
+            </div>
+            <button type="button" class="tree-node c-2-3" data-id="yuan_shansong" data-branch="gui" onclick="selectPerson('yuan_shansong')">
+              <div class="node-top">
+                <span class="node-branch-tag">瓌系</span>
+                <span class="node-src-tag">晉書 卷83・79</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁山松</span>
+              </div>
+              <div class="node-office">吳郡太守（孫恩の乱で滬瀆にて戦死）</div>
+            </button>
+
+            <button type="button" class="tree-node c-4" data-id="yuan_hong" data-branch="you" onclick="selectPerson('yuan_hong')">
+              <div class="node-top">
+                <span class="node-branch-tag">猷系</span>
+                <span class="node-src-tag">晉書 卷92・95</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁宏</span>
+                <span class="node-zi">字：彥伯</span>
+              </div>
+              <div class="node-office">桓溫府記室・南海太守</div>
+            </button>
+
+            <button type="button" class="tree-node c-5" data-id="yuan_yingshu" data-branch="you" onclick="selectPerson('yuan_yingshu')">
+              <div class="node-top">
+                <span class="node-branch-tag">猷系</span>
+                <span class="node-src-tag">晉書 卷95</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁穎叔</span>
+              </div>
+              <div class="node-office">袁宏の弟（羅浮山同行）</div>
+            </button>
+
+            <button type="button" class="tree-node is-placeholder c-6-7" data-id="yuan_zhan_note" data-branch="dan" onclick="selectPerson('yuan_zhan_note')">
+              <div class="node-top">
+                <span class="node-branch-tag">抜粋注記</span>
+                <span class="node-src-tag">ソース確認</span>
+              </div>
+              <div class="node-name-row">
+                <span class="node-name">袁湛（参考照会）</span>
+              </div>
+              <div class="node-office">提供抜粋は「子質」までで未収録</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separate / Comparative Records -->
+      <div class="supp-section">
+        <h3 class="supp-title">系譜未詳・他郡参考（同時代袁氏の識別）</h3>
+        <p class="supp-desc">『晉書』『資治通鑑』の提供抜粋中に登場するものの、陳郡陽夏 袁氏との具体的親子関係が記載されていない人物、および同時代の他郡袁氏です。</p>
+        <div class="supp-grid">
+          <button type="button" class="tree-node" data-id="yuan_qianzhi" data-branch="alt" onclick="selectPerson('yuan_qianzhi')">
+            <div class="node-top">
+              <span class="node-branch-tag">系譜未詳・東晋末</span>
+              <span class="node-src-tag">通鑑 卷112</span>
+            </div>
+            <div class="node-name-row">
+              <span class="node-name">袁虔之</span>
+            </div>
+            <div class="node-office">後秦・廣州刺史（姚興に桓玄を論ず）</div>
+          </button>
+
+          <button type="button" class="tree-node" data-id="yuan_fu" data-branch="alt" onclick="selectPerson('yuan_fu')">
+            <div class="node-top">
+              <span class="node-branch-tag">他郡参考・淮南</span>
+              <span class="node-src-tag">晉書 卷52</span>
+            </div>
+            <div class="node-name-row">
+              <span class="node-name">袁甫</span>
+              <span class="node-zi">字：公冑</span>
+            </div>
+            <div class="node-office">淮南人・松滋令・淮南國郎中令</div>
+          </button>
+
+          <button type="button" class="tree-node" data-id="yuan_pi" data-branch="alt" onclick="selectPerson('yuan_pi')">
+            <div class="node-top">
+              <span class="node-branch-tag">系譜未詳・官職のみ</span>
+              <span class="node-src-tag">晉書 卷8</span>
+            </div>
+            <div class="node-name-row">
+              <span class="node-name">袁披</span>
+            </div>
+            <div class="node-office">陳留太守（興寧年間・長平防衛）</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector-panel" id="inspector-panel" aria-live="polite" aria-label="人物詳細と史料抜粋">
+      <!-- Populated dynamically by selectPerson() -->
+    </aside>
+  </main>
+
+  <!-- Master Ledger Table -->
+  <section class="section-divider" aria-label="袁氏人物・官職・出典一覧">
+    <h2 class="section-heading">袁氏 世代・官職・事績・出典一覧表</h2>
+    <p class="section-sub">行をクリックすると家系図上の該当人物へフォーカスし、史料インスペクターを更新します。</p>
+    <div class="table-wrap">
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th>世代</th>
+            <th>氏名（字）</th>
+            <th>系統</th>
+            <th>親族関係（史料記述）</th>
+            <th>官職・爵位</th>
+            <th>主な事績・備考</th>
+            <th>出典</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-tbody">
+          <!-- Populated dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Branch Comparison Summary -->
+  <section class="section-divider" aria-label="主要支流の性格比較">
+    <h2 class="section-heading">三大支流と別系統の特徴（提供史料の整理）</h2>
+    <div class="branch-cards">
+      <article class="washi-card">
+        <p class="kicker">BRANCH 01 · 瓌系</p>
+        <h3 class="branch-card-title">礼制・地方統治と平蜀の武功</h3>
+        <p class="branch-card-body">祖・父の早世により袁瓌は母を奉じて南渡。東海王越の「招魂葬」を礼に反するとして退け、蘇峻の乱で義軍を起こし長合郷侯に封ぜられた。次世代の袁喬は桓温の平蜀戦で功を立て龍驤將軍・湘西伯となり、後裔の袁山松は吳郡太守として孫恩の乱に滬瀆で殉じた。</p>
+      </article>
+      <article class="washi-card">
+        <p class="kicker">BRANCH 02 · 猷系</p>
+        <h3 class="branch-card-title">名邑の良宰と東晋文苑の雄</h3>
+        <p class="branch-card-body">袁猷は兄・瓌と名を斉しくして江都令などを継ぎ、侍中・衛尉卿に至った。その孫・袁宏（父は臨汝令・袁勖）は謝尚に牛渚で見出され、桓温の記室として『東征賦』や史論で活躍。桓温の「神州陸沈」嘆息に対し「運に興廃あり」と応じる気骨を示し、弟の穎叔と羅浮山にも登った。</p>
+      </article>
+      <article class="washi-card">
+        <p class="kicker">BRANCH 03 · 準＝耽系</p>
+        <h3 class="branch-card-title">『喪服經』の経学と名士の風流</h3>
+        <p class="branch-card-body">袁瓌の從祖・袁準（字孝尼）は儒学で名を知られ『喪服經』に注して給事中となり、子の袁沖は光祿勳に至った。孫の袁耽は若き日の桓温の負債を博奕の一擲で救った逸話や、石頭城で路永を帰順させた功で秭歸男・歷陽太守となるが、25歳で早世した。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Plain-text Sources Credit -->
+  <footer class="sources-footer">
+    <h2>出典および史料カバレッジに関する注記</h2>
+    <p>本家系図の記述・官職・原文抜粋は、提供された『晉書』（卷8 哀帝紀、卷52 袁甫伝、卷75 荀崧伝・袁悅之伝、卷79 謝安伝附謝混伝、卷83 袁瓌伝・從祖準伝、卷92 文苑傳・袁宏伝、卷95 藝術傳、卷98 桓溫伝）および『資治通鑑』（卷98 晉紀二十、卷112 晉紀三十四）に基づいています。</p>
+    <p>なお、提供抜粋中の『晉書』卷83は「瓌與弟猷…」の後および「子質。」の後に省略記号（…）を含みます。そのため、瓌→喬→山松の中間接続は破線で注記し、また「子質。」以降に位置する袁湛については提供抜粋内に本文が存在しないため、推論補完を行わず注記ノードとして明示しています。</p>
+  </footer>
+
+</div>
+
+<script>
+const PEOPLE = [
+  {
+    id: `yuan_huan`,
+    name: `袁渙`,
+    zi: `—`,
+    gen: 1,
+    genLabel: `第1世代（曹魏）`,
+    branch: `root`,
+    branchLabel: `陽夏袁氏・祖`,
+    hometown: `陳郡陽夏`,
+    offices: [`魏・郎中令`],
+    summary: `陳郡陽夏 袁氏の起点として『晉書』袁瓌伝の冒頭に掲げられる人物。曹魏の郎中令を務め、東晋中興期に名門として活躍した袁瓌・袁猷兄弟の曾祖父にあたる。`,
+    relations: {
+      parents: [],
+      siblings: [],
+      children: [`yuan_huan_son`]
+    },
+    relationNote: `瓌・猷の曾祖父。袁準（瓌の從祖）とも同族の近い世代にあたる。`,
+    sources: [`晉書 卷83（列傳第五十三・袁瓌伝）`],
+    quotes: [
+      {
+        src: `晉書 卷83 袁瓌伝`,
+        text: `袁瓌，字山甫，陳郡陽夏人，魏郎中令渙之曾孫也。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_kan`,
+    name: `袁侃`,
+    zi: `—`,
+    gen: 1,
+    genLabel: `第1世代相当（別系統）`,
+    branch: `alt`,
+    branchLabel: `別系統・陳郡外戚`,
+    hometown: `陳郡`,
+    offices: [`（王濟の外祖として記載）`],
+    summary: `太原の王濟（王渾の子）の母方の祖父（外祖）。『晉書』荀崧伝において、若き日の荀崧の徳性を評する基準として王濟が引き合いに出した陳郡袁氏の名士。`,
+    relations: {
+      parents: [],
+      siblings: [`yuan_ao`],
+      children: []
+    },
+    relationNote: `弟に袁奧。外孫に太原の王濟。袁渙系との具体的続柄は提供抜粋内では未記載。`,
+    sources: [`晉書 卷75（列傳第四十五・荀崧伝）`],
+    quotes: [
+      {
+        src: `晉書 卷75 荀崧伝`,
+        text: `弱冠，太原王濟甚相器重，以方其外祖陳郡袁侃，謂侃弟奧曰：「近見荀監子，清虛名理，當不及父，德性純粹，是賢兄輩人也。」`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_ao`,
+    name: `袁奧`,
+    zi: `—`,
+    gen: 1,
+    genLabel: `第1世代相当（別系統）`,
+    branch: `alt`,
+    branchLabel: `別系統・陳郡`,
+    hometown: `陳郡`,
+    offices: [`（侃の弟として記載）`],
+    summary: `陳郡袁氏の袁侃の弟。王濟が荀崧の人柄を「清虚名理は父に及ばぬが、徳性の純粋さは賢兄（袁侃）の輩である」と語りかけた相手。`,
+    relations: {
+      parents: [],
+      siblings: [`yuan_kan`],
+      children: []
+    },
+    relationNote: `兄は袁侃（王濟の外祖）。`,
+    sources: [`晉書 卷75（列傳第四十五・荀崧伝）`],
+    quotes: [
+      {
+        src: `晉書 卷75 荀崧伝`,
+        text: `謂侃弟奧曰：「近見荀監子，清虛名理，當不及父，德性純粹，是賢兄輩人也。」`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_huan_son`,
+    name: `（袁渙の子・諱不詳）`,
+    zi: `—`,
+    gen: 2,
+    genLabel: `第2世代（魏晋交代期）`,
+    branch: `root`,
+    branchLabel: `直系・世代記録`,
+    hometown: `陳郡陽夏`,
+    offices: [`（早卒のため記録なし）`],
+    summary: `袁瓌・袁猷の祖父にあたり、魏の郎中令・袁渙の子。提供された『晉書』卷83の抜粋では「祖、父並早卒」と記され、諱や官歴は伝えられていない。`,
+    relations: {
+      parents: [`yuan_huan`],
+      siblings: [],
+      children: [`yuan_gui_father`]
+    },
+    relationNote: `父は袁渙、子は瓌・猷の父。袁準は瓌から見て「從祖」にあたるため、同世代の傍系（従兄弟等）に位置する。`,
+    sources: [`晉書 卷83（袁瓌伝）`],
+    quotes: [
+      {
+        src: `晉書 卷83 袁瓌伝`,
+        text: `魏郎中令渙之曾孫也。祖、父並早卒。`
+      }
+    ],
+    caveat: `諱・字・官職は提供史料中に記載なし。`
+  },
+  {
+    id: `yuan_zhun`,
+    name: `袁準`,
+    zi: `孝尼`,
+    gen: 2,
+    genLabel: `第2世代（魏〜西晋）`,
+    branch: `dan`,
+    branchLabel: `準・耽系`,
+    hometown: `陳郡陽夏`,
+    offices: [`給事中`],
+    summary: `袁瓌の從祖（祖父の兄弟筋・大おじ）。儒学をもって名を知られ、『喪服經』に注釈を施した。官は給事中に至った。子の袁沖、孫の袁耽へと続く学問・名士の系統の祖。`,
+    relations: {
+      parents: [],
+      siblings: [],
+      children: [`yuan_chong`]
+    },
+    relationNote: `袁瓌の「從祖」。子に袁沖、孫に袁耽。`,
+    sources: [`晉書 卷83（袁瓌伝附・從祖準）`],
+    quotes: [
+      {
+        src: `晉書 卷83 從祖準伝`,
+        text: `準字孝尼，以儒學知名，注《喪服經》。官至給事中。準子沖，字景玄，光祿勳。沖子耽。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_gui_father`,
+    name: `（瓌・猷の父・諱不詳）`,
+    zi: `—`,
+    gen: 3,
+    genLabel: `第3世代（西晋期）`,
+    branch: `root`,
+    branchLabel: `直系・世代記録`,
+    hometown: `陳郡陽夏`,
+    offices: [`（早卒のため記録なし）`],
+    summary: `袁瓌・袁猷兄弟の父（袁渙の孫）。早くに没したため、瓌と猷は母を奉じて戦乱を避け、江淮の間の県令を求めて南渡することとなった。`,
+    relations: {
+      parents: [`yuan_huan_son`],
+      siblings: [],
+      children: [`yuan_gui`, `yuan_you`]
+    },
+    relationNote: `父は袁渙の子、子に袁瓌・袁猷。`,
+    sources: [`晉書 卷83（袁瓌伝）`],
+    quotes: [
+      {
+        src: `晉書 卷83 袁瓌伝`,
+        text: `祖、父並早卒。瓌與弟猷欲奉母避亂，求為江淮間縣，拜呂令，轉江都，因南渡。`
+      }
+    ],
+    caveat: `諱・字・官職は提供史料中に記載なし。`
+  },
+  {
+    id: `yuan_chong`,
+    name: `袁沖`,
+    zi: `景玄`,
+    gen: 3,
+    genLabel: `第3世代（西晋期）`,
+    branch: `dan`,
+    branchLabel: `準・耽系`,
+    hometown: `陳郡陽夏`,
+    offices: [`光祿勳`],
+    summary: `袁準（字孝尼）の子、袁耽の父。字は景玄。九卿の一つである光祿勳に任ぜられた。`,
+    relations: {
+      parents: [`yuan_zhun`],
+      siblings: [],
+      children: [`yuan_dan`]
+    },
+    relationNote: `父は袁準、子は袁耽。`,
+    sources: [`晉書 卷83（袁瓌伝附・準子沖）`],
+    quotes: [
+      {
+        src: `晉書 卷83 準子沖伝`,
+        text: `準子沖，字景玄，光祿勳。沖子耽。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_lang`,
+    name: `袁朗`,
+    zi: `—`,
+    gen: 3,
+    genLabel: `第3〜4世代相当（別系統）`,
+    branch: `alt`,
+    branchLabel: `別系統・陽夏`,
+    hometown: `陳郡陽夏`,
+    offices: [`給事中`],
+    summary: `陳郡陽夏の人で給事中を務めた。東晋後期の会稽王・司馬道子に重用された袁悅之の父。`,
+    relations: {
+      parents: [],
+      siblings: [],
+      children: [`yuan_yuezhi`]
+    },
+    relationNote: `子は袁悅之。袁渙・袁準の系統との直接の接続関係は提供抜粋内に明記なし。`,
+    sources: [`晉書 卷75（袁悅之伝）`],
+    quotes: [
+      {
+        src: `晉書 卷75 袁悅之伝`,
+        text: `袁悅之，字元禮，陳郡陽夏人也。父朗，給事中。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_gui`,
+    name: `袁瓌`,
+    zi: `山甫`,
+    gen: 4,
+    genLabel: `第4世代（西晋末〜東晋中興）`,
+    branch: `gui`,
+    branchLabel: `瓌系`,
+    hometown: `陳郡陽夏`,
+    offices: [
+      `呂令`, `江都令`, `丹陽令（元帝任命）`, `奉朝請`, `治書御史`,
+      `廬江太守`, `大將軍王敦・諮議參軍`, `臨川太守`, `鎮南將軍卞敦・軍司`,
+      `長合鄉侯（蘇峻平定の功）`, `散騎常侍`, `大司農`, `國子祭酒`, `加散騎常侍`
+    ],
+    summary: `弟・袁猷と母を奉じて乱を避け、呂令・江都令を経て南渡。元帝により丹陽令に任ぜられ、中興の後に治書御史となった。石勒によって東海王司馬越の遺骸が焼かれた際、妃の裴氏が求めた「招魂葬」を博士・傅純とともに「神を埋むるに同じ」と不可として退けた。のち王敦・卞敦の幕僚や地方太守を歴任し、蘇峻の乱では王舒とともに義軍を起こした功で長合郷侯に封ぜられ、國子祭酒・散騎常侍に至った。`,
+    relations: {
+      parents: [`yuan_gui_father`],
+      siblings: [`yuan_you`],
+      children: [`yuan_qiao`]
+    },
+    relationNote: `魏・袁渙の曾孫。弟は袁猷。從祖は袁準。次世代の袁喬・袁山松へと続く瓌系の祖。`,
+    sources: [`晉書 卷83（列傳第五十三・袁瓌伝）`],
+    quotes: [
+      {
+        src: `晉書 卷83 袁瓌伝`,
+        text: `瓌與弟猷欲奉母避亂，求為江淮間縣，拜呂令，轉江都，因南渡。元帝以為丹陽令。……時東海王越屍既為石勒所焚，妃裴氏求招魂葬越，朝廷疑之。瓌與博士傅純議，以為招魂葬是謂埋神，不可從也。……蘇峻之難，與王舒共起義軍，以功封長合鄉侯，徵補散騎常侍，徙大司農尋除國子祭酒。`
+      }
+    ],
+    caveat: `※提供された『晉書』卷83抜粋では瓌伝の後半（子・孫世代の継嗣記事）が中略され、末尾の「山松」記事へ飛ぶため、瓌→喬の線は破線で注記しています。`
+  },
+  {
+    id: `yuan_you`,
+    name: `袁猷`,
+    zi: `申甫`,
+    gen: 4,
+    genLabel: `第4世代（西晋末〜東晋中興）`,
+    branch: `you`,
+    branchLabel: `猷系`,
+    hometown: `陳郡陽夏`,
+    offices: [`呂令`, `江都令`, `武康令`, `侍中`, `衛尉卿`],
+    summary: `袁瓌の弟。年少より兄と名を斉しくし、兄に代わって呂令となり、次いで江都令を継いでともに南渡した。東晋では兄が丹陽令、猷が武康令となり、「兄弟名邑に列宰す」と世に美称された。後に侍中・衛尉卿を歴任。文苑の巨星・袁宏は彼の孫にあたる。`,
+    relations: {
+      parents: [`yuan_gui_father`],
+      siblings: [`yuan_gui`],
+      children: [`yuan_xu`]
+    },
+    relationNote: `兄は袁瓌。孫は袁宏（『晉書』卷92に「侍中猷之孫也。父勖，臨汝令」とあるため、子世代に袁勖が位置する）。`,
+    sources: [`晉書 卷83（袁瓌伝附・瓌弟猷）`, `晉書 卷92（袁宏伝）`],
+    quotes: [
+      {
+        src: `晉書 卷83 瓌弟猷伝`,
+        text: `猷字申甫，少與瓌齊名。代瓌為呂令，復相繼為江都，由是俱渡江。瓌為丹陽，猷為武康，兄弟列宰名邑，論者美之。歷位侍中、衛尉卿。猷孫宏，見《文苑傳》。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_dan`,
+    name: `袁耽`,
+    zi: `彥道`,
+    gen: 4,
+    genLabel: `第4世代（東晋前期）`,
+    branch: `dan`,
+    branchLabel: `準・耽系`,
+    hometown: `陳郡陽夏`,
+    offices: [`王導・參軍`, `秭歸男（蘇峻の乱の功）`, `建威將軍`, `歷陽太守`, `王導・從事中郎`],
+    summary: `袁準の孫、袁沖の子。才気にあふれ、型にはまらぬ通脱さで知られた。若き日の桓温が博奕で全財産を失い負債を負った際、喪中にもかかわらず変装して布帽を懐にして同行し、十萬一擲から百萬を勝ち取り、布帽を地に投げつけて「竟識袁彥道不（ついに袁彦道を知ったか）」と叫んだ。蘇峻の乱では石頭城で王導に従い、峻の心腹・路永を密かに説得して帰順させ、秭歸男・建威將軍・歷陽太守に任ぜられた。咸康初年、石虎の遊騎十余騎が歷陽に至った際に騎数の少なさを報告せず朝野を驚かせ、軽妄により罷免されたが、再び王導の從事中郎に迎えられた。大任を嘱望されながら25歳で卒。`,
+    relations: {
+      parents: [`yuan_chong`],
+      siblings: [],
+      children: [`yuan_zhi`]
+    },
+    relationNote: `祖父は袁準、父は袁沖、子に袁質。`,
+    sources: [`晉書 卷83（袁瓌伝附・準孫耽）`],
+    quotes: [
+      {
+        src: `晉書 卷83 準孫耽伝`,
+        text: `耽字彥道，少有才氣，倜儻不羈，為士類所稱。……遂就局十萬一擲，直上百萬。耽投馬絕叫，探布帽擲地，曰：「竟識袁彥道不？」……蘇峻之役，王導引為參軍……導使耽潛說路永，使歸順。峻平，封秭歸男，拜建威將軍、歷陽太守。……尋復為導從事中郎，方加大任，會卒，時年二十五。子質。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_yuezhi`,
+    name: `袁悅之`,
+    zi: `元禮`,
+    gen: 4,
+    genLabel: `第4世代相当（別系統）`,
+    branch: `alt`,
+    branchLabel: `別系統・陽夏`,
+    hometown: `陳郡陽夏`,
+    offices: [`謝玄・參軍`],
+    summary: `陳郡陽夏の人、給事中・袁朗の子。長短説（縦横家の弁説）に長け精理があった。初め謝玄の參軍として厚遇され、丁憂で辞職。喪が明けて都へ戻る際、『戰國策』一書のみを携えて「天下の要はただ此の書のみ」と豪語した。後に會稽王・司馬道子に親愛され、道子に朝権を専断するよう勧めて容れられたが、まもなく誅殺された。`,
+    relations: {
+      parents: [`yuan_lang`],
+      siblings: [],
+      children: []
+    },
+    relationNote: `父は給事中・袁朗。謝玄の參軍を務め、後に司馬道子に近づく。`,
+    sources: [`晉書 卷75（列傳第四十五・袁悅之伝）`],
+    quotes: [
+      {
+        src: `晉書 卷75 袁悅之伝`,
+        text: `悅之能長短說，甚有精理。始為謝玄參軍，為玄所遇，丁憂去職。服闋還都，止齎《戰國策》，言天下要惟此書。後甚為會稽王道子所親愛，每勸道子專覽朝權，道子頗納其說。俄而見誅。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_qiao`,
+    name: `袁喬`,
+    zi: `—`,
+    gen: 5,
+    genLabel: `第5世代（東晋中期）`,
+    branch: `gui`,
+    branchLabel: `瓌系`,
+    hometown: `陳郡陽夏`,
+    offices: [`龍驤將軍`, `湘西伯（平蜀の功）`],
+    summary: `永和3年（347年）、桓温が成漢（蜀）を平定した功績に対する朝廷の論功行賞において、桓温（臨賀郡公）・譙王無忌（前將軍）と並び、龍驤將軍を加えられて湘西伯に封ぜられた。`,
+    relations: {
+      parents: [`yuan_gui`],
+      siblings: [],
+      children: [`yuan_shansong`]
+    },
+    relationNote: `陳郡陽夏・袁瓌系の次世代（瓌系から山松へ連なる系統）。`,
+    sources: [`資治通鑑 卷98（晉紀二十・穆帝永和三年）`],
+    quotes: [
+      {
+        src: `資治通鑑 卷98`,
+        text: `朝廷論平蜀之功，欲以豫章郡封桓溫。……乃加溫征西大將軍、開府儀同三司，封臨賀郡公；加譙王無忌前將軍；袁喬龍驤將軍，封湘西伯。`
+      }
+    ],
+    caveat: `※『資治通鑑』卷98では官爵と平蜀の功が明記され、『晉書』卷83の提供抜粋では瓌伝の該当中間部が省略されているため、瓌〜喬〜山松の接続は破線＋注記として表示しています。`
+  },
+  {
+    id: `yuan_xu`,
+    name: `袁勖`,
+    zi: `—`,
+    gen: 5,
+    genLabel: `第5世代（東晋前期〜中期）`,
+    branch: `you`,
+    branchLabel: `猷系`,
+    hometown: `陳郡陽夏`,
+    offices: [`臨汝令`],
+    summary: `『晉書』卷92 袁宏伝に「袁宏，字彥伯，侍中猷之孫也。父勖，臨汝令」と記される人物。また同伝では牛渚で謝尚が宏に誰かを尋ねた際、宏が「袁臨汝郎（臨汝令の息子）が詩を誦している」と答えている。`,
+    relations: {
+      parents: [`yuan_you`],
+      siblings: [],
+      children: [`yuan_hong`, `yuan_yingshu`]
+    },
+    relationNote: `袁猷の子世代にあたり、子に袁宏（および弟の袁穎叔）。`,
+    sources: [`晉書 卷92（文苑傳・袁宏伝）`],
+    quotes: [
+      {
+        src: `晉書 卷92 袁宏伝`,
+        text: `袁宏，字彥伯，侍中猷之孫也。父勖，臨汝令。……答云：「是袁臨汝郎誦詩。」`
+      }
+    ],
+    caveat: `※『晉書』卷92は猷を祖父、勖を父と記すため、猷→勖の接続は破線（孫記載からの逆算明示）としています。`
+  },
+  {
+    id: `yuan_zhi`,
+    name: `袁質`,
+    zi: `—`,
+    gen: 5,
+    genLabel: `第5世代（東晋中期）`,
+    branch: `dan`,
+    branchLabel: `準・耽系`,
+    hometown: `陳郡陽夏`,
+    offices: [`（提供抜粋内では官職未記載）`],
+    summary: `袁耽（字彥道）の子。『晉書』卷83 袁耽伝の末尾に「子質。」と明記されている。`,
+    relations: {
+      parents: [`yuan_dan`],
+      siblings: [],
+      children: [`yuan_zhan_note`]
+    },
+    relationNote: `父は袁耽。`,
+    sources: [`晉書 卷83（袁瓌伝附・準孫耽）`],
+    quotes: [
+      {
+        src: `晉書 卷83 準孫耽伝`,
+        text: `尋復為導從事中郎，方加大任，會卒，時年二十五。子質。`
+      }
+    ],
+    caveat: `※提供された『晉書』卷83の抜粋は「子質。」で中略に入っており、質自身の官歴および子の世代（袁湛ら）に関する本文は収録されていません。`
+  },
+  {
+    id: `yuan_shansong`,
+    name: `袁山松`,
+    zi: `—`,
+    gen: 6,
+    genLabel: `第6世代（東晋後期〜末期）`,
+    branch: `gui`,
+    branchLabel: `瓌系`,
+    hometown: `陳郡陽夏`,
+    offices: [`吳郡太守（顯位を歴任）`],
+    summary: `『晉書』卷83 袁瓌伝の系統に連なり、顯位を歴任して吳郡太守となった。孫恩の乱に際して滬瀆を守備したが、城が陥落して被害（戦死）に遭った。また、陳郡謝氏の謝混（謝琰の子）に娘を娶らせようとした際、王珣が「卿莫近禁臠（禁臠＝皇室専用の美肉に近づくな）」と冗談交じりに止めた逸話が謝混伝に残る。`,
+    relations: {
+      parents: [`yuan_qiao`],
+      siblings: [],
+      children: []
+    },
+    relationNote: `瓌系の後裔（『晉書』卷83収録）。謝混に娘を嫁がせようとして王珣に制された。`,
+    sources: [`晉書 卷83（袁瓌伝末尾）`, `晉書 卷79（謝安伝附・謝混伝）`],
+    quotes: [
+      {
+        src: `晉書 卷83 袁瓌伝`,
+        text: `山松歷顯位，為吳郡太守。孫恩作亂，山松守滬瀆，城陷被害。`
+      },
+      {
+        src: `晉書 卷79 謝混伝`,
+        text: `未幾，帝崩，袁山松欲以女妻之，珣曰：「卿莫近禁臠。」`
+      }
+    ],
+    caveat: `※提供された『晉書』卷83の抜粋では瓌〜山松間の世代記事が中略されているため、喬→山松の接続を破線で表示し、抜粋上の省略箇所であることを注記しています。`
+  },
+  {
+    id: `yuan_hong`,
+    name: `袁宏`,
+    zi: `彥伯`,
+    gen: 6,
+    genLabel: `第6世代（東晋中期〜後期）`,
+    branch: `you`,
+    branchLabel: `猷系`,
+    hometown: `陳郡陽夏`,
+    offices: [`安西將軍謝尚・參軍`, `大司馬桓溫・府記室`, `南海太守`],
+    summary: `侍中・袁猷の孫、臨汝令・袁勖の子。逸才あり文章絶美、『詠史詩』で知られる。若くして孤貧で米の運搬（運租）を業としていたが、秋夜の牛渚で舟中にて自作詩を吟じていたところを謝尚に見出され、暁まで語り明かして名声を高めた。桓温の府記室として書記を専掌し、『東征賦』で桓彝や陶侃を漏らして桓温や陶胡奴に詰問されるも、即興の名賛を詠んで感涙・納得させた。桓温が「神州陸沈は王夷甫（王衍）らの責任」と嘆いた際、「運有興廢，豈必諸人之過」と反論した気骨でも知られる。南海太守在任中は弟の穎叔・沙門支法防と羅浮山に登り、単道開の遺骸を讃えた。`,
+    relations: {
+      parents: [`yuan_xu`],
+      siblings: [`yuan_yingshu`],
+      children: []
+    },
+    relationNote: `祖父は袁猷、父は袁勖、弟に袁穎叔。`,
+    sources: [
+      `晉書 卷83（袁猷伝末尾）`,
+      `晉書 卷92（文苑傳・袁宏伝）`,
+      `晉書 卷95（藝術傳）`,
+      `晉書 卷98（桓溫伝）`
+    ],
+    quotes: [
+      {
+        src: `晉書 卷92 袁宏伝`,
+        text: `袁宏，字彥伯，侍中猷之孫也。父勖，臨汝令。宏有逸才，文章絕美，曾為詠史詩，是其風情所寄。……謝尚時鎮牛渚，秋夜乘月……遂駐聽久之……即迎升舟，與之譚論，申旦不寐，自此名譽日茂。……累遷大司馬桓溫府記室。`
+      },
+      {
+        src: `晉書 卷98 桓溫伝`,
+        text: `眺矚中原，慨然曰：「遂使神州陸沈，百年丘墟，王夷甫諸人不得不任其責！」袁宏曰：「運有興廢，豈必諸人之過！」`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_yingshu`,
+    name: `袁穎叔`,
+    zi: `—`,
+    gen: 6,
+    genLabel: `第6世代（東晋後期）`,
+    branch: `you`,
+    branchLabel: `猷系`,
+    hometown: `陳郡陽夏`,
+    offices: [`（兄・袁宏の羅浮山登山に同行）`],
+    summary: `南海太守・袁宏の弟。『晉書』卷95 藝術傳において、兄・宏および沙門・支法防とともに羅浮山に登り、石室口の単道開の遺骸を目にしたことが記録されている。`,
+    relations: {
+      parents: [`yuan_xu`],
+      siblings: [`yuan_hong`],
+      children: []
+    },
+    relationNote: `兄は袁宏。父は袁勖（宏伝より）。`,
+    sources: [`晉書 卷95（藝術傳）`],
+    quotes: [
+      {
+        src: `晉書 卷95 藝術傳`,
+        text: `陳郡袁宏為南海太守，與弟穎叔及沙門支法防共登羅浮山，至石室口，見道開形骸如生，香火瓦器猶存。`
+      }
+    ],
+    caveat: ``
+  },
+  {
+    id: `yuan_zhan_note`,
+    name: `袁湛（ソース確認注記）`,
+    zi: `—`,
+    gen: 6,
+    genLabel: `第6世代位置（抜粋未収録）`,
+    branch: `dan`,
+    branchLabel: `抜粋注記`,
+    hometown: `陳郡陽夏`,
+    offices: [`（提供ソース抜粋内に該当記述なし）`],
+    summary: `ご照会人物に含まれる袁湛について、本ノートブックに提供された『晉書』卷83の抜粋は「尋復為導從事中郎，方加大任，會卒，時年二十五。子質。」で中略となっており、袁湛に直接言及する『晉書』『資治通鑑』の抜粋は未収録です。根拠のない補完を避けるため、ここでは袁質の下に位置確認注記として明示しています。`,
+    relations: {
+      parents: [`yuan_zhi`],
+      siblings: [],
+      children: []
+    },
+    relationNote: `『晉書』卷83抜粋の「子質。」の先に位置するが、提供ソース内には本文なし。`,
+    sources: [`提供ソース『晉書』卷83（省略境界の確認）`],
+    quotes: [
+      {
+        src: `晉書 卷83 抜粋末尾`,
+        text: `會卒，時年二十五。子質。（…以下中略…）`
+      }
+    ],
+    caveat: `※一次ソース原則に基づき、提供抜粋に存在しない官職・事績は記載していません。`
+  },
+  {
+    id: `yuan_qianzhi`,
+    name: `袁虔之`,
+    zi: `—`,
+    gen: 6,
+    genLabel: `東晋末（元興元年・402年）`,
+    branch: `alt`,
+    branchLabel: `系譜未詳・同時代`,
+    hometown: `不詳（提供抜粋内）`,
+    offices: [`後秦・廣州刺史`],
+    summary: `元興元年（402年）、長安に赴いて後秦王・姚興に桓玄の才略を問われた際、「玄は晋室の衰乱に乗じて宰衡を盗み、猜忌安忍・刑賞不公であって父（桓温）に遠く及ばず、まさに他人のために駆除をなすのみ」と喝破した。姚興に高く評価され、廣州刺史に任ぜられた。`,
+    relations: {
+      parents: [],
+      siblings: [],
+      children: []
+    },
+    relationNote: `提供された『資治通鑑』卷112抜粋には本貫や陳郡陽夏袁氏との親族関係は記されていない。`,
+    sources: [`資治通鑑 卷112（晉紀三十四・安帝元興元年）`],
+    quotes: [
+      {
+        src: `資治通鑑 卷112`,
+        text: `袁虔之等至長安，秦王興問曰：「桓玄才略何如其父？卒能成功乎？」虔之曰：「玄乘晉室衰亂，盜據宰衡，猜忌安忍，刑賞不公。以臣觀之，不如其父遠矣。玄今已執大柄，其勢必將篡逆，正可為他人驅除耳。」興善之，以虔之為廣州刺史。`
+      }
+    ],
+    caveat: `系譜接続および本貫は提供抜粋に記載がないため未接続。`
+  },
+  {
+    id: `yuan_fu`,
+    name: `袁甫`,
+    zi: `公冑`,
+    gen: 4,
+    genLabel: `参考（淮南袁氏）`,
+    branch: `alt`,
+    branchLabel: `他郡参考・淮南`,
+    hometown: `淮南`,
+    offices: [`松滋令`, `淮南國大農`, `淮南國郎中令`],
+    summary: `陳郡陽夏ではなく「淮南」の袁氏。好学で詞辯に優れ、中領軍・何勖に地方の大県（劇県）の宰相となることを望む理由を問われ、「錦は繒の美なれど㡊とならず、稲は穀の美なれど贇とならず、人おのおの能あり不能あり」と答えて松滋令に抜擢された。石珩に壽陽以東の多雨・以西の干魃を問われた際も、呉滅亡の哀愁と中国平定の慢心になぞらえて即答し、80余歳で卒した。`,
+    relations: {
+      parents: [],
+      siblings: [],
+      children: []
+    },
+    relationNote: `「淮南袁甫」と明記されており、陳郡陽夏袁氏との混同を防ぐための比較参考枠。`,
+    sources: [`晉書 卷52（列傳第二十二・袁甫伝）`],
+    quotes: [
+      {
+        src: `晉書 卷52 袁甫伝`,
+        text: `淮南袁甫，字公冑，亦好學，與譚齊名，以詞辯稱。……除松滋令。轉淮南國大農、郎中令。……年八十餘，卒於家。`
+      }
+    ],
+    caveat: `本貫は淮南であり、陳郡陽夏 袁氏とは別系統の参考人物。`
+  },
+  {
+    id: `yuan_pi`,
+    name: `袁披`,
+    zi: `—`,
+    gen: 5,
+    genLabel: `参考（東晋・興寧年間）`,
+    branch: `alt`,
+    branchLabel: `系譜未詳・官職のみ`,
+    hometown: `不詳（陳留太守在任）`,
+    offices: [`陳留太守`],
+    summary: `哀帝の興寧年間（363年頃）、前燕の慕容暐の将・慕容塵に長平において攻められた陳留太守。『晉書』卷8 哀帝紀に名が見える。`,
+    relations: {
+      parents: [],
+      siblings: [],
+      children: []
+    },
+    relationNote: `陳郡陽夏 袁氏との系譜関係は提供抜粋内に記載なし。`,
+    sources: [`晉書 卷8（帝紀第八・哀帝紀）`],
+    quotes: [
+      {
+        src: `晉書 卷8 哀帝紀`,
+        text: `是歲，慕容暐將慕容塵攻陳留太守袁披于長平。`
+      }
+    ],
+    caveat: `官職・戦役のみ記載。系譜関係は未詳。`
+  }
+];
+
+const EDGES = [
+  { from: `yuan_huan`, to: `yuan_huan_son`, type: `solid`, branch: `root`, label: `` },
+  { from: `yuan_huan_son`, to: `yuan_gui_father`, type: `solid`, branch: `root`, label: `` },
+  { from: `yuan_gui_father`, to: `yuan_gui`, type: `solid`, branch: `gui`, label: `` },
+  { from: `yuan_gui_father`, to: `yuan_you`, type: `solid`, branch: `you`, label: `` },
+  { from: `yuan_gui`, to: `yuan_qiao`, type: `dashed`, branch: `gui`, label: `瓌系（巻83中略）` },
+  { from: `yuan_qiao`, to: `yuan_shansong`, type: `dashed`, branch: `gui`, label: `後裔（巻83中略）` },
+  { from: `yuan_you`, to: `yuan_xu`, type: `dashed`, branch: `you`, label: `孫が宏・父が勖` },
+  { from: `yuan_xu`, to: `yuan_hong`, type: `solid`, branch: `you`, label: `` },
+  { from: `yuan_xu`, to: `yuan_yingshu`, type: `solid`, branch: `you`, label: `` },
+  { from: `yuan_zhun`, to: `yuan_chong`, type: `solid`, branch: `dan`, label: `` },
+  { from: `yuan_chong`, to: `yuan_dan`, type: `solid`, branch: `dan`, label: `` },
+  { from: `yuan_dan`, to: `yuan_zhi`, type: `solid`, branch: `dan`, label: `` },
+  { from: `yuan_zhi`, to: `yuan_zhan_note`, type: `dashed`, branch: `dan`, label: `抜粋範囲外注記` },
+  { from: `yuan_lang`, to: `yuan_yuezhi`, type: `solid`, branch: `alt`, label: `` }
+];
+
+const COLLATERAL_EDGES = [
+  { a: `yuan_huan_son`, b: `yuan_zhun`, label: `從祖（瓌の從祖）`, branch: `dan` },
+  { a: `yuan_kan`, b: `yuan_ao`, label: `兄弟`, branch: `alt` }
+];
+
+let currentState = {
+  selectedId: `yuan_hong`,
+  branchFilter: `all`,
+  searchQuery: ``,
+  compact: false
+};
+
+function getPersonById(id) {
+  for (let i = 0; i < PEOPLE.length; i++) {
+    if (PEOPLE[i].id === id) return PEOPLE[i];
+  }
+  return null;
+}
+
+function getBranchColorVar(branch) {
+  if (branch === `gui`) return `var(--data-1)`;
+  if (branch === `you`) return `var(--data-2)`;
+  if (branch === `dan`) return `var(--data-3)`;
+  if (branch === `alt`) return `var(--data-4)`;
+  return `var(--outline)`;
+}
+
+function getLocalRect(el, container) {
+  const er = el.getBoundingClientRect();
+  const cr = container.getBoundingClientRect();
+  return {
+    x: er.left - cr.left,
+    y: er.top - cr.top,
+    width: er.width,
+    height: er.height
+  };
+}
+
+function drawConnectors() {
+  const stage = document.getElementById(`tree-stage`);
+  const svg = document.getElementById(`tree-connectors`);
+  if (!stage || !svg) return;
+
+  const w = stage.scrollWidth;
+  const h = stage.scrollHeight;
+  svg.setAttribute(`viewBox`, `0 0 ${w} ${h}`);
+  svg.setAttribute(`width`, `${w}`);
+  svg.setAttribute(`height`, `${h}`);
+
+  const ns = `http://www.w3.org/2000/svg`;
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  function addSvgEl(tag, attrs, textContent) {
+    const el = document.createElementNS(ns, tag);
+    const keys = Object.keys(attrs);
+    for (let k = 0; k < keys.length; k++) {
+      el.setAttribute(keys[k], attrs[keys[k]]);
+    }
+    if (textContent) el.textContent = textContent;
+    svg.appendChild(el);
+    return el;
+  }
+
+  // Group parent->child edges by parent to draw clean orthogonal bus connectors
+  const byParent = {};
+  for (let i = 0; i < EDGES.length; i++) {
+    const e = EDGES[i];
+    if (!byParent[e.from]) byParent[e.from] = [];
+    byParent[e.from].push(e);
+  }
+
+  const parentIds = Object.keys(byParent);
+  for (let p = 0; p < parentIds.length; p++) {
+    const pid = parentIds[p];
+    const pEl = stage.querySelector(`[data-id="${pid}"]`);
+    if (!pEl) continue;
+    const pRect = getLocalRect(pEl, stage);
+    const px = pRect.x + pRect.width / 2;
+    const py = pRect.y + pRect.height;
+
+    const childrenEdges = byParent[pid];
+    const childRects = [];
+    let minChildY = Infinity;
+    for (let c = 0; c < childrenEdges.length; c++) {
+      const cEl = stage.querySelector(`[data-id="${childrenEdges[c].to}"]`);
+      if (!cEl) continue;
+      const cRect = getLocalRect(cEl, stage);
+      if (cRect.y < minChildY) minChildY = cRect.y;
+      childRects.push({ edge: childrenEdges[c], rect: cRect });
+    }
+    if (childRects.length === 0) continue;
+
+    const busY = py + (minChildY - py) * 0.48;
+
+    // Parent exit dot
+    addSvgEl(`circle`, {
+      cx: px,
+      cy: py,
+      r: `2.5`,
+      fill: `var(--outline)`
+    });
+
+    for (let c = 0; c < childRects.length; c++) {
+      const item = childRects[c];
+      const e = item.edge;
+      const cRect = item.rect;
+      const cx = cRect.x + cRect.width / 2;
+      const cy = cRect.y;
+
+      const isEdgeActive = e.from === currentState.selectedId || e.to === currentState.selectedId;
+      const branchMatch = currentState.branchFilter === `all` || e.branch === currentState.branchFilter || e.branch === `root`;
+      const strokeColor = getBranchColorVar(e.branch);
+      const opacity = !branchMatch ? `0.18` : (isEdgeActive ? `1` : `0.78`);
+      const strokeWidth = isEdgeActive ? `2.5` : `1.75`;
+
+      const d = `M ${px} ${py} V ${busY} H ${cx} V ${cy}`;
+      const pathAttrs = {
+        d: d,
+        fill: `none`,
+        stroke: strokeColor,
+        'stroke-width': strokeWidth,
+        'stroke-opacity': opacity,
+        'stroke-linejoin': `miter`
+      };
+      if (e.type === `dashed`) {
+        pathAttrs['stroke-dasharray'] = `5 4`;
+      }
+      addSvgEl(`path`, pathAttrs);
+
+      // Child entry dot
+      addSvgEl(`circle`, {
+        cx: cx,
+        cy: cy,
+        r: `2.5`,
+        fill: strokeColor,
+        'fill-opacity': opacity
+      });
+
+      if (e.label) {
+        const labelX = cx;
+        const labelY = busY + (cy - busY) * 0.52;
+        const approxW = e.label.length * 10 + 14;
+        addSvgEl(`rect`, {
+          x: labelX - approxW / 2,
+          y: labelY - 9,
+          width: approxW,
+          height: 18,
+          rx: `2`,
+          fill: `var(--background)`,
+          stroke: `var(--outline-variant)`,
+          'stroke-width': `1`,
+          opacity: branchMatch ? `0.95` : `0.35`
+        });
+        addSvgEl(`text`, {
+          x: labelX,
+          y: labelY + 4,
+          'text-anchor': `middle`,
+          fill: `var(--on-surface-variant)`,
+          'font-family': `var(--font-label)`,
+          'font-size': `10.5`,
+          opacity: branchMatch ? `1` : `0.35`
+        }, e.label);
+      }
+    }
+  }
+
+  // Collateral / sibling horizontal lines
+  for (let i = 0; i < COLLATERAL_EDGES.length; i++) {
+    const ce = COLLATERAL_EDGES[i];
+    const elA = stage.querySelector(`[data-id="${ce.a}"]`);
+    const elB = stage.querySelector(`[data-id="${ce.b}"]`);
+    if (!elA || !elB) continue;
+    const rA = getLocalRect(elA, stage);
+    const rB = getLocalRect(elB, stage);
+    const x1 = rA.x + rA.width;
+    const y1 = rA.y + rA.height / 2;
+    const x2 = rB.x;
+    const y2 = rB.y + rB.height / 2;
+    if (x2 <= x1) continue;
+
+    const isActive = ce.a === currentState.selectedId || ce.b === currentState.selectedId;
+    const branchMatch = currentState.branchFilter === `all` || ce.branch === currentState.branchFilter;
+    const color = getBranchColorVar(ce.branch);
+
+    addSvgEl(`line`, {
+      x1: x1,
+      y1: y1,
+      x2: x2,
+      y2: y2,
+      stroke: color,
+      'stroke-width': isActive ? `2.2` : `1.5`,
+      'stroke-dasharray': `3 3`,
+      'stroke-opacity': !branchMatch ? `0.2` : `0.85`
+    });
+
+    if (ce.label) {
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const bw = ce.label.length * 10 + 12;
+      addSvgEl(`rect`, {
+        x: mx - bw / 2,
+        y: my - 9,
+        width: bw,
+        height: 18,
+        rx: `2`,
+        fill: `var(--background)`,
+        stroke: `var(--outline-variant)`,
+        'stroke-width': `1`
+      });
+      addSvgEl(`text`, {
+        x: mx,
+        y: my + 4,
+        'text-anchor': `middle`,
+        fill: `var(--on-surface-variant)`,
+        'font-family': `var(--font-label)`,
+        'font-size': `10.5`
+      }, ce.label);
+    }
+  }
+}
+
+function matchesSearch(person, q) {
+  if (!q) return true;
+  const hay = [
+    person.name,
+    person.zi,
+    person.branchLabel,
+    person.hometown,
+    person.offices.join(` `),
+    person.summary,
+    person.sources.join(` `)
+  ].join(` `).toLowerCase();
+  return hay.indexOf(q.toLowerCase()) !== -1;
+}
+
+function updateNodeStates() {
+  const nodes = document.querySelectorAll(`.tree-node[data-id]`);
+  let visibleCount = 0;
+  let firstMatchEl = null;
+
+  for (let i = 0; i < nodes.length; i++) {
+    const node = nodes[i];
+    const id = node.getAttribute(`data-id`);
+    const person = getPersonById(id);
+    if (!person) continue;
+
+    const branchMatch = currentState.branchFilter === `all` ||
+      person.branch === currentState.branchFilter ||
+      (person.branch === `root` && (currentState.branchFilter === `gui` || currentState.branchFilter === `you`));
+    const searchMatch = matchesSearch(person, currentState.searchQuery);
+    const active = branchMatch && searchMatch;
+
+    node.classList.toggle(`is-selected`, id === currentState.selectedId);
+    node.classList.toggle(`is-dimmed`, !active);
+    node.classList.toggle(`is-search-hit`, Boolean(currentState.searchQuery) && searchMatch);
+
+    if (active) {
+      visibleCount++;
+      if (currentState.searchQuery && !firstMatchEl) {
+        firstMatchEl = node;
+      }
+    }
+  }
+
+  const readout = document.getElementById(`status-readout`);
+  if (readout) {
+    readout.textContent = `一致・表示中：${visibleCount}名 / 全${PEOPLE.length}名`;
+  }
+
+  if (firstMatchEl && currentState.searchQuery) {
+    const matchId = firstMatchEl.getAttribute(`data-id`);
+    if (matchId && matchId !== currentState.selectedId) {
+      currentState.selectedId = matchId;
+      renderInspector();
+    }
+  }
+
+  renderLedgerTable();
+  requestAnimationFrame(drawConnectors);
+}
+
+function renderRelLinks(ids) {
+  if (!ids || ids.length === 0) return `<span class="control-label">記載なし</span>`;
+  let html = ``;
+  for (let i = 0; i < ids.length; i++) {
+    const p = getPersonById(ids[i]);
+    if (!p) continue;
+    html += `<button type="button" class="rel-jump-btn" onclick="selectPerson('${p.id}')">${p.name}</button>`;
+  }
+  return html;
+}
+
+function renderInspector() {
+  const panel = document.getElementById(`inspector-panel`);
+  if (!panel) return;
+  const p = getPersonById(currentState.selectedId);
+  if (!p) return;
+
+  let officesHtml = ``;
+  for (let i = 0; i < p.offices.length; i++) {
+    officesHtml += `<li class="office-chip">${p.offices[i]}</li>`;
+  }
+
+  let quotesHtml = ``;
+  for (let i = 0; i < p.quotes.length; i++) {
+    quotesHtml += `
+      <div class="quote-box">
+        <span class="quote-source">${p.quotes[i].src}</span>
+        <p class="quote-text">${p.quotes[i].text}</p>
+      </div>
+    `;
+  }
+
+  let sourcesHtml = ``;
+  for (let i = 0; i < p.sources.length; i++) {
+    sourcesHtml += `<span class="catalog-tag">${p.sources[i]}</span>`;
+  }
+
+  const ziHtml = p.zi && p.zi !== `—` ? `<span class="inspector-zi">字：${p.zi}</span>` : ``;
+  const caveatHtml = p.caveat ? `<div class="caveat-box">${p.caveat}</div>` : ``;
+
+  panel.innerHTML = `
+    <div class="inspector-head">
+      <p class="inspector-kicker">${p.genLabel} · ${p.branchLabel}</p>
+      <div class="inspector-title-row">
+        <h2 class="inspector-name">${p.name}</h2>
+        ${ziHtml}
+      </div>
+      <div class="inspector-meta-tags">
+        <span class="catalog-tag is-cinnabar">本貫：${p.hometown}</span>
+        ${sourcesHtml}
+      </div>
+    </div>
+
+    <div class="inspector-block">
+      <h3>親族・系譜関係（クリックで移動）</h3>
+      <div class="rel-list">
+        <div class="rel-row"><span class="rel-role">親世代：</span>${renderRelLinks(p.relations.parents)}</div>
+        <div class="rel-row"><span class="rel-role">兄弟：</span>${renderRelLinks(p.relations.siblings)}</div>
+        <div class="rel-row"><span class="rel-role">子世代：</span>${renderRelLinks(p.relations.children)}</div>
+      </div>
+      <p style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: var(--label-size);">${p.relationNote}</p>
+    </div>
+
+    <div class="inspector-block">
+      <h3>官職・爵位（史料記載）</h3>
+      <ul class="office-list">${officesHtml}</ul>
+    </div>
+
+    <div class="inspector-block">
+      <h3>主な事績・人物像</h3>
+      <p>${p.summary}</p>
+    </div>
+
+    ${caveatHtml}
+
+    <div class="inspector-block">
+      <h3>出典・原文抜粋</h3>
+      <div class="rel-list">${quotesHtml}</div>
+    </div>
+  `;
+}
+
+function renderLedgerTable() {
+  const tbody = document.getElementById(`ledger-tbody`);
+  if (!tbody) return;
+  let html = ``;
+
+  for (let i = 0; i < PEOPLE.length; i++) {
+    const p = PEOPLE[i];
+    const branchMatch = currentState.branchFilter === `all` ||
+      p.branch === currentState.branchFilter ||
+      (p.branch === `root` && (currentState.branchFilter === `gui` || currentState.branchFilter === `you`));
+    const searchMatch = matchesSearch(p, currentState.searchQuery);
+    if (!branchMatch || !searchMatch) continue;
+
+    const selectedCls = p.id === currentState.selectedId ? `is-selected-row` : ``;
+    const ziTxt = p.zi && p.zi !== `—` ? `（字：${p.zi}）` : ``;
+    const officesTxt = p.offices.slice(0, 4).join(`・`) + (p.offices.length > 4 ? ` ほか` : ``);
+    const shortSummary = p.summary.length > 68 ? p.summary.slice(0, 68) + `…` : p.summary;
+
+    html += `
+      <tr class="${selectedCls}" onclick="selectPersonFromTable('${p.id}')">
+        <td class="td-mono">${p.genLabel}</td>
+        <td class="td-name">${p.name}${ziTxt}</td>
+        <td class="td-mono">${p.branchLabel}</td>
+        <td>${p.relationNote}</td>
+        <td>${officesTxt}</td>
+        <td>${shortSummary}</td>
+        <td class="td-mono">${p.sources.join(` / `)}</td>
+      </tr>
+    `;
+  }
+
+  if (!html) {
+    html = `<tr><td colspan="7" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">該当する人物が見つかりませんでした。「条件リセット」で全人物を再表示できます。</td></tr>`;
+  }
+  tbody.innerHTML = html;
+}
+
+function selectPerson(id) {
+  currentState.selectedId = id;
+  renderInspector();
+  updateNodeStates();
+  const panel = document.getElementById(`inspector-panel`);
+  if (panel && window.innerWidth <= 1080) {
+    panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+  }
+}
+
+function selectPersonFromTable(id) {
+  currentState.selectedId = id;
+  renderInspector();
+  updateNodeStates();
+  const node = document.querySelector(`.tree-node[data-id="${id}"]`);
+  if (node) {
+    node.scrollIntoView({ behavior: `smooth`, block: `nearest`, inline: `center` });
+  }
+}
+
+function setBranchFilter(branch) {
+  currentState.branchFilter = branch;
+  const ids = [`all`, `gui`, `you`, `dan`, `alt`];
+  for (let i = 0; i < ids.length; i++) {
+    const btn = document.getElementById(`btn-branch-${ids[i]}`);
+    if (btn) btn.classList.toggle(`is-active`, ids[i] === branch);
+  }
+  updateNodeStates();
+}
+
+function setSearchQuery(val) {
+  currentState.searchQuery = val.trim();
+  updateNodeStates();
+}
+
+function toggleCompactMode() {
+  currentState.compact = !currentState.compact;
+  const stage = document.getElementById(`tree-stage`);
+  const btn = document.getElementById(`btn-compact`);
+  if (stage) stage.classList.toggle(`is-compact`, currentState.compact);
+  if (btn) btn.classList.toggle(`is-pressed`, currentState.compact);
+  requestAnimationFrame(drawConnectors);
+}
+
+function resetFilters() {
+  currentState.branchFilter = `all`;
+  currentState.searchQuery = ``;
+  const input = document.getElementById(`search-input`);
+  if (input) input.value = ``;
+  setBranchFilter(`all`);
+}
+
+function initGenealogyExplorer() {
+  renderInspector();
+  updateNodeStates();
+
+  const stage = document.getElementById(`tree-stage`);
+  if (stage && typeof ResizeObserver !== `undefined`) {
+    const ro = new ResizeObserver(function() {
+      requestAnimationFrame(drawConnectors);
+    });
+    ro.observe(stage);
+  }
+  window.addEventListener(`resize`, function() {
+    requestAnimationFrame(drawConnectors);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function() {
+      requestAnimationFrame(drawConnectors);
+    });
+  }
+}
+
+initGenealogyExplorer();
+</script>
+</body>
+</html>

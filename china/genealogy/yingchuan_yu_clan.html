@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="kiln">
+<title>潁川鄢陵 庾氏 詳細家系図 — 曹魏・西晋〜東晋</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln style tokens */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  --font-headline: 'Shippori Mincho', 'Jigmo', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.14em;
+
+  /* 3. Shared design foundation tokens */
+  --positive: #4a5d46;
+  --warning: #8a6f48;
+  --focus: #9e3b2b;
+
+  /* Harmonized surface washes (all colors defined in :root) */
+  --secondary-wash: rgba(74, 93, 70, 0.10);
+  --tertiary-wash: rgba(158, 59, 43, 0.09);
+  --warning-wash: rgba(138, 111, 72, 0.12);
+  --error-wash: rgba(158, 42, 34, 0.10);
+  --paper-card: #f8f5ef;
+
+  /* Dashboard type scale */
+  --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Tree geometry */
+  --tree-stem: 1.25rem;
+  --tree-gap: 0.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-linen);
+}
+
+.masthead-main {
+  max-width: 72ch;
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.display {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0 0;
+}
+
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  flex-shrink: 0;
+  border-radius: var(--rounded);
+  user-select: none;
+}
+
+/* KPI row */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.washi-card .label {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0.04em;
+  display: block;
+}
+
+.washi-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin-top: var(--space-xs);
+  line-height: 1.2;
+}
+
+.washi-card .note {
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: var(--space-xs);
+}
+
+/* Controls bar */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-linen);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-linen);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--surface-container-high);
+}
+
+.btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-subtle {
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+}
+
+.btn-subtle.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+.search-input {
+  min-height: 44px;
+  min-width: 240px;
+  padding: 0 var(--space-md);
+  background: var(--paper-card);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+
+.search-input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+/* Main workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.tree-stage {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+}
+
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  align-items: center;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.legend-line {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-top: 2px solid var(--outline);
+}
+
+.legend-line.dashed {
+  border-top: 2px dashed var(--secondary);
+}
+
+.legend-line.marriage {
+  height: 5px;
+  border-top: 1.5px solid var(--tertiary);
+  border-bottom: 1.5px solid var(--tertiary);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--rounded);
+}
+
+.legend-dot.imperial { background: var(--tertiary); }
+.legend-dot.general { background: var(--secondary); }
+.legend-dot.purged { background: var(--error); }
+
+.zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.zoom-btn {
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  background: var(--paper-card);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+
+.zoom-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.tree-viewport {
+  overflow: auto;
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  min-height: 540px;
+  max-height: 76vh;
+  position: relative;
+}
+
+.tree-scaler {
+  position: relative;
+  margin: 0 auto;
+}
+
+.tree-canvas {
+  display: inline-block;
+  transform-origin: top left;
+  transition: transform var(--dur-short) var(--ease-out);
+  padding-bottom: var(--space-md);
+}
+
+/* Orthogonal Tree CSS */
+.tree-list,
+.tree-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.tree-children {
+  padding-top: var(--tree-stem);
+}
+
+.tree-children::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: var(--tree-stem);
+  border-left: 1.5px solid var(--outline);
+  transform: translateX(-50%);
+}
+
+.tree-children.is-dashed-branch::before {
+  border-left: 1.5px dashed var(--secondary);
+}
+
+.tree-node {
+  position: relative;
+  padding: var(--tree-stem) var(--tree-gap) 0 var(--tree-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Top horizontal bar + downward drop */
+.tree-children > .tree-node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: var(--tree-stem);
+  border-top: 1.5px solid var(--outline);
+}
+
+.tree-children > .tree-node::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: var(--tree-stem);
+  border-top: 1.5px solid var(--outline);
+  border-left: 1.5px solid var(--outline);
+}
+
+.tree-children.is-dashed-branch > .tree-node::before,
+.tree-children.is-dashed-branch > .tree-node::after {
+  border-top-style: dashed;
+  border-left-style: dashed;
+  border-color: var(--secondary);
+}
+
+.tree-children > .tree-node:first-child::before {
+  border-top: 0 none;
+}
+
+.tree-children > .tree-node:last-child::after {
+  display: none;
+}
+
+.tree-children > .tree-node:last-child::before {
+  border-right: 1.5px solid var(--outline);
+}
+
+.tree-children.is-dashed-branch > .tree-node:last-child::before {
+  border-right-style: dashed;
+  border-right-color: var(--secondary);
+}
+
+.tree-children > .tree-node:only-child::before {
+  display: none;
+}
+
+.tree-children > .tree-node:only-child::after {
+  display: block;
+  width: 0;
+  border-top: 0 none;
+  border-left: 1.5px solid var(--outline);
+}
+
+.tree-children.is-dashed-branch > .tree-node:only-child::after {
+  border-left-style: dashed;
+  border-left-color: var(--secondary);
+}
+
+/* Person & Spouse couple unit */
+.node-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.person-card {
+  width: 142px;
+  padding: var(--space-sm) 0.625rem;
+  background: var(--paper-card);
+  border: 1px solid var(--outline-variant);
+  border-left: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              opacity var(--dur-short) var(--ease-out);
+}
+
+.person-card:hover {
+  background: var(--surface-container-low);
+  box-shadow: 0 0 0 1px var(--outline);
+}
+
+.person-card.role-imperial {
+  border-left-color: var(--tertiary);
+  background: var(--paper-card);
+}
+
+.person-card.role-general {
+  border-left-color: var(--secondary);
+}
+
+.person-card.role-purged {
+  border-left-color: var(--error);
+}
+
+.person-card.is-spouse {
+  width: 126px;
+  border-left-width: 2px;
+  border-left-color: var(--tertiary);
+  background: var(--surface-container-low);
+}
+
+.person-card.is-selected {
+  background: var(--surface-container);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.person-card.is-lineage {
+  box-shadow: 0 0 0 1.5px var(--secondary);
+}
+
+.person-card.is-match {
+  background: var(--warning-wash);
+  box-shadow: 0 0 0 2px var(--warning);
+}
+
+.person-card.is-dimmed {
+  opacity: 0.36;
+}
+
+.marriage-bridge {
+  width: 18px;
+  height: 6px;
+  border-top: 1.5px solid var(--tertiary);
+  border-bottom: 1.5px solid var(--tertiary);
+  flex-shrink: 0;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.2;
+}
+
+.card-badge {
+  font-size: 0.625rem;
+  padding: 1px 4px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+.card-badge.badge-imperial {
+  color: var(--tertiary);
+  border-color: var(--tertiary);
+  background: var(--tertiary-wash);
+}
+
+.card-badge.badge-purged {
+  color: var(--error);
+  border-color: var(--error);
+  background: var(--error-wash);
+}
+
+.card-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--on-surface);
+  line-height: 1.25;
+}
+
+.card-courtesy {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.card-title {
+  font-size: 0.71875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Note bridge under couple if needed */
+.couple-subnote {
+  margin-top: var(--space-xs);
+  font-size: 0.6875rem;
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  background: var(--tertiary-wash);
+  padding: 1px 6px;
+  border-radius: var(--rounded);
+}
+
+/* Dossier Inspector Panel */
+.dossier-panel {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-top: var(--rule-sumi);
+  border-right: var(--rule-linen);
+  border-bottom: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  container-type: inline-size;
+}
+
+.dossier-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  letter-spacing: 0.08em;
+}
+
+.dossier-header {
+  border-bottom: var(--rule-linen);
+  padding-bottom: var(--space-md);
+}
+
+.dossier-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  margin: var(--space-xs) 0;
+  color: var(--on-surface);
+}
+
+.dossier-sub {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.dossier-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.tag {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border: 1px solid var(--outline-variant);
+  background: var(--paper-card);
+  color: var(--secondary);
+  border-radius: var(--rounded);
+}
+
+.tag.tag-tertiary {
+  color: var(--tertiary);
+  border-color: var(--tertiary);
+  background: var(--tertiary-wash);
+}
+
+.tag.tag-error {
+  color: var(--error);
+  border-color: var(--error);
+  background: var(--error-wash);
+}
+
+.dossier-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.dossier-section h3 {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin: 0;
+  padding-bottom: 2px;
+  border-bottom: var(--rule-linen);
+}
+
+.dossier-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.dossier-list li + li {
+  margin-top: var(--space-xs);
+}
+
+.kin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+@container (max-width: 310px) {
+  .kin-grid { grid-template-columns: 1fr; }
+}
+
+.kin-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kin-label {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  color: var(--on-surface-variant);
+}
+
+.kin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.kin-btn {
+  min-height: 36px;
+  padding: 2px 8px;
+  font-size: 0.8125rem;
+  background: var(--paper-card);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.kin-btn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+
+.source-quote {
+  background: var(--paper-card);
+  border-left: 2px solid var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-headline);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.source-ref {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* Table View */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--paper-card);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+
+.clan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.clan-table thead th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  background: var(--surface-container-low);
+  white-space: nowrap;
+}
+
+.clan-table tbody tr {
+  border-bottom: var(--rule-linen);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.clan-table tbody tr:hover {
+  background: var(--surface-container-low);
+}
+
+.clan-table tbody tr.is-selected {
+  background: var(--surface-container);
+}
+
+.clan-table td {
+  padding: var(--space-sm) var(--space-md);
+  vertical-align: top;
+}
+
+/* Supporting Sections */
+.section-block {
+  padding-top: var(--space-lg);
+  border-top: var(--rule-linen);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.section-lead {
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 70ch;
+  font-size: 0.9375rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.alliance-card h3 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+
+.alliance-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--on-surface);
+}
+
+.alliance-card p + p {
+  margin-top: var(--space-sm);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.note-box {
+  background: var(--paper-card);
+  border: var(--rule-linen);
+  border-left: 2px solid var(--secondary);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+}
+
+.note-box h3 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.note-box p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+}
+
+.empty-state {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--on-surface-variant);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .masthead {
+    flex-direction: row;
+    gap: var(--space-sm);
+  }
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+  .search-input {
+    width: 100%;
+    min-width: 0;
+  }
+  .tree-viewport {
+    padding: var(--space-md);
+    min-height: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+<div class="page-grid">
+
+  <header class="masthead">
+    <div class="masthead-main">
+      <p class="kicker">潁川郡鄢陵縣 ・ 曹魏〜東晋 門閥世系譜</p>
+      <h1 class="display">潁川鄢陵 庾氏 詳細家系図</h1>
+      <p class="subhead-moss">魏晋の清流名門から東晋の外戚・荊揚二州の重鎮へ — 『晋書』『資治通鑑』に基づく世系・婚姻・興亡全録</p>
+    </div>
+    <div class="seal-stamp" aria-hidden="true">鄢陵庾氏世系</div>
+  </header>
+
+  <section class="kpi-row" aria-label="世系統計サマリー">
+    <article class="washi-card">
+      <span class="label">収録人物・配偶者</span>
+      <div class="value">34名</div>
+      <div class="note">庾乘〜庾鴻（同族・姻戚含む）</div>
+    </article>
+    <article class="washi-card">
+      <span class="label">継承世代幅</span>
+      <div class="value">8世代</div>
+      <div class="note">後漢末・曹魏 〜 東晋末</div>
+    </article>
+    <article class="washi-card">
+      <span class="label">主要婚姻・外戚</span>
+      <div class="value">3系統</div>
+      <div class="note">毌丘氏・晋明帝・桓豁の女</div>
+    </article>
+    <article class="washi-card">
+      <span class="label">一門最大の転機</span>
+      <div class="value">太和6年 (371)</div>
+      <div class="note">桓温による庾冰系粛清</div>
+    </article>
+  </section>
+
+  <section class="controls-bar" aria-label="表示操作・絞り込み">
+    <div class="control-group">
+      <span class="control-label">系統フォーカス</span>
+      <div class="btn-row" id="branch-buttons">
+        <button type="button" class="btn is-active" data-branch="all" onclick="setBranch('all')">全系統</button>
+        <button type="button" class="btn" data-branch="weijin" onclick="setBranch('weijin')">魏晋古流（乘〜峻・敳）</button>
+        <button type="button" class="btn" data-branch="liang" onclick="setBranch('liang')">庾亮系（文康侯・豫州）</button>
+        <button type="button" class="btn" data-branch="bing" onclick="setBranch('bing')">庾冰系（中書・太和の難）</button>
+        <button type="button" class="btn" data-branch="yi" onclick="setBranch('yi')">庾翼系（荊州安西・北伐）</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label" for="search-input">人物名・字・官職で検索</label>
+      <div class="btn-row">
+        <input id="search-input" type="search" class="search-input" placeholder="例：庾亮、稚恭、東陽太守" oninput="onSearchInput(this.value)">
+        <button type="button" class="btn btn-subtle" id="btn-lineage-dim" onclick="toggleLineageDim()">直系ルート強調</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">表示形式</span>
+      <div class="btn-row">
+        <button type="button" class="btn is-active" id="btn-mode-tree" onclick="setViewMode('tree')">接続線ツリー図</button>
+        <button type="button" class="btn" id="btn-mode-table" onclick="setViewMode('table')">世代別一覧表</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="tree-stage" aria-label="家系図キャンバス">
+      <div class="stage-header">
+        <div class="legend-strip">
+          <span class="legend-item"><span class="legend-line" aria-hidden="true"></span>実子継承</span>
+          <span class="legend-item"><span class="legend-line dashed" aria-hidden="true"></span>同宗継承注記</span>
+          <span class="legend-item"><span class="legend-line marriage" aria-hidden="true"></span>婚姻・外戚</span>
+          <span class="legend-item"><span class="legend-dot imperial" aria-hidden="true"></span>皇室・外戚</span>
+          <span class="legend-item"><span class="legend-dot general" aria-hidden="true"></span>方鎮重臣</span>
+          <span class="legend-item"><span class="legend-dot purged" aria-hidden="true"></span>太和の難/誅滅</span>
+        </div>
+
+        <div class="zoom-bar" id="zoom-controls" aria-label="表示倍率">
+          <button type="button" class="zoom-btn" data-zoom="fit" onclick="setZoom('fit')">全体表示</button>
+          <button type="button" class="zoom-btn" data-zoom="0.65" onclick="setZoom(0.65)">65%</button>
+          <button type="button" class="zoom-btn is-active" data-zoom="0.85" onclick="setZoom(0.85)">85%</button>
+          <button type="button" class="zoom-btn" data-zoom="1" onclick="setZoom(1)">100%</button>
+        </div>
+      </div>
+
+      <div class="tree-viewport" id="tree-viewport">
+        <div class="tree-scaler" id="tree-scaler">
+          <div class="tree-canvas" id="tree-canvas"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap hidden" id="table-view">
+        <table class="clan-table">
+          <thead>
+            <tr>
+              <th>世代</th>
+              <th>人物名（字）</th>
+              <th>系譜位置・配偶</th>
+              <th>主要官職・封爵・諡号</th>
+              <th>歴史的要旨</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="dossier-panel" id="dossier-panel" aria-live="polite" aria-label="人物詳細ドシエ">
+      <div class="dossier-kicker" id="d-kicker">人物詳細ドシエ</div>
+      <div class="dossier-header">
+        <h2 class="dossier-name" id="d-name">庾亮</h2>
+        <p class="dossier-sub" id="d-sub">字：元規 ／ 諡：文康 ／ 爵：都亭侯</p>
+        <div class="dossier-tags" id="d-tags"></div>
+      </div>
+
+      <div class="dossier-section">
+        <h3>血縁・婚姻リンク（クリックで移動）</h3>
+        <div class="kin-grid" id="d-kin"></div>
+      </div>
+
+      <div class="dossier-section">
+        <h3>官歴・事績</h3>
+        <ul class="dossier-list" id="d-deeds"></ul>
+      </div>
+
+      <div class="dossier-section">
+        <h3>史料原典・注記</h3>
+        <blockquote class="source-quote" id="d-quote"></blockquote>
+        <div class="source-ref" id="d-ref"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="section-block" aria-label="婚姻関係と政治的転機">
+    <div>
+      <h2 class="section-heading">婚姻ネットワークと一門の興亡</h2>
+      <p class="section-lead">潁川鄢陵の庾氏は、曹魏・西晋の清流儒学から出発し、東晋成立期に皇室との重縁を築くことで「王・庾」並称の権勢を得た一方、外戚としての強大化がのちの桓温による粛清を招いた。</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="washi-card alliance-card">
+        <span class="label">第一の基軸 ・ 母系と清流</span>
+        <h3>毌丘氏との婚姻と庾亮の辞爵</h3>
+        <p>庾琛（字は子美）は<strong>毌丘氏</strong>を娶り、明穆皇后（文君）および庾亮・懌・冰・條・翼ら五子をもうけた。渡江後に琛が卒すると、明帝・成帝は外戚として左将軍や驃騎将軍・儀同三司を追贈し、母・毌丘氏にも「郷君」を追封したが、長兄の庾亮は父の先志を陳べてことごとく辞退した（『晋書』巻93 外戚伝）。</p>
+      </article>
+
+      <article class="washi-card alliance-card">
+        <span class="label">第二の基軸 ・ 皇室との重縁</span>
+        <h3>明穆皇后（文君）と皇太后臨朝</h3>
+        <p>元帝は庾文君の仁慈・徳行を聞き、太子（のちの明帝・司馬紹）の妃に迎えた。明帝即位に伴い立后され、成帝即位後の咸和初には皇太后として臨朝称制し、司徒・王導と兄の中書令・庾亮に朝政を委ねた（『晋書』巻7・巻32）。庾亮は「臣は后の兄なり」と姻婭の嫌を避けつつも、王導と並ぶ中興の柱石となった。</p>
+      </article>
+
+      <article class="washi-card alliance-card">
+        <span class="label">第三の基軸 ・ 譙国桓氏との愛憎</span>
+        <h3>桓温推挙・桓豁との通婚と「太和の難」</h3>
+        <p>末弟の庾翼は総角の<strong>桓温</strong>を「英雄の才」として成帝に推挙した（『晋書』巻73・『通鑑』巻97）。しかし次代の徐・兗二州刺史庾希、広州刺史庾蘊ら「諸庾」の隆盛を桓温は忌み嫌い、太和6年（371年）に新蔡王晃へ偽りの自白を強要して、太宰長史・庾倩、散騎常侍・庾柔を族誅、蘊を鴆死、希・邈・攸之を海陵へ逃亡させた。ただ東陽太守・<strong>庾友</strong>のみは、その子婦が桓温の弟・<strong>桓豁の女</strong>であったため特に赦された（『通鑑』巻103）。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label="出典史料と校勘注記">
+    <div>
+      <h2 class="section-heading">出典史料・校勘注記</h2>
+      <p class="section-lead">本家系図の記述および接続関係は、以下の正史・編年史料に厳密に依拠している。</p>
+    </div>
+
+    <div class="notes-grid">
+      <div class="note-box">
+        <h3>「庾遁」と「庾道」の文字異同</h3>
+        <p>『晋書』巻50（庾峻伝）の現行テキストでは父の名を「父道，廉退貞固，養志不仕」と記すが、諸本・史注では「庾遁」とも伝わる。本図では両表記を併記し、祖父・庾乘、伯父・庾嶷、子・庾峻および「君兄弟復俊茂」の兄弟（庾純）との関係を記録した。</p>
+      </div>
+      <div class="note-box">
+        <h3>魏晋古流と庾袞・庾琛の接続</h3>
+        <p>『晋書』巻50は庾乘—庾遁（道）—庾峻らの事績を収め、巻35は名士・庾敳に言及する。一方、巻88（孝友伝・庾袞）および巻93（外戚伝・庾琛）は袞と琛を兄弟としつつも、峻・純との直接の父子関係を明記しないため、本図では「同宗継承（破線）」として区別している。</p>
+      </div>
+      <div class="note-box">
+        <h3>庾亮の子孫と「庾彬」同名の留意</h3>
+        <p>『晋書』巻73の目次には亮の子として「彬・羲・龢」が挙げられ、巻84（庾楷伝）に「亮之孫、會稽內史羲小子」として庾楷、および兄・庾準（原文「准」）、子・庾鴻が見える。なお巻99（桓玄伝）の元興2年（403年）条に「南蠻參軍庾彬」が見えるが、時代的に別人の可能性を注記する。</p>
+      </div>
+      <div class="note-box">
+        <h3>依拠史料一覧</h3>
+        <p>『晋書』巻7（成帝紀）、巻32（后妃下・明穆庾皇后）、巻35（裴憲伝）、巻49（阮放伝）、巻50（庾峻伝）、巻72（郭璞伝）、巻73（庾亮・懌・冰・條・翼伝）、巻74（桓彝伝）、巻75（王述・范汪伝）、巻77（何充・殷浩伝）、巻79（謝尚伝）、巻84（庾楷伝）、巻88（孝友伝序・庾袞）、巻91（范宣伝）、巻93（外戚伝・庾琛）、巻99（桓玄伝）／『資治通鑑』巻96・97・101・103。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const CLAN_DATA = [
+  {
+    id: `yu_cheng`,
+    name: `庾乘`,
+    reading: `ゆじょう`,
+    courtesy: ``,
+    gen: 1,
+    era: `後漢末`,
+    branch: `weijin`,
+    roleType: `general`,
+    badge: `始祖`,
+    titles: `漢の司徒辟・有道徴（並に就かず）`,
+    father: null,
+    spouse: null,
+    children: [`yu_yi`, `yu_dun`],
+    deeds: [
+      `潁川鄢陵の人。才学洽聞をもって知られたが、後漢の司徒の辟召および有道の徴召のいずれにも応じず清節を保った。`,
+      `魏の散騎常侍・蘇林がかつて庾乘に師事しており、のちに孫の庾峻を見て「尊祖の積徳の由る所なり」と感涙した。`
+    ],
+    quote: `祖乘，才學洽聞，漢司徒辟，有道征，皆不就。`,
+    ref: `『晋書』巻50 庾峻伝`
+  },
+  {
+    id: `yu_yi`,
+    name: `庾嶷`,
+    reading: `ゆぎ`,
+    courtesy: ``,
+    gen: 2,
+    era: `曹魏`,
+    branch: `weijin`,
+    roleType: `general`,
+    badge: `太僕`,
+    titles: `魏・太僕`,
+    father: `yu_cheng`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾乘の子、庾遁（道）の兄、庾峻の伯父。中正簡素な人柄で曹魏に仕えて太僕に至った。`,
+      `蘇林により「尊伯は当世の令器」と高く評価された。`
+    ],
+    quote: `伯父嶷，中正簡素，仕魏為太僕。`,
+    ref: `『晋書』巻50 庾峻伝`
+  },
+  {
+    id: `yu_dun`,
+    name: `庾遁（道）`,
+    reading: `ゆとん / ゆどう`,
+    courtesy: ``,
+    gen: 2,
+    era: `曹魏〜西晋`,
+    branch: `weijin`,
+    roleType: `general`,
+    badge: `太中大夫`,
+    titles: `太中大夫（諸子の顕達により賜拝）`,
+    father: `yu_cheng`,
+    spouse: null,
+    children: [`yu_jun`, `yu_chun`, `yu_chen`],
+    dashedToChildren: [`yu_chen`],
+    deeds: [
+      `庾乘の子、庾嶷の弟。兄と共に幼少（孩抱）にして後漢末の戦乱を経た。`,
+      `廉退貞固にして志を養い仕官しなかった。牛馬に踶齧（けり噛む癖）のあるものは人を傷つけるのを恐れ市に売らなかった。諸子が貴くなるに及び太中大夫を賜拝。`,
+      `※『晋書』巻50現行本は「父道」と表記し、諸本に「庾遁」とも伝わる。`
+    ],
+    quote: `父道，廉退貞固，養志不仕。牛馬有踶齧者，恐傷人，不貨於市。及諸子貴，賜拜太中大夫。`,
+    ref: `『晋書』巻50 庾峻伝`
+  },
+  {
+    id: `yu_jun`,
+    name: `庾峻`,
+    reading: `ゆしゅん`,
+    courtesy: `山甫（さんぽ）`,
+    gen: 3,
+    era: `曹魏〜西晋`,
+    branch: `weijin`,
+    roleType: `general`,
+    badge: `清流名儒`,
+    titles: `魏晋の学士（『晋書』巻50立伝）`,
+    father: `yu_dun`,
+    spouse: null,
+    children: [`yu_ai`],
+    deeds: [
+      `少くして学を好み才思に富んだ。京師に遊んだ際、老病により在宅していた魏の散騎常侍・蘇林を見舞った。`,
+      `蘇林はかつて祖父・庾乘に学んだ旧縁を語り、「鄢陵は旧五六万戸あったが今わずかに数百戸。君の二父は戦乱を生き延び、君の兄弟も俊茂であるのは祖父積徳の賜物だ」と涙を流した。`
+    ],
+    quote: `峻少好學，有才思。嘗游京師，聞魏散騎常侍蘇林老疾在家，往候之。`,
+    ref: `『晋書』巻50 庾峻伝`
+  },
+  {
+    id: `yu_chun`,
+    name: `庾純`,
+    reading: `ゆじゅん`,
+    courtesy: ``,
+    gen: 3,
+    era: `西晋`,
+    branch: `weijin`,
+    roleType: `default`,
+    badge: `兄弟俊茂`,
+    titles: `庾峻の弟（西晋の名士）`,
+    father: `yu_dun`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾遁（道）の子、庾峻の弟。兄の峻と共に魏末〜西晋初に活躍。`,
+      `『晋書』巻50の蘇林の言に「尊伯為當世令器，君兄弟復俊茂」とあり、峻と並び潁川庾氏の中興を担った兄弟として知られる。`
+    ],
+    quote: `尊伯為當世令器，君兄弟復俊茂，此尊祖積德之所由也。`,
+    ref: `『晋書』巻50 庾峻伝（および同巻構成）`
+  },
+  {
+    id: `yu_ai`,
+    name: `庾敳`,
+    reading: `ゆがい`,
+    courtesy: ``,
+    gen: 4,
+    era: `西晋`,
+    branch: `weijin`,
+    roleType: `default`,
+    badge: `名流俊士`,
+    titles: `潁川の名士（西晋清流）`,
+    father: `yu_jun`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `陳郡の謝鯤と並び称された潁川庾氏の俊士。`,
+      `裴楷の子・裴憲を見てその人格に感嘆し、謝鯤と互いに「裴憲は鯁亮宏達・通機識命で、深弘保素な点は父をも凌ぐ」と語り合った。`
+    ],
+    quote: `陳郡謝鯤、潁川庾敳皆俊郎士也，見而奇之。`,
+    ref: `『晋書』巻35 裴憲伝`
+  },
+  {
+    id: `yu_gun`,
+    name: `庾袞`,
+    reading: `ゆこん`,
+    courtesy: ``,
+    gen: 4,
+    era: `西晋`,
+    branch: `weijin`,
+    roleType: `default`,
+    badge: `孝友伝`,
+    titles: `西晋の孝友の士（庾琛の兄）`,
+    father: `yu_dun`,
+    isDashedParent: true,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾琛の兄。潁川鄢陵の同宗より出て、友愛（兄弟への情愛）の深さで知られた。`,
+      `『晋書』巻88「孝友伝」に立伝され、序文において「庾袞、顏含篤友于而宣范」と讃えられている。`
+    ],
+    quote: `庾袞、顏含篤友于而宣范…兄袞，在《孝友傳》。`,
+    ref: `『晋書』巻88 孝友伝序・巻93 庾琛伝`
+  },
+  {
+    id: `yu_chen`,
+    name: `庾琛`,
+    reading: `ゆしん`,
+    courtesy: `子美（しび）`,
+    gen: 4,
+    era: `西晋末〜東晋初`,
+    branch: `all_core`,
+    roleType: `imperial`,
+    badge: `外戚祖`,
+    titles: `建威將軍・會稽太守・丞相軍諮祭酒（追贈驃騎將軍・儀同三司※亮辞退）`,
+    father: `yu_dun`,
+    isDashedParent: true,
+    spouse: `wuqiu_shi`,
+    children: [`yu_wenjun`, `yu_liang`, `yu_yi_bro`, `yu_bing`, `yu_tiao`, `yu_yi_yi`],
+    deeds: [
+      `庾袞の弟、明穆皇后および庾亮・懌・冰・條・翼らの父。永嘉の初めに建威將軍となり、一族を率いて江南へ渡った。`,
+      `渡江後は會稽太守となり、のち丞相軍諮祭酒に徴されて在官のまま卒した。`,
+      `娘が明帝の皇后となると左將軍、ついで咸和中に驃騎將軍・儀同三司を追贈されたが、長子・庾亮が父の先志を陳べて固辞した。`
+    ],
+    quote: `庾琛，字子美，明穆皇后父也。兄袞，在《孝友傳》。琛永嘉初為建威將軍，過江，為會稽太守，徵為丞相軍諮祭酒。`,
+    ref: `『晋書』巻93 外戚伝・巻73 庾亮伝`
+  },
+  {
+    id: `wuqiu_shi`,
+    name: `毌丘氏`,
+    reading: `かんきゅうし`,
+    courtesy: ``,
+    gen: 4,
+    era: `西晋〜東晋`,
+    branch: `all_core`,
+    roleType: `imperial`,
+    badge: `郷君追封`,
+    titles: `庾琛の妻（追封郷君※亮辞退）`,
+    father: null,
+    spouse: `yu_chen`,
+    isSpouseNode: true,
+    children: [],
+    deeds: [
+      `庾琛の妻。明穆皇后および庾亮ら兄弟の母。`,
+      `娘の立后により郷君を追封されたが、子・庾亮が父琛の遺志に従って受けなかった。`
+    ],
+    quote: `以后父追贈左將軍，妻毌丘氏追封鄉君，子亮陳先志不受。`,
+    ref: `『晋書』巻93 外戚伝`
+  },
+  {
+    id: `yu_wenjun`,
+    name: `明穆庾皇后`,
+    reading: `めいぼく ゆこうごう`,
+    courtesy: `諱：文君（ぶんくん）`,
+    gen: 5,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `imperial`,
+    badge: `皇后・臨朝`,
+    titles: `明帝皇后・皇太后（臨朝称制）`,
+    father: `yu_chen`,
+    spouse: `sima_shao`,
+    children: [],
+    coupleSubnote: `子：成帝・康帝の母`,
+    deeds: [
+      `庾琛の女、庾亮の妹。性格は仁慈で容姿美しく、元帝がその徳行を聞き太子妃（明帝妃）に迎えた。`,
+      `明帝即位に伴い皇后に立てられ、明帝崩御後の成帝即位時（咸和初）には皇太后として臨朝称制した。`,
+      `司徒・王導に尚書事を録せしめ、兄の中書令・庾亮と共に朝政を輔佐させ、東晋の庾氏外戚政治の端緒となった。`
+    ],
+    quote: `明穆庾皇后諱文君，潁川鄢陵人也。父琛，見《外戚傳》。后性仁慈，美姿儀。元帝聞之，聘為太子妃，以德行見重。`,
+    ref: `『晋書』巻32 后妃下・巻7 成帝紀`
+  },
+  {
+    id: `sima_shao`,
+    name: `晋明帝 司馬紹`,
+    reading: `しんめいてい しばしょう`,
+    courtesy: ``,
+    gen: 5,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `imperial`,
+    badge: `東晋第2代`,
+    titles: `東晋皇帝（在位322–325）`,
+    father: null,
+    spouse: `yu_wenjun`,
+    isSpouseNode: true,
+    children: [],
+    deeds: [
+      `東晋第2代皇帝。元帝の命により庾文君を太子妃に迎え、即位後に皇后に立てた。`,
+      `在位中の立后冊文において「崇嫡明統…母儀天下」と讃えた。崩御後は武平陵に葬られ、庾太后が幼主（成帝）を輔佐して臨朝した。`
+    ],
+    quote: `明帝即位，立為皇后。冊曰：「妃庾氏昔承明命，作嬪東宮，虔恭中饋，思媚軌則。」`,
+    ref: `『晋書』巻32 后妃下・巻7 成帝紀`
+  },
+  {
+    id: `yu_liang`,
+    name: `庾亮`,
+    reading: `ゆりょう`,
+    courtesy: `元規（げんき）`,
+    gen: 5,
+    era: `東晋（？–340年）`,
+    branch: `liang`,
+    roleType: `imperial`,
+    badge: `都亭文康侯`,
+    titles: `中書監・征西將軍・都督六州・司空（固辞）・都亭文康侯`,
+    father: `yu_chen`,
+    spouse: null,
+    children: [`yu_bin`, `yu_xi`, `yu_he`],
+    deeds: [
+      `庾琛の長子、明穆皇后の兄。美姿容で談論を善くし、『荘子』『老子』を好む峻整な風格から夏侯太初・陳長文に比された。16歳で東海王越の辟を辞し、父に従い会稽に在った。`,
+      `明帝即位後、外戚が中書を領することの弊害を説いて固辞上疏したが、明帝崩後は王導と並び朝政を輔佐。蘇峻の乱では「元規幾于敗国」「勤於致寇，拙於行師」と評される危機を招いた。`,
+      `のち征西将軍として六州を総統し、石勒死後に毛寶・樊峻を邾城へ送り北伐と襄陽石城移鎮を策すも、邾城陥落により自ら三等を貶した。咸康6年（340年）正月薨、諡は文康。`
+    ],
+    quote: `亮美姿容，善談論，性好《莊》《老》，風格峻整，動由禮節…春，正月，庚子朔，都亭文康侯庾亮薨。`,
+    ref: `『晋書』巻73 庾亮伝・巻7・巻93／『資治通鑑』巻96`
+  },
+  {
+    id: `yu_yi_bro`,
+    name: `庾懌`,
+    reading: `ゆえき`,
+    courtesy: `叔預（しゅくよ）`,
+    gen: 5,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `general`,
+    badge: `廣饒男`,
+    titles: `左衛將軍・梁州刺史・西中郎將・豫州刺史・廣饒男`,
+    father: `yu_chen`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾亮の弟。少くして通簡と兄亮に称された。蘇峻討伐の功により廣饒男に封ぜられた。`,
+      `兄亮が六州を総統した際、寛厚にして衆を容れる器を買われ、梁・雍二州を監して梁州刺史（魏興鎮守）となり東西の勢援を担った。`,
+      `部下・霍佐が300余口を率い石季龍へ亡命した件で建威將軍に貶されるも亮の弁護で留任。のち半洲へ還屯し、豫州刺史・西中郎將として蕪湖に鎮した。`
+    ],
+    quote: `懌字叔預，少以通簡為兄亮所稱…時兄亮總統六州，以懌寬厚容眾，故授以遠任，為東西勢援。`,
+    ref: `『晋書』巻73 庾懌伝`
+  },
+  {
+    id: `yu_bing`,
+    name: `庾冰`,
+    reading: `ゆひょう`,
+    aliases: `庾氷`,
+    courtesy: `季堅（きけん）`,
+    gen: 5,
+    era: `東晋（？–344年）`,
+    branch: `bing`,
+    roleType: `general`,
+    badge: `中書監・揚州`,
+    titles: `中書監・揚州刺史・江州刺史・都鄉侯（新吳縣侯は固辞）`,
+    father: `yu_chen`,
+    spouse: null,
+    children: [`yu_xi_son`, `yu_you`, `yu_yun`, `yu_qian`, `yu_rou`, `yu_miao`],
+    deeds: [
+      `庾亮の弟。雅素にして礼を好み世論に重んじられ、兄亮は「庾氏之寶」と称した。華軼討伐の功で都鄉侯。`,
+      `蘇峻の乱では呉国内史として郡を棄て会稽へ逃れたが、王舒のもと奮武將軍として張健を破り石頭城を奪還する大功を立てた（新吳縣侯は固辞）。`,
+      `のち中書監・揚州刺史として執政。建元初に江州へ出鎮した際、何充は「舅氏の重臣、遠出すべからず」と止めたが容れられず。郭璞の占いから後嗣の白龍・生金の凶徴を憂え、建元2年（344年）11月卒。`
+    ],
+    quote: `冰字季堅。兄亮以名德流訓，冰以雅素垂風，諸弟相率莫不好禮，為世論所重，亮常以為庾氏之寶。`,
+    ref: `『晋書』巻73 庾冰伝・巻72・巻77／『資治通鑑』巻97`
+  },
+  {
+    id: `yu_tiao`,
+    name: `庾條`,
+    reading: `ゆじょう`,
+    courtesy: `幼序（ようじょ）`,
+    gen: 5,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `default`,
+    badge: `鄉亭侯`,
+    titles: `黃門郎・豫章太守・秘書監・冠軍將軍・臨川太守・贈左將軍`,
+    father: `yu_chen`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾亮の弟。太宰府を辟し、黃門郎・豫章太守・秘書監を歴任して鄉亭侯を賜り、臨川太守に出た。`,
+      `豫章の黃韜が「孝神皇帝」を自称し、臨川人・李高を相として数百人を集め郡県を攻めた際、これを討平した。`,
+      `「兄弟において最も凡劣、ゆえに禄位至らず」と評され、在官のまま卒し左將軍を追贈された。`
+    ],
+    quote: `條字幼序…豫章黃韜自稱孝神皇帝，臨川人李高為相…條討平之。條於兄弟最凡劣，故祿位不至。`,
+    ref: `『晋書』巻73 庾條伝`
+  },
+  {
+    id: `yu_yi_yi`,
+    name: `庾翼`,
+    reading: `ゆよく`,
+    courtesy: `稚恭（ちきょう）`,
+    gen: 5,
+    era: `東晋（？–345年）`,
+    branch: `yi`,
+    roleType: `general`,
+    badge: `安西・六州都督`,
+    titles: `南蠻校尉・都督六州諸軍事・安西將軍・荊州刺史・假節`,
+    father: `yu_chen`,
+    spouse: null,
+    children: [`yu_fangzhi`, `yu_yuanzhi`],
+    deeds: [
+      `庾琛の末子。風儀秀偉で経綸の大略があり、咸康6年（340年）亮の没後に年少ながら武昌鎮守を継ぎ、厳明な戎政により数年で公私を充実させた。`,
+      `杜乂・殷浩の虚名を軽んじて「宜しく高閣に束ぬべし」と評し、のちに総角の桓温に英雄の才を見出し成帝に「常婿として畜ふべからず」と推挙した。`,
+      `武昌の妖怪を機に楽郷移鎮を図るも王述に諫止され、襄陽への大挙北伐も范汪に憂慮された。また兄冰に殷羨の貪残を厳しく諫めた。幼時に郭璞に占われた「長順之初（永和元年・345年）」に卒す。`
+    ],
+    quote: `翼字稚恭。風儀秀偉，少有經綸大略…翼悉心為治，戎政嚴明，數年之間，公私充實，人皆稱其才。`,
+    ref: `『晋書』巻73 庾翼伝・巻72・75・77・79／『資治通鑑』巻96・97`
+  },
+  {
+    id: `yu_bin`,
+    name: `庾彬`,
+    reading: `ゆひん`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `default`,
+    badge: `亮子`,
+    titles: `庾亮の長子（巻73目次）／※参考：南蠻參軍庾彬（巻99）`,
+    father: `yu_liang`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `『晋書』巻73（庾亮伝）の目次に、庾亮の子「子彬・羲・龢」の筆頭として名が記されている。`,
+      `【留意注記】『晋書』巻99（桓玄伝）の元興2年（403年）条にも、新野人・庾仄の反桓玄挙兵に内応して敗死した「南蠻參軍庾彬」が見えるが、年代から別人の可能性がある。`
+    ],
+    quote: `庾亮〈（子彬 羲 龢 弟懌 冰 條 翼）〉／南蠻參軍庾彬…謀為內應…彬等皆遇害。`,
+    ref: `『晋書』巻73 目次・巻99 桓玄伝`
+  },
+  {
+    id: `yu_xi`,
+    name: `庾羲`,
+    reading: `ゆぎ`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `general`,
+    badge: `會稽內史`,
+    titles: `會稽內史（庾亮の子）`,
+    father: `yu_liang`,
+    spouse: null,
+    children: [`yu_zhun`, `yu_kai`],
+    deeds: [
+      `庾亮の子、庾彬・庾龢の兄弟。`,
+      `東晋で要職の會稽內史を歴任した。子に庾準（准）・庾楷がある。`
+    ],
+    quote: `庾楷，征西將軍亮之孫，會稽內史羲小子也。`,
+    ref: `『晋書』巻73 目次・巻84 庾楷伝`
+  },
+  {
+    id: `yu_he`,
+    name: `庾龢`,
+    reading: `ゆか`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `default`,
+    badge: `亮子`,
+    titles: `庾亮の子`,
+    father: `yu_liang`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `『晋書』巻73（庾亮伝）の目次に「子彬・羲・龢」として列挙される庾亮の子の一人。`
+    ],
+    quote: `庾亮〈（子彬 羲 龢 弟懌 冰 條 翼）〉`,
+    ref: `『晋書』巻73 目次`
+  },
+  {
+    id: `yu_zhun`,
+    name: `庾準`,
+    reading: `ゆじゅん`,
+    aliases: `庾准`,
+    courtesy: ``,
+    gen: 7,
+    era: `東晋`,
+    branch: `liang`,
+    roleType: `general`,
+    badge: `豫州刺史`,
+    titles: `西中郎將・豫州刺史（『晋書』巻84表記は「准」）`,
+    father: `yu_xi`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `會稽內史・庾羲の子、庾楷の兄。`,
+      `西中郎將・豫州刺史を務め、のち弟の庾楷がその地位を継いだ。`
+    ],
+    quote: `初拜侍中，代兄准為西中郎將、豫州刺史、假節，鎮歷陽。`,
+    ref: `『晋書』巻84 庾楷伝`
+  },
+  {
+    id: `yu_kai`,
+    name: `庾楷`,
+    reading: `ゆかい`,
+    courtesy: ``,
+    gen: 7,
+    era: `東晋（？–402年頃）`,
+    branch: `liang`,
+    roleType: `purged`,
+    badge: `左將軍・被誅`,
+    titles: `侍中・西中郎將・豫州刺史・假節・左將軍・武昌太守`,
+    father: `yu_xi`,
+    spouse: null,
+    children: [`yu_hong`],
+    deeds: [
+      `庾亮の孫、會稽內史・庾羲の末子。兄・庾準に代わり西中郎將・豫州刺史として歷陽に鎮し、隆安初に左將軍へ進んだ。`,
+      `會稽王道子が王愉を江州に出して豫州四郡を分督させたのを恨み、子・庾鴻を遣わし王恭を説いて挙兵に連謀。慈湖の戦いで譙王尚之に敗れ桓玄に奔った。`,
+      `桓玄のもと武昌太守となるも、やがて玄の敗北を恐れて司馬元顯への内応を密約し、計画が漏洩して桓玄に誅殺された（『晋書』巻84 賛「庾君含怨，交鬥其中」）。`
+    ],
+    quote: `楷後懼玄必敗，密遣使結會稽世子元顯：「若朝廷討玄，當為內應。」及玄得志，楷以謀泄，為玄所誅。`,
+    ref: `『晋書』巻84 庾楷伝`
+  },
+  {
+    id: `yu_hong`,
+    name: `庾鴻`,
+    reading: `ゆこう`,
+    courtesy: ``,
+    gen: 8,
+    era: `東晋末`,
+    branch: `liang`,
+    roleType: `default`,
+    badge: `楷子`,
+    titles: `庾楷の子（軍使）`,
+    father: `yu_kai`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾楷の子。父の怨恨を受け、王恭のもとへ派遣されて「譙王尚之兄弟が再び機権を握り、その勢は王国宝を凌ぐ」と説き、父楷と王恭の連謀挙兵を取り持った。`
+    ],
+    quote: `時楷懷恨，使子鴻說王恭，以譙王尚之兄弟復握機權，勢過國寶。`,
+    ref: `『晋書』巻84 庾楷伝`
+  },
+  {
+    id: `yu_xi_son`,
+    name: `庾希`,
+    reading: `ゆき`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋（？–372年頃）`,
+    branch: `bing`,
+    roleType: `purged`,
+    badge: `徐兗刺史・逃亡`,
+    titles: `徐・兗二州刺史（太和2年免官）`,
+    father: `yu_bing`,
+    spouse: null,
+    children: [`yu_youzhi`],
+    deeds: [
+      `庾冰の子、庾友・庾蘊らの兄。外戚（後族）として兄弟揃って貴顕であったため、大司馬・桓温に深く忌まれた。`,
+      `太和2年（367年）正月、魯・高平を救えなかった罪に坐して免官。`,
+      `太和6年（371年）の「太和の難」で弟の倩・柔が族誅され蘊が自殺した際、弟の庾邈および子の庾攸之と共に海陵の陂澤中へ逃亡した。`
+    ],
+    quote: `徐、兗二州刺史庾希，以後族故，兄弟貴顯，大司馬溫忌之…庾希聞難，與弟會稽王參軍邈及子攸之逃於海陵陂澤中。`,
+    ref: `『資治通鑑』巻101・巻103`
+  },
+  {
+    id: `yu_youzhi`,
+    name: `庾攸之`,
+    reading: `ゆうし`,
+    courtesy: ``,
+    gen: 7,
+    era: `東晋`,
+    branch: `bing`,
+    roleType: `purged`,
+    badge: `太和の難`,
+    titles: `庾希の子`,
+    father: `yu_xi_son`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾希の子。太和6年（371年）、桓温による庾氏粛清の難に際し、父・庾希および叔父・庾邈と共に海陵の陂澤中へ逃亡した。`
+    ],
+    quote: `庾希聞難，與弟會稽王參軍邈及子攸之逃於海陵陂澤中。`,
+    ref: `『資治通鑑』巻103`
+  },
+  {
+    id: `yu_you`,
+    name: `庾友`,
+    reading: `ゆう`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `bing`,
+    roleType: `imperial`,
+    badge: `東陽太守・特赦`,
+    titles: `東陽太守`,
+    father: `yu_bing`,
+    spouse: null,
+    children: [`yu_shuxuan`],
+    deeds: [
+      `庾冰の子、庾蘊の兄。東陽太守を務めた。`,
+      `太和6年（371年）に桓温が庾氏の諸弟（倩・柔・蘊）を粛清した際、友の子の妻（子婦）が桓温の弟・桓豁の女であったため、桓温は友のみを特に赦免した。`
+    ],
+    quote: `蘊兄東陽太守友子婦，桓豁之女也，故溫特赦之。`,
+    ref: `『資治通鑑』巻103・『晋書』巻73`
+  },
+  {
+    id: `yu_shuxuan`,
+    name: `庾宣（叔宣）`,
+    reading: `ゆしゅくせん`,
+    courtesy: `字：叔宣`,
+    gen: 7,
+    era: `東晋`,
+    branch: `bing`,
+    roleType: `general`,
+    badge: `右衛將軍`,
+    titles: `右衛將軍`,
+    father: `yu_you`,
+    spouse: `huan_huo_daughter`,
+    coupleSubnote: `桓豁の女が友の子婦として通婚（父友ら特赦）`,
+    children: [],
+    deeds: [
+      `東陽太守・庾友の子。東晋において禁軍の要職である右衛將軍に至った。`,
+      `父・友が桓豁の女を子婦として迎えていた姻戚関係により、太和6年（371年）の桓温による粛清を免れ、その系統が保たれた（『通鑑』は「友子婦」と記し夫の名を明記しないため、子・叔宣の世代に接続して注記する）。`
+    ],
+    quote: `友子叔宣，右衛將軍。／蘊兄東陽太守友子婦，桓豁之女也，故溫特赦之。`,
+    ref: `『晋書』巻73 庾冰伝・『資治通鑑』巻103`
+  },
+  {
+    id: `huan_huo_daughter`,
+    name: `桓豁の女`,
+    reading: `かんかつのむすめ`,
+    courtesy: ``,
+    gen: 7,
+    era: `東晋`,
+    branch: `bing`,
+    roleType: `imperial`,
+    badge: `譙國桓氏`,
+    titles: `庾友の子婦（桓温の姪）`,
+    father: null,
+    spouse: `yu_shuxuan`,
+    isSpouseNode: true,
+    children: [],
+    deeds: [
+      `譙国桓氏・桓豁の娘（桓温の姪）。庾友の子の妻（子婦）として庾氏に嫁いでいた。`,
+      `この婚姻関係により、太和6年（371年）の桓温による庾氏粛清において庾友の一統のみが族誅を免れ特赦された。`
+    ],
+    quote: `蘊兄東陽太守友子婦，桓豁之女也，故溫特赦之。`,
+    ref: `『資治通鑑』巻103`
+  },
+  {
+    id: `yu_yun`,
+    name: `庾蘊`,
+    reading: `ゆうん`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋（？–371年）`,
+    branch: `bing`,
+    roleType: `purged`,
+    badge: `廣州刺史・自尽`,
+    titles: `廣州刺史`,
+    father: `yu_bing`,
+    spouse: null,
+    children: [`yu_kuozhi`],
+    deeds: [
+      `庾冰の子、庾希・庾友の弟。廣州刺史となったが、素より大司馬・桓温と不和であった。`,
+      `かつて郭璞が父・冰に「白龍と墓碑生金が庾氏の大忌」と予言した通り、廣州の官舎で異形の白い犬（白龍）が現れて消え、また墓碑に金が生じた。`,
+      `太和6年（371年）、桓温が殷・庾二氏に謀反の誣告を加えた際、蘊は鴆毒を仰いで自害した。`
+    ],
+    quote: `廣州刺史庾蘊，希之弟也，素與溫有隙…殷涓、庾倩、曹秀、劉強、庾柔皆族誅，庾蘊飲鴆死。`,
+    ref: `『晋書』巻72 郭璞伝・巻73／『資治通鑑』巻103`
+  },
+  {
+    id: `yu_kuozhi`,
+    name: `庾廓之`,
+    reading: `ゆかくし`,
+    courtesy: ``,
+    gen: 7,
+    era: `東晋`,
+    branch: `bing`,
+    roleType: `general`,
+    badge: `東陽太守`,
+    titles: `東陽太守`,
+    father: `yu_yun`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `廣州刺史・庾蘊の子。伯父・庾友と同じく東陽太守を歴任した。`
+    ],
+    quote: `蘊子廓之，東陽太守。`,
+    ref: `『晋書』巻73 庾冰伝`
+  },
+  {
+    id: `yu_qian`,
+    name: `庾倩`,
+    reading: `ゆせい`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋（？–371年）`,
+    branch: `bing`,
+    roleType: `purged`,
+    badge: `太宰長史・族誅`,
+    titles: `太宰長史`,
+    father: `yu_bing`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾冰の子、庾蘊の弟。太宰長史を務めた。`,
+      `太和6年（371年）、桓温が弟の桓祕に命じて新蔡王晃を脅し、武陵王晞・殷涓らと謀反を企てたと誣告させ、廷尉に収めて族誅した。`
+    ],
+    quote: `稱與晞及子綜、著作郎殷涓、太宰長史庾倩…等謀反…皆族誅。`,
+    ref: `『資治通鑑』巻103`
+  },
+  {
+    id: `yu_rou`,
+    name: `庾柔`,
+    reading: `ゆじゅう`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋（？–371年）`,
+    branch: `bing`,
+    roleType: `purged`,
+    badge: `散騎常侍・族誅`,
+    titles: `散騎常侍`,
+    father: `yu_bing`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾冰の子、庾蘊・庾倩の弟。散騎常侍を務めた。`,
+      `太和6年（371年）、兄の庾倩および著作郎・殷涓らと共に桓温の誣告により廷尉へ下され、族誅された。`
+    ],
+    quote: `散騎常侍庾柔等謀反…倩、柔，皆蘊之弟也…皆族誅。`,
+    ref: `『資治通鑑』巻103`
+  },
+  {
+    id: `yu_miao`,
+    name: `庾邈`,
+    reading: `ゆばく`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `bing`,
+    roleType: `purged`,
+    badge: `會稽王參軍・逃亡`,
+    titles: `會稽王參軍`,
+    father: `yu_bing`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾冰の子、庾希の弟。會稽王參軍を務めた。`,
+      `太和6年（371年）の太和の難に際し、兄の庾希および甥の庾攸之と共に海陵の陂澤中へ逃亡した。`
+    ],
+    quote: `庾希聞難，與弟會稽王參軍邈及子攸之逃於海陵陂澤中。`,
+    ref: `『資治通鑑』巻103`
+  },
+  {
+    id: `yu_fangzhi`,
+    name: `庾方之`,
+    reading: `ゆほうし`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `yi`,
+    roleType: `general`,
+    badge: `建武將軍`,
+    titles: `建武將軍（襄陽戍守）`,
+    father: `yu_yi_yi`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾翼の子。建元2年（344年）、伯父・庾冰の卒去に伴い父・翼が夏口へ還鎮する際、家国の情事により建武將軍に任ぜられ襄陽を守備した。`,
+      `当時はまだ年少であったため、毛寶の子・毛穆之が建武司馬としてこれを補佐した。`
+    ],
+    quote: `庾翼以家國情事，留子方之為建武將軍，戍襄陽。方之年少，以參軍毛穆之為建武司馬以輔之。`,
+    ref: `『資治通鑑』巻97`
+  },
+  {
+    id: `yu_yuanzhi`,
+    name: `庾爰之`,
+    reading: `ゆえんし`,
+    courtesy: ``,
+    gen: 6,
+    era: `東晋`,
+    branch: `yi`,
+    roleType: `default`,
+    badge: `翼子・敬儒`,
+    titles: `庾翼の子（豫章の士人）`,
+    father: `yu_yi_yi`,
+    spouse: null,
+    children: [],
+    deeds: [
+      `庾翼の子。豫章に隠棲していた清貧の儒学者・范宣が飢饉と疫病に苦しむのを見かねて厚く物資を贈ったが、范宣は受けなかった。`,
+      `爰之は宣に「君は博学通綜なるに、何ぞ以て太儒なるや」と問いかけ、老荘全盛の世に儒学を貫く姿勢をめぐり問答を交わした。`
+    ],
+    quote: `庾爰之以宣素貧，加年荒疾疫，厚餉給之，宣又不受。爰之問宣曰：「君博學通綜，何以太儒？」`,
+    ref: `『晋書』巻91 儒林伝・范宣`
+  }
+];
+
+const PERSON_MAP = {};
+for (let i = 0; i < CLAN_DATA.length; i++) {
+  PERSON_MAP[CLAN_DATA[i].id] = CLAN_DATA[i];
+}
+
+let state = {
+  selectedId: `yu_liang`,
+  branch: `all`,
+  search: ``,
+  viewMode: `tree`,
+  zoom: 0.85,
+  lineageDim: false
+};
+
+function getRootForBranch(branch) {
+  if (branch === `liang`) return `yu_liang`;
+  if (branch === `bing`) return `yu_bing`;
+  if (branch === `yi`) return `yu_yi_yi`;
+  return `yu_cheng`;
+}
+
+function shouldShowNodeInBranch(person, branch) {
+  if (branch === `all` || branch === `liang` || branch === `bing` || branch === `yi`) {
+    return true;
+  }
+  if (branch === `weijin`) {
+    return person.branch === `weijin`;
+  }
+  return true;
+}
+
+function getLineageSet(targetId) {
+  const set = new Set();
+  if (!targetId || !PERSON_MAP[targetId]) return set;
+  // Walk up ancestors
+  let curr = PERSON_MAP[targetId];
+  while (curr) {
+    set.add(curr.id);
+    if (curr.spouse) set.add(curr.spouse);
+    curr = curr.father ? PERSON_MAP[curr.father] : null;
+  }
+  // Walk down descendants
+  function walkDown(id) {
+    const p = PERSON_MAP[id];
+    if (!p) return;
+    set.add(p.id);
+    if (p.spouse) set.add(p.spouse);
+    if (p.children && p.children.length) {
+      for (let i = 0; i < p.children.length; i++) {
+        walkDown(p.children[i]);
+      }
+    }
+  }
+  walkDown(targetId);
+  return set;
+}
+
+function matchesSearch(person, q) {
+  if (!q) return false;
+  const term = q.trim().toLowerCase();
+  if (!term) return false;
+  const hay = `${person.name} ${person.reading} ${person.aliases || ``} ${person.courtesy} ${person.titles} ${person.badge}`.toLowerCase();
+  return hay.indexOf(term) !== -1;
+}
+
+function createPersonButton(person, isSpouse, lineageSet, hasSearch) {
+  const btn = document.createElement(`button`);
+  btn.type = `button`;
+  btn.className = `person-card`;
+  if (isSpouse) btn.classList.add(`is-spouse`);
+  if (person.roleType === `imperial`) btn.classList.add(`role-imperial`);
+  else if (person.roleType === `general`) btn.classList.add(`role-general`);
+  else if (person.roleType === `purged`) btn.classList.add(`role-purged`);
+
+  if (state.selectedId === person.id) {
+    btn.classList.add(`is-selected`);
+  } else if (lineageSet.has(person.id)) {
+    btn.classList.add(`is-lineage`);
+  }
+
+  const isMatch = hasSearch && matchesSearch(person, state.search);
+  if (isMatch) {
+    btn.classList.add(`is-match`);
+  } else if (hasSearch) {
+    btn.classList.add(`is-dimmed`);
+  } else if (state.lineageDim && !lineageSet.has(person.id)) {
+    btn.classList.add(`is-dimmed`);
+  }
+
+  btn.setAttribute(`data-id`, person.id);
+  btn.setAttribute(`aria-pressed`, state.selectedId === person.id ? `true` : `false`);
+  btn.onclick = function () { selectPerson(person.id); };
+
+  const meta = document.createElement(`div`);
+  meta.className = `card-meta`;
+
+  const genSpan = document.createElement(`span`);
+  genSpan.textContent = `${person.gen}世`;
+  meta.appendChild(genSpan);
+
+  if (person.badge) {
+    const b = document.createElement(`span`);
+    b.className = `card-badge`;
+    if (person.roleType === `imperial`) b.classList.add(`badge-imperial`);
+    if (person.roleType === `purged`) b.classList.add(`badge-purged`);
+    b.textContent = person.badge;
+    meta.appendChild(b);
+  }
+  btn.appendChild(meta);
+
+  const nameEl = document.createElement(`div`);
+  nameEl.className = `card-name`;
+  nameEl.textContent = person.name;
+  btn.appendChild(nameEl);
+
+  if (person.courtesy) {
+    const cEl = document.createElement(`div`);
+    cEl.className = `card-courtesy`;
+    cEl.textContent = person.courtesy.indexOf(`：`) !== -1 ? person.courtesy : `字 ${person.courtesy}`;
+    btn.appendChild(cEl);
+  }
+
+  const tEl = document.createElement(`div`);
+  tEl.className = `card-title`;
+  tEl.textContent = person.titles;
+  btn.appendChild(tEl);
+
+  return btn;
+}
+
+function buildTreeBranch(personId, branch, lineageSet, hasSearch, isDashedNode) {
+  const person = PERSON_MAP[personId];
+  if (!person || !shouldShowNodeInBranch(person, branch)) return null;
+
+  const li = document.createElement(`li`);
+  li.className = `tree-node`;
+  if (isDashedNode) li.classList.add(`is-dashed-node`);
+
+  const wrap = document.createElement(`div`);
+  wrap.className = `node-wrap`;
+  wrap.appendChild(createPersonButton(person, false, lineageSet, hasSearch));
+
+  if (person.spouse && PERSON_MAP[person.spouse]) {
+    const bridge = document.createElement(`span`);
+    bridge.className = `marriage-bridge`;
+    bridge.setAttribute(`aria-hidden`, `true`);
+    wrap.appendChild(bridge);
+    wrap.appendChild(createPersonButton(PERSON_MAP[person.spouse], true, lineageSet, hasSearch));
+  }
+  li.appendChild(wrap);
+
+  if (person.coupleSubnote) {
+    const sub = document.createElement(`div`);
+    sub.className = `couple-subnote`;
+    sub.textContent = person.coupleSubnote;
+    li.appendChild(sub);
+  }
+
+  // Children
+  const visibleChildren = [];
+  if (person.children && person.children.length) {
+    for (let i = 0; i < person.children.length; i++) {
+      const cid = person.children[i];
+      const cp = PERSON_MAP[cid];
+      if (cp && shouldShowNodeInBranch(cp, branch)) {
+        visibleChildren.push(cid);
+      }
+    }
+  }
+
+  // Note: when branch === 'weijin', show 庾袞・庾琛 only as terminal reference or omit?
+  // Wait: in 'weijin', 庾峻・庾純・庾敳 are shown; let's also include 庾袞 so the sibling/clan bridge is clear!
+  if (visibleChildren.length > 0) {
+    // Split solid vs dashed children if 庾遁 has both 峻・純 (solid) and 袞・琛 (dashed)?
+    // Keeping them in one children UL with a dashed-branch indicator or showing 袞・琛 under 乘/遁 dashed:
+    const ul = document.createElement(`ul`);
+    ul.className = `tree-children`;
+    if (person.id === `yu_dun` && branch === `all`) {
+      // Keep solid lines for direct sons, and add a subtle note on 袞/琛 cards
+    }
+    for (let i = 0; i < visibleChildren.length; i++) {
+      const cid = visibleChildren[i];
+      const isDashedChild = person.dashedToChildren && person.dashedToChildren.indexOf(cid) !== -1;
+      const childEl = buildTreeBranch(cid, branch, lineageSet, hasSearch, isDashedChild);
+      if (childEl) ul.appendChild(childEl);
+    }
+    if (ul.children.length > 0) {
+      li.appendChild(ul);
+    }
+  }
+
+  return li;
+}
+
+function renderTree() {
+  const canvas = document.getElementById(`tree-canvas`);
+  if (!canvas) return;
+  canvas.innerHTML = ``;
+
+  const lineageSet = getLineageSet(state.selectedId);
+  const hasSearch = state.search.trim().length > 0;
+  const rootId = getRootForBranch(state.branch);
+
+  // If branch is 'all', render 庾乘 root with a special split:
+  // Actually let's ensure 庾袞 appears alongside 庾琛 as同宗兄弟 under 庾遁 if all, or build normally:
+  // Notice in CLAN_DATA, yu_dun has children ['yu_jun', 'yu_chun', 'yu_chen']. Let's also include 'yu_gun' in yu_dun's children when branch === 'all' or 'weijin'!
+  if (PERSON_MAP[`yu_dun`].children.indexOf(`yu_gun`) === -1) {
+    PERSON_MAP[`yu_dun`].children.splice(2, 0, `yu_gun`);
+  }
+
+  const rootUl = document.createElement(`ul`);
+  rootUl.className = `tree-list`;
+
+  // In 'liang' branch, also show 明穆皇后? Showing 庾亮 as root is super clean! Wait: what if user clicks 'liang' and wants to see 亮's descendants? That's exact!
+  const treeEl = buildTreeBranch(rootId, state.branch, lineageSet, hasSearch, false);
+  if (treeEl) {
+    rootUl.appendChild(treeEl);
+  }
+  canvas.appendChild(rootUl);
+
+  // Mark the dashed同宗 bridge on 庾袞・庾琛 cards when in full tree
+  const dashedCards = canvas.querySelectorAll(`.is-dashed-node > .node-wrap > .person-card:first-child`);
+  for (let i = 0; i < dashedCards.length; i++) {
+    dashedCards[i].style.borderTop = `2px dashed var(--secondary)`;
+  }
+
+  applyZoomScale();
+}
+
+function applyZoomScale() {
+  const canvas = document.getElementById(`tree-canvas`);
+  const scaler = document.getElementById(`tree-scaler`);
+  const viewport = document.getElementById(`tree-viewport`);
+  if (!canvas || !scaler || !viewport) return;
+
+  // Reset transform temporarily to measure natural layout size
+  canvas.style.transform = `none`;
+  const natW = canvas.scrollWidth || 800;
+  const natH = canvas.scrollHeight || 500;
+
+  let scale = state.zoom;
+  if (scale === `fit`) {
+    const availW = Math.max(280, viewport.clientWidth - 48);
+    scale = Math.min(1, Math.max(0.35, availW / natW));
+  }
+
+  canvas.style.transform = `scale(${scale})`;
+  scaler.style.width = `${Math.ceil(natW * scale)}px`;
+  scaler.style.height = `${Math.ceil(natH * scale)}px`;
+}
+
+function renderTable() {
+  const tbody = document.getElementById(`table-body`);
+  if (!tbody) return;
+  tbody.innerHTML = ``;
+
+  const hasSearch = state.search.trim().length > 0;
+  let rows = CLAN_DATA.slice();
+
+  if (state.branch !== `all`) {
+    rows = rows.filter(function (p) {
+      if (state.branch === `weijin`) return p.branch === `weijin`;
+      if (state.branch === `liang`) return p.branch === `liang`;
+      if (state.branch === `bing`) return p.branch === `bing`;
+      if (state.branch === `yi`) return p.branch === `yi`;
+      return true;
+    });
+  }
+
+  if (hasSearch) {
+    rows = rows.filter(function (p) { return matchesSearch(p, state.search); });
+  }
+
+  rows.sort(function (a, b) { return a.gen - b.gen; });
+
+  if (rows.length === 0) {
+    const tr = document.createElement(`tr`);
+    const td = document.createElement(`td`);
+    td.colSpan = 5;
+    td.className = `empty-state`;
+    td.textContent = `一致する人物が見つかりませんでした。検索語を変更するか「全系統」に戻してください。`;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  for (let i = 0; i < rows.length; i++) {
+    const p = rows[i];
+    const tr = document.createElement(`tr`);
+    if (p.id === state.selectedId) tr.classList.add(`is-selected`);
+    tr.onclick = function () { selectPerson(p.id); };
+
+    const tdGen = document.createElement(`td`);
+    tdGen.textContent = `第${p.gen}世 (${p.era})`;
+    tr.appendChild(tdGen);
+
+    const tdName = document.createElement(`td`);
+    const strong = document.createElement(`strong`);
+    strong.textContent = p.name;
+    tdName.appendChild(strong);
+    if (p.courtesy) {
+      const sp = document.createElement(`div`);
+      sp.style.fontSize = `0.75rem`;
+      sp.style.color = `var(--secondary)`;
+      sp.textContent = p.courtesy.indexOf(`：`) !== -1 ? p.courtesy : `字：${p.courtesy}`;
+      tdName.appendChild(sp);
+    }
+    tr.appendChild(tdName);
+
+    const tdRel = document.createElement(`td`);
+    const relParts = [];
+    if (p.father && PERSON_MAP[p.father]) {
+      relParts.push(`父/同宗：${PERSON_MAP[p.father].name}`);
+    }
+    if (p.spouse && PERSON_MAP[p.spouse]) {
+      relParts.push(`配偶：${PERSON_MAP[p.spouse].name}`);
+    }
+    tdRel.textContent = relParts.length ? relParts.join(` ／ `) : `—`;
+    tr.appendChild(tdRel);
+
+    const tdTitle = document.createElement(`td`);
+    tdTitle.textContent = p.titles;
+    tr.appendChild(tdTitle);
+
+    const tdDeed = document.createElement(`td`);
+    tdDeed.textContent = p.deeds && p.deeds.length ? p.deeds[0] : `—`;
+    tr.appendChild(tdDeed);
+
+    tbody.appendChild(tr);
+  }
+}
+
+function renderDossier() {
+  const p = PERSON_MAP[state.selectedId] || CLAN_DATA[0];
+  if (!p) return;
+
+  const kickerEl = document.getElementById(`d-kicker`);
+  const nameEl = document.getElementById(`d-name`);
+  const subEl = document.getElementById(`d-sub`);
+  const tagsEl = document.getElementById(`d-tags`);
+  const kinEl = document.getElementById(`d-kin`);
+  const deedsEl = document.getElementById(`d-deeds`);
+  const quoteEl = document.getElementById(`d-quote`);
+  const refEl = document.getElementById(`d-ref`);
+
+  if (kickerEl) kickerEl.textContent = `第${p.gen}世 ・ ${p.era} ・ 人物詳細ドシエ`;
+  if (nameEl) nameEl.textContent = `${p.name}（${p.reading}）`;
+  if (subEl) subEl.textContent = p.titles;
+
+  if (tagsEl) {
+    tagsEl.innerHTML = ``;
+    if (p.courtesy) {
+      const t1 = document.createElement(`span`);
+      t1.className = `tag`;
+      t1.textContent = p.courtesy.indexOf(`：`) !== -1 ? p.courtesy : `字：${p.courtesy}`;
+      tagsEl.appendChild(t1);
+    }
+    if (p.badge) {
+      const t2 = document.createElement(`span`);
+      t2.className = `tag`;
+      if (p.roleType === `imperial`) t2.classList.add(`tag-tertiary`);
+      if (p.roleType === `purged`) t2.classList.add(`tag-error`);
+      t2.textContent = p.badge;
+      tagsEl.appendChild(t2);
+    }
+  }
+
+  if (kinEl) {
+    kinEl.innerHTML = ``;
+
+    function addKinGroup(labelText, idList) {
+      if (!idList || idList.length === 0) return;
+      const grp = document.createElement(`div`);
+      grp.className = `kin-group`;
+      const lbl = document.createElement(`span`);
+      lbl.className = `kin-label`;
+      lbl.textContent = labelText;
+      grp.appendChild(lbl);
+
+      const chips = document.createElement(`div`);
+      chips.className = `kin-chips`;
+      for (let i = 0; i < idList.length; i++) {
+        const kp = PERSON_MAP[idList[i]];
+        if (!kp) continue;
+        const b = document.createElement(`button`);
+        b.type = `button`;
+        b.className = `kin-btn`;
+        b.textContent = kp.name;
+        b.onclick = function () { selectPerson(kp.id); };
+        chips.appendChild(b);
+      }
+      grp.appendChild(chips);
+      kinEl.appendChild(grp);
+    }
+
+    if (p.father) {
+      const fatherLabel = p.isDashedParent ? `同宗先代（注記参照）` : `父`;
+      addKinGroup(fatherLabel, [p.father]);
+    }
+    if (p.spouse) {
+      addKinGroup(`配偶・姻戚`, [p.spouse]);
+    }
+    // Siblings
+    if (p.father && PERSON_MAP[p.father]) {
+      const sibs = PERSON_MAP[p.father].children.filter(function (cid) {
+        return cid !== p.id;
+      });
+      if (sibs.length > 0) {
+        addKinGroup(`兄弟姉妹・同族`, sibs);
+      }
+    }
+    // Children
+    if (p.children && p.children.length > 0) {
+      addKinGroup(`子女`, p.children);
+    }
+  }
+
+  if (deedsEl) {
+    deedsEl.innerHTML = ``;
+    for (let i = 0; i < p.deeds.length; i++) {
+      const li = document.createElement(`li`);
+      li.textContent = p.deeds[i];
+      deedsEl.appendChild(li);
+    }
+  }
+
+  if (quoteEl) quoteEl.textContent = p.quote;
+  if (refEl) refEl.textContent = `典拠：${p.ref}`;
+}
+
+function selectPerson(id) {
+  if (!PERSON_MAP[id]) return;
+  state.selectedId = id;
+  renderTree();
+  renderTable();
+  renderDossier();
+}
+
+function setBranch(branch) {
+  state.branch = branch;
+  const btns = document.querySelectorAll(`#branch-buttons .btn`);
+  for (let i = 0; i < btns.length; i++) {
+    const b = btns[i];
+    b.classList.toggle(`is-active`, b.getAttribute(`data-branch`) === branch);
+  }
+  // Adjust default selection when switching branch if current isn't in branch
+  if (branch === `liang` && PERSON_MAP[state.selectedId].branch !== `liang`) {
+    state.selectedId = `yu_liang`;
+  } else if (branch === `bing` && PERSON_MAP[state.selectedId].branch !== `bing`) {
+    state.selectedId = `yu_bing`;
+  } else if (branch === `yi` && PERSON_MAP[state.selectedId].branch !== `yi`) {
+    state.selectedId = `yu_yi_yi`;
+  } else if (branch === `weijin` && PERSON_MAP[state.selectedId].branch !== `weijin`) {
+    state.selectedId = `yu_jun`;
+  }
+  renderTree();
+  renderTable();
+  renderDossier();
+}
+
+function setViewMode(mode) {
+  state.viewMode = mode;
+  const treeBtn = document.getElementById(`btn-mode-tree`);
+  const tableBtn = document.getElementById(`btn-mode-table`);
+  const viewport = document.getElementById(`tree-viewport`);
+  const tableWrap = document.getElementById(`table-view`);
+  const zoomBar = document.getElementById(`zoom-controls`);
+
+  if (treeBtn) treeBtn.classList.toggle(`is-active`, mode === `tree`);
+  if (tableBtn) tableBtn.classList.toggle(`is-active`, mode === `table`);
+  if (viewport) viewport.classList.toggle(`hidden`, mode !== `tree`);
+  if (tableWrap) tableWrap.classList.toggle(`hidden`, mode !== `table`);
+  if (zoomBar) zoomBar.classList.toggle(`hidden`, mode !== `tree`);
+
+  if (mode === `tree`) {
+    applyZoomScale();
+  }
+}
+
+function setZoom(z) {
+  state.zoom = z;
+  const btns = document.querySelectorAll(`#zoom-controls .zoom-btn`);
+  for (let i = 0; i < btns.length; i++) {
+    const val = btns[i].getAttribute(`data-zoom`);
+    btns[i].classList.toggle(`is-active`, String(z) === val);
+  }
+  applyZoomScale();
+}
+
+function onSearchInput(val) {
+  state.search = val;
+  if (val.trim().length > 0) {
+    for (let i = 0; i < CLAN_DATA.length; i++) {
+      if (matchesSearch(CLAN_DATA[i], val)) {
+        state.selectedId = CLAN_DATA[i].id;
+        break;
+      }
+    }
+  }
+  renderTree();
+  renderTable();
+  renderDossier();
+}
+
+function toggleLineageDim() {
+  state.lineageDim = !state.lineageDim;
+  const btn = document.getElementById(`btn-lineage-dim`);
+  if (btn) btn.classList.toggle(`is-active`, state.lineageDim);
+  renderTree();
+}
+
+window.addEventListener(`resize`, function () {
+  if (state.zoom === `fit` && state.viewMode === `tree`) {
+    applyZoomScale();
+  }
+});
+
+// Initial render
+renderTree();
+renderTable();
+renderDossier();
+</script>
+</body>
+</html>

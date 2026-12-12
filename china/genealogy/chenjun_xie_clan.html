@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="kiln">
+<title>陳郡陽夏 謝氏 詳細家系図 — 『晉書』『資治通鑑』典拠</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln palette */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  /* Fonts */
+  --font-headline: 'Shippori Mincho', 'Jigmo', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-moss-left: 2px solid var(--secondary);
+  --rule-cinnabar-left: 2px solid var(--tertiary);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.14em;
+
+  /* 3. Shared tokens */
+  --positive: #4a5d46;
+  --warning: #8a6f48;
+  --focus: #9e3b2b;
+
+  /* Type scale (Dashboard) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1360px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header / Title Block */
+.title-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-linen);
+}
+.title-main {
+  max-width: 72ch;
+}
+.kicker-moss {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.display {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+  line-height: 1.4;
+}
+.lede {
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 65ch;
+}
+
+/* Kiln vertical cinnabar seal stamp */
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.washi-card .label-txt {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+.washi-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+}
+.washi-card .note {
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: var(--space-xs);
+}
+
+/* Filter & Search Control Bar */
+.controls-panel {
+  background: var(--surface-container-low);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.controls-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 220px;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.text-input,
+.select-input {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--background);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.select-input {
+  padding-right: var(--space-xl);
+}
+.text-input:hover,
+.select-input:hover {
+  background: var(--surface-container-low);
+}
+.controls-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-sumi);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background: var(--surface-container);
+}
+.btn:active {
+  background: var(--surface-container-high);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--on-surface-variant);
+}
+.btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-moss.is-active {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--on-primary);
+}
+.btn-cinnabar.is-active {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.branch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.chip-group-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-right: var(--space-xs);
+}
+
+/* Main Workspace: Tree + Detail Inspector */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.workspace-grid.is-expanded {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Tree Container */
+.tree-panel {
+  border: var(--rule-sumi);
+  background: var(--background);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-direction: column;
+}
+.tree-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-bottom: var(--rule-linen);
+}
+.tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  align-items: center;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-line-solid {
+  width: 22px;
+  height: 0;
+  border-top: 2px solid var(--outline);
+}
+.legend-line-dashed {
+  width: 22px;
+  height: 0;
+  border-top: 2px dashed var(--tertiary);
+}
+.legend-line-moss {
+  width: 22px;
+  height: 0;
+  border-top: 2px dotted var(--secondary);
+}
+
+.zoom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.zoom-readout {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  min-width: 48px;
+  text-align: center;
+}
+
+.tree-scroll {
+  overflow: auto;
+  position: relative;
+  min-height: 520px;
+  max-height: 760px;
+  cursor: grab;
+  background: var(--background);
+}
+.tree-scroll.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.tree-scale-box {
+  position: relative;
+  transform-origin: top left;
+}
+.tree-stage {
+  position: relative;
+  width: 2350px;
+  height: 980px;
+  transform-origin: top left;
+}
+
+/* Generation bands & labels inside tree-stage */
+.gen-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 132px;
+  border-bottom: var(--rule-linen);
+  pointer-events: none;
+}
+.gen-band.is-alt {
+  background: var(--surface-container-low);
+  opacity: 0.45;
+}
+.gen-label {
+  position: absolute;
+  left: var(--space-sm);
+  width: 78px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gen-num {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+.gen-era {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  color: var(--secondary);
+  line-height: 1.25;
+}
+
+/* SVG Connector Layer */
+.tree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.conn-blood {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  transition: opacity var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+}
+.conn-adopt {
+  fill: none;
+  stroke: var(--tertiary);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  opacity: 0.8;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.conn-affinity {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 3;
+  opacity: 0.85;
+}
+.conn-blood.is-highlighted {
+  stroke: var(--tertiary);
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.conn-adopt.is-highlighted {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.conn-blood.is-dimmed,
+.conn-adopt.is-dimmed {
+  opacity: 0.14;
+}
+
+/* Node Cards inside Tree */
+.tree-node {
+  position: absolute;
+  width: 124px;
+  min-height: 86px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--rule-sumi);
+  border-left: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.tree-node:hover {
+  background: var(--surface-container-low);
+  transform: translateY(-1px);
+}
+.tree-node.branch-kun { border-left-color: var(--data-4); }
+.tree-node.branch-yi { border-left-color: var(--secondary); }
+.tree-node.branch-ju { border-left-color: var(--outline); }
+.tree-node.branch-an { border-left-color: var(--tertiary); }
+.tree-node.branch-wan { border-left-color: var(--on-surface-variant); }
+
+.tree-node.is-selected {
+  background: var(--surface-container);
+  box-shadow: 0 0 0 2px var(--tertiary);
+  z-index: 4;
+}
+.tree-node.is-lineage {
+  background: var(--surface-container-low);
+  box-shadow: 0 0 0 1px var(--secondary);
+  z-index: 3;
+}
+.tree-node.is-match {
+  background: var(--surface-container);
+  box-shadow: 0 0 0 2px var(--secondary);
+}
+.tree-node.is-dimmed {
+  opacity: 0.25;
+}
+
+.node-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+.node-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  line-height: 1.2;
+}
+.node-zi {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+.node-title {
+  font-size: 0.6875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.node-badge-row {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+}
+.node-badge {
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  padding: 1px var(--space-xs);
+  border: var(--rule-linen);
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  line-height: 1.25;
+}
+.node-badge.is-cinnabar {
+  color: var(--tertiary);
+  border-color: var(--tertiary);
+}
+
+/* Detail Inspector Panel */
+.inspector-panel {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-top: var(--rule-linen);
+  border-right: var(--rule-linen);
+  border-bottom: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.inspector-header {
+  border-bottom: var(--rule-linen);
+  padding-bottom: var(--space-md);
+}
+.inspector-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin-bottom: var(--space-xs);
+}
+.inspector-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.inspector-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  margin: 0;
+  line-height: 1.2;
+}
+.inspector-zi {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.inspector-section-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.office-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.office-tag {
+  font-size: 0.8125rem;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+}
+.deeds-list {
+  margin: 0;
+  padding-left: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.deeds-list li {
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  line-height: 1.6;
+}
+.source-quote {
+  background: var(--background);
+  border-left: var(--rule-cinnabar-left);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-headline);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  line-height: 1.65;
+}
+.quote-cite {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin-top: var(--space-xs);
+}
+.rel-grid {
+  display: grid;
+  gap: var(--space-xs);
+}
+.rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+  font-size: 0.875rem;
+}
+.rel-key {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  min-width: 72px;
+}
+.rel-link {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.rel-link:hover {
+  background: var(--surface-container-high);
+}
+.inspector-source-footer {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-top: var(--rule-linen);
+  padding-top: var(--space-sm);
+}
+
+/* Section Headers */
+.section-block {
+  border-top: var(--rule-linen);
+  padding-top: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+/* Cross-clan network cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.clan-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+.clan-card h3 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0;
+}
+.clan-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+/* Directory Table */
+.table-wrap {
+  overflow-x: auto;
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-sumi);
+  white-space: nowrap;
+  background: var(--background);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-linen);
+  vertical-align: top;
+}
+.data-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.data-table tbody tr:hover {
+  background: var(--surface-container-low);
+}
+.data-table tbody tr.is-selected-row {
+  background: var(--surface-container);
+}
+.table-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+.table-gen {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+/* Timeline Strip */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.timeline-item {
+  border-top: 2px solid var(--outline);
+  padding-top: var(--space-sm);
+  display: grid;
+  gap: var(--space-xs);
+}
+.timeline-era {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 500;
+}
+.timeline-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+.timeline-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Sources footer */
+.sources-footer {
+  border-top: var(--rule-linen);
+  padding-top: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .title-block {
+    flex-direction: row;
+  }
+  .controls-panel {
+    padding: var(--space-md);
+  }
+  .tree-scroll {
+    min-height: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+<div class="page-grid">
+
+  <header class="title-block">
+    <div class="title-main">
+      <p class="kicker-moss">東晋・南朝門閥貴族系譜録 / 『晉書』・『資治通鑑』典拠</p>
+      <h1 class="display">陳郡陽夏 謝氏 詳細家系図</h1>
+      <p class="subhead-moss">永嘉の南渡から淝水の勝利、そして六朝文雅の極致へ</p>
+      <p class="lede">
+        陳国陽夏（のち陳郡）の本貫に発し、曹魏・西晋の儒素の家風から東晋随一の門閥へと飛躍した謝氏七世代の系譜と事績。
+        謝鯤の清談、謝尚・謝奕の地方鎮守、太傅謝安の政治指導、謝玄の北府兵と淝水の勝利、そして謝混・謝晦・謝靈運に至る血脈・養嗣・婚姻の連関を接続線付きツリーで一覧できます。
+      </p>
+    </div>
+    <div class="seal-stamp" aria-hidden="true">陳郡謝氏</div>
+  </header>
+
+  <section class="kpi-grid" aria-label="系譜の概要指標">
+    <div class="washi-card">
+      <span class="label-txt">収録人物・系譜</span>
+      <div class="value">28名 / 7世代</div>
+      <div class="note">始祖・謝纘から謝靈運・謝晦・謝靈佑まで</div>
+    </div>
+    <div class="washi-card">
+      <span class="label-txt">中核功臣・封爵</span>
+      <div class="value">廬陵・康樂・望蔡</div>
+      <div class="note">太傅謝安（文靖）／謝玄・謝琰の淝水封爵</div>
+    </div>
+    <div class="washi-card">
+      <span class="label-txt">二大支流</span>
+      <div class="value">謝鯤系・謝裒系</div>
+      <div class="note">無子の謝尚は謝奕の子孫による養嗣で継承</div>
+    </div>
+    <div class="washi-card">
+      <span class="label-txt">主要典拠</span>
+      <div class="value">『晉書』・『通鑑』</div>
+      <div class="note">卷49・65・67・79・84・91・通鑑100–120</div>
+    </div>
+  </section>
+
+  <section class="controls-panel" aria-label="系譜検索と絞り込み">
+    <div class="controls-row-top">
+      <div class="field-group">
+        <label class="field-label" for="search-input">人物名・字・官職・逸話で検索</label>
+        <input id="search-input" class="text-input" type="text" placeholder="例：謝安、北府兵、淝水、幼輿、禁臠" oninput="onSearchInput(this.value)">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="theme-select">歴史テーマで強調</label>
+        <select id="theme-select" class="select-input" onchange="onThemeChange(this.value)">
+          <option value="all">すべて通常表示</option>
+          <option value="feishui">淝水の戦い・北府兵（太元8年）</option>
+          <option value="qingtan">清談・文雅・東山の逸話</option>
+          <option value="clan">門閥婚姻・政争（王氏・郗氏・桓氏）</option>
+        </select>
+      </div>
+      <div class="controls-actions">
+        <button id="btn-affinity" class="btn btn-moss" type="button" onclick="toggleAffinityLines()">
+          養嗣・継後注記を強調
+        </button>
+        <button class="btn" type="button" onclick="resetFilters()">条件をリセット</button>
+      </div>
+    </div>
+    <div class="branch-chips" role="group" aria-label="系統フィルター">
+      <span class="chip-group-label">系統別ジャンプ：</span>
+      <button class="btn is-active" type="button" data-branch="all" onclick="setBranchFilter('all', this)">全系統</button>
+      <button class="btn" type="button" data-branch="kun" onclick="setBranchFilter('kun', this)">謝鯤・謝尚系</button>
+      <button class="btn" type="button" data-branch="yi" onclick="setBranchFilter('yi', this)">謝奕・謝玄・謝靈運系</button>
+      <button class="btn" type="button" data-branch="ju" onclick="setBranchFilter('ju', this)">謝據・謝朗・謝晦系</button>
+      <button class="btn" type="button" data-branch="an" onclick="setBranchFilter('an', this)">謝安・謝琰・謝混系</button>
+      <button class="btn" type="button" data-branch="wan" onclick="setBranchFilter('wan', this)">謝萬・謝石・謝鐵系</button>
+    </div>
+  </section>
+
+  <main id="workspace-grid" class="workspace-grid">
+    <section class="tree-panel" aria-label="接続線付き家系図ツリー">
+      <div class="tree-toolbar">
+        <div class="tree-legend">
+          <span class="legend-item"><span class="legend-line-solid" aria-hidden="true"></span>実親子・血脈</span>
+          <span class="legend-item"><span class="legend-line-dashed" aria-hidden="true"></span>養嗣・継後（襲爵・祀）</span>
+          <span class="legend-item"><span class="legend-line-moss" aria-hidden="true"></span>從兄弟・同宗連携</span>
+        </div>
+        <div class="zoom-controls">
+          <button class="btn" type="button" onclick="setZoom(0.38)" aria-label="全体表示に縮小">全体表示</button>
+          <button class="btn" type="button" onclick="stepZoom(-0.12)" aria-label="縮小">－</button>
+          <span id="zoom-readout" class="zoom-readout">75%</span>
+          <button class="btn" type="button" onclick="stepZoom(0.12)" aria-label="拡大">＋</button>
+          <button id="btn-expand-tree" class="btn" type="button" onclick="toggleExpandWorkspace()">全幅で表示</button>
+        </div>
+      </div>
+
+      <div id="tree-scroll" class="tree-scroll" tabindex="0" aria-label="横スクロール・ドラッグ移動可能な家系図領域">
+        <div id="tree-scale-box" class="tree-scale-box">
+          <div id="tree-stage" class="tree-stage">
+            <svg id="tree-svg" class="tree-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="inspector-panel" class="inspector-panel" aria-live="polite" aria-label="選択中の人物詳細">
+      <!-- Populated dynamically by renderInspector() -->
+    </aside>
+  </main>
+
+  <section class="section-block" aria-label="東晋門閥との婚姻・確執・協調関係">
+    <div class="section-head">
+      <h2 class="section-title">他氏族との関わり — 門閥ネットワーク</h2>
+      <span class="section-note">『晉書』卷36・65・67・79・84・『資治通鑑』卷100–105より</span>
+    </div>
+    <div class="card-grid">
+      <article class="clan-card">
+        <h3>琅邪王氏（王導・王恬・王珣・王瑉・王獻之）</h3>
+        <p>
+          王導は謝尚を「小安豐」と呼び鴝鵒舞を賞賛、謝安も重用するなど初期は密接に協調した。しかし王恬は謝萬の来訪を散髪して軽んじ、のちに謝萬の娘を娶った王珣と謝安の娘を娶った王瑉がいずれも離縁に至ると両家は仇隙を生じた。王珣は謝安の死を痛哭したものの、謝琰母の葬儀では資給を遅らせている。また王獻之は謝安による太極殿題榜の要請を辞した。
+        </p>
+      </article>
+      <article class="clan-card">
+        <h3>高平郗氏（郗鑒・郗愔・郗超）</h3>
+        <p>
+          郗超は父・郗愔の位遇が謝安の下に置かれていることを憤り謝氏と不和であったが、朝廷が北方を守る将材を求めた際、謝安が兄の子・謝玄を推挙すると「安は衆に違ひて親を挙ぐ、明なり。玄は必ず挙げに負かじ、才なり」と絶賛し、桓溫の府で「履屐の間と雖も亦其の任を得たり」と見抜いていたことを明かした。
+        </p>
+      </article>
+      <article class="clan-card">
+        <h3>譙國桓氏・太原王氏（桓彝・桓溫・桓沖・王國寶）</h3>
+        <p>
+          桓彝は4歳の謝安を見て「王東海に減ぜず」と予見し、桓溫は謝奕を「方外司馬」、謝安を司馬に招いた。淝水の戦い前夜、桓沖は援軍三千を謝安に断られ「不経事の少年を遣る」と嘆いたが、謝玄・謝琰の完勝を知り慚愧のうちに没した。のち桓玄は謝安の旧宅を接収せんとして謝混に諫止された。一方、謝安の婿・王國寶は任用を抑えられた恨みから会稽王道子に謝安を讒言した。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label="人物一覧ディレクトリ">
+    <div class="section-head">
+      <h2 class="section-title">収録人物一覧（クリックで系譜図を選択）</h2>
+      <span id="table-count" class="section-note">全28名表示中</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">世代</th>
+            <th scope="col">氏名（字）</th>
+            <th scope="col">系統</th>
+            <th scope="col">主な官職・爵位</th>
+            <th scope="col">事績要旨</th>
+            <th scope="col">典拠</th>
+          </tr>
+        </thead>
+        <tbody id="directory-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label="謝氏興衰年表">
+    <div class="section-head">
+      <h2 class="section-title">陳郡陽夏 謝氏の歴史的展開</h2>
+      <span class="section-note">永嘉南渡〜劉宋初期</span>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-item">
+        <span class="timeline-era">西晋末・永嘉の乱前後</span>
+        <h3 class="timeline-title">謝鯤の避地と清談</h3>
+        <p class="timeline-desc">東海王越の掾を経て豫章へ南渡。王敦の長史・豫章太守となり、衛玠と正始の清談を交わす。子・謝尚が咸亭侯を襲ぐ。</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-era">升平〜永和・興寧（350–360年代）</span>
+        <h3 class="timeline-title">謝尚・謝奕・謝萬の地方鎮守</h3>
+        <p class="timeline-desc">謝尚が豫州・并冀幽を督して西蕃に徳政を敷き、謝奕が後任の豫州刺史を継ぐ。謝萬の失敗後、東山に隠棲していた謝安が40余歳で出仕。</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-era">太元2–8年（377–383年）</span>
+        <h3 class="timeline-title">北府兵の創設と淝水の戦い</h3>
+        <p class="timeline-desc">宰相・謝安の推挙で謝玄が劉牢之らを募り北府兵を編成。征討大都督・謝石、前鋒都督・謝玄、輔國將軍・謝琰らが苻堅を破り、謝氏全盛期を迎える。</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-era">隆安〜永初（397–422年）</span>
+        <h3 class="timeline-title">晋末の試練と南朝への継承</h3>
+        <p class="timeline-desc">謝琰が孫恩の乱で戦没し、謝混は劉毅に党して誅されたが、謝澹が柴桑侯として謝安の祀を奉じ、謝玄の孫・謝靈運や謝朗の孫・謝晦が劉宋に活躍した。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sources-footer">
+    <strong>典拠および系譜構成についての注記</strong>
+    <span>一次史料：『晉書』卷8（穆帝紀）、卷36（衛玠伝）、卷49（謝鯤伝）、卷65（王導・王恬・王珣・王瑉伝）、卷67（郗超伝）、卷75（王述伝）、卷79（謝尚・謝安・謝瑤・謝琰・謝混・謝奕・謝玄・謝萬・謝朗・謝石伝）、卷80（王獻之伝）、卷81（桓伊伝）、卷84（王恭伝）、卷91（徐邈伝）、卷93（外戚伝）、『資治通鑑』卷97・100・101・104・105・119・120。</span>
+    <span>系譜接続補記：『晉書』卷79目録および上記抜粋に加え、系統上の接続を完全にするため、謝據（裒の次子・朗の父）、謝道韞（奕の女・『晉書』卷96 列女伝）、謝瑍・謝靈運（玄の子および孫・『宋書』卷67 謝靈運伝）の系譜位置を通史に基づき補記し、人物詳細欄にその旨を明記しています。</span>
+  </footer>
+
+</div>
+
+<script>
+// Layout configuration in 2350x980 logical canvas
+const SLOT_PITCH = 132;
+const LEFT_RAIL = 96;
+const CARD_W = 124;
+const CARD_H = 86;
+const GEN_TOP_OFFSET = 22;
+const GEN_HEIGHT = 132;
+
+const BRANCH_LABELS = {
+  kun: `謝鯤・謝尚系`,
+  yi: `謝奕・謝玄・謝靈運系`,
+  ju: `謝據・謝朗・謝晦系`,
+  an: `謝安・謝琰・謝混系`,
+  wan: `謝萬・謝石・謝鐵系`
+};
+
+const GEN_INFO = [
+  { gen: 1, label: `第1世`, era: `曹魏〜西晋` },
+  { gen: 2, label: `第2世`, era: `西晋` },
+  { gen: 3, label: `第3世`, era: `永嘉南渡` },
+  { gen: 4, label: `第4世`, era: `東晋中興` },
+  { gen: 5, label: `第5世`, era: `太元・淝水` },
+  { gen: 6, label: `第6世`, era: `晋末・桓玄` },
+  { gen: 7, label: `第7世`, era: `東晋末〜宋` }
+];
+
+// All data strings use template literals per defensive JS rules
+const PEOPLE = [
+  {
+    id: `zuan`,
+    name: `謝纘`,
+    zi: `—`,
+    gen: 1,
+    slot: 4.5,
+    branch: `kun`,
+    shortTitle: `典農中郎將`,
+    badges: [`始祖`],
+    offices: [`典農中郎將`],
+    parents: [],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `陳国陽夏（後の陳郡陽夏）の人。謝鯤の祖父にあたり、曹魏〜西晋にかけて陳郡謝氏の基礎を築いた。`
+    ],
+    quote: `謝鯤，字幼輿，陳國陽夏人也。祖纘，典農中郎將。父衡，以儒素顯，仕至國子祭酒。`,
+    quoteCite: `『晉書』卷49 謝鯤伝`,
+    sources: `『晉書』卷49 謝鯤伝`,
+    crossClan: `—`
+  },
+  {
+    id: `heng`,
+    name: `謝衡`,
+    zi: `—`,
+    gen: 2,
+    slot: 4.5,
+    branch: `kun`,
+    shortTitle: `國子祭酒`,
+    badges: [`儒素`],
+    offices: [`國子祭酒`],
+    parents: [`zuan`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝纘の子。「儒素を以て顕れ、仕えて國子祭酒に至る」と記され、清廉な儒学の家風を樹立した。`,
+      `子の謝鯤・謝裒の代から、東晋南渡後の名門貴族へと大きく飛躍する。`
+    ],
+    quote: `父衡，以儒素顯，仕至國子祭酒。`,
+    quoteCite: `『晉書』卷49 謝鯤伝`,
+    sources: `『晉書』卷49 謝鯤伝`,
+    crossClan: `—`
+  },
+  {
+    id: `kun`,
+    name: `謝鯤`,
+    zi: `幼輿`,
+    gen: 3,
+    slot: 0.0,
+    branch: `kun`,
+    shortTitle: `豫章太守・咸亭侯`,
+    badges: [`正始の音`, `南渡`],
+    offices: [`太傅東海王越掾`, `東海王越參軍事`, `大將軍王敦長史`, `豫章太守`, `咸亭侯`],
+    parents: [`heng`],
+    adoptFrom: [],
+    themes: [`qingtan`, `clan`],
+    deeds: [
+      `通簡にして高識あり、威儀を修めず『老子』『易經』を好み、歌と琴をよくして王衍・嵇紹に奇とされた。`,
+      `永興年間、長沙王乂に出奔の疑いで鞭打たれようとした際も、衣を解いて従容と罰を受け、喜怒を顔に出さなかった。`,
+      `東海王越の掾となるも家僮の過失で除名。隣家の高氏の娘に挑み、梭を投げられて前歯二本を折られ「任達不已，幼輿折齒」と謳われるも「猶お我が嘯歌を廃せず」と笑った。`,
+      `戦乱を避けて豫章へ移り、王敦の長史・豫章太守を務める。衛玠と日を終えるまで清談し、王敦から「永嘉の末に正始の音を聞く」と称賛された。また空亭で黄衣の妖怪（鹿）を退治した逸話を持つ。`
+    ],
+    quote: `昔王輔嗣吐金聲於中朝，此子復玉振于江表，微言之緒，絕而復續。不意永嘉之末，復聞正始之音。`,
+    quoteCite: `『晉書』卷36 衛玠伝（王敦が謝鯤に語った評）`,
+    sources: `『晉書』卷49 謝鯤伝、卷36 衛玠伝、卷79 謝尚伝`,
+    crossClan: `王衍・嵇紹・東海王越・衛玠・王敦`
+  },
+  {
+    id: `pou`,
+    name: `謝裒`,
+    zi: `—`,
+    gen: 3,
+    slot: 9.5,
+    branch: `an`,
+    shortTitle: `太常卿`,
+    badges: [`宗家`],
+    offices: [`太常卿`],
+    parents: [`heng`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝衡の子、謝鯤の兄弟（『晉書』卷79に「安、字安石、尚從弟也。父裒、太常卿」）。`,
+      `謝奕・謝據・謝安・謝萬・謝石・謝鐵らを育て、陳郡謝氏中興の宗家を支えた。`
+    ],
+    quote: `謝安，字安石，尚從弟也。父裒，太常卿。`,
+    quoteCite: `『晉書』卷79 謝安伝`,
+    sources: `『晉書』卷79 謝安伝`,
+    crossClan: `—`
+  },
+  {
+    id: `shang`,
+    name: `謝尚`,
+    zi: `仁祖`,
+    gen: 4,
+    slot: 0.0,
+    branch: `kun`,
+    shortTitle: `鎮西將軍・豫州刺史`,
+    badges: [`咸亭侯`, `小安豐`],
+    offices: [`司徒王導掾`, `豫州刺史`, `督并冀幽三州諸軍事`, `鎮西將軍（鎮馬頭）`, `咸亭侯（襲爵）`],
+    parents: [`kun`],
+    adoptFrom: [],
+    themes: [`qingtan`, `clan`],
+    deeds: [
+      `謝鯤の子。7歳で兄を喪い礼を越えて悲しみ、8歳で客の「一坐の顔回なり」の賛辞に「坐に尼父（孔子）無ければ、焉んぞ顔回を別たん」と即答した。`,
+      `10余歳で父を喪い、弔問した溫嶠の前で号泣しつつ礼儀正しく応対して感嘆させた。若年時は刺繍入りの袴を好んだが諸父の忠告で改めた。`,
+      `王導に「小安豐」（王戎に比す）と呼ばれ辟召された。初出仕の勝会で王導に請われ、衣幘を着けて「鴝鵒舞」を傍若無人に舞った。`,
+      `升平元年（357年）、豫州刺史のまま并・冀・幽三州諸軍事を督し鎮西將軍として馬頭に鎮す。西蕃に徳政を布いて慕われたが、男子がなく従弟・謝奕の子孫が後を継いだ。`
+    ],
+    quote: `聞君能作鴝鵒舞，一坐傾想，寧有此理不？尚曰：「佳。」便著衣幘而舞，導令坐者撫掌擊節，尚俯仰在中，傍若無人。`,
+    quoteCite: `『晉書』卷79 謝尚伝`,
+    sources: `『晉書』卷79 謝尚伝・謝奕伝、卷8 穆帝紀`,
+    crossClan: `王導・溫嶠`
+  },
+  {
+    id: `yi`,
+    name: `謝奕`,
+    zi: `無奕`,
+    gen: 4,
+    slot: 3.5,
+    branch: `yi`,
+    shortTitle: `安西將軍・豫州刺史`,
+    badges: [`方外司馬`],
+    offices: [`剡令`, `安西司馬（桓溫府）`, `都督豫司冀并四州軍事`, `安西將軍・豫州刺史・假節`, `贈鎮西將軍`],
+    parents: [`pou`],
+    adoptFrom: [],
+    themes: [`qingtan`, `clan`],
+    deeds: [
+      `謝裒の長子。剡令の時、法を犯した老人に美酒を飲ませ続けたが、7〜8歳の弟・謝安の諫めを聞き入れて容貌を改め放免した。`,
+      `桓溫と親しく、安西司馬に招かれても布衣の交わりのまま朝廷の礼に拘らず、桓溫に「我が方外司馬」と呼ばれた。酒を強いて南康公主の門内に逃げた桓溫を追わず、老兵を引き入れて酒を酌み交わした。`,
+      `気性が粗く、王述を口を極めて罵った際、王述は半日壁に向かって黙し、奕が去ってから席に戻ったという（『晉書』卷75）。`,
+      `従兄・謝尚の卒後、西蕃の民望を継いで豫州刺史・安西將軍となったが、まもなく在官のまま没した。`
+    ],
+    quote: `溫走入南康主門避之。主曰：「君若無狂司馬，我何由得相見！」奕遂攜酒就聽事，引溫一兵帥共飲，曰：「失一老兵，得一老兵，亦何所怪。」`,
+    quoteCite: `『晉書』卷79 謝奕伝`,
+    sources: `『晉書』卷79 謝奕伝、卷75 王述伝、『資治通鑑』卷100`,
+    crossClan: `桓溫・南康公主・王述`
+  },
+  {
+    id: `ju`,
+    name: `謝據`,
+    zi: `玄道`,
+    gen: 4,
+    slot: 7.5,
+    branch: `ju`,
+    shortTitle: `裒次子・早世（補記）`,
+    badges: [`補記系譜`],
+    offices: [`（※官歴未詳・早卒）`],
+    parents: [`pou`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝裒の次子、謝奕の弟、謝安の兄。早世したが、その子・謝朗（『晉書』卷79目録および謝玄伝に見える）の系統から孫・謝重、曾孫・謝絢や劉宋の重臣・謝晦が出た。`,
+      `※「謝據」の名と次子としての位置は、朗・重・晦へと続く系譜を接続するための通史的補記である。`
+    ],
+    quote: `玄字幼度。少穎悟，與從兄朗俱為叔父安所器重。`,
+    quoteCite: `『晉書』卷79 謝玄伝（子・謝朗への言及）`,
+    sources: `『晉書』卷79 謝朗伝目録・謝玄伝（系譜接続補記）`,
+    crossClan: `—`
+  },
+  {
+    id: `an`,
+    name: `謝安`,
+    zi: `安石`,
+    gen: 4,
+    slot: 11.0,
+    branch: `an`,
+    shortTitle: `太保・贈太傅・文靖公`,
+    badges: [`東山再起`, `淝水統帥`, `廬陵郡公`],
+    offices: [`佐著作郎・尚書郎（辞）`, `桓溫征西司馬`, `尚書僕射・領吏部`, `中書監・錄尚書事`, `太保・都督十五州諸軍事`, `贈太傅・廬陵郡公（諡：文靖）`],
+    parents: [`pou`],
+    adoptFrom: [],
+    themes: [`feishui`, `qingtan`, `clan`],
+    deeds: [
+      `4歳で桓彝に「後に當に王東海に減ぜざるべし」と評され、弱冠で王濛から「此の客亹亹として來り人に逼る」と嘆賞された。`,
+      `仕官を固辞して會稽・東山に寓居し、王羲之・許詢・支遁と山水清談に遊ぶ（「安石出でずんば、蒼生を如何せん」）。海上で暴風に遭うも吟嘯自若として舟人を安んじ、妻（劉惔の妹）の問いに鼻を掩って「恐らくは免れざらんのみ」と答えた。`,
+      `弟・謝萬の失脚後、40余歳にして桓溫の司馬に出仕。宰相となってからは和靜を以て政を執り、大綱を挙げて小察せず、王導に比されつつ文雅はこれを凌ぐと評された。`,
+      `前秦の南侵に際し甥・謝玄を北方防備に推挙。太元8年（383年）淝水の戦いでは動揺する朝野を和靜で鎮め、圍棋賭墅に興じて桓沖の援軍を固辞し、謝石・謝玄・謝琰らを派遣して大勝を導いた。`,
+      `晩年は娘婿・王國寶の専横を抑えたため会稽王道子へ讒言され、孝武帝に疏忌された。死後、徐邈の勧めで王獻之が殊礼を上奏した。`
+    ],
+    quote: `是時，秦兵既盛，都下震恐。謝玄入，問計於謝安，安夷然，答曰：「已別有旨。」既而寂然。……安遂命駕出遊山墅，親朋畢集，與圍棋賭墅。`,
+    quoteCite: `『資治通鑑』卷105`,
+    sources: `『晉書』卷79 謝安伝、卷65、卷67、卷80、卷91、卷93、『資治通鑑』卷101・104・105`,
+    crossClan: `桓彝・王羲之・劉惔・桓溫・桓沖・王珣・王瑉・王國寶・王獻之`
+  },
+  {
+    id: `wan`,
+    name: `謝萬`,
+    zi: `萬石`,
+    gen: 4,
+    slot: 14.5,
+    branch: `wan`,
+    shortTitle: `西中郎將・豫州刺史`,
+    badges: [`清曠秀邁`, `黜廢`],
+    offices: [`撫軍從事中郎（簡文帝府）`, `吳興太守`, `西中郎將・監司豫冀并四州諸軍事`, `豫州刺史（のち黜廢）`],
+    parents: [`pou`],
+    adoptFrom: [],
+    themes: [`qingtan`, `clan`],
+    deeds: [
+      `謝裒の四子、謝安の弟。清曠秀邁にして早くより時名があり、簡文帝（会稽王昱）が万機を統べた際に郗超と共に辟召された（『資治通鑑』卷97）。`,
+      `王恬の邸を訪れた際、王恬が洗髪して庭で髪を乾かし賓主の礼をとらなかったため、悵然として帰った（『晉書』卷65）。`,
+      `兄・謝奕の死後、豫州刺史に抜擢されたが、王羲之は桓溫へ「才を違へ務を易ふ」と警告し、萬へも「士卒の下者と甘苦を共にせよ」と助言した。萬は用いず敗れて庶人に落とされ、これが兄・謝安出仕の契機となった。`,
+      `娘は琅邪の王珣に嫁ぐも離縁となり、王・謝両家の確執の一因となった。`
+    ],
+    quote: `王羲之與桓溫箋曰：「謝萬才流經通，使之處廊廟，固是後來之秀。今以之俯順荒餘，近是違才易務矣。」`,
+    quoteCite: `『資治通鑑』卷100`,
+    sources: `『晉書』卷79 謝安・謝琰伝、卷65 王恬伝、『資治通鑑』卷97・100・101`,
+    crossClan: `簡文帝（司馬昱）・王羲之・王恬・王珣`
+  },
+  {
+    id: `shi`,
+    name: `謝石`,
+    zi: `石奴`,
+    gen: 4,
+    slot: 15.5,
+    branch: `wan`,
+    shortTitle: `征討大都督・尚書令`,
+    badges: [`淝水主将`],
+    offices: [`尚書僕射`, `征虜將軍・征討大都督`, `尚書令`],
+    parents: [`pou`],
+    adoptFrom: [],
+    themes: [`feishui`, `clan`],
+    deeds: [
+      `謝裒の五子、謝安の弟。太元8年（383年）、尚書僕射から征虜將軍・征討大都督に任ぜられ、謝玄・謝琰・桓伊ら8万の兵を率いて淝水の戦いで苻堅を破った。`,
+      `戦功により尚書令に昇進した（『資治通鑑』卷105・『晉書』卷91）。`,
+      `のち會稽王道子が東府に朝士を招いた酒宴で、酔余に卑俗な歌（「委巷之歌」）を歌い、外戚・王恭に「端右の重きに居て淫声を肆にす」と正色で咎められ、王恭を深く恨んだ（『晉書』卷84）。`
+    ],
+    quote: `詔以尚書僕射謝石為征虜將軍、征討大都督，以徐、兗二州刺史謝玄為前鋒都督，與輔國將軍謝琰、西中郎將桓伊等眾共八萬拒之。`,
+    quoteCite: `『資治通鑑』卷105`,
+    sources: `『晉書』卷79目録、卷84 王恭伝、卷91 徐邈伝、『資治通鑑』卷105`,
+    crossClan: `王恭・桓伊・會稽王道子`
+  },
+  {
+    id: `tie`,
+    name: `謝鐵`,
+    zi: `鐵石`,
+    gen: 4,
+    slot: 16.5,
+    branch: `wan`,
+    shortTitle: `永嘉太守（補記）`,
+    badges: [`補記系譜`],
+    offices: [`永嘉太守（※通史補記）`],
+    parents: [`pou`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝裒の六子、謝石の弟。『晉書』卷79目録に「謝石 從子：邈」とある謝邈の父として、謝石と同世代に位置づけられる。`
+    ],
+    quote: `謝石 從子：邈`,
+    quoteCite: `『晉書』卷79 列伝第四十九 目録`,
+    sources: `『晉書』卷79目録（謝邈との続柄接続のため補記）`,
+    crossClan: `—`
+  },
+  {
+    id: `kang`,
+    name: `謝康`,
+    zi: `—`,
+    gen: 5,
+    slot: 1.0,
+    branch: `kun`,
+    shortTitle: `咸亭侯（尚の後を襲ぐ）`,
+    badges: [`養嗣`, `早卒`],
+    offices: [`咸亭侯（襲爵）`],
+    parents: [`yi`],
+    adoptFrom: [`shang`],
+    themes: [],
+    deeds: [
+      `謝奕の子。伯父・謝尚に子がなかったため、咸亭侯の爵位を襲いで後を継いだが、早卒した。`
+    ],
+    quote: `（尚）無子，從弟奕以子康襲爵，早卒。`,
+    quoteCite: `『晉書』卷79 謝尚伝`,
+    sources: `『晉書』卷79 謝尚伝`,
+    crossClan: `—`
+  },
+  {
+    id: `jing`,
+    name: `謝靜`,
+    zi: `—`,
+    gen: 5,
+    slot: 2.0,
+    branch: `kun`,
+    shortTitle: `康の弟（嗣子を立てる）`,
+    badges: [`嗣系継承`],
+    offices: [`（※官歴未詳）`],
+    parents: [`yi`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝奕の子、謝康の弟。兄・康の早卒後、自らの子・謝肅を以て謝尚の系統を嗣がせ、さらに子・謝虔の子である謝靈佑に謝鯤の後を継がせた。`
+    ],
+    quote: `康弟靜復以子肅嗣，又無子。靜子虔以子靈佑繼鯤後。`,
+    quoteCite: `『晉書』卷79 謝尚伝`,
+    sources: `『晉書』卷79 謝尚伝`,
+    crossClan: `—`
+  },
+  {
+    id: `quan`,
+    name: `謝泉`,
+    zi: `—`,
+    gen: 5,
+    slot: 3.0,
+    branch: `yi`,
+    shortTitle: `義興太守`,
+    badges: [`早有名譽`],
+    offices: [`義興太守`],
+    parents: [`yi`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝奕の長子（『晉書』卷79「三子：泉、靖、玄。泉早有名譽，歷義興太守」）。早くより名声があった。`
+    ],
+    quote: `三子：泉、靖、玄。泉早有名譽，歷義興太守。`,
+    quoteCite: `『晉書』卷79 謝奕伝`,
+    sources: `『晉書』卷79 謝奕伝`,
+    crossClan: `—`
+  },
+  {
+    id: `jing2`,
+    name: `謝靖`,
+    zi: `—`,
+    gen: 5,
+    slot: 4.0,
+    branch: `yi`,
+    shortTitle: `太常`,
+    badges: [],
+    offices: [`太常`],
+    parents: [`yi`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝奕の次子、謝玄の兄。官は太常に至った（『晉書』卷79）。`
+    ],
+    quote: `靖官至太常。`,
+    quoteCite: `『晉書』卷79 謝奕伝`,
+    sources: `『晉書』卷79 謝奕伝`,
+    crossClan: `—`
+  },
+  {
+    id: `xuan`,
+    name: `謝玄`,
+    zi: `幼度`,
+    gen: 5,
+    slot: 5.0,
+    branch: `yi`,
+    shortTitle: `徐兗二州刺史・康樂公`,
+    badges: [`北府兵`, `淝水前鋒`, `芝蘭玉樹`],
+    offices: [`桓溫掾`, `桓豁征西司馬・南郡相・監北征諸軍事`, `建武將軍・兗州刺史・廣陵相・監江北諸軍事`, `徐兗二州刺史・前鋒都督`, `前將軍（固譲）`, `徐州刺史`, `康樂縣公`],
+    parents: [`yi`],
+    adoptFrom: [],
+    themes: [`feishui`, `qingtan`, `clan`],
+    deeds: [
+      `謝奕の三子。幼少より穎悟で従兄・謝朗と共に叔父・謝安に嘱望された。「子弟をして佳ならしめんと欲するは何ぞや」との安の問いに「譬へば芝蘭玉樹の如し、其をして庭階に生ぜしめんと欲するのみ」と答えた。紫羅香嚢を好むのを安が賭けで取り上げて焼き捨てた逸話がある。`,
+      `王珣と共に桓溫の掾に辟され、桓溫から「謝掾は年四十にして必ず擁旄杖節たらん」と予言された（『晉書』卷65）。`,
+      `前秦の侵攻に対し謝安に推挙され、江北の軍事全権を委ねられる。不仲であった郗超も「履屐の間も其の任を得たり」とその用兵眼を激賞した。`,
+      `彭城の劉牢之ら驍勇を募り精鋭「北府兵」を創設。太元8年（383年）淝水の戦いでは前鋒都督として謝琰・桓伊らと苻堅の大軍を撃破し、戦後に前將軍を固辞、徐州へ移鎮した。`
+    ],
+    quote: `玄答曰：「譬如芝蘭玉樹，欲使其生於庭階耳。」安悅。`,
+    quoteCite: `『晉書』卷79 謝玄伝`,
+    sources: `『晉書』卷79 謝玄伝、卷65 王珣伝、卷81 桓伊伝、卷91 徐邈伝、『資治通鑑』卷104・105`,
+    crossClan: `桓溫・王珣・郗超・劉牢之・桓伊`
+  },
+  {
+    id: `daoyun`,
+    name: `謝道韞`,
+    zi: `—`,
+    gen: 5,
+    slot: 6.0,
+    branch: `yi`,
+    shortTitle: `王凝之妻（補記）`,
+    badges: [`詠雪之才`, `補記系譜`],
+    offices: [`王凝之（王羲之次男）の妻`],
+    parents: [`yi`],
+    adoptFrom: [],
+    themes: [`qingtan`, `clan`],
+    deeds: [
+      `謝奕の娘、謝玄の姉。雪の降る日に叔父・謝安が「何の似たる所ぞ」と問うと、兄（謝朗）が「撒塩空中差可擬」と詠んだのに対し「未若柳絮因風起（柳絮の風によりて起つに若かず）」と応じて絶賛された。`,
+      `王羲之の子・王凝之に嫁ぎ、後に孫恩の乱で夫や子が殺害された際も刀を執って敵を斬り、会稽の民を守ったと伝えられる。`,
+      `※今回の抜粋史料に直接の記述はなく、『晉書』卷96 列女伝に基づく系譜・事績補記。`
+    ],
+    quote: `（※『晉書』卷96 列女伝「王凝之妻謝氏」に基づく系譜・事績補記）`,
+    quoteCite: `『晉書』卷96 列女伝（補記）`,
+    sources: `『晉書』卷96 列女伝（王凝之妻謝氏・系譜接続補記）`,
+    crossClan: `王羲之・王凝之（琅邪王氏）`
+  },
+  {
+    id: `lang`,
+    name: `謝朗`,
+    zi: `長度`,
+    gen: 5,
+    slot: 7.5,
+    branch: `ju`,
+    shortTitle: `東陽太守（補記）`,
+    badges: [`謝安器重`],
+    offices: [`東陽太守（※通史補記）`],
+    parents: [`ju`],
+    adoptFrom: [],
+    themes: [`qingtan`],
+    deeds: [
+      `謝據の子。幼少より穎悟であり、従弟の謝玄と共に叔父・謝安から深く器重された（『晉書』卷79 謝玄伝）。`,
+      `『晉書』卷79目録に「謝朗 子：重 孫：絢」と独立の附伝見出しが立てられており、その子孫から劉宋の重臣・謝晦が出た。`
+    ],
+    quote: `玄字幼度。少穎悟，與從兄朗俱為叔父安所器重。`,
+    quoteCite: `『晉書』卷79 謝玄伝`,
+    sources: `『晉書』卷79目録・謝玄伝`,
+    crossClan: `—`
+  },
+  {
+    id: `yao`,
+    name: `謝瑤`,
+    zi: `—`,
+    gen: 5,
+    slot: 9.5,
+    branch: `an`,
+    shortTitle: `琅邪王友・襲爵`,
+    badges: [`安長子`, `早卒`],
+    offices: [`琅邪王友`, `襲爵（謝安の後）`],
+    parents: [`an`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝安の長子。父の爵を襲ぎ、官は琅邪王友に至ったが早卒した（『晉書』卷79）。`
+    ],
+    quote: `瑤襲爵，官至琅邪王友，早卒。`,
+    quoteCite: `『晉書』卷79 謝瑤伝`,
+    sources: `『晉書』卷79 謝瑤伝`,
+    crossClan: `—`
+  },
+  {
+    id: `yan`,
+    name: `謝琰`,
+    zi: `瑗度`,
+    gen: 5,
+    slot: 12.5,
+    branch: `an`,
+    shortTitle: `尚書右僕射・望蔡公`,
+    badges: [`淝水功臣`, `戦没`],
+    offices: [`著作郎`, `秘書丞`, `散騎常侍・侍中`, `輔國將軍`, `望蔡公`, `征虜將軍・會稽內史`, `尚書右僕射・領太子詹事`],
+    parents: [`an`],
+    adoptFrom: [],
+    themes: [`feishui`, `clan`],
+    deeds: [
+      `謝安の次子。弱冠にして貞幹を称され美風姿。従兄の護軍・謝淡とは隣居しても往来せず、一門の中で才ある者数人とのみ交わった。`,
+      `淝水の戦いでは父・安により輔國將軍に任ぜられ、精卒8千を率いて従兄・謝玄と共に敵陣を陥れて苻堅を破り、功により望蔡公に封ぜられた。`,
+      `母の喪の際、かつて謝萬の女（王珣）や謝安の女（王瑉）との離縁で謝氏と隙のあった王珣が僕射として葬礼資給を渋ったため、琰は恥じて自ら轀輬車を造り葬った。`,
+      `のちに孫恩の乱で賊に没した（『晉書』卷79「及沒於賊」）。`
+    ],
+    quote: `苻堅之役，安以琰有軍國才用，出為輔國將軍，以精卒八千，與從兄玄俱陷陣破堅，以勳封望蔡公。`,
+    quoteCite: `『晉書』卷79 謝琰伝`,
+    sources: `『晉書』卷79 謝琰伝、『資治通鑑』卷105`,
+    crossClan: `王珣・王瑉（琅邪王氏）`
+  },
+  {
+    id: `shao`,
+    name: `謝韶`,
+    zi: `—`,
+    gen: 5,
+    slot: 14.5,
+    branch: `wan`,
+    shortTitle: `謝萬の子`,
+    badges: [],
+    offices: [`（※『晉書』卷79目録に名が見える）`],
+    parents: [`wan`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝萬の子。『晉書』卷79目録に「謝萬 子：韶」と記される。また姉妹が王珣に嫁いで不終となったことが謝琰伝に見える。`
+    ],
+    quote: `謝萬 子：韶`,
+    quoteCite: `『晉書』卷79 列伝第四十九 目録`,
+    sources: `『晉書』卷79目録`,
+    crossClan: `—`
+  },
+  {
+    id: `miao`,
+    name: `謝邈`,
+    zi: `茂度`,
+    gen: 5,
+    slot: 16.5,
+    branch: `wan`,
+    shortTitle: `謝石の從子`,
+    badges: [],
+    offices: [`（※『晉書』卷79目録「謝石 從子：邈」）`],
+    parents: [`tie`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝石の従子（謝鐵の子）。『晉書』卷79目録において謝石の後に附伝が置かれている。`
+    ],
+    quote: `謝石 從子：邈`,
+    quoteCite: `『晉書』卷79 列伝第四十九 目録`,
+    sources: `『晉書』卷79目録`,
+    crossClan: `—`
+  },
+  {
+    id: `su`,
+    name: `謝肅`,
+    zi: `—`,
+    gen: 6,
+    slot: 1.0,
+    branch: `kun`,
+    shortTitle: `謝康の後を嗣ぐ`,
+    badges: [`養嗣`, `無子`],
+    offices: [`（※謝尚系襲嗣）`],
+    parents: [`jing`],
+    adoptFrom: [`kang`],
+    themes: [],
+    deeds: [
+      `謝靜の子。伯父・謝康が早卒したため、謝尚の系統を継いだが、また子がなかった（『晉書』卷79）。`
+    ],
+    quote: `康弟靜復以子肅嗣，又無子。`,
+    quoteCite: `『晉書』卷79 謝尚伝`,
+    sources: `『晉書』卷79 謝尚伝`,
+    crossClan: `—`
+  },
+  {
+    id: `qian`,
+    name: `謝虔`,
+    zi: `—`,
+    gen: 6,
+    slot: 2.0,
+    branch: `kun`,
+    shortTitle: `謝靜の子`,
+    badges: [`嗣系継承`],
+    offices: [`（※官歴未詳）`],
+    parents: [`jing`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝靜の子。謝肅に子がなかったため、自らの子・謝靈佑を以て謝鯤の後を継がせた（『晉書』卷79）。`
+    ],
+    quote: `靜子虔以子靈佑繼鯤後。`,
+    quoteCite: `『晉書』卷79 謝尚伝`,
+    sources: `『晉書』卷79 謝尚伝`,
+    crossClan: `—`
+  },
+  {
+    id: `huan`,
+    name: `謝瑍`,
+    zi: `—`,
+    gen: 6,
+    slot: 5.0,
+    branch: `yi`,
+    shortTitle: `秘書郎（補記）`,
+    badges: [`補記系譜`, `早世`],
+    offices: [`秘書郎（※通史補記）`],
+    parents: [`xuan`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝玄の唯一の子。官は秘書郎に至ったが早世したため、子の謝靈運が祖父・謝玄の康樂縣公の爵位を直接襲いだ。`,
+      `※『宋書』卷67 謝靈運伝に基づく系譜接続補記。`
+    ],
+    quote: `（※『宋書』卷67 謝靈運伝に基づく系譜補記）`,
+    quoteCite: `『宋書』卷67 謝靈運伝（補記）`,
+    sources: `『宋書』卷67 謝靈運伝（系譜接続補記）`,
+    crossClan: `—`
+  },
+  {
+    id: `zhong`,
+    name: `謝重`,
+    zi: `景重`,
+    gen: 6,
+    slot: 7.5,
+    branch: `ju`,
+    shortTitle: `謝朗の子`,
+    badges: [`晦・絢の父`],
+    offices: [`驃騎長史（※通史補記）`],
+    parents: [`lang`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝朗の子。『晉書』卷79目録に「謝朗 子：重 孫：絢」とあり、謝絢・謝晦・謝遯らの父にあたる。`
+    ],
+    quote: `謝朗 子：重 孫：絢`,
+    quoteCite: `『晉書』卷79 列伝第四十九 目録`,
+    sources: `『晉書』卷79目録`,
+    crossClan: `—`
+  },
+  {
+    id: `gai`,
+    name: `謝該`,
+    zi: `—`,
+    gen: 6,
+    slot: 8.5,
+    branch: `an`,
+    shortTitle: `東陽太守・襲爵`,
+    badges: [`無子`],
+    offices: [`東陽太守`, `襲爵（謝瑤の後）`],
+    parents: [`yao`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝瑤の子。父の爵を嗣ぎ、東陽太守で終わった。子がなかったため、弟・謝模の子である承伯が後を継いだ（『晉書』卷79）。`
+    ],
+    quote: `子該嗣，終東陽太守。無子，弟光祿勳模以子承伯嗣，有罪，國除。`,
+    quoteCite: `『晉書』卷79 謝瑤伝`,
+    sources: `『晉書』卷79 謝瑤伝`,
+    crossClan: `—`
+  },
+  {
+    id: `mo`,
+    name: `謝模`,
+    zi: `—`,
+    gen: 6,
+    slot: 9.5,
+    branch: `an`,
+    shortTitle: `光祿勳`,
+    badges: [],
+    offices: [`光祿勳`],
+    parents: [`yao`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝瑤の子、謝該の弟。官は光祿勳に至り、兄・該に子がなかったため自らの子・謝承伯を継嗣に出した。`
+    ],
+    quote: `弟光祿勳模以子承伯嗣`,
+    quoteCite: `『晉書』卷79 謝瑤伝`,
+    sources: `『晉書』卷79 謝瑤伝`,
+    crossClan: `—`
+  },
+  {
+    id: `dan`,
+    name: `謝澹`,
+    zi: `—`,
+    gen: 6,
+    slot: 10.5,
+    branch: `an`,
+    shortTitle: `柴桑侯・光祿大夫`,
+    badges: [`謝安奉祀`, `柴桑侯`],
+    offices: [`兼太尉（桓玄篡位時）`, `光祿大夫`, `兼太保（劉宋禅譲時）`, `柴桑侯（邑千戶）`],
+    parents: [`yao`],
+    adoptFrom: [],
+    themes: [`clan`],
+    deeds: [
+      `謝瑤の子、謝該の弟。謝承伯が罪により国除となった後、劉裕が謝安の勲徳を重んじて特に澹を柴桑侯（邑千戶）に封じ、謝安の祀を奉じさせた。`,
+      `桓玄篡位の際には王謐と共に兼太尉として冊書を姑孰へ奉じ、元熙中には光祿大夫・兼太保として劉宋への禅譲の冊を奉じた。`
+    ],
+    quote: `劉裕以安勳德濟世，特更封該弟澹為柴桑侯，邑千戶，奉安祀。`,
+    quoteCite: `『晉書』卷79 謝瑤伝`,
+    sources: `『晉書』卷79 謝瑤伝`,
+    crossClan: `王謐・桓玄・劉裕`
+  },
+  {
+    id: `zhao`,
+    name: `謝肇`,
+    zi: `—`,
+    gen: 6,
+    slot: 11.5,
+    branch: `an`,
+    shortTitle: `驃騎參軍`,
+    badges: [`戦没`],
+    offices: [`驃騎參軍`, `贈散騎常侍`],
+    parents: [`yan`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝琰の長子。驃騎參軍を歴任したが賊に没し、詔により散騎常侍を贈られた（『晉書』卷79）。`
+    ],
+    quote: `肇歷驃騎參軍……及沒於賊，詔贈肇散騎常侍，峻散騎侍郎。`,
+    quoteCite: `『晉書』卷79 謝琰伝`,
+    sources: `『晉書』卷79 謝琰伝`,
+    crossClan: `—`
+  },
+  {
+    id: `jun`,
+    name: `謝峻`,
+    zi: `—`,
+    gen: 6,
+    slot: 12.5,
+    branch: `an`,
+    shortTitle: `建昌侯`,
+    badges: [`戦没`],
+    offices: [`建昌侯（父琰の勳による）`, `贈散騎侍郎`],
+    parents: [`yan`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝琰の次子。父の淝水の戦いの勲功により建昌侯に封ぜられたが、賊に没し、散騎侍郎を贈られた（『晉書』卷79）。`
+    ],
+    quote: `峻以琰勳封建昌侯。及沒於賊，詔贈肇散騎常侍，峻散騎侍郎。`,
+    quoteCite: `『晉書』卷79 謝琰伝`,
+    sources: `『晉書』卷79 謝琰伝`,
+    crossClan: `—`
+  },
+  {
+    id: `hun`,
+    name: `謝混`,
+    zi: `叔源`,
+    gen: 6,
+    slot: 13.5,
+    branch: `an`,
+    shortTitle: `尚書左僕射・望蔡公`,
+    badges: [`禁臠`, `小字益壽`],
+    offices: [`晉陵公主尚主`, `襲望蔡公`, `中書令`, `中領軍`, `尚書左僕射・領選`],
+    parents: [`yan`],
+    adoptFrom: [],
+    themes: [`qingtan`, `clan`],
+    deeds: [
+      `謝琰の三子、小字は益壽。少くして美誉あり文才に富む。孝武帝が晉陵公主の婿を求めた際、王珣が「王敬（王獻之）に減ぜず」と推し、袁山松の求婚を「卿、禁臠に近づく莫れ」と退けて遂に公主を尚し、父爵を襲いだ。`,
+      `桓玄が謝安の旧宅を軍営にしようとした際、「文靖の徳にして五畝の宅すら保たざるか」と諫め、桓玄も慚じて思いとどまった。`,
+      `中書令・尚書左僕射等を歴任したが、劉毅に党した罪で誅され国除となった。劉宋禅譲の日、謝晦は「謝益壽に璽紱を奉ぜしめ得ざるを恨む」と惜しみ、劉裕も「後生をして其の風流を見るを得ざらしむ」と嘆じた。`
+    ],
+    quote: `桓玄嘗欲以安宅為營，混曰：「召伯之仁，猶惠及甘棠；文靖之德，更不保五畝之宅邪？」玄聞，慚而止。`,
+    quoteCite: `『晉書』卷79 謝混伝`,
+    sources: `『晉書』卷79 謝混伝`,
+    crossClan: `孝武帝・晉陵公主・王珣・袁山松・桓玄・劉毅・劉裕`
+  },
+  {
+    id: `lingyou`,
+    name: `謝靈佑`,
+    zi: `—`,
+    gen: 7,
+    slot: 1.5,
+    branch: `kun`,
+    shortTitle: `謝鯤の後を継ぐ`,
+    badges: [`養嗣`, `鯤後`],
+    offices: [`（※謝鯤・咸亭侯の祀を継ぐ）`],
+    parents: [`qian`],
+    adoptFrom: [`kun`],
+    themes: [],
+    deeds: [
+      `謝虔の子（謝靜の孫、謝奕の曾孫）。謝尚・謝康・謝肅と続いた直系が途絶えたため、謝鯤の後を継いだ（『晉書』卷79）。`
+    ],
+    quote: `靜子虔以子靈佑繼鯤後。`,
+    quoteCite: `『晉書』卷79 謝尚伝`,
+    sources: `『晉書』卷79 謝尚伝`,
+    crossClan: `—`
+  },
+  {
+    id: `lingyun`,
+    name: `謝靈運`,
+    zi: `—`,
+    gen: 7,
+    slot: 5.0,
+    branch: `yi`,
+    shortTitle: `康樂公→康樂侯（補記）`,
+    badges: [`山水詩祖`, `補記系譜`],
+    offices: [`康樂縣公（祖父謝玄の爵を襲ぐ）`, `劉宋・康樂侯（※通史補記）`],
+    parents: [`huan`],
+    adoptFrom: [],
+    themes: [`qingtan`],
+    deeds: [
+      `謝玄の孫（謝瑍の子）。祖父・謝玄の康樂縣公を襲封し、東晋末から劉宋にかけて活躍。中国文学史上「山水詩の祖」と称される。`,
+      `※今回の抜粋史料には直接登場しないが、陳郡謝氏（謝玄系統）の最重要人物として『宋書』卷67 謝靈運伝に基づき系譜を接続・補記。`
+    ],
+    quote: `（※『宋書』卷67 謝靈運伝に基づく系譜・事績補記）`,
+    quoteCite: `『宋書』卷67 謝靈運伝（補記）`,
+    sources: `『宋書』卷67 謝靈運伝（系譜接続補記）`,
+    crossClan: `—`
+  },
+  {
+    id: `xuan2`,
+    name: `謝絢`,
+    zi: `—`,
+    gen: 7,
+    slot: 6.5,
+    branch: `ju`,
+    shortTitle: `謝重の子・朗の孫`,
+    badges: [],
+    offices: [`（※『晉書』卷79目録「謝朗 孫：絢」）`],
+    parents: [`zhong`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝重の子、謝朗の孫。『晉書』卷79目録に「謝朗 子：重 孫：絢」として名が掲げられている。`
+    ],
+    quote: `謝朗 子：重 孫：絢`,
+    quoteCite: `『晉書』卷79 列伝第四十九 目録`,
+    sources: `『晉書』卷79目録`,
+    crossClan: `—`
+  },
+  {
+    id: `hui`,
+    name: `謝晦`,
+    zi: `宣明`,
+    gen: 7,
+    slot: 7.5,
+    branch: `ju`,
+    shortTitle: `劉宋領軍將軍・荊州刺史`,
+    badges: [`劉宋重臣`, `荊州挙兵`],
+    offices: [`中領軍`, `領軍將軍兼散騎常侍（總統宿衛）`, `荊州刺史（※通鑑120）`],
+    parents: [`zhong`],
+    adoptFrom: [],
+    themes: [`clan`],
+    deeds: [
+      `謝重の子（謝朗の孫）。劉宋の永初3年（422年）、中領軍から領軍將軍兼散騎常侍となり宿衛を統べた。徐羨之・傅亮と共に輔政し、才学弁博で知られた（『資治通鑑』卷119）。`,
+      `劉宋禅譲の壇上で、劉裕に対し「恨むらくは謝益壽（謝混）に璽紱を奉ぜしめ得ざるを」と語り謝混の風流を偲んだ（『晉書』卷79）。`,
+      `のち文帝の討伐軍を迎え、弟・謝遯を竟陵に残して自ら二万を率いて江陵を発し、「恨むらくは此を以て勤王の師と為すを得ざるを」と嘆じた（『資治通鑑』卷120）。`
+    ],
+    quote: `中領軍謝晦為領軍將軍兼散騎常侍，入直殿省，總統宿衛。……亮、晦才學辯博。`,
+    quoteCite: `『資治通鑑』卷119`,
+    sources: `『資治通鑑』卷119・120、『晉書』卷79 謝混伝`,
+    crossClan: `劉裕・徐羨之・傅亮`
+  },
+  {
+    id: `dun`,
+    name: `謝遯`,
+    zi: `—`,
+    gen: 7,
+    slot: 8.5,
+    branch: `ju`,
+    shortTitle: `竟陵內史`,
+    badges: [`晦の弟`],
+    offices: [`竟陵內史`],
+    parents: [`zhong`],
+    adoptFrom: [],
+    themes: [],
+    deeds: [
+      `謝晦の弟。謝晦が江陵より挙兵した際、竟陵內史として兵一万を率い、留守の総任を委ねられた（『資治通鑑』卷120）。`
+    ],
+    quote: `晦以弟遯為竟陵內史，將萬人總留任。`,
+    quoteCite: `『資治通鑑』卷120`,
+    sources: `『資治通鑑』卷120`,
+    crossClan: `—`
+  },
+  {
+    id: `chengbo`,
+    name: `謝承伯`,
+    zi: `—`,
+    gen: 7,
+    slot: 9.5,
+    branch: `an`,
+    shortTitle: `謝該の後を嗣ぐ`,
+    badges: [`養嗣`, `國除`],
+    offices: [`謝該の後を嗣ぐ（のち有罪・國除）`],
+    parents: [`mo`],
+    adoptFrom: [`gai`],
+    themes: [],
+    deeds: [
+      `光祿勳・謝模の子。伯父・謝該に子がなかったため後を嗣いだが、罪を犯して国除となった。これを受け、劉裕は謝澹を柴桑侯に封じて謝安の祀を存続させた。`
+    ],
+    quote: `弟光祿勳模以子承伯嗣，有罪，國除。`,
+    quoteCite: `『晉書』卷79 謝瑤伝`,
+    sources: `『晉書』卷79 謝瑤伝`,
+    crossClan: `—`
+  }
+];
+
+// State
+const state = {
+  selectedId: `an`,
+  branch: `all`,
+  theme: `all`,
+  search: ``,
+  highlightAffinity: false,
+  zoom: 0.72,
+  expanded: false
+};
+
+// Map for fast lookup
+const peopleById = {};
+PEOPLE.forEach(function (p) {
+  peopleById[p.id] = p;
+});
+
+function getNodePos(p) {
+  const x = LEFT_RAIL + p.slot * SLOT_PITCH;
+  const y = GEN_TOP_OFFSET + (p.gen - 1) * GEN_HEIGHT;
+  return { x: x, y: y };
+}
+
+function getLineageSet(id) {
+  const set = new Set();
+  if (!id || !peopleById[id]) return set;
+  set.add(id);
+
+  // Ancestors (blood + adoption)
+  const upQueue = [id];
+  while (upQueue.length > 0) {
+    const curr = upQueue.shift();
+    const person = peopleById[curr];
+    if (!person) continue;
+    const links = person.parents.concat(person.adoptFrom);
+    links.forEach(function (pid) {
+      if (!set.has(pid)) {
+        set.add(pid);
+        upQueue.push(pid);
+      }
+    });
+  }
+
+  // Descendants (blood + adoption)
+  const downQueue = [id];
+  while (downQueue.length > 0) {
+    const curr = downQueue.shift();
+    PEOPLE.forEach(function (candidate) {
+      if (candidate.parents.indexOf(curr) !== -1 || candidate.adoptFrom.indexOf(curr) !== -1) {
+        if (!set.has(candidate.id)) {
+          set.add(candidate.id);
+          downQueue.push(candidate.id);
+        }
+      }
+    });
+  }
+
+  return set;
+}
+
+function matchesSearch(p, query) {
+  if (!query) return false;
+  const q = query.trim().toLowerCase();
+  if (!q) return false;
+  const hay = [
+    p.name,
+    p.zi,
+    p.shortTitle,
+    p.offices.join(` `),
+    p.deeds.join(` `),
+    p.badges.join(` `),
+    p.crossClan
+  ].join(` `).toLowerCase();
+  return hay.indexOf(q) !== -1;
+}
+
+function isNodeDimmed(p) {
+  if (state.branch !== `all` && p.branch !== state.branch) {
+    // Keep common ancestors (zuan, heng, pou) visible when viewing a sub-branch of pou
+    if (state.branch !== `kun` && (p.id === `zuan` || p.id === `heng` || p.id === `pou`)) {
+      return false;
+    }
+    if (state.branch === `kun` && (p.id === `zuan` || p.id === `heng` || p.id === `yi`)) {
+      return false;
+    }
+    return true;
+  }
+  if (state.theme !== `all` && p.themes.indexOf(state.theme) === -1) {
+    return true;
+  }
+  if (state.search.trim() !== `` && !matchesSearch(p, state.search)) {
+    return true;
+  }
+  return false;
+}
+
+function renderTree() {
+  const stage = document.getElementById(`tree-stage`);
+  const svg = document.getElementById(`tree-svg`);
+  if (!stage || !svg) return;
+
+  // Clear previous nodes and bands (keep svg)
+  const oldItems = stage.querySelectorAll(`.gen-band, .gen-label, .tree-node`);
+  oldItems.forEach(function (el) { el.remove(); });
+  while (svg.firstChild) {
+    svg.removeChild(svg.firstChild);
+  }
+
+  // Draw generation bands & labels
+  GEN_INFO.forEach(function (g, idx) {
+    const topY = GEN_TOP_OFFSET + idx * GEN_HEIGHT - 12;
+    const band = document.createElement(`div`);
+    band.className = `gen-band` + (idx % 2 === 1 ? ` is-alt` : ``);
+    band.style.top = topY + `px`;
+    stage.appendChild(band);
+
+    const lbl = document.createElement(`div`);
+    lbl.className = `gen-label`;
+    lbl.style.top = (topY + 18) + `px`;
+    const numEl = document.createElement(`span`);
+    numEl.className = `gen-num`;
+    numEl.textContent = g.label;
+    const eraEl = document.createElement(`span`);
+    eraEl.className = `gen-era`;
+    eraEl.textContent = g.era;
+    lbl.appendChild(numEl);
+    lbl.appendChild(eraEl);
+    stage.appendChild(lbl);
+  });
+
+  const lineageSet = getLineageSet(state.selectedId);
+  const svgNS = `http://www.w3.org/2000/svg`;
+
+  // Draw parent -> child orthogonal bus lines
+  const parentGroups = {};
+  PEOPLE.forEach(function (child) {
+    child.parents.forEach(function (pid) {
+      if (!parentGroups[pid]) parentGroups[pid] = [];
+      parentGroups[pid].push(child);
+    });
+  });
+
+  Object.keys(parentGroups).forEach(function (pid) {
+    const parent = peopleById[pid];
+    if (!parent) return;
+    const pPos = getNodePos(parent);
+    const px = pPos.x + CARD_W / 2;
+    const py = pPos.y + CARD_H;
+    const busY = py + 20;
+
+    const children = parentGroups[pid];
+    const childXs = children.map(function (c) {
+      return getNodePos(c).x + CARD_W / 2;
+    });
+    const minX = Math.min.apply(null, childXs.concat([px]));
+    const maxX = Math.max.apply(null, childXs.concat([px]));
+
+    // Vertical stem from parent
+    const stem = document.createElementNS(svgNS, `path`);
+    stem.setAttribute(`d`, `M ${px} ${py} V ${busY}`);
+    const parentInLineage = lineageSet.has(pid);
+    const anyChildInLineage = children.some(function (c) { return lineageSet.has(c.id); });
+    stem.setAttribute(`class`, `conn-blood` + (parentInLineage && anyChildInLineage ? ` is-highlighted` : ``));
+    svg.appendChild(stem);
+
+    // Horizontal bus if needed
+    if (Math.abs(maxX - minX) > 1) {
+      const bus = document.createElementNS(svgNS, `path`);
+      bus.setAttribute(`d`, `M ${minX} ${busY} H ${maxX}`);
+      bus.setAttribute(`class`, `conn-blood` + (parentInLineage && anyChildInLineage ? ` is-highlighted` : ``));
+      svg.appendChild(bus);
+    }
+
+    // Drop to each child
+    children.forEach(function (c) {
+      const cPos = getNodePos(c);
+      const cx = cPos.x + CARD_W / 2;
+      const cy = cPos.y;
+      const drop = document.createElementNS(svgNS, `path`);
+      drop.setAttribute(`d`, `M ${cx} ${busY} V ${cy}`);
+      const isLit = lineageSet.has(pid) && lineageSet.has(c.id);
+      drop.setAttribute(`class`, `conn-blood` + (isLit ? ` is-highlighted` : ``));
+      svg.appendChild(drop);
+    });
+  });
+
+  // Draw adoption / heirship dashed cinnabar paths
+  PEOPLE.forEach(function (child) {
+    child.adoptFrom.forEach(function (aid) {
+      const adopter = peopleById[aid];
+      if (!adopter) return;
+      const aPos = getNodePos(adopter);
+      const cPos = getNodePos(child);
+      const ax = aPos.x + CARD_W / 2 - 14;
+      const ay = aPos.y + CARD_H;
+      const cx = cPos.x + CARD_W / 2 - 14;
+      const cy = cPos.y;
+
+      let dStr = ``;
+      if (child.gen - adopter.gen === 1) {
+        const midY = ay + 14;
+        dStr = `M ${ax} ${ay} V ${midY} H ${cx} V ${cy}`;
+      } else {
+        // Long jump (e.g., kun -> lingyou) routed cleanly down left margin of branch
+        const railX = LEFT_RAIL - 10;
+        const midY = cy - 16;
+        dStr = `M ${aPos.x} ${aPos.y + CARD_H / 2} H ${railX} V ${midY} H ${cx} V ${cy}`;
+      }
+      const path = document.createElementNS(svgNS, `path`);
+      path.setAttribute(`d`, dStr);
+      const isLit = state.highlightAffinity || (lineageSet.has(aid) && lineageSet.has(child.id));
+      path.setAttribute(`class`, `conn-adopt` + (isLit ? ` is-highlighted` : ``));
+      svg.appendChild(path);
+    });
+  });
+
+  // Draw dotted moss-green cousin link between 謝石 and 謝邈 (卷79目録「謝石 從子：邈」)
+  const shi = peopleById[`shi`];
+  const miao = peopleById[`miao`];
+  if (shi && miao) {
+    const sPos = getNodePos(shi);
+    const mPos = getNodePos(miao);
+    const sx = sPos.x + CARD_W / 2;
+    const sy = sPos.y + CARD_H;
+    const mx = mPos.x + CARD_W / 2 + 16;
+    const my = mPos.y;
+    const midY = sy + 14;
+    const link = document.createElementNS(svgNS, `path`);
+    link.setAttribute(`d`, `M ${sx} ${sy} V ${midY} H ${mx} V ${my}`);
+    link.setAttribute(`class`, `conn-affinity`);
+    svg.appendChild(link);
+  }
+
+  // Render Node Buttons
+  const query = state.search.trim();
+  PEOPLE.forEach(function (p) {
+    const pos = getNodePos(p);
+    const btn = document.createElement(`button`);
+    btn.type = `button`;
+    btn.className = `tree-node branch-` + p.branch;
+    btn.style.left = pos.x + `px`;
+    btn.style.top = pos.y + `px`;
+    btn.setAttribute(`data-id`, p.id);
+    btn.setAttribute(`aria-label`, `${p.name}（字：${p.zi}）${p.shortTitle}`);
+
+    if (p.id === state.selectedId) {
+      btn.classList.add(`is-selected`);
+    } else if (lineageSet.has(p.id)) {
+      btn.classList.add(`is-lineage`);
+    }
+    if (query !== `` && matchesSearch(p, query)) {
+      btn.classList.add(`is-match`);
+    }
+    if (isNodeDimmed(p)) {
+      btn.classList.add(`is-dimmed`);
+    }
+    if (state.highlightAffinity && p.adoptFrom.length > 0) {
+      btn.classList.add(`is-match`);
+    }
+
+    btn.onclick = function () {
+      selectPerson(p.id, false);
+    };
+
+    const topRow = document.createElement(`div`);
+    topRow.className = `node-top`;
+    const nameEl = document.createElement(`span`);
+    nameEl.className = `node-name`;
+    nameEl.textContent = p.name;
+    const ziEl = document.createElement(`span`);
+    ziEl.className = `node-zi`;
+    ziEl.textContent = p.zi !== `—` ? `字:` + p.zi : `第` + p.gen + `世`;
+    topRow.appendChild(nameEl);
+    topRow.appendChild(ziEl);
+
+    const titleEl = document.createElement(`div`);
+    titleEl.className = `node-title`;
+    titleEl.textContent = p.shortTitle;
+
+    btn.appendChild(topRow);
+    btn.appendChild(titleEl);
+
+    if (p.badges.length > 0) {
+      const bRow = document.createElement(`div`);
+      bRow.className = `node-badge-row`;
+      p.badges.slice(0, 2).forEach(function (bText) {
+        const badge = document.createElement(`span`);
+        badge.className = `node-badge` + (bText === `養嗣` || bText === `淝水統帥` || bText === `淝水功臣` || bText === `淝水主将` ? ` is-cinnabar` : ``);
+        badge.textContent = bText;
+        bRow.appendChild(badge);
+      });
+      btn.appendChild(bRow);
+    }
+
+    stage.appendChild(btn);
+  });
+
+  applyZoomLayout();
+}
+
+function applyZoomLayout() {
+  const stage = document.getElementById(`tree-stage`);
+  const scaleBox = document.getElementById(`tree-scale-box`);
+  const readout = document.getElementById(`zoom-readout`);
+  if (!stage || !scaleBox) return;
+
+  const w = 2350;
+  const h = 980;
+  stage.style.transform = `scale(${state.zoom})`;
+  scaleBox.style.width = Math.round(w * state.zoom) + `px`;
+  scaleBox.style.height = Math.round(h * state.zoom) + `px`;
+  if (readout) {
+    readout.textContent = Math.round(state.zoom * 100) + `%`;
+  }
+}
+
+function renderInspector() {
+  const panel = document.getElementById(`inspector-panel`);
+  if (!panel) return;
+  const p = peopleById[state.selectedId];
+  if (!p) return;
+
+  while (panel.firstChild) {
+    panel.removeChild(panel.firstChild);
+  }
+
+  // Header
+  const header = document.createElement(`div`);
+  header.className = `inspector-header`;
+
+  const meta = document.createElement(`div`);
+  meta.className = `inspector-meta`;
+  meta.textContent = `第${p.gen}世 ／ ${BRANCH_LABELS[p.branch] || `謝氏`}`;
+  header.appendChild(meta);
+
+  const nameRow = document.createElement(`div`);
+  nameRow.className = `inspector-name-row`;
+  const h2 = document.createElement(`h2`);
+  h2.className = `inspector-name`;
+  h2.textContent = p.name;
+  const ziSpan = document.createElement(`span`);
+  ziSpan.className = `inspector-zi`;
+  ziSpan.textContent = p.zi !== `—` ? `字：${p.zi}` : `字：未詳`;
+  nameRow.appendChild(h2);
+  nameRow.appendChild(ziSpan);
+  header.appendChild(nameRow);
+  panel.appendChild(header);
+
+  // Offices
+  const offSec = document.createElement(`div`);
+  const offTitle = document.createElement(`h3`);
+  offTitle.className = `inspector-section-title`;
+  offTitle.textContent = `官職・爵位`;
+  offSec.appendChild(offTitle);
+  const offList = document.createElement(`ul`);
+  offList.className = `office-list`;
+  p.offices.forEach(function (o) {
+    const li = document.createElement(`li`);
+    li.className = `office-tag`;
+    li.textContent = o;
+    offList.appendChild(li);
+  });
+  offSec.appendChild(offList);
+  panel.appendChild(offSec);
+
+  // Family relationships with clickable cross-links
+  const relSec = document.createElement(`div`);
+  const relTitle = document.createElement(`h3`);
+  relTitle.className = `inspector-section-title`;
+  relTitle.textContent = `系譜上の関係（クリックで移動）`;
+  relSec.appendChild(relTitle);
+
+  const relGrid = document.createElement(`div`);
+  relGrid.className = `rel-grid`;
+
+  function addRelRow(label, ids) {
+    if (!ids || ids.length === 0) return;
+    const row = document.createElement(`div`);
+    row.className = `rel-row`;
+    const k = document.createElement(`span`);
+    k.className = `rel-key`;
+    k.textContent = label;
+    row.appendChild(k);
+    ids.forEach(function (targetId) {
+      const target = peopleById[targetId];
+      if (!target) return;
+      const b = document.createElement(`button`);
+      b.type = `button`;
+      b.className = `rel-link`;
+      b.textContent = target.name;
+      b.onclick = function () { selectPerson(target.id, true); };
+      row.appendChild(b);
+    });
+    relGrid.appendChild(row);
+  }
+
+  addRelRow(`実親：`, p.parents);
+  addRelRow(`養親・継後：`, p.adoptFrom);
+
+  const bioChildren = PEOPLE.filter(function (c) {
+    return c.parents.indexOf(p.id) !== -1;
+  }).map(function (c) { return c.id; });
+  addRelRow(`実子：`, bioChildren);
+
+  const adoptChildren = PEOPLE.filter(function (c) {
+    return c.adoptFrom.indexOf(p.id) !== -1;
+  }).map(function (c) { return c.id; });
+  addRelRow(`養嗣・後継：`, adoptChildren);
+
+  if (p.parents.length > 0) {
+    const siblings = PEOPLE.filter(function (s) {
+      return s.id !== p.id && s.parents.some(function (pid) { return p.parents.indexOf(pid) !== -1; });
+    }).map(function (s) { return s.id; });
+    addRelRow(`兄弟姉妹：`, siblings);
+  }
+
+  if (p.crossClan && p.crossClan !== `—`) {
+    const row = document.createElement(`div`);
+    row.className = `rel-row`;
+    const k = document.createElement(`span`);
+    k.className = `rel-key`;
+    k.textContent = `他氏・人物：`;
+    const val = document.createElement(`span`);
+    val.textContent = p.crossClan;
+    row.appendChild(k);
+    row.appendChild(val);
+    relGrid.appendChild(row);
+  }
+
+  relSec.appendChild(relGrid);
+  panel.appendChild(relSec);
+
+  // Deeds
+  const deedSec = document.createElement(`div`);
+  const deedTitle = document.createElement(`h3`);
+  deedTitle.className = `inspector-section-title`;
+  deedTitle.textContent = `主な事績・逸話`;
+  deedSec.appendChild(deedTitle);
+  const ul = document.createElement(`ul`);
+  ul.className = `deeds-list`;
+  p.deeds.forEach(function (d) {
+    const li = document.createElement(`li`);
+    li.textContent = d;
+    ul.appendChild(li);
+  });
+  deedSec.appendChild(ul);
+  panel.appendChild(deedSec);
+
+  // Source Quote
+  if (p.quote) {
+    const qBox = document.createElement(`div`);
+    qBox.className = `source-quote`;
+    qBox.textContent = p.quote;
+    const cite = document.createElement(`span`);
+    cite.className = `quote-cite`;
+    cite.textContent = `—— ${p.quoteCite}`;
+    qBox.appendChild(cite);
+    panel.appendChild(qBox);
+  }
+
+  // Footer source
+  const foot = document.createElement(`div`);
+  foot.className = `inspector-source-footer`;
+  foot.textContent = `典拠：${p.sources}`;
+  panel.appendChild(foot);
+}
+
+function renderDirectoryTable() {
+  const tbody = document.getElementById(`directory-tbody`);
+  const countEl = document.getElementById(`table-count`);
+  if (!tbody) return;
+  while (tbody.firstChild) {
+    tbody.removeChild(tbody.firstChild);
+  }
+
+  const query = state.search.trim();
+  const filtered = PEOPLE.filter(function (p) {
+    if (state.branch !== `all` && p.branch !== state.branch) return false;
+    if (state.theme !== `all` && p.themes.indexOf(state.theme) === -1) return false;
+    if (query !== `` && !matchesSearch(p, query)) return false;
+    return true;
+  });
+
+  if (countEl) {
+    countEl.textContent = `${filtered.length}名表示中（全${PEOPLE.length}名）`;
+  }
+
+  if (filtered.length === 0) {
+    const tr = document.createElement(`tr`);
+    const td = document.createElement(`td`);
+    td.colSpan = 6;
+    td.textContent = `該当する人物が見つかりませんでした。「条件をリセット」で全件表示に戻せます。`;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach(function (p) {
+    const tr = document.createElement(`tr`);
+    if (p.id === state.selectedId) {
+      tr.className = `is-selected-row`;
+    }
+    tr.onclick = function () {
+      selectPerson(p.id, true);
+    };
+
+    const tdGen = document.createElement(`td`);
+    tdGen.className = `table-gen`;
+    tdGen.textContent = `第${p.gen}世`;
+
+    const tdName = document.createElement(`td`);
+    tdName.className = `table-name`;
+    tdName.textContent = p.zi !== `—` ? `${p.name}（${p.zi}）` : p.name;
+
+    const tdBranch = document.createElement(`td`);
+    tdBranch.textContent = BRANCH_LABELS[p.branch] || ``;
+
+    const tdOffice = document.createElement(`td`);
+    tdOffice.textContent = p.shortTitle;
+
+    const tdDeed = document.createElement(`td`);
+    tdDeed.textContent = p.deeds[0] || ``;
+
+    const tdSrc = document.createElement(`td`);
+    tdSrc.textContent = p.sources;
+
+    tr.appendChild(tdGen);
+    tr.appendChild(tdName);
+    tr.appendChild(tdBranch);
+    tr.appendChild(tdOffice);
+    tr.appendChild(tdDeed);
+    tr.appendChild(tdSrc);
+    tbody.appendChild(tr);
+  });
+}
+
+function centerNodeInScroll(id) {
+  const scroll = document.getElementById(`tree-scroll`);
+  const p = peopleById[id];
+  if (!scroll || !p) return;
+  const pos = getNodePos(p);
+  const targetX = Math.max(0, (pos.x + CARD_W / 2) * state.zoom - scroll.clientWidth / 2);
+  const targetY = Math.max(0, (pos.y + CARD_H / 2) * state.zoom - scroll.clientHeight / 2);
+  if (typeof scroll.scrollTo === `function`) {
+    scroll.scrollTo({
+      left: targetX,
+      top: targetY,
+      behavior: `smooth`
+    });
+  } else {
+    scroll.scrollLeft = targetX;
+    scroll.scrollTop = targetY;
+  }
+}
+
+// Hoisted event handlers
+function selectPerson(id, shouldScroll) {
+  if (!peopleById[id]) return;
+  state.selectedId = id;
+  renderTree();
+  renderInspector();
+  renderDirectoryTable();
+  if (shouldScroll) {
+    centerNodeInScroll(id);
+  }
+}
+
+function setBranchFilter(branch, btnEl) {
+  state.branch = branch;
+  const buttons = document.querySelectorAll(`.branch-chips .btn`);
+  buttons.forEach(function (b) { b.classList.remove(`is-active`); });
+  if (btnEl) btnEl.classList.add(`is-active`);
+
+  // Scroll to representative node of that branch
+  const focusMap = {
+    all: `an`,
+    kun: `shang`,
+    yi: `xuan`,
+    ju: `lang`,
+    an: `an`,
+    wan: `wan`
+  };
+  const focusId = focusMap[branch] || `an`;
+  state.selectedId = focusId;
+  renderTree();
+  renderInspector();
+  renderDirectoryTable();
+  centerNodeInScroll(focusId);
+}
+
+function onSearchInput(val) {
+  state.search = val;
+  renderTree();
+  renderDirectoryTable();
+}
+
+function onThemeChange(val) {
+  state.theme = val;
+  renderTree();
+  renderDirectoryTable();
+}
+
+function toggleAffinityLines() {
+  state.highlightAffinity = !state.highlightAffinity;
+  const btn = document.getElementById(`btn-affinity`);
+  if (btn) {
+    btn.classList.toggle(`is-active`, state.highlightAffinity);
+  }
+  renderTree();
+}
+
+function resetFilters() {
+  state.branch = `all`;
+  state.theme = `all`;
+  state.search = ``;
+  state.highlightAffinity = false;
+
+  const searchInput = document.getElementById(`search-input`);
+  if (searchInput) searchInput.value = ``;
+  const themeSelect = document.getElementById(`theme-select`);
+  if (themeSelect) themeSelect.value = `all`;
+  const affBtn = document.getElementById(`btn-affinity`);
+  if (affBtn) affBtn.classList.remove(`is-active`);
+
+  const buttons = document.querySelectorAll(`.branch-chips .btn`);
+  buttons.forEach(function (b) {
+    b.classList.toggle(`is-active`, b.getAttribute(`data-branch`) === `all`);
+  });
+
+  renderTree();
+  renderDirectoryTable();
+}
+
+function setZoom(z) {
+  const scroll = document.getElementById(`tree-scroll`);
+  if (z === 0.38 && scroll) {
+    // Fit dynamically to current viewport width
+    const fit = Math.max(0.32, Math.min(1.0, (scroll.clientWidth - 16) / 2350));
+    state.zoom = Math.round(fit * 100) / 100;
+  } else {
+    state.zoom = Math.max(0.32, Math.min(1.15, z));
+  }
+  applyZoomLayout();
+}
+
+function stepZoom(delta) {
+  setZoom(state.zoom + delta);
+}
+
+function toggleExpandWorkspace() {
+  state.expanded = !state.expanded;
+  const grid = document.getElementById(`workspace-grid`);
+  const btn = document.getElementById(`btn-expand-tree`);
+  if (grid) grid.classList.toggle(`is-expanded`, state.expanded);
+  if (btn) {
+    btn.classList.toggle(`is-active`, state.expanded);
+    btn.textContent = state.expanded ? `分割表示に戻す` : `全幅で表示`;
+  }
+}
+
+// Drag-to-pan on tree-scroll
+function initDragPan() {
+  const scroll = document.getElementById(`tree-scroll`);
+  if (!scroll) return;
+
+  let isDown = false;
+  let startX = 0;
+  let startY = 0;
+  let scrollLeft = 0;
+  let scrollTop = 0;
+  let moved = false;
+
+  scroll.addEventListener(`mousedown`, function (e) {
+    if (e.target && e.target.closest && e.target.closest(`.tree-node`)) {
+      return;
+    }
+    isDown = true;
+    moved = false;
+    scroll.classList.add(`is-dragging`);
+    startX = e.pageX - scroll.offsetLeft;
+    startY = e.pageY - scroll.offsetTop;
+    scrollLeft = scroll.scrollLeft;
+    scrollTop = scroll.scrollTop;
+  });
+
+  window.addEventListener(`mouseup`, function () {
+    if (!isDown) return;
+    isDown = false;
+    scroll.classList.remove(`is-dragging`);
+  });
+
+  scroll.addEventListener(`mousemove`, function (e) {
+    if (!isDown) return;
+    const x = e.pageX - scroll.offsetLeft;
+    const y = e.pageY - scroll.offsetTop;
+    const walkX = x - startX;
+    const walkY = y - startY;
+    if (Math.abs(walkX) > 3 || Math.abs(walkY) > 3) {
+      moved = true;
+    }
+    if (moved) {
+      e.preventDefault();
+      scroll.scrollLeft = scrollLeft - walkX;
+      scroll.scrollTop = scrollTop - walkY;
+    }
+  });
+}
+
+// Initialize on load
+document.addEventListener(`DOMContentLoaded`, function () {
+  initDragPan();
+  renderTree();
+  renderInspector();
+  renderDirectoryTable();
+  // Center on 謝安・謝玄 area initially
+  const scroll = document.getElementById(`tree-scroll`);
+  if (scroll) {
+    const pos = getNodePos(peopleById[`an`]);
+    scroll.scrollLeft = Math.max(0, pos.x * state.zoom - scroll.clientWidth * 0.55);
+    scroll.scrollTop = Math.max(0, 110);
+  }
+});
+</script>
+</body>
+</html>

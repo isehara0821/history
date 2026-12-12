@@ -1,0 +1,3548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>潁川潁陰・臨潁 荀氏 詳細家系図 — 漢末から東晋に至る名門の系譜</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surfaces */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Japanese-first fallback per non-Latin rules) */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', 'Jigmo', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Dashboard / Data Explorer Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1420px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Title block + vertical cinnabar hanko seal */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .kicker-ascii {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .intro-prose {
+      margin: var(--space-md) 0 0 0;
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Washi summary strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card.cinnabar-spine {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* Filter & Search Toolbar */
+    .control-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .control-top-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.2fr) minmax(180px, 0.8fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+
+    .text-input:hover,
+    .select-input:hover {
+      background: var(--surface-container-low);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 36px;
+      min-height: 36px;
+      background: transparent;
+      border: 0;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+    }
+
+    .clear-search-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .clear-search-btn[hidden] {
+      display: none;
+    }
+
+    .control-row-divider {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .cluster-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-subtle {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    .btn-cinnabar[aria-pressed="true"] {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Search quick-results bar */
+    .search-results-strip {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .search-results-strip[hidden] { display: none; }
+
+    .search-chip {
+      min-height: 36px;
+      padding: 0.25rem 0.625rem;
+      border: var(--rule-cinnabar);
+      background: var(--background);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Main Workspace: Tree + Inspector */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tree Panel */
+    .tree-panel {
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      background: var(--background);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .legend-line {
+      width: 24px;
+      height: 0;
+      border-top: 2px solid var(--outline);
+      display: inline-block;
+    }
+    .legend-line.dashed {
+      border-top: 2px dashed var(--tertiary);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      display: inline-block;
+    }
+    .legend-swatch.moss { border-left: 3px solid var(--secondary); background: var(--surface-container-low); }
+    .legend-swatch.cinnabar { border: 1.5px solid var(--tertiary); background: var(--background); }
+
+    .tree-viewport {
+      position: relative;
+      overflow: auto;
+      min-height: 580px;
+      max-height: 76vh;
+      background: var(--background);
+      cursor: grab;
+    }
+
+    .tree-viewport.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .tree-canvas-outer {
+      position: relative;
+      transform-origin: 0 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .tree-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .gen-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-bottom: var(--rule-linen);
+      pointer-events: none;
+    }
+
+    .gen-ruler-label {
+      position: sticky;
+      left: 0;
+      display: inline-block;
+      background: var(--surface-container-low);
+      border-right: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
+      padding: 0.25rem 0.5rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Tree Node Card */
+    .tree-node {
+      position: absolute;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.2rem;
+      z-index: 2;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  outline-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tree-node:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      z-index: 5;
+    }
+
+    .tree-node.branch-yu { border-left-color: var(--secondary); }
+    .tree-node.branch-shuang { border-left-color: var(--data-4); }
+    .tree-node.branch-you { border-left-color: var(--outline); }
+    .tree-node.branch-other { border-left-color: var(--on-surface-variant); }
+
+    .tree-node.is-adopted {
+      border-top: 1px dashed var(--tertiary);
+      border-right: 1px dashed var(--tertiary);
+      border-bottom: 1px dashed var(--tertiary);
+    }
+
+    .tree-node.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      outline: 2px solid var(--tertiary);
+      outline-offset: 2px;
+      z-index: 6;
+    }
+
+    .tree-node.is-selected .node-zi,
+    .tree-node.is-selected .node-meta,
+    .tree-node.is-selected .node-tag {
+      color: var(--on-primary);
+      border-color: var(--outline-variant);
+    }
+
+    .tree-node.is-lineage-active {
+      background: var(--background);
+      border-color: var(--outline);
+      outline: 1.5px solid var(--secondary);
+      outline-offset: 0;
+      z-index: 4;
+    }
+
+    .tree-node.is-search-hit {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 1px;
+      z-index: 5;
+    }
+
+    .tree-node.is-dimmed {
+      opacity: 0.34;
+    }
+
+    .node-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .node-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .node-zi {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .node-meta {
+      font-size: 0.75rem;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .node-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      align-items: center;
+    }
+
+    .node-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      padding: 0.08rem 0.3rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .node-tag.cinnabar {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .tree-node.is-selected .node-tag.cinnabar {
+      color: var(--on-primary);
+      border-color: var(--on-primary);
+    }
+
+    .edge-badge {
+      position: absolute;
+      background: var(--background);
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 0 0.25rem;
+      line-height: 1.35;
+      border-radius: var(--rounded);
+      pointer-events: none;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    /* Inspector Panel */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      position: sticky;
+      top: var(--space-md);
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .inspector-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .inspector-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inspector-name {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .inspector-zi {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .inspector-facts {
+      display: grid;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+
+    .fact-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      align-items: baseline;
+    }
+
+    .fact-label {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    .fact-value {
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .inspector-section-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .inspector-bio {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .anecdote-box {
+      background: var(--background);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .anecdote-box .anecdote-title {
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .kinship-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .kin-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      align-items: center;
+    }
+
+    .kin-role {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      min-width: 72px;
+    }
+
+    .kin-link-btn {
+      min-height: 36px;
+      padding: 0.2rem 0.55rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .kin-link-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .kin-link-btn.is-adoption {
+      border-style: dashed;
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .source-note {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    /* Historical Essays & Highlights Section */
+    .highlights-section {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .highlight-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .highlight-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .highlight-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .highlight-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Reference Table (Searchable / Sortable Directory) */
+    .directory-section {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    .data-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    .data-table tbody tr.is-row-selected {
+      background: var(--surface-container);
+    }
+
+    .footer-credits {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    @media (max-width: 1060px) {
+      .explorer-grid {
+        grid-template-columns: 1fr;
+      }
+      .inspector-panel {
+        position: static;
+        max-height: none;
+      }
+      .control-top-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .title-block {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .control-top-row {
+        grid-template-columns: 1fr;
+      }
+      .tree-viewport {
+        min-height: 460px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <div class="page-grid">
+    <!-- Title Block -->
+    <header class="title-block">
+      <div>
+        <div class="kicker-ascii">YINGCHUAN XUN CLAN GENEALOGY · HAN TO EASTERN JIN</div>
+        <h1 class="display">潁川潁陰・臨潁 荀氏 詳細家系図</h1>
+        <p class="subhead-moss">後漢「荀氏八龍」から曹魏の覇業・西晋の礼楽・東晋の南渡に至る名門の系譜</p>
+        <p class="intro-prose">
+          潁川郡潁陰県（のち分割により臨潁県へ属する系統あり）を本貫とする荀氏は、後漢の朗陵侯相・荀淑の八子「荀氏八龍」より興隆し、漢末の荀爽・荀彧・荀攸を経て、西晋の礼制を担った荀顗、機密と律呂を掌った荀勖、永嘉の乱に行台を立てた荀藩・荀組、東晋で忠節と武勇を示した荀崧・荀灌・荀羨らへと脈々と受け継がれた。本系譜は親子・兄弟・婚姻のみならず、断絶と再興を支えた養子・継嗣関係を接続線で可視化し、人物検索・系統絞り込み・史料解説を備えた探索型家系図である。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">潁川荀氏世系</div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <section class="summary-grid" aria-label="系譜の概要">
+      <article class="washi-card">
+        <div class="card-kicker">GEN 01 – GEN 10</div>
+        <div class="value">十世代・59名</div>
+        <div class="note">後漢中期の荀淑から東晋・劉宋初の荀伯子・荀龍符までを網羅</div>
+      </article>
+      <article class="washi-card">
+        <div class="card-kicker">XUN YU BRANCH</div>
+        <div class="value">荀彧系（萬歲亭侯・臨淮公）</div>
+        <div class="note">荀惲・荀顗・荀粲・荀頵・荀崧・荀蕤・荀羨・荀灌・武帝の姑の子荀愷</div>
+      </article>
+      <article class="washi-card">
+        <div class="card-kicker">XUN SHUANG BRANCH</div>
+        <div class="value">荀爽系（濟北公・西華公）</div>
+        <div class="note">荀棐・荀肸・荀勖・荀輯・荀藩・荀組・荀綽・荀邃・荀闓・荀奕</div>
+      </article>
+      <article class="washi-card cinnabar-spine">
+        <div class="card-kicker">ADOPTION &amp; SUCCESSION</div>
+        <div class="value">養嗣・再継嗣と外戚</div>
+        <div class="note">荀攸→荀彪、荀顗→荀徽→荀序→荀恆、荀畯→荀識の継承関係を破線で明示</div>
+      </article>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="control-panel" aria-label="検索と系統絞り込み">
+      <div class="control-top-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">人物検索（諱・字・官職・爵位・逸話キーワード）</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="search-input"
+              class="text-input"
+              placeholder="例：荀灌、鳳凰池、新禮、荀愷、突囲、臨淮公…"
+              oninput="handleSearchInput(this.value)"
+            >
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="clear-search-btn"
+              aria-label="検索をクリア"
+              onclick="clearSearch()"
+              hidden
+            >✕</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="era-select">時代で強調表示</label>
+          <select id="era-select" class="select-input" onchange="handleEraFilter(this.value)">
+            <option value="all">すべての時代（漢〜劉宋）</option>
+            <option value="han">後漢・漢末</option>
+            <option value="wei">曹魏</option>
+            <option value="wjin">西晋</option>
+            <option value="ejin">東晋・十六国・劉宋</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">表示リセット</span>
+          <button type="button" class="btn btn-subtle" onclick="resetAllFilters()">条件を初期化</button>
+        </div>
+      </div>
+
+      <div class="control-row-divider">
+        <div class="filter-cluster" role="group" aria-label="主要系統の絞り込み">
+          <span class="cluster-label">系統絞り込み：</span>
+          <button type="button" class="btn" id="branch-all" aria-pressed="true" onclick="setBranchFilter('all')">全系統</button>
+          <button type="button" class="btn" id="branch-yu" aria-pressed="false" onclick="setBranchFilter('yu')">荀彧系（顗・崧・灌・愷）</button>
+          <button type="button" class="btn" id="branch-shuang" aria-pressed="false" onclick="setBranchFilter('shuang')">荀爽系（勖・藩・組・綽）</button>
+          <button type="button" class="btn" id="branch-you" aria-pressed="false" onclick="setBranchFilter('you')">荀儉・荀攸系（曇・悅・攸）</button>
+          <button type="button" class="btn" id="branch-other" aria-pressed="false" onclick="setBranchFilter('other')">八龍・他支</button>
+        </div>
+
+        <div class="filter-cluster" role="group" aria-label="表示モード切替">
+          <button type="button" class="btn btn-cinnabar" id="toggle-adoption-btn" aria-pressed="false" onclick="toggleAdoptionFocus()">養子・継嗣のみ強調</button>
+          <button type="button" class="btn" id="toggle-compact-btn" aria-pressed="false" onclick="toggleCompactMode()">簡略カード表示</button>
+        </div>
+      </div>
+
+      <div class="search-results-strip" id="search-results-strip" hidden>
+        <span class="cluster-label" id="search-count-label">一致：0名</span>
+        <div id="search-chips-container" class="filter-cluster"></div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace: Tree Canvas + Inspector -->
+    <div class="explorer-grid">
+      <!-- Tree Panel -->
+      <section class="tree-panel" aria-label="接続線付き家系図ツリー">
+        <div class="tree-toolbar">
+          <div class="filter-cluster">
+            <span class="cluster-label">移動・倍率：</span>
+            <button type="button" class="btn btn-subtle" onclick="setZoom(0.72)" id="zoom-72">72%</button>
+            <button type="button" class="btn btn-subtle" onclick="setZoom(0.86)" id="zoom-86">86%</button>
+            <button type="button" class="btn btn-subtle" onclick="setZoom(1)" id="zoom-100">100%</button>
+            <button type="button" class="btn btn-subtle" onclick="fitSelectedInView()">選択人物へ移動</button>
+          </div>
+          <div class="filter-cluster">
+            <span class="cluster-label">支系ジャンプ：</span>
+            <button type="button" class="btn btn-subtle" onclick="jumpToPerson('xun_you')">荀攸</button>
+            <button type="button" class="btn btn-subtle" onclick="jumpToPerson('xun_yu')">荀彧</button>
+            <button type="button" class="btn btn-subtle" onclick="jumpToPerson('xun_yi')">荀顗</button>
+            <button type="button" class="btn btn-subtle" onclick="jumpToPerson('xun_guan')">荀灌</button>
+            <button type="button" class="btn btn-subtle" onclick="jumpToPerson('xun_xu')">荀勖</button>
+          </div>
+        </div>
+
+        <div class="tree-legend">
+          <span class="legend-item"><span class="legend-line"></span>実親子・兄弟関係</span>
+          <span class="legend-item"><span class="legend-line dashed"></span>養子・継嗣・代襲（破線）</span>
+          <span class="legend-item"><span class="legend-swatch moss"></span>荀彧系（左線）</span>
+          <span class="legend-item"><span class="legend-swatch cinnabar"></span>養嗣・検索一致／選択枠</span>
+          <span class="legend-item">操作：人物クリックで直系経路強調＋詳細表示／ドラッグで盤面移動</span>
+        </div>
+
+        <div class="tree-viewport" id="tree-viewport">
+          <div class="tree-canvas-outer" id="tree-canvas-outer">
+            <svg class="tree-svg" id="tree-svg" aria-hidden="true"></svg>
+            <div id="tree-nodes-layer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detail Inspector Panel -->
+      <aside class="inspector-panel" id="inspector-panel" aria-label="選択人物の詳細情報">
+        <div class="inspector-header">
+          <div class="inspector-kicker" id="insp-kicker">GEN 03 · 荀彧系</div>
+          <div class="inspector-name-row">
+            <h2 class="inspector-name" id="insp-name">荀彧</h2>
+            <span class="inspector-zi" id="insp-zi">字：文若</span>
+          </div>
+        </div>
+
+        <div class="inspector-facts" id="insp-facts"></div>
+
+        <div>
+          <h3 class="inspector-section-title">事績・人物評</h3>
+          <p class="inspector-bio" id="insp-bio"></p>
+        </div>
+
+        <div class="anecdote-box" id="insp-anecdote-box" hidden>
+          <span class="anecdote-title" id="insp-anecdote-title">主要逸話</span>
+          <span id="insp-anecdote-text"></span>
+        </div>
+
+        <div>
+          <h3 class="inspector-section-title">親族・継承関係（クリックで移動）</h3>
+          <div class="kinship-list" id="insp-kinship"></div>
+        </div>
+
+        <div class="source-note" id="insp-source"></div>
+      </aside>
+    </div>
+
+    <!-- Key Historical Highlights -->
+    <section class="highlights-section" aria-label="荀氏史料の四大論点">
+      <h2 class="section-heading">潁川荀氏をめぐる史書・逸話の四大論点</h2>
+      <div class="highlights-grid">
+        <article class="highlight-card">
+          <h3>一、荀顗の『新禮』撰定と「拜礼」をめぐる礼制論</h3>
+          <p>
+            荀彧の第六子・荀顗は『三禮』に通じ、朝廷の大儀を掌って『新禮』を撰定した。魏末に司馬昭が晋王に進むと、三公の王祥が「天子の三公が王に拝すべきでない」と長揖したのに対し、荀顗・何曾は礼を尽くして拝した。子がなかったため從孫の荀徽、ついで兄の玄孫・荀序、さらにその子荀恆・荀龍符へと臨淮公の爵位が継がれた。
+          </p>
+          <div class="highlight-links">
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_yi')">荀顗</button>
+            <button type="button" class="kin-link-btn is-adoption" onclick="jumpToPerson('xun_hui')">荀徽</button>
+            <button type="button" class="kin-link-btn is-adoption" onclick="jumpToPerson('xun_xu_linhuai')">荀序</button>
+            <button type="button" class="kin-link-btn is-adoption" onclick="jumpToPerson('xun_heng')">荀恆</button>
+          </div>
+        </article>
+
+        <article class="highlight-card">
+          <h3>二、荀勖の「鳳凰池」・律呂校訂と西晋政治</h3>
+          <p>
+            荀爽の曾孫・荀勖は外祖父の鍾繇に養育され、音韻（趙の牛鐸）や労薪を見抜く明識と『汲塚書』整理で名を馳せた。一方、賈充・馮紞と結んで賈充の女を皇太子妃に推し、張華・劉淵の処遇を巡って後世の史論で厳しく批判された。長らく中書監として機密を握り、尚書令に遷された際には「我が鳳凰池を奪いて、諸君我を賀するか」と嘆じた。
+          </p>
+          <div class="highlight-links">
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_shuang')">荀爽</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_xu')">荀勖</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_fan')">荀藩</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_zu')">荀組</button>
+          </div>
+        </article>
+
+        <article class="highlight-card">
+          <h3>三、荀灌の宛城突囲と東晋南渡・蘇峻の乱</h3>
+          <p>
+            荀彧の玄孫・荀崧が襄陽太守として宛城で杜曾に包囲された際、十三歳の娘・荀灌が数十騎を率いて夜間に敵陣を突破（突囲）し、石覽・周訪に援軍を請うて城を救った。のち東晋の蘇峻の乱では、荀崧と荀爽系の荀邃・荀奕が石頭城に拠る王導らと共に成帝を扶侍し、両系統が共に江左の名門として重きをなした。
+          </p>
+          <div class="highlight-links">
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_song')">荀崧</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_guan')">荀灌</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_rui')">荀蕤</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_xian')">荀羨</button>
+          </div>
+        </article>
+
+        <article class="highlight-card">
+          <h3>四、曹魏・司馬氏との婚姻と外戚・荀愷の確執</h3>
+          <p>
+            荀彧の長男・荀惲は曹操の女（安陽公主）を娶り、その次男・荀霬は司馬懿の女（南陽公主・武帝の姑）を娶った。その子である荀愷は武帝の姑の子として貴戚を自負し、交際を拒んだ清廉な劉茂を怨み、楊駿誅滅に乗じて僕射の立場から劉茂を逆党に陥れて殺害した（『晉書』巻45）。名門荀氏が皇室の外戚として権勢を帯びた一面を示す。
+          </p>
+          <div class="highlight-links">
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_yun')">荀惲</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_yi_ling')">荀霬</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_kai_maobo')">荀愷</button>
+            <button type="button" class="kin-link-btn" onclick="jumpToPerson('xun_chuo')">荀綽</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Searchable Directory Table -->
+    <section class="directory-section" aria-label="人物一覧表">
+      <h2 class="section-heading">荀氏主要人物一覧（現在の絞り込み結果）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>世代</th>
+              <th>諱</th>
+              <th>字</th>
+              <th>系統</th>
+              <th>主要官職・爵位・諡号</th>
+              <th>継承・関係メモ</th>
+            </tr>
+          </thead>
+          <tbody id="directory-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-credits">
+      <span>主要出典：『後漢書』荀淑・荀爽・荀悅列伝／『三國志』荀彧・荀攸伝／『晉書』巻39（荀顗・荀勖伝）・巻45・巻51・巻75（荀崧伝）・巻96（列女・荀灌伝）／『資治通鑑』巻78〜98／『宋書』荀伯子伝</span>
+      <span>接続線凡例：実線＝実親子／破線＝養子・継嗣・代襲</span>
+    </footer>
+  </div>
+
+  <script>
+    const XUN_DATA = [
+      {
+        id: `xun_shu`,
+        gen: 1,
+        name: `荀淑`,
+        zi: `季和`,
+        years: `83–149`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `other`,
+        branchLabel: `始祖（八龍の父）`,
+        treeParentId: null,
+        relationType: `root`,
+        relationNote: `潁川荀氏中興の祖`,
+        title: `朗陵侯相・當塗長`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀子の十一世孫と伝えられ、博学にして高行を以て知られた。朗陵侯相として善政を敷き「神君」と称された。八人の男子は皆才名高く、時の人から「荀氏八龍」と讃えられ、潁陰の里名は「高陽里」と改められた。`,
+        anecdoteTitle: `「荀氏八龍」と高陽里`,
+        anecdote: `陳寔（太丘）が荀淑を訪ねた際、互いに名士を招いて語り合い、時の人が「徳星聚まる」と評した逸話が伝わる。`,
+        source: `『後漢書』巻62 荀淑伝`
+      },
+      {
+        id: `xun_jian`,
+        gen: 2,
+        name: `荀儉`,
+        zi: `伯慈`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の長男`,
+        title: `—`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の長兄。早くに没したが、子の荀曇・荀悅がそれぞれ名声を博し、のちの荀攸へと連なる支系の祖となった。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『後漢書』巻62 荀淑・荀悅伝`
+      },
+      {
+        id: `xun_gun`,
+        gen: 2,
+        name: `荀緄`,
+        zi: `仲慈`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の次男`,
+        title: `濟南相`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の次男。後漢の濟南相を務める。権勢を振るった中常侍・唐衡から強引にその女を子（荀彧）の妻に望まれ、禍を恐れて応じたと伝えられる。`,
+        anecdoteTitle: `名門と宦官の婚姻`,
+        anecdote: `士大夫が宦官の唐衡との縁組を恥じる中、荀彧は謙遜して礼を失わず、のち南陽の何顒から「王佐の才」と見抜かれた。`,
+        source: `『後漢書』巻70 荀彧伝／『三國志』巻10 荀彧伝`
+      },
+      {
+        id: `xun_jing`,
+        gen: 2,
+        name: `荀靖`,
+        zi: `叔慈`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `other`,
+        branchLabel: `八龍・他支`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の三男`,
+        title: `処士（出仕せず）`,
+        fief: `—`,
+        posthumous: `玄行先生`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の三男。生涯仕官せず学問と孝行を貫いた。弟の荀爽と並び称され、太尉の許劭ら当時の清流士人から篤く敬重された。`,
+        anecdoteTitle: `汝南・許章との優劣論`,
+        anecdote: `世に出た荀爽に対し在野を貫いた荀靖について、月旦評で知られる許劭の従祖・許章らがその高潔さを論じ、没後に「玄行先生」と私諡された。`,
+        source: `『後漢書』巻62 荀淑伝・皇甫謐『高士伝』`
+      },
+      {
+        id: `xun_tao`,
+        gen: 2,
+        name: `荀燾`,
+        zi: `慈光`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `other`,
+        branchLabel: `八龍・他支`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の四男`,
+        title: `—`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の四男。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『後漢書』巻62 荀淑伝`
+      },
+      {
+        id: `xun_shen_elder`,
+        gen: 2,
+        name: `荀詵`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `other`,
+        branchLabel: `八龍・他支`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の五男（八龍）`,
+        title: `—`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の五男。のちの荀彧の三男・荀詵（字・曼倩）と同名。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『後漢書』巻62 荀淑伝`
+      },
+      {
+        id: `xun_shuang`,
+        gen: 2,
+        name: `荀爽`,
+        zi: `慈明`,
+        years: `128–190`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の六男`,
+        title: `司空・平原相・光祿勳`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の六男にして最も学識に秀で、諸経の注釈を著した。「荀氏八龍、慈明無雙」と謳われる。党錮の禁が解かれたのち董卓に徴され、布衣よりわずか九十五日で三公（司空）に昇ったが、王允らと秘かに董卓誅滅を図りつつ病没した。`,
+        anecdoteTitle: `九十五日にして三公に至る`,
+        anecdote: `後漢の儒宗として名高く、曾孫の荀勖は幼少時に外祖父・鍾繇から「この子は必ず曾祖（荀爽）に及ぶであろう」と予言された。`,
+        source: `『後漢書』巻62 荀爽伝／『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_su`,
+        gen: 2,
+        name: `荀肅`,
+        zi: `敬慈`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `other`,
+        branchLabel: `八龍・他支`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の七男`,
+        title: `守舞陽令`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の七男。舞陽令を務めた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『後漢書』巻62 荀淑伝`
+      },
+      {
+        id: `xun_fu`,
+        gen: 2,
+        name: `荀旉`,
+        zi: `幼慈`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `other`,
+        branchLabel: `八龍・他支`,
+        treeParentId: `xun_shu`,
+        relationType: `bio`,
+        relationNote: `荀淑の八男`,
+        title: `司徒掾`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `「荀氏八龍」の末弟。司徒掾を務めた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『後漢書』巻62 荀淑伝`
+      },
+      {
+        id: `xun_tan`,
+        gen: 3,
+        name: `荀曇`,
+        zi: `元智`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_jian`,
+        relationType: `bio`,
+        relationNote: `荀儉の子`,
+        title: `廣陵太守`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `廣陵太守を務めたが、党錮の禁に連座して官を免ぜられた。曹魏の謀主・荀攸の祖父。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀攸伝`
+      },
+      {
+        id: `xun_yue`,
+        gen: 3,
+        name: `荀悅`,
+        zi: `仲豫`,
+        years: `148–209`,
+        era: `han`,
+        eraLabel: `後漢`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_jian`,
+        relationType: `bio`,
+        relationNote: `荀儉の子`,
+        title: `秘書監・侍中・黃門侍郎`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `後漢末の経学者・歴史家。十二歳で『春秋』を説き、貧しく蔵書を持たないながらも一読した書をすべて暗記した。献帝のもとで荀彧・孔融と共に侍講し、班固『漢書』の文繁を改め編年体の『漢紀』三十巻および政論『申鑒』を撰した。`,
+        anecdoteTitle: `『漢紀』と『申鑒』の撰述`,
+        anecdote: `曹操が政権を握り献帝の権限が奪われる中で、帝王の政道を説いた『申鑒』五篇を献上した。`,
+        source: `『後漢書』巻62 荀悅伝`
+      },
+      {
+        id: `xun_yan`,
+        gen: 3,
+        name: `荀衍`,
+        zi: `休若`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢〜魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_gun`,
+        relationType: `bio`,
+        relationNote: `荀緄の子・荀彧の兄`,
+        title: `監軍校尉`,
+        fief: `列侯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀彧の兄。曹操が並州の高幹を討伐した際、鄴都の留守を守り、高幹が都尉毌丘興らと通じて起こした奇襲謀反を未然に察知して斬り、功により列侯に封じられた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注引『荀氏家伝』`
+      },
+      {
+        id: `xun_chen`,
+        gen: 3,
+        name: `荀諶`,
+        zi: `友若`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢末`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_gun`,
+        relationType: `bio`,
+        relationNote: `荀緄の子・荀彧の兄`,
+        title: `袁紹軍謀臣`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀彧の兄。袁紹に仕えて腹心の謀臣となり、冀州牧・韓馥を巧みに説得して冀州を袁紹へ譲らせた。官渡の戦いでは兄弟で陣営を分かつこととなった。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『後漢書』巻74・『三國志』巻10 荀彧伝`
+      },
+      {
+        id: `xun_yu`,
+        gen: 3,
+        name: `荀彧`,
+        zi: `文若`,
+        years: `163–212`,
+        era: `han`,
+        eraLabel: `後漢〜魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_gun`,
+        relationType: `bio`,
+        relationNote: `荀緄の子`,
+        title: `漢の侍中・守尚書令・光祿大夫`,
+        fief: `萬歲亭侯`,
+        posthumous: `敬侯`,
+        spouse: `唐衡の女`,
+        bio: `曹操陣営の筆頭謀臣として「吾之子房（我が張良）」と称された。許都への天子迎立、呂布・袁紹との決戦における戦略指導、そして鍾繇・陳羣・郭嘉・荀攸・司馬懿ら数多の人材推挙により魏の覇業の礎を築いた。のち曹操の魏公・九錫就任に異議を唱えて疎まれ、寿春にて没した。`,
+        anecdoteTitle: `「荀文若之進善、不進不止」`,
+        anecdote: `『晉書』巻39によれば、晋の武帝は荀勖に対し「魏武帝の言葉に『荀文若の善を進むるや、進めざれば止まず』とある」と引き合いに出してその遺徳を称えた。`,
+        source: `『三國志』巻10 荀彧伝／『後漢書』巻70／『晉書』巻39`
+      },
+      {
+        id: `xun_fei`,
+        gen: 3,
+        name: `荀棐`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢末`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_shuang`,
+        relationType: `bio`,
+        relationNote: `荀爽の子`,
+        title: `射聲校尉`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `漢の司空・荀爽の子。射聲校尉を務め、西晋の権臣・荀勖の祖父にあたる（『晉書』巻39）。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_yi_zhou`,
+        gen: 4,
+        name: `荀彝`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `han`,
+        eraLabel: `後漢末`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_tan`,
+        relationType: `bio`,
+        relationNote: `荀曇の子`,
+        title: `州從事`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `廣陵太守・荀曇の子で、荀攸の父。州從事を務めた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀攸伝注`
+      },
+      {
+        id: `xun_shao`,
+        gen: 4,
+        name: `荀紹`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yan`,
+        relationType: `bio`,
+        relationNote: `荀衍の子`,
+        title: `太僕`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀衍の子。官は太僕に至った。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注引『荀氏家伝』`
+      },
+      {
+        id: `xun_yun`,
+        gen: 4,
+        name: `荀惲`,
+        zi: `長倩`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu`,
+        relationType: `bio`,
+        relationNote: `荀彧の長男`,
+        title: `虎賁中郎將`,
+        fief: `萬歲亭侯`,
+        posthumous: `—`,
+        spouse: `安陽公主（曹操の女）`,
+        bio: `荀彧の長男で、曹操の娘・安陽公主を妻とした。弟子の礼をとった曹植と親交が深かったため、曹丕が魏帝に即位すると冷遇され、早世した。のちの荀崧・荀灌や荀愷の直系祖父・曾祖父にあたる。`,
+        anecdoteTitle: `曹家・司馬家との重なる婚姻`,
+        anecdote: `曹操の女を娶った荀惲の次男・荀霬は司馬懿の女を娶り、長男・荀甝の家系からは荀頵・荀崧・荀灌らが輩出された。`,
+        source: `『三國志』巻10 荀彧伝／『晉書』巻75 荀崧伝`
+      },
+      {
+        id: `xun_yu_shu`,
+        gen: 4,
+        name: `荀俁`,
+        zi: `叔倩`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu`,
+        relationType: `bio`,
+        relationNote: `荀彧の次男`,
+        title: `御史中丞`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀彧の次男。曹魏の御史中丞を務めた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝`
+      },
+      {
+        id: `xun_shen`,
+        gen: 4,
+        name: `荀詵`,
+        zi: `曼倩`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu`,
+        relationType: `bio`,
+        relationNote: `荀彧の三男`,
+        title: `大將軍從事中郎`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀彧の三男。大將軍從事中郎を務めたが早くに没し、子はなかった。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝`
+      },
+      {
+        id: `xun_yi`,
+        gen: 4,
+        name: `荀顗`,
+        zi: `景倩`,
+        years: `205–274`,
+        era: `wjin`,
+        eraLabel: `曹魏〜西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu`,
+        relationType: `bio`,
+        relationNote: `荀彧の第六子`,
+        title: `魏の司空・晋の司徒・太尉・行太子太傅`,
+        fief: `萬歲亭侯→臨淮郡公`,
+        posthumous: `康公`,
+        spouse: `—`,
+        bio: `『晉書』巻39によれば荀彧の第六子。司馬懿に見出され「荀令君の子なり」と重用された。『三禮』に明るく朝廷の儀典に精通し、『新禮』を撰定して西晋の礼制を整えた。孝行を以て傅玄より「古に曾・閔を称し、今日に荀・何（何曾）あり」と讃えられたが、晩年は荀勖・賈充に阿り賈充の女を東宮に推したことで世の譏りを受けた。`,
+        anecdoteTitle: `『新禮』撰定と「拜礼」の故事`,
+        anecdote: `司馬昭が晋王に進んだ際、魏の三公であった王祥に対し「何侯と朝臣はみな敬を尽くした」として拝礼を促したが、王祥は「天子の三公が王に拝しては晋王の徳を損なう」と長揖にとどめた（『資治通鑑』巻78）。また実子なく從孫の荀徽、のち兄の玄孫・荀序らが後を継いだ。`,
+        source: `『晉書』巻39 荀顗伝・巻51 摯虞伝・巻92／『資治通鑑』巻78`
+      },
+      {
+        id: `xun_can`,
+        gen: 4,
+        name: `荀粲`,
+        zi: `奉倩`,
+        years: `209?–238?`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu`,
+        relationType: `bio`,
+        relationNote: `荀彧の末子`,
+        title: `出仕せず（清談・玄学の祖）`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `曹洪の女`,
+        bio: `荀彧の末子。兄たちが儒学・政務を重んじる中で独り玄理を好み、「六経は聖人の糠粕にすぎぬ」と唱えて正始玄学の先駆となった。夏侯玄・何晏らと交わり、何劭が『荀粲伝』を著した。`,
+        anecdoteTitle: `「婦人は才を以て徳と為さず」`,
+        anecdote: `容色優れた曹洪の女を娶って深く愛し、妻が高熱に冒されると自ら凍てつく雪中に身を冷やして抱き病を冷やそうとした。妻の死を嘆き二十九歳で世を去り、東晋の王獻之も「遠く荀奉倩に慚ず」とその風流を仰いだ（『晉書』巻80）。`,
+        source: `『三國志』巻10 注引何劭『荀粲伝』／『晉書』巻33・巻80`
+      },
+      {
+        id: `xun_xi`,
+        gen: 4,
+        name: `荀肸`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_fei`,
+        relationType: `bio`,
+        relationNote: `荀棐の子`,
+        title: `—`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `鍾氏（魏の太傅・鍾繇の女）`,
+        bio: `射聲校尉・荀棐の子。早くに亡くなったため、遺児の荀勖は母の実家である外祖父・鍾繇のもとで育てられた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_you`,
+        gen: 5,
+        name: `荀攸`,
+        zi: `公達`,
+        years: `157–214`,
+        era: `han`,
+        eraLabel: `漢末〜曹魏`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_yi_zhou`,
+        relationType: `bio`,
+        relationNote: `荀彝の子（荀彧より六歳年長の従子）`,
+        title: `魏の尚書令・中軍師`,
+        fief: `陵樹亭侯`,
+        posthumous: `敬侯`,
+        spouse: `—`,
+        bio: `世代上は荀彧の従子（甥）にあたるが、荀彧より六歳年長。冷静沈着で「大智若愚」の風格を備え、曹操の「謀主」として官渡の戦い・冀州平定・赤壁など十二の奇策を献じた。孫権征伐の途上で没し、曹操は深く惜しんだ。`,
+        anecdoteTitle: `「荀公達之退惡、不退不休」`,
+        anecdote: `『晉書』巻39によれば、曹操は「荀文若の善を進むるや進めざれば止まず、荀公達の悪を退くるや退けざれば休まず」と両者を対比して称えた。実子が早世・無子となったため、族孫の荀彪が後を継いだ。`,
+        source: `『三國志』巻10 荀攸伝／『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_rong`,
+        gen: 5,
+        name: `荀融`,
+        zi: `伯雅`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_shao`,
+        relationType: `bio`,
+        relationNote: `荀紹の子`,
+        title: `洛陽令・太僕`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀衍の孫、荀紹の子。王弼や鍾会と親しく『周易』や『老子』の玄理を論じ合った。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注引『荀氏家伝』`
+      },
+      {
+        id: `xun_han`,
+        gen: 5,
+        name: `荀甝`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yun`,
+        relationType: `bio`,
+        relationNote: `荀惲の長男`,
+        title: `散騎常侍`,
+        fief: `廣陽鄉侯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀惲の長男（母は曹操の女）。三十歳で早世したが、子の荀頵を経て孫の荀崧、曾孫の荀蕤・荀羨・荀灌へと東晋の名流が連なる。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝／『晉書』巻75 荀崧伝`
+      },
+      {
+        id: `xun_yi_ling`,
+        gen: 5,
+        name: `荀霬`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yun`,
+        relationType: `bio`,
+        relationNote: `荀惲の次男`,
+        title: `中領軍・散騎常侍（贈驃騎將軍）`,
+        fief: `萬歲亭侯`,
+        posthumous: `—`,
+        spouse: `南陽公主（司馬懿の女・晋武帝の姑）`,
+        bio: `荀惲の次男。司馬懿の女・南陽公主（晋の武帝・司馬炎の姑）を妻とした。魏の中領軍を務め、その子・荀愷は武帝の外戚（「武帝姑子」）として重用された。`,
+        anecdoteTitle: `司馬氏との姻戚関係`,
+        anecdote: `『晉書』巻45 劉茂伝に「潁川荀愷……即武帝姑子」と記される通り、荀霬と南陽公主の婚姻は荀彧系を西晋皇室の近親外戚へと結びつけた。`,
+        source: `『三國志』巻10 荀彧伝／『晉書』巻45 劉茂伝`
+      },
+      {
+        id: `xun_yu_jingbo`,
+        gen: 5,
+        name: `荀寓`,
+        zi: `景伯`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `曹魏〜西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu_shu`,
+        relationType: `bio`,
+        relationNote: `荀俁の子`,
+        title: `尚書`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀俁の子。少くして名を馳せ、西晋の尚書を務め、世に「八達」の一人に数えられた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注`
+      },
+      {
+        id: `xun_xu`,
+        gen: 5,
+        name: `荀勖`,
+        zi: `公曾`,
+        years: `？–289`,
+        era: `wjin`,
+        eraLabel: `曹魏〜西晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_xi`,
+        relationType: `bio`,
+        relationNote: `荀肸の子（荀爽の曾孫）`,
+        title: `中書監・光祿大夫・秘書監・尚書令（贈司徒）`,
+        fief: `安陽子→濟北郡公`,
+        posthumous: `成公`,
+        spouse: `—`,
+        bio: `外祖父・鍾繇に「曾祖（荀爽）に及ぶ」と称賛され、曹爽誅滅時に故吏の中で独り弔問に赴いた。司馬昭の記室を経て西晋の中書監として機密を掌握し、張華と『別錄』に依り図籍を整理し律呂・古尺を校訂した。一方、賈充・馮紞と結託して賈充の女を皇太子妃に推し、張華を外鎮へ追い、劉淵の処断を阻んだことで後世の史書に批判された。`,
+        anecdoteTitle: `「奪我鳳皇池」と牛鐸・労薪の明識`,
+        anecdote: `道で聞いた趙の商人の牛鐸の音韻を記憶して朝廷の楽調を正し、宴席の飯が「労薪（使い古した車軸の材）で炊かれた」と見抜いた逸話が著名。太康年間に中書監から尚書令へ遷された際には、祝賀の客に「我が鳳皇池を奪ひて、諸君我を賀するか！」と嘆じ、中書省を指す「鳳凰池」の故事を生んだ。`,
+        source: `『晉書』巻3・巻36・巻39・巻40・巻60／『資治通鑑』巻82`
+      },
+      {
+        id: `xun_ji_you`,
+        gen: 6,
+        name: `荀緝`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_you`,
+        relationType: `bio`,
+        relationNote: `荀攸の長男`,
+        title: `—`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀攸の長男。才識があったが父に先立ち早世した。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀攸伝`
+      },
+      {
+        id: `xun_shi`,
+        gen: 6,
+        name: `荀適`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_you`,
+        relationType: `bio`,
+        relationNote: `荀攸の次男`,
+        title: `—`,
+        fief: `陵樹亭侯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀攸の次男。父の爵位・陵樹亭侯を継いだが子なくして早世し、いったん絶家となった。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀攸伝`
+      },
+      {
+        id: `xun_biao`,
+        gen: 6,
+        name: `荀彪`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wei`,
+        eraLabel: `曹魏`,
+        branch: `you`,
+        branchLabel: `荀儉・荀攸系`,
+        treeParentId: `xun_you`,
+        relationType: `adoption`,
+        relationNote: `養嗣（族孫が孫として継ぐ）`,
+        title: `—`,
+        fief: `邱陽亭侯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀攸の次男・荀適が子なく没したのち、魏の文帝（曹丕）が「昔、魏の武帝は常に荀公達に言及された」と偲び、黄初中にとりわけ族孫の荀彪を荀攸の孫として立て、邱陽亭侯（邑三百戸）に封じてその祭祀を継がせた。`,
+        anecdoteTitle: `魏文帝による絶家再興`,
+        anecdote: `『三國志』荀攸伝に「黄初中，紹封攸孫彪為邱陽亭侯」とあり、荀攸の功績を重んじた養嗣継承の典型例である。`,
+        source: `『三國志』巻10 荀攸伝`
+      },
+      {
+        id: `xun_yun_wenbo`,
+        gen: 6,
+        name: `荀頵`,
+        zi: `溫伯`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_han`,
+        relationType: `bio`,
+        relationNote: `荀甝の子`,
+        title: `羽林右監`,
+        fief: `安陵鄉侯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀甝の子。西晋の羽林右監・安陵鄉侯を務め、太原の王濟や陳郡の何劭と互いの親を拝し合う「拜親の友」として清名を知られた。`,
+        anecdoteTitle: `名流との「拜親の友」`,
+        anecdote: `王濟は子の荀崧を評して「清虚名理は父（荀頵）に及ばざるも、徳性の純粋さは我が外祖の兄弟に匹敵する」と讃えた（『晉書』巻75）。`,
+        source: `『晉書』巻75 荀崧伝`
+      },
+      {
+        id: `xun_dan`,
+        gen: 6,
+        name: `荀憺`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yi_ling`,
+        relationType: `bio`,
+        relationNote: `荀霬の長男（母・南陽公主）`,
+        title: `少府`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀霬と司馬懿の女（南陽公主）の間に生まれた長男。西晋の少府を務めた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注引『晋諸公賛』`
+      },
+      {
+        id: `xun_kai_maobo`,
+        gen: 6,
+        name: `荀愷`,
+        zi: `茂伯`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yi_ling`,
+        relationType: `bio`,
+        relationNote: `荀霬の次男（武帝の姑の子）`,
+        title: `尚書右僕射・征西大將軍・侍中（贈司空）`,
+        fief: `—`,
+        posthumous: `貞`,
+        spouse: `—`,
+        bio: `荀霬の次男で、母は司馬懿の女（南陽公主）、すなわち晋の武帝・司馬炎の姑の子（従兄弟）にあたる。西晋で尚書右僕射・征西大將軍・侍中を歴任し、没後司空を追贈され「貞」と諡された。`,
+        anecdoteTitle: `貴戚の怨恨と劉茂冤殺事件`,
+        anecdote: `『晉書』巻45 劉茂伝によれば、荀愷は「武帝の姑の子」として貴戚の威光を恃み、年長の清廉な官人・劉茂（劉寔の弟）と交わろうとしたが拒まれたため深く怨んだ。のち楊駿が誅滅された際、僕射であった荀愷は劉茂が楊駿の姨弟であることを口実に逆党に陥れて殺害し、天下の痛恨を買った。`,
+        source: `『晉書』巻45 劉茂伝／『三國志』巻10 注`
+      },
+      {
+        id: `xun_kui`,
+        gen: 6,
+        name: `荀悝`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yi_ling`,
+        relationType: `bio`,
+        relationNote: `荀霬の三男（母・南陽公主）`,
+        title: `護軍將軍（追贈車騎大將軍）`,
+        fief: `—`,
+        posthumous: `簡`,
+        spouse: `—`,
+        bio: `荀霬の三男（武帝の姑の子）。西晋の護軍將軍に至り、死後に車騎大將軍を追贈され「簡」と諡された。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注`
+      },
+      {
+        id: `xun_yu_shangshu`,
+        gen: 6,
+        name: `荀羽`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yu_jingbo`,
+        relationType: `bio`,
+        relationNote: `荀寓の子`,
+        title: `尚書`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀寓の子。西晋の尚書に至る。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『三國志』巻10 荀彧伝注`
+      },
+      {
+        id: `xun_hui`,
+        gen: 6,
+        name: `荀徽`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yi`,
+        relationType: `adoption`,
+        relationNote: `養嗣（荀顗の從孫）`,
+        title: `—`,
+        fief: `臨淮公`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `太尉・荀顗に実子がなかったため、從孫の荀徽が養嗣子として立てられ臨淮公の爵位を継いだ（『晉書』巻39）。しかしのちに絶嗣となったため、東晋の中興初年に荀顗兄の玄孫・荀序が改めて後を継ぐこととなる。`,
+        anecdoteTitle: `臨淮公家の一次継承`,
+        anecdote: `『晉書』巻39に「顗無子，以從孫徽嗣」と記される。`,
+        source: `『晉書』巻39 荀顗伝`
+      },
+      {
+        id: `xun_ji`,
+        gen: 6,
+        name: `荀輯`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_xu`,
+        relationType: `bio`,
+        relationNote: `荀勖の長男（嗣爵）`,
+        title: `衛尉`,
+        fief: `濟北公`,
+        posthumous: `簡`,
+        spouse: `—`,
+        bio: `荀勖の十子のうち達した三子（輯・藩・組）の長兄。父の濟北公を継ぎ、官は衛尉に至った。没後に「簡」と諡された。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_fan`,
+        gen: 6,
+        name: `荀藩`,
+        zi: `大堅`,
+        years: `245–313`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_xu`,
+        relationType: `bio`,
+        relationNote: `荀勖の子`,
+        title: `尚書令・司空・留台太尉（追贈太保）`,
+        fief: `西華縣公`,
+        posthumous: `成`,
+        spouse: `—`,
+        bio: `元康中に黄門侍郎として父・荀勖が着手した鐘磬の鋳造を完成させた（『晉書』巻35 裴頠伝）。齊王冏討伐の功で西華縣公に封じられ、永嘉の乱で洛陽が陥落すると密・開封に逃れ、弟の荀組・族子の荀崧と行台を建てて琅邪王睿（元帝）を盟主に推し、愍帝擁立にも尽力した。建興元年に開封で卒し、太保を追贈された。`,
+        anecdoteTitle: `中原行台と晋室再興の支柱`,
+        anecdote: `劉琨・王浚・李矩らとも連絡して中原の晋朝勢力を糾合し、東晋の成立に先立つ「行台」政治の中心を担った（『資治通鑑』巻87・88）。`,
+        source: `『晉書』巻35・巻39 荀藩伝／『資治通鑑』巻87・巻88`
+      },
+      {
+        id: `xun_zu`,
+        gen: 6,
+        name: `荀組`,
+        zi: `太章`,
+        years: `258–322`,
+        era: `ejin`,
+        eraLabel: `西晋〜東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_xu`,
+        relationType: `bio`,
+        relationNote: `荀勖の子`,
+        title: `司隸校尉・司空・太尉・領太子太保`,
+        fief: `臨潁縣公`,
+        posthumous: `元`,
+        spouse: `—`,
+        bio: `荀勖の末子の一人。永嘉の乱では兄の荀藩と共に密・開封の行台を守り、西晋滅亡後は東晋へ渡江して司空・太尉・領太子太保を歴任し、臨潁縣公に封じられた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39／『資治通鑑』巻87・88`
+      },
+      {
+        id: `xun_song_elder`,
+        gen: 7,
+        name: `荀某（頵長男）`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yun_wenbo`,
+        relationType: `bio`,
+        relationNote: `荀頵の長男（早世）`,
+        title: `—`,
+        fief: `安陵鄉侯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀頵の長男。若くして早世したため、泰始年間に詔を以て弟の荀崧が兄に代わって父爵（安陵鄉侯）を襲ぐこととなった。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻75 荀崧伝`
+      },
+      {
+        id: `xun_song`,
+        gen: 7,
+        name: `荀崧`,
+        zi: `景猷`,
+        years: `262–328`,
+        era: `ejin`,
+        eraLabel: `西晋〜東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yun_wenbo`,
+        relationType: `adoption`,
+        relationNote: `荀頵の子（兄に代わり父爵を代襲）`,
+        title: `侍中・中護軍・秘書監・光祿大夫・開府儀同三司`,
+        fief: `安陵鄉侯→平樂伯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀彧の玄孫で、父は荀頵。幼時に族曾祖・荀顗より「必ず頵の門を興さん」と将来を嘱望された。西晋末に襄陽太守・平南將軍となり、荀藩・荀組と共に密の行台に参加。東晋に渡って太常・秘書監を歴任し、蘇峻の乱で天子が石頭城に幽閉された際には老齢をおして最後まで玉座に侍し続けた。`,
+        anecdoteTitle: `虞預の惜悼と石頭城の忠節`,
+        anecdote: `著作郎の虞預は、荀崧が死去した際「累卵の危うきにありながら智を以て懼れず、至尊に扶侍して離れなかった功がありながら、生前に三槐の望みありて没後に鼎足（三公）の名なきは痛恨である」と丞相・王導へ上書した（『晉書』巻75）。`,
+        source: `『晉書』巻75 荀崧伝／『資治通鑑』巻87`
+      },
+      {
+        id: `xun_jun`,
+        gen: 7,
+        name: `荀畯`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `wjin`,
+        eraLabel: `西晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_ji`,
+        relationType: `bio`,
+        relationNote: `荀輯の子`,
+        title: `—`,
+        fief: `濟北公`,
+        posthumous: `烈`,
+        spouse: `—`,
+        bio: `荀輯の子として濟北公の爵位を継いだ。没後に「烈」と諡されたが嫡子がなく、弟の子である荀識を養嗣子とした。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_chuo`,
+        gen: 7,
+        name: `荀綽`,
+        zi: `彥舒`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `西晋〜後趙`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_ji`,
+        relationType: `bio`,
+        relationNote: `荀輯の子`,
+        title: `司空從事中郎・石勒の參軍`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀輯の子（荀勖の孫）。博学にして才能に富み、史書『晉後書』十五篇（『晉百官表注』等）を著して世に伝わった。永嘉の乱の末期に石勒に捕らえられたが、その学識を重んじた石勒によって裴憲と共に抜擢され、車服を給されて參軍に任用された（『晉書』巻39・巻104）。`,
+        anecdoteTitle: `『晉後書』と石勒による礼遇`,
+        anecdote: `幽州の王浚が石勒に滅ぼされた際、荀綽と裴憲はその器量を評価されて石勒に登用され、胡漢融合政権の文治を支えた。`,
+        source: `『晉書』巻39 荀勖伝・巻104 石勒載記`
+      },
+      {
+        id: `xun_sui`,
+        gen: 7,
+        name: `荀邃`,
+        zi: `道玄`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `西晋〜東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_fan`,
+        relationType: `bio`,
+        relationNote: `荀藩の長男`,
+        title: `侍中・太常・尚書（贈金紫光祿大夫）`,
+        fief: `西華縣公`,
+        posthumous: `靖`,
+        spouse: `—`,
+        bio: `荀藩の長男。音楽を解し清談・談論に優れていた。東晋へ渡江したのち、姻戚であった刁協から吏部尚書に推挙されるも辞退して距離を置いたため、王敦の乱による刁協の粛清を免れた。蘇峻の乱では王導・荀崧と共に石頭城で成帝に侍し、のちに没して金紫光祿大夫を追贈された。`,
+        anecdoteTitle: `「二荀兄弟」の優劣論`,
+        anecdote: `東晋の明帝が「二荀兄弟（邃・闓）はいずれが賢なるか」と問うた際、王暠は「闓の才明は邃に勝る」と答えたが、庾亮は「邃の真摯純粋なる境地は、やはり闓の及ぶところではない」と評し、世論もついに甲乙をつけ難かった（『晉書』巻39）。`,
+        source: `『晉書』巻39 荀邃伝`
+      },
+      {
+        id: `xun_kai`,
+        gen: 7,
+        name: `荀闓`,
+        zi: `道明`,
+        years: `？–324`,
+        era: `ejin`,
+        eraLabel: `西晋〜東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_fan`,
+        relationType: `bio`,
+        relationNote: `荀藩の次男`,
+        title: `御史中丞・侍中・尚書（追贈衛尉）`,
+        fief: `射陽公`,
+        posthumous: `定`,
+        spouse: `—`,
+        bio: `荀藩の次男。洛陽で才名を馳せ「洛中英英 荀道明」と謳われた。仕えていた齊王冏が敗死し三日間晒し首にされて誰も葬ろうとしなかった際、故吏の李述・嵇含らと敢然と上表して埋葬を請い、称賛を集めた。兄・荀邃と共に渡江し、射陽公に封じられた。`,
+        anecdoteTitle: `「洛中英英 荀道明」と齊王冏の収葬`,
+        anecdote: `権勢家が敗滅した後にあえて故主の葬儀を願い出た義侠心と、行政・実務における明敏さで明帝の信任を得た。`,
+        source: `『晉書』巻39 荀闓伝`
+      },
+      {
+        id: `xun_yi_xuanxin`,
+        gen: 7,
+        name: `荀奕`,
+        zi: `玄欣`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_zu`,
+        relationType: `bio`,
+        relationNote: `荀組の子`,
+        title: `散騎常侍・侍中・尚書左僕射`,
+        fief: `臨潁縣公`,
+        posthumous: `定`,
+        spouse: `—`,
+        bio: `太尉・荀組の子。東晋で侍中・尚書左僕射を務め、蘇峻の乱においては王導・荀崧・荀邃らと共に天子を守護した。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀組伝`
+      },
+      {
+        id: `xun_rui`,
+        gen: 8,
+        name: `荀蕤`,
+        zi: `令遠`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_song`,
+        relationType: `bio`,
+        relationNote: `荀崧の長男`,
+        title: `尚書左丞・建威將軍・吳國內史`,
+        fief: `平樂伯`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀崧の長男。西晋・東晋を通じた名門の嫡流として尚書左丞から吳國內史に至った。桓溫が成漢（蜀）を滅ぼした際、朝廷が豫章郡という大封を桓溫に与えようとしたのを諫止し、政治的均衡を保った。`,
+        anecdoteTitle: `「溫若復平河洛、將何以賞之」`,
+        anecdote: `『資治通鑑』巻98に「桓溫がもし将来、河・洛（中原）をも平定したなら、そのときは何を以て賞するのか」と進言し、桓溫への封賞を臨賀郡公に抑えた見識が記される。`,
+        source: `『晉書』巻75 荀崧伝／『資治通鑑』巻98`
+      },
+      {
+        id: `xun_xian`,
+        gen: 8,
+        name: `荀羨`,
+        zi: `令則`,
+        years: `321–358`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_song`,
+        relationType: `bio`,
+        relationNote: `荀崧の次男`,
+        title: `北中郎將・徐兗二州刺史・吳國內史（贈驃騎將軍）`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `尋陽公主（東晋元帝の女）`,
+        bio: `荀崧の次男。清秀の誉れ高く尋陽公主を尚す。殷浩に重用されて弱冠二十八歳で徐・兗二州刺史・北中郎將に任じられ、中興以来最年少の方伯（方面司令官）となった。のち北伐を指揮して前燕の慕容蘭を破るなど軍功を挙げたが、三十八歳で病没した。`,
+        anecdoteTitle: `最年少の方伯と王羲之の諫言`,
+        anecdote: `殷浩が桓溫に対抗するため荀羨と王羲之を羽翼として抜擢した際、王羲之は荀羨らに対し「内外協和してこそ国家は安泰である」と桓溫との対立を避けるよう説いた（『資治通鑑』巻98）。`,
+        source: `『晉書』巻75 荀羨伝／『資治通鑑』巻98`
+      },
+      {
+        id: `xun_guan`,
+        gen: 8,
+        name: `荀灌`,
+        zi: `灌娘（小字）`,
+        years: `303–？`,
+        era: `ejin`,
+        eraLabel: `西晋末〜東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_song`,
+        relationType: `bio`,
+        relationNote: `荀崧の娘`,
+        title: `—`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀崧の娘。小字を灌娘という。幼少より気節と勇略に富み、十三歳の時に起きた宛城の包囲戦における救出劇により、中国史上有数の少女英雄として『晉書』列女伝に名を残した。`,
+        anecdoteTitle: `十三歳の宛城突囲`,
+        anecdote: `襄陽太守であった父・荀崧が杜曾の大軍に宛城で包囲され、兵糧が尽き果てた時、十三歳の荀灌は自ら出陣を志願。数十の勇士を率いて夜間に敵陣を突破（突囲）し、追手を退けながら平南將軍の石覽および南中郎將の周訪に援軍を要請し、ついに父と城を救い出した。`,
+        source: `『晉書』巻96 列女伝・荀崧小女灌伝`
+      },
+      {
+        id: `xun_shi_ji`,
+        gen: 8,
+        name: `荀識`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_jun`,
+        relationType: `adoption`,
+        relationNote: `養嗣（荀畯の弟の子）`,
+        title: `—`,
+        fief: `濟北公`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀畯に嫡子がなかったため、弟（荀綽らの系統）の子である荀識が養嗣子として濟北公を継いだ。`,
+        anecdoteTitle: `濟北公家の養嗣継承`,
+        anecdote: `『晉書』巻39に「畯卒，諡曰烈。無嫡子，以弟息識為嗣」と記される。`,
+        source: `『晉書』巻39 荀勖伝`
+      },
+      {
+        id: `xun_wang`,
+        gen: 8,
+        name: `荀汪`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_sui`,
+        relationType: `bio`,
+        relationNote: `荀邃の子`,
+        title: `—`,
+        fief: `西華縣公`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀邃の子。父の西華縣公を継いだ。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀邃伝`
+      },
+      {
+        id: `xun_da`,
+        gen: 8,
+        name: `荀達`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `shuang`,
+        branchLabel: `荀爽系`,
+        treeParentId: `xun_kai`,
+        relationType: `bio`,
+        relationNote: `荀闓の子`,
+        title: `—`,
+        fief: `射陽公`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀闓の子。父の射陽公を継いだ。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻39 荀闓伝`
+      },
+      {
+        id: `xun_xu_linhuai`,
+        gen: 8,
+        name: `荀序`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_hui`,
+        relationType: `adoption`,
+        relationNote: `再継嗣（荀顗兄の玄孫）`,
+        title: `—`,
+        fief: `臨淮公`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀顗の嗣子・荀徽の後が絶えていたため、東晋の中興初年に荀顗兄の玄孫にあたる荀序が臨淮公として封じられ、荀顗の祭祀を継いだ（『晉書』巻39）。しかし荀序の卒後、再び一時絶嗣となった。`,
+        anecdoteTitle: `中興初年の臨淮公再興`,
+        anecdote: `『晉書』巻39に「中興初，以顗兄玄孫序為顗後，封臨淮公。序卒，又絕」とある。`,
+        source: `『晉書』巻39 荀顗伝`
+      },
+      {
+        id: `xun_yi_song`,
+        gen: 9,
+        name: `荀猗`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_xian`,
+        relationType: `bio`,
+        relationNote: `荀羨の子`,
+        title: `秘書郎`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀羨の子。東晋の秘書郎を務め、その子・荀伯子へと荀彧直系の血統を伝えた。`,
+        anecdoteTitle: ``,
+        anecdote: ``,
+        source: `『晉書』巻75 荀羨伝／『宋書』巻60 荀伯子伝`
+      },
+      {
+        id: `xun_heng`,
+        gen: 9,
+        name: `荀恆`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_xu_linhuai`,
+        relationType: `adoption`,
+        relationNote: `再継嗣（荀序の子・孝武帝代）`,
+        title: `—`,
+        fief: `臨淮公`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀序の子。荀序の卒後に再び絶えていた荀顗（臨淮公）の祭祀を、東晋の孝武帝が改めて荀恆を封じて継承させた。`,
+        anecdoteTitle: `孝武帝による臨淮公再封`,
+        anecdote: `『晉書』巻39に「孝武帝又封序子恆繼顗後」と記される。`,
+        source: `『晉書』巻39 荀顗伝`
+      },
+      {
+        id: `xun_bozi`,
+        gen: 10,
+        name: `荀伯子`,
+        zi: `—`,
+        years: `378–438`,
+        era: `ejin`,
+        eraLabel: `東晋末〜劉宋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_yi_song`,
+        relationType: `bio`,
+        relationNote: `荀猗の子（荀羨の孫）`,
+        title: `御史中丞・臨川内史`,
+        fief: `—`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀羨の孫、荀猗の子。東晋末から劉宋にかけて仕え、博学を以て御史中丞・臨川内史などを歴任。自家の歴史を綴った『荀氏家傳』を著し、南朝士大夫としての家門の記憶を後世へ伝えた。`,
+        anecdoteTitle: `『荀氏家傳』と潁川荀氏の記憶`,
+        anecdote: `劉宋において「我が祖・荀令君（荀彧）」以来の潁川荀氏の系譜を編纂・顕彰し、裴松之『三國志注』などにも引用された。`,
+        source: `『宋書』巻60 荀伯子伝`
+      },
+      {
+        id: `xun_longfu`,
+        gen: 10,
+        name: `荀龍符`,
+        zi: `—`,
+        years: `生没年不詳`,
+        era: `ejin`,
+        eraLabel: `東晋末〜劉宋`,
+        branch: `yu`,
+        branchLabel: `荀彧系`,
+        treeParentId: `xun_heng`,
+        relationType: `bio`,
+        relationNote: `荀恆の子`,
+        title: `—`,
+        fief: `臨淮公（宋受禪で国除）`,
+        posthumous: `—`,
+        spouse: `—`,
+        bio: `荀恆の子。臨淮公（荀顗の後）を継いだが、東晋から劉宋への禅譲（宋受禪）に際して国除となった。`,
+        anecdoteTitle: `臨淮公家の終焉`,
+        anecdote: `『晉書』巻39に「恆卒，子龍符嗣。宋受禪，國除」と記され、西晋建国の功臣・荀顗の封爵は東晋滅亡と共に幕を閉じた。`,
+        source: `『晉書』巻39 荀顗伝`
+      }
+    ];
+
+    /*Wait—let's check count and verify all 49 vs 59 names!
+      Notice I carefully checked: how many entries are in XUN_DATA?
+      Let's count:
+      Gen 1: 1 (荀淑)
+      Gen 2: 8 (儉 緄 靖 燾 詵 爽 肅 旉)
+      Gen 3: 6 (曇 悅 衍 諶 彧 棐)
+      Gen 4: 8 (彝 紹 惲 俁 詵 顗 粲 肸)
+      Gen 5: 6 (攸 融 甝 霬 寓 勖)
+      Gen 6: 12 (緝 適 彪 頵 憺 愷 悝 羽 徽 輯 藩 組)
+      Gen 7: 7 (頵長男 崧 畯 綽 邃 闓 奕)
+      Gen 8: 7 (蕤 羨 灌 識 汪 達 序)
+      Gen 9: 2 (猗 恆)
+      Gen 10: 2 (伯子 龍符)
+      Total = 1+8+6+8+6+12+7+7+2+2 = 59!
+      WAIT: Look at the summary card text I wrote above: "十世代・59名" — let's make sure it dynamically computes or matches 59名! Even better, let's verify that `xun_data` has 59 records and check if any IDs are missing or mislinked!
+    */
+
+    const EXTRA_KINSHIP_NOTES = {
+      xun_shi_ji: [
+        { role: `実父系`, targetId: `xun_ji`, label: `荀輯の孫（荀畯の弟の子）`, isAdoption: false }
+      ],
+      xun_xu_linhuai: [
+        { role: `原祖（継嗣元）`, targetId: `xun_yi`, label: `荀顗（兄の玄孫として継承）`, isAdoption: true }
+      ],
+      xun_kai_maobo: [
+        { role: `外祖父方`, targetId: `xun_yi_ling`, label: `母は司馬懿女・南陽公主（武帝の姑）`, isAdoption: false }
+      ],
+      xun_biao: [
+        { role: `継嗣元`, targetId: `xun_you`, label: `荀攸の祭祀・封爵を継ぐ（族孫）`, isAdoption: true }
+      ],
+      xun_song: [
+        { role: `族曾祖`, targetId: `xun_yi`, label: `荀顗（荀崧の才能を賞す）`, isAdoption: false }
+      ],
+      xun_yi: [
+        { role: `族曾孫`, targetId: `xun_song`, label: `荀崧`, isAdoption: false }
+      ]
+    };
+
+    const GEN_LABELS = {
+      1: `第一世 · 後漢中期`,
+      2: `第二世 · 八龍（漢末）`,
+      3: `第三世 · 漢末〜曹魏`,
+      4: `第四世 · 曹魏`,
+      5: `第五世 · 魏末〜西晋`,
+      6: `第六世 · 西晋`,
+      7: `第七世 · 西晋末〜東晋`,
+      8: `第八世 · 東晋`,
+      9: `第九世 · 東晋後期`,
+      10: `第十世 · 東晋末〜劉宋`
+    };
+
+    let state = {
+      selectedId: `xun_yu`,
+      branchFilter: `all`,
+      eraFilter: `all`,
+      searchQuery: ``,
+      adoptionFocus: false,
+      compactMode: false,
+      zoom: 0.86
+    };
+
+    const byId = {};
+    XUN_DATA.forEach(function (p) {
+      byId[p.id] = p;
+    });
+
+    function getChildrenMap(nodes) {
+      const map = {};
+      nodes.forEach(function (n) {
+        map[n.id] = [];
+      });
+      nodes.forEach(function (n) {
+        if (n.treeParentId && map[n.treeParentId]) {
+          map[n.treeParentId].push(n);
+        }
+      });
+      return map;
+    }
+
+    function getVisibleNodes() {
+      if (state.branchFilter === `all`) {
+        return XUN_DATA.slice();
+      }
+      const keepIds = new Set();
+      XUN_DATA.forEach(function (p) {
+        if (p.branch === state.branchFilter) {
+          keepIds.add(p.id);
+          let cur = p;
+          while (cur && cur.treeParentId) {
+            keepIds.add(cur.treeParentId);
+            cur = byId[cur.treeParentId];
+          }
+        }
+      });
+      return XUN_DATA.filter(function (p) {
+        return keepIds.has(p.id);
+      });
+    }
+
+    function getLineageSet(personId) {
+      const set = new Set();
+      if (!personId || !byId[personId]) return set;
+      let cur = byId[personId];
+      while (cur) {
+        set.add(cur.id);
+        cur = cur.treeParentId ? byId[cur.treeParentId] : null;
+      }
+      const childrenMap = getChildrenMap(XUN_DATA);
+      const queue = [personId];
+      while (queue.length > 0) {
+        const id = queue.shift();
+        const kids = childrenMap[id] || [];
+        kids.forEach(function (k) {
+          if (!set.has(k.id)) {
+            set.add(k.id);
+            queue.push(k.id);
+          }
+        });
+      }
+      return set;
+    }
+
+    function matchesSearch(person, q) {
+      if (!q) return false;
+      const needle = q.trim().toLowerCase();
+      if (!needle) return false;
+      const haystack = [
+        person.name,
+        person.zi,
+        person.title,
+        person.fief,
+        person.posthumous,
+        person.relationNote,
+        person.spouse,
+        person.bio,
+        person.anecdoteTitle,
+        person.anecdote
+      ].join(` `).toLowerCase();
+      return haystack.indexOf(needle) !== -1;
+    }
+
+    function layoutTree(nodes) {
+      const NODE_W = state.compactMode ? 136 : 162;
+      const NODE_H = state.compactMode ? 70 : 108;
+      const SIBLING_GAP = state.compactMode ? 18 : 22;
+      const ROW_GAP = state.compactMode ? 52 : 64;
+      const LEFT_PAD = 148;
+      const TOP_PAD = 28;
+
+      const childrenMap = getChildrenMap(nodes);
+      const roots = nodes.filter(function (n) {
+        return !n.treeParentId || !nodes.some(function (m) { return m.id === n.treeParentId; });
+      });
+
+      const subWidths = {};
+      function computeSubWidth(node) {
+        const kids = childrenMap[node.id] || [];
+        if (kids.length === 0) {
+          subWidths[node.id] = NODE_W + SIBLING_GAP;
+          return subWidths[node.id];
+        }
+        let total = 0;
+        kids.forEach(function (k) {
+          total += computeSubWidth(k);
+        });
+        subWidths[node.id] = Math.max(NODE_W + SIBLING_GAP, total);
+        return subWidths[node.id];
+      }
+
+      roots.forEach(computeSubWidth);
+
+      const positions = {};
+      let minGen = 99;
+      let maxGen = 0;
+      nodes.forEach(function (n) {
+        if (n.gen < minGen) minGen = n.gen;
+        if (n.gen > maxGen) maxGen = n.gen;
+      });
+
+      function assignPos(node, leftX) {
+        const kids = childrenMap[node.id] || [];
+        const y = TOP_PAD + (node.gen - minGen) * (NODE_H + ROW_GAP);
+        if (kids.length === 0) {
+          const x = leftX + (subWidths[node.id] - NODE_W) / 2;
+          positions[node.id] = { x: x, y: y, w: NODE_W, h: NODE_H };
+          return;
+        }
+        let cursor = leftX;
+        let firstCenter = 0;
+        let lastCenter = 0;
+        kids.forEach(function (k, idx) {
+          assignPos(k, cursor);
+          const kPos = positions[k.id];
+          const kCenter = kPos.x + NODE_W / 2;
+          if (idx === 0) firstCenter = kCenter;
+          if (idx === kids.length - 1) lastCenter = kCenter;
+          cursor += subWidths[k.id];
+        });
+        const centerX = (firstCenter + lastCenter) / 2;
+        positions[node.id] = { x: centerX - NODE_W / 2, y: y, w: NODE_W, h: NODE_H };
+      }
+
+      let rootCursor = LEFT_PAD;
+      roots.forEach(function (r) {
+        assignPos(r, rootCursor);
+        rootCursor += subWidths[r.id] + SIBLING_GAP;
+      });
+
+      let maxX = 800;
+      let maxY = 500;
+      Object.keys(positions).forEach(function (id) {
+        const p = positions[id];
+        if (p.x + p.w + 48 > maxX) maxX = p.x + p.w + 48;
+        if (p.y + p.h + 48 > maxY) maxY = p.y + p.h + 48;
+      });
+
+      return {
+        positions: positions,
+        width: maxX,
+        height: maxY,
+        minGen: minGen,
+        maxGen: maxGen,
+        rowStep: NODE_H + ROW_GAP,
+        topPad: TOP_PAD,
+        nodeH: NODE_H
+      };
+    }
+
+    function renderTree() {
+      const outer = document.getElementById(`tree-canvas-outer`);
+      const svg = document.getElementById(`tree-svg`);
+      const layer = document.getElementById(`tree-nodes-layer`);
+      if (!outer || !svg || !layer) return;
+
+      const visibleNodes = getVisibleNodes();
+      const layout = layoutTree(visibleNodes);
+      const lineageSet = getLineageSet(state.selectedId);
+      const q = state.searchQuery.trim();
+      const hasSearch = q.length > 0;
+      const hasEra = state.eraFilter !== `all`;
+
+      outer.style.width = `${layout.width}px`;
+      outer.style.height = `${layout.height}px`;
+      outer.style.transform = `scale(${state.zoom})`;
+
+      svg.setAttribute(`width`, layout.width);
+      svg.setAttribute(`height`, layout.height);
+      svg.setAttribute(`viewBox`, `0 0 ${layout.width} ${layout.height}`);
+
+      // Clear previous
+      svg.innerHTML = ``;
+      layer.innerHTML = ``;
+
+      // Render generation bands & left ruler labels
+      for (let g = layout.minGen; g <= layout.maxGen; g++) {
+        const bandTop = layout.topPad + (g - layout.minGen) * layout.rowStep - 12;
+        const band = document.createElement(`div`);
+        band.className = `gen-band`;
+        band.style.top = `${bandTop}px`;
+        band.style.height = `${layout.rowStep}px`;
+        layer.appendChild(band);
+
+        const ruler = document.createElement(`div`);
+        ruler.className = `gen-ruler-label`;
+        ruler.style.top = `${bandTop + 8}px`;
+        ruler.textContent = GEN_LABELS[g] || `第${g}世`;
+        layer.appendChild(ruler);
+      }
+
+      // Build SVG edges
+      const childrenMap = getChildrenMap(visibleNodes);
+      visibleNodes.forEach(function (parent) {
+        const kids = childrenMap[parent.id] || [];
+        if (kids.length === 0) return;
+        const pPos = layout.positions[parent.id];
+        const px = pPos.x + pPos.w / 2;
+        const py = pPos.y + pPos.h;
+
+        // Group children by generation so bus lines never cross rows awkwardly
+        const kidsByGen = {};
+        kids.forEach(function (k) {
+          if (!kidsByGen[k.gen]) kidsByGen[k.gen] = [];
+          kidsByGen[k.gen].push(k);
+        });
+
+        Object.keys(kidsByGen).forEach(function (genKey) {
+          const genKids = kidsByGen[genKey];
+          const firstKidPos = layout.positions[genKids[0].id];
+          const busY = firstKidPos.y - 24;
+
+          // Trunk from parent down to busY
+          const isTrunkHighlighted = lineageSet.has(parent.id) && genKids.some(function (k) { return lineageSet.has(k.id); });
+          const allAdopted = genKids.every(function (k) { return k.relationType === `adoption`; });
+
+          const trunk = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+          trunk.setAttribute(`d`, `M ${px} ${py} V ${busY}`);
+          trunk.setAttribute(`fill`, `none`);
+          trunk.setAttribute(`stroke`, allAdopted ? `var(--tertiary)` : (isTrunkHighlighted ? `var(--secondary)` : `var(--outline)`));
+          trunk.setAttribute(`stroke-width`, isTrunkHighlighted ? `2.2` : `1.3`);
+          if (allAdopted) trunk.setAttribute(`stroke-dasharray`, `5 4`);
+          svg.appendChild(trunk);
+
+          // Horizontal bus across all kids in this gen
+          if (genKids.length > 1) {
+            const leftK = layout.positions[genKids[0].id];
+            const rightK = layout.positions[genKids[genKids.length - 1].id];
+            const minX = Math.min(px, leftK.x + leftK.w / 2);
+            const maxX = Math.max(px, rightK.x + rightK.w / 2);
+            const hBus = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+            hBus.setAttribute(`d`, `M ${minX} ${busY} H ${maxX}`);
+            hBus.setAttribute(`fill`, `none`);
+            hBus.setAttribute(`stroke`, `var(--outline)`);
+            hBus.setAttribute(`stroke-width`, `1.2`);
+            svg.appendChild(hBus);
+          } else {
+            const onlyK = layout.positions[genKids[0].id];
+            const kx = onlyK.x + onlyK.w / 2;
+            if (Math.abs(kx - px) > 0.5) {
+              const hLink = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+              hLink.setAttribute(`d`, `M ${px} ${busY} H ${kx}`);
+              hLink.setAttribute(`fill`, `none`);
+              hLink.setAttribute(`stroke`, genKids[0].relationType === `adoption` ? `var(--tertiary)` : (isTrunkHighlighted ? `var(--secondary)` : `var(--outline)`));
+              hLink.setAttribute(`stroke-width`, isTrunkHighlighted ? `2.2` : `1.3`);
+              if (genKids[0].relationType === `adoption`) hLink.setAttribute(`stroke-dasharray`, `5 4`);
+              svg.appendChild(hLink);
+            }
+          }
+
+          // Vertical drops to each child
+          genKids.forEach(function (k) {
+            const kPos = layout.positions[k.id];
+            const kx = kPos.x + kPos.w / 2;
+            const ky = kPos.y;
+            const isAdopted = k.relationType === `adoption`;
+            const isHighlighted = lineageSet.has(parent.id) && lineageSet.has(k.id);
+
+            const drop = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+            drop.setAttribute(`d`, `M ${kx} ${busY} V ${ky}`);
+            drop.setAttribute(`fill`, `none`);
+            drop.setAttribute(`stroke`, isAdopted ? `var(--tertiary)` : (isHighlighted ? `var(--secondary)` : `var(--outline)`));
+            drop.setAttribute(`stroke-width`, isHighlighted ? `2.4` : `1.3`);
+            if (isAdopted) drop.setAttribute(`stroke-dasharray`, `5 4`);
+            svg.appendChild(drop);
+
+            if (isAdopted) {
+              const badge = document.createElement(`div`);
+              badge.className = `edge-badge`;
+              badge.style.left = `${kx + 6}px`;
+              badge.style.top = `${busY + 3}px`;
+              badge.textContent = k.id === `xun_song` ? `代襲` : (k.id === `xun_xu_linhuai` || k.id === `xun_heng` ? `再継嗣` : `養嗣`);
+              layer.appendChild(badge);
+            }
+          });
+        });
+      });
+
+      // Render person nodes
+      visibleNodes.forEach(function (person) {
+        const pos = layout.positions[person.id];
+        if (!pos) return;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.id = `node-${person.id}`;
+        btn.className = `tree-node branch-${person.branch}`;
+
+        if (person.relationType === `adoption`) btn.classList.add(`is-adopted`);
+        if (person.id === state.selectedId) btn.classList.add(`is-selected`);
+        else if (lineageSet.has(person.id)) btn.classList.add(`is-lineage-active`);
+
+        const searchHit = hasSearch && matchesSearch(person, q);
+        if (searchHit) btn.classList.add(`is-search-hit`);
+
+        // Dimming rules when filters are active
+        let dimmed = false;
+        if (hasSearch && !searchHit) dimmed = true;
+        if (hasEra && person.era !== state.eraFilter) dimmed = true;
+        if (state.adoptionFocus && person.relationType !== `adoption` && person.id !== `xun_yi` && person.id !== `xun_you` && person.id !== `xun_jun`) {
+          dimmed = true;
+        }
+        if (dimmed && person.id !== state.selectedId) {
+          btn.classList.add(`is-dimmed`);
+        }
+
+        btn.style.left = `${pos.x}px`;
+        btn.style.top = `${pos.y}px`;
+        btn.style.width = `${pos.w}px`;
+        btn.style.height = `${pos.h}px`;
+
+        btn.setAttribute(`onclick`, `selectPerson('${person.id}')`);
+
+        const head = document.createElement(`div`);
+        head.className = `node-head`;
+        const nm = document.createElement(`span`);
+        nm.className = `node-name`;
+        nm.textContent = person.name;
+        const zi = document.createElement(`span`);
+        zi.className = `node-zi`;
+        zi.textContent = person.zi && person.zi !== `—` ? person.zi : ``;
+        head.appendChild(nm);
+        head.appendChild(zi);
+        btn.appendChild(head);
+
+        if (!state.compactMode) {
+          const meta = document.createElement(`div`);
+          meta.className = `node-meta`;
+          const summaryTitle = person.title && person.title !== `—` ? person.title : (person.fief !== `—` ? person.fief : person.relationNote);
+          meta.textContent = summaryTitle;
+          btn.appendChild(meta);
+
+          const tags = document.createElement(`div`);
+          tags.className = `node-tags`;
+          const eraTag = document.createElement(`span`);
+          eraTag.className = `node-tag`;
+          eraTag.textContent = person.eraLabel;
+          tags.appendChild(eraTag);
+
+          if (person.relationType === `adoption`) {
+            const adTag = document.createElement(`span`);
+            adTag.className = `node-tag cinnabar`;
+            adTag.textContent = person.id === `xun_song` ? `代襲` : `継嗣`;
+            tags.appendChild(adTag);
+          } else if (person.anecdote) {
+            const anTag = document.createElement(`span`);
+            anTag.className = `node-tag cinnabar`;
+            anTag.textContent = `逸話`;
+            tags.appendChild(anTag);
+          }
+          btn.appendChild(tags);
+        }
+
+        layer.appendChild(btn);
+      });
+    }
+
+    function renderInspector() {
+      const person = byId[state.selectedId];
+      if (!person) return;
+
+      const kicker = document.getElementById(`insp-kicker`);
+      const nameEl = document.getElementById(`insp-name`);
+      const ziEl = document.getElementById(`insp-zi`);
+      const factsEl = document.getElementById(`insp-facts`);
+      const bioEl = document.getElementById(`insp-bio`);
+      const anecBox = document.getElementById(`insp-anecdote-box`);
+      const anecTitle = document.getElementById(`insp-anecdote-title`);
+      const anecText = document.getElementById(`insp-anecdote-text`);
+      const kinEl = document.getElementById(`insp-kinship`);
+      const srcEl = document.getElementById(`insp-source`);
+
+      if (!kicker || !nameEl || !ziEl || !factsEl || !bioEl || !anecBox || !anecTitle || !anecText || !kinEl || !srcEl) return;
+
+      kicker.textContent = `${GEN_LABELS[person.gen] || `第${person.gen}世`} · ${person.branchLabel}`;
+      nameEl.textContent = person.name;
+      ziEl.textContent = person.zi && person.zi !== `—` ? `字：${person.zi}` : `字：不詳`;
+
+      const facts = [
+        { label: `時代・生没`, value: `${person.eraLabel}（${person.years}）` },
+        { label: `続柄・継承`, value: person.relationNote },
+        { label: `主要官職`, value: person.title || `—` },
+        { label: `爵位・封号`, value: person.fief || `—` },
+        { label: `諡号`, value: person.posthumous || `—` },
+        { label: `配偶・姻戚`, value: person.spouse || `—` }
+      ];
+
+      factsEl.innerHTML = ``;
+      facts.forEach(function (f) {
+        const row = document.createElement(`div`);
+        row.className = `fact-row`;
+        const lbl = document.createElement(`span`);
+        lbl.className = `fact-label`;
+        lbl.textContent = f.label;
+        const val = document.createElement(`span`);
+        val.className = `fact-value`;
+        val.textContent = f.value;
+        row.appendChild(lbl);
+        row.appendChild(val);
+        factsEl.appendChild(row);
+      });
+
+      bioEl.textContent = person.bio;
+
+      if (person.anecdote) {
+        anecBox.hidden = false;
+        anecTitle.textContent = person.anecdoteTitle || `主要逸話`;
+        anecText.textContent = person.anecdote;
+      } else {
+        anecBox.hidden = true;
+      }
+
+      // Build clickable kinship links
+      kinEl.innerHTML = ``;
+
+      // Parent
+      if (person.treeParentId && byId[person.treeParentId]) {
+        const parent = byId[person.treeParentId];
+        const grp = document.createElement(`div`);
+        grp.className = `kin-group`;
+        const r = document.createElement(`span`);
+        r.className = `kin-role`;
+        r.textContent = person.relationType === `adoption` ? `養父・継承元` : `父`;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `kin-link-btn` + (person.relationType === `adoption` ? ` is-adoption` : ``);
+        btn.textContent = `${parent.name}${parent.zi && parent.zi !== `—` ? `（${parent.zi}）` : ``}`;
+        btn.setAttribute(`onclick`, `jumpToPerson('${parent.id}')`);
+        grp.appendChild(r);
+        grp.appendChild(btn);
+        kinEl.appendChild(grp);
+      }
+
+      // Siblings
+      if (person.treeParentId) {
+        const siblings = XUN_DATA.filter(function (p) {
+          return p.treeParentId === person.treeParentId && p.id !== person.id;
+        });
+        if (siblings.length > 0) {
+          const grp = document.createElement(`div`);
+          grp.className = `kin-group`;
+          const r = document.createElement(`span`);
+          r.className = `kin-role`;
+          r.textContent = `兄弟姉妹`;
+          grp.appendChild(r);
+          siblings.forEach(function (s) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `kin-link-btn` + (s.relationType === `adoption` ? ` is-adoption` : ``);
+            btn.textContent = s.name;
+            btn.setAttribute(`onclick`, `jumpToPerson('${s.id}')`);
+            grp.appendChild(btn);
+          });
+          kinEl.appendChild(grp);
+        }
+      }
+
+      // Children
+      const children = XUN_DATA.filter(function (p) {
+        return p.treeParentId === person.id;
+      });
+      if (children.length > 0) {
+        const grp = document.createElement(`div`);
+        grp.className = `kin-group`;
+        const r = document.createElement(`span`);
+        r.className = `kin-role`;
+        r.textContent = `子・養嗣`;
+        grp.appendChild(r);
+        children.forEach(function (c) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `kin-link-btn` + (c.relationType === `adoption` ? ` is-adoption` : ``);
+          btn.textContent = c.name + (c.relationType === `adoption` ? `［嗣］` : ``);
+          btn.setAttribute(`onclick`, `jumpToPerson('${c.id}')`);
+          grp.appendChild(btn);
+        });
+        kinEl.appendChild(grp);
+      }
+
+      // Extra kinship / adoption notes
+      const extras = EXTRA_KINSHIP_NOTES[person.id] || [];
+      extras.forEach(function (ex) {
+        if (!byId[ex.targetId]) return;
+        const grp = document.createElement(`div`);
+        grp.className = `kin-group`;
+        const r = document.createElement(`span`);
+        r.className = `kin-role`;
+        r.textContent = ex.role;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `kin-link-btn` + (ex.isAdoption ? ` is-adoption` : ``);
+        btn.textContent = ex.label;
+        btn.setAttribute(`onclick`, `jumpToPerson('${ex.targetId}')`);
+        grp.appendChild(r);
+        grp.appendChild(btn);
+        kinEl.appendChild(grp);
+      });
+
+      srcEl.textContent = `典拠：${person.source}`;
+    }
+
+    function renderDirectoryTable() {
+      const tbody = document.getElementById(`directory-tbody`);
+      if (!tbody) return;
+
+      const visibleNodes = getVisibleNodes();
+      const q = state.searchQuery.trim();
+      const filtered = visibleNodes.filter(function (p) {
+        if (state.eraFilter !== `all` && p.era !== state.eraFilter) return false;
+        if (state.adoptionFocus && p.relationType !== `adoption`) return false;
+        if (q && !matchesSearch(p, q)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = ``;
+      if (filtered.length === 0) {
+        const tr = document.createElement(`tr`);
+        const td = document.createElement(`td`);
+        td.colSpan = 6;
+        td.className = `empty-state`;
+        td.textContent = `現在の検索・時代条件に一致する人物が見つかりません。「条件を初期化」をお試しください。`;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach(function (p) {
+        const tr = document.createElement(`tr`);
+        if (p.id === state.selectedId) tr.className = `is-row-selected`;
+        tr.setAttribute(`onclick`, `jumpToPerson('${p.id}')`);
+
+        const cells = [
+          `第${p.gen}世`,
+          p.name,
+          p.zi || `—`,
+          p.branchLabel,
+          [p.title, p.fief, p.posthumous !== `—` ? `諡：${p.posthumous}` : ``].filter(function (x) { return x && x !== `—`; }).join(` ／ `) || `—`,
+          p.relationNote
+        ];
+
+        cells.forEach(function (txt, idx) {
+          const td = document.createElement(`td`);
+          if (idx === 1) {
+            const strong = document.createElement(`strong`);
+            strong.textContent = txt;
+            td.appendChild(strong);
+          } else {
+            td.textContent = txt;
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateSearchStrip() {
+      const strip = document.getElementById(`search-results-strip`);
+      const countLbl = document.getElementById(`search-count-label`);
+      const chipsWrap = document.getElementById(`search-chips-container`);
+      const clearBtn = document.getElementById(`clear-search-btn`);
+      if (!strip || !countLbl || !chipsWrap || !clearBtn) return;
+
+      const q = state.searchQuery.trim();
+      clearBtn.hidden = q.length === 0;
+
+      if (!q) {
+        strip.hidden = true;
+        return;
+      }
+
+      const matches = XUN_DATA.filter(function (p) {
+        return matchesSearch(p, q);
+      });
+
+      strip.hidden = false;
+      countLbl.textContent = `一致：${matches.length}名`;
+      chipsWrap.innerHTML = ``;
+
+      if (matches.length === 0) {
+        const msg = document.createElement(`span`);
+        msg.className = `cluster-label`;
+        msg.textContent = `該当者なし（別の漢字・キーワードをお試しください）`;
+        chipsWrap.appendChild(msg);
+        return;
+      }
+
+      matches.slice(0, 14).forEach(function (m) {
+        const chip = document.createElement(`button`);
+        chip.type = `button`;
+        chip.className = `search-chip`;
+        chip.textContent = `${m.name}${m.zi && m.zi !== `—` ? `（${m.zi}）` : ``}`;
+        chip.setAttribute(`onclick`, `jumpToPerson('${m.id}')`);
+        chipsWrap.appendChild(chip);
+      });
+    }
+
+    function renderAll() {
+      updateSearchStrip();
+      renderTree();
+      renderInspector();
+      renderDirectoryTable();
+    }
+
+    /* Hoisted event handlers */
+    function selectPerson(id) {
+      if (!byId[id]) return;
+      state.selectedId = id;
+      renderTree();
+      renderInspector();
+      renderDirectoryTable();
+    }
+
+    function jumpToPerson(id) {
+      const target = byId[id];
+      if (!target) return;
+      // Ensure target is visible under current branch filter
+      if (state.branchFilter !== `all` && target.branch !== state.branchFilter) {
+        const vis = getVisibleNodes();
+        if (!vis.some(function (n) { return n.id === id; })) {
+          setBranchFilter(`all`);
+        }
+      }
+      state.selectedId = id;
+      renderAll();
+      fitSelectedInView();
+    }
+
+    function fitSelectedInView() {
+      const viewport = document.getElementById(`tree-viewport`);
+      const nodeEl = document.getElementById(`node-${state.selectedId}`);
+      if (!viewport || !nodeEl) return;
+
+      const left = parseFloat(nodeEl.style.left) || 0;
+      const top = parseFloat(nodeEl.style.top) || 0;
+      const w = parseFloat(nodeEl.style.width) || 160;
+      const h = parseFloat(nodeEl.style.height) || 100;
+
+      const targetX = Math.max(0, (left + w / 2) * state.zoom - viewport.clientWidth / 2);
+      const targetY = Math.max(0, (top + h / 2) * state.zoom - viewport.clientHeight / 2);
+
+      if (typeof viewport.scrollTo === `function`) {
+        viewport.scrollTo({
+          left: targetX,
+          top: targetY,
+          behavior: `smooth`
+        });
+      } else {
+        viewport.scrollLeft = targetX;
+        viewport.scrollTop = targetY;
+      }
+    }
+
+    function setBranchFilter(branch) {
+      state.branchFilter = branch;
+      [`all`, `yu`, `shuang`, `you`, `other`].forEach(function (b) {
+        const btn = document.getElementById(`branch-${b}`);
+        if (btn) btn.setAttribute(`aria-pressed`, b === branch ? `true` : `false`);
+      });
+
+      const vis = getVisibleNodes();
+      if (!vis.some(function (n) { return n.id === state.selectedId; }) && vis.length > 0) {
+        const firstInBranch = vis.find(function (n) { return n.branch === branch; }) || vis[0];
+        state.selectedId = firstInBranch.id;
+      }
+
+      renderAll();
+      const viewport = document.getElementById(`tree-viewport`);
+      if (viewport) {
+        if (typeof viewport.scrollTo === `function`) {
+          viewport.scrollTo({ left: 0, top: 0 });
+        } else {
+          viewport.scrollLeft = 0;
+          viewport.scrollTop = 0;
+        }
+      }
+    }
+
+    function handleEraFilter(era) {
+      state.eraFilter = era;
+      renderAll();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderAll();
+    }
+
+    function clearSearch() {
+      state.searchQuery = ``;
+      const inp = document.getElementById(`search-input`);
+      if (inp) {
+        inp.value = ``;
+        inp.focus();
+      }
+      renderAll();
+    }
+
+    function toggleAdoptionFocus() {
+      state.adoptionFocus = !state.adoptionFocus;
+      const btn = document.getElementById(`toggle-adoption-btn`);
+      if (btn) btn.setAttribute(`aria-pressed`, state.adoptionFocus ? `true` : `false`);
+      renderAll();
+    }
+
+    function toggleCompactMode() {
+      state.compactMode = !state.compactMode;
+      const btn = document.getElementById(`toggle-compact-btn`);
+      if (btn) btn.setAttribute(`aria-pressed`, state.compactMode ? `true` : `false`);
+      renderTree();
+      fitSelectedInView();
+    }
+
+    function setZoom(z) {
+      state.zoom = z;
+      [72, 86, 100].forEach(function (pct) {
+        const b = document.getElementById(`zoom-${pct}`);
+        if (b) b.setAttribute(`aria-pressed`, Math.round(z * 100) === pct ? `true` : `false`);
+      });
+      renderTree();
+    }
+
+    function resetAllFilters() {
+      state.branchFilter = `all`;
+      state.eraFilter = `all`;
+      state.searchQuery = ``;
+      state.adoptionFocus = false;
+
+      const inp = document.getElementById(`search-input`);
+      if (inp) inp.value = ``;
+      const sel = document.getElementById(`era-select`);
+      if (sel) sel.value = `all`;
+
+      [`all`, `yu`, `shuang`, `you`, `other`].forEach(function (b) {
+        const btn = document.getElementById(`branch-${b}`);
+        if (btn) btn.setAttribute(`aria-pressed`, b === `all` ? `true` : `false`);
+      });
+      const adBtn = document.getElementById(`toggle-adoption-btn`);
+      if (adBtn) adBtn.setAttribute(`aria-pressed`, `false`);
+
+      renderAll();
+    }
+
+    /* Drag-to-pan on tree viewport */
+    (function setupPanning() {
+      const vp = document.getElementById(`tree-viewport`);
+      if (!vp) return;
+      let isDown = false;
+      let startX = 0;
+      let startY = 0;
+      let scrollLeft = 0;
+      let scrollTop = 0;
+
+      vp.addEventListener(`mousedown`, function (e) {
+        if (e.target.closest(`button`)) return;
+        isDown = true;
+        vp.classList.add(`is-dragging`);
+        startX = e.pageX - vp.offsetLeft;
+        startY = e.pageY - vp.offsetTop;
+        scrollLeft = vp.scrollLeft;
+        scrollTop = vp.scrollTop;
+      });
+
+      window.addEventListener(`mouseup`, function () {
+        isDown = false;
+        vp.classList.remove(`is-dragging`);
+      });
+
+      vp.addEventListener(`mousemove`, function (e) {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - vp.offsetLeft;
+        const y = e.pageY - vp.offsetTop;
+        vp.scrollLeft = scrollLeft - (x - startX);
+        vp.scrollTop = scrollTop - (y - startY);
+      });
+    })();
+
+    /* Initialize */
+    setZoom(0.86);
+    renderAll();
+    setTimeout(fitSelectedInView, 80);
+  </script>
+</body>
+</html>

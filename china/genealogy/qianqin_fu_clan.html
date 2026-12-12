@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>略陽臨渭 苻氏（前秦）詳細家系図 — 接続線付き宗室世系譜</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --tertiary-soft: #f1e3df;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Shared semantic and focus tokens */
+      --positive: #3b5937;
+      --warning: #8a5a19;
+      --focus: #1c1b18;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Jigmo', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Title block */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-text {
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0.04em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Section headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .section-divider {
+      border: 0;
+      border-top: var(--rule-linen);
+      margin: var(--space-md) 0;
+    }
+
+    /* KPI Washi cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0.02em;
+    }
+    .washi-card .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0;
+    }
+    .washi-card .kpi-note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Explorer toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.btn-cinnabar.is-active {
+      background: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+    }
+    .search-input-wrap {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: stretch;
+    }
+    .search-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      width: 100%;
+    }
+    .search-input::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.8;
+    }
+
+    /* Search quick results bar */
+    .search-results-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .search-results-bar.is-visible {
+      display: flex;
+    }
+    .search-hit-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .search-hit-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Legend strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-line {
+      width: 24px;
+      height: 0;
+      display: inline-block;
+    }
+    .legend-line.solid-sumi { border-top: 2px solid var(--outline); }
+    .legend-line.solid-cinnabar { border-top: 2.5px solid var(--tertiary); }
+    .legend-line.dashed-moss { border-top: 2px dashed var(--secondary); }
+    .legend-line.dashed-cinnabar { border-top: 2px dashed var(--tertiary); }
+
+    /* Workspace: Tree + Inspector */
+    .explorer-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tree Viewport */
+    .tree-viewport-wrap {
+      position: relative;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      background-image:
+        linear-gradient(to right, var(--surface-container-low) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--surface-container-low) 1px, transparent 1px);
+      background-size: 32px 32px;
+      overflow: auto;
+      min-height: 580px;
+      max-height: 76vh;
+      cursor: grab;
+    }
+    .tree-viewport-wrap.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .tree-zoom-layer {
+      transform-origin: 0 0;
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .tree-stage {
+      position: relative;
+    }
+    .tree-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .tree-nodes {
+      position: relative;
+    }
+
+    /* Tree node cards */
+    .tree-node {
+      position: absolute;
+      width: 152px;
+      height: 92px;
+    }
+    .node-btn {
+      width: 100%;
+      height: 100%;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .node-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .node-btn.is-emperor {
+      border-left: 3px solid var(--tertiary);
+      background: var(--background);
+    }
+    .node-btn.is-collateral {
+      border-left: 3px dashed var(--secondary);
+    }
+    .node-btn.is-selected {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+    .node-btn.is-emperor.is-selected {
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .node-btn.is-dimmed {
+      opacity: 0.35;
+    }
+    .node-btn.is-highlighted-path {
+      opacity: 1;
+    }
+
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .node-gen {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    .node-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      line-height: 1.4;
+    }
+    .node-badge.emperor {
+      background: var(--tertiary);
+      color: var(--on-error);
+    }
+    .node-badge.posthumous {
+      background: var(--surface-container);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+    .node-badge.prince {
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+
+    .node-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .node-meta {
+      font-size: 0.75rem;
+      line-height: 1.25;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Expand/Collapse stem toggle */
+    .collapse-btn {
+      position: absolute;
+      left: 50%;
+      bottom: -14px;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      padding: 0;
+    }
+    .collapse-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* SVG connector classes */
+    .edge-path {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      stroke-linecap: square;
+    }
+    .edge-path.is-collateral {
+      stroke: var(--secondary);
+      stroke-dasharray: 5 4;
+    }
+    .edge-path.is-imperial {
+      stroke: var(--tertiary);
+      stroke-width: 2.25;
+    }
+    .edge-path.is-imperial-bridge {
+      stroke: var(--tertiary);
+      stroke-width: 2;
+      stroke-dasharray: 6 4;
+    }
+    .edge-path.is-dimmed {
+      opacity: 0.22;
+    }
+    .edge-path.is-selected-path {
+      stroke: var(--tertiary);
+      stroke-width: 2.25;
+      opacity: 1;
+    }
+
+    /* Detail Inspector Panel */
+    .inspector-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .inspector-card.is-emperor-focus {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .inspector-kicker.is-emperor {
+      color: var(--tertiary);
+    }
+    .inspector-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+    .inspector-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+    @container (max-width: 320px) {
+      .inspector-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+    .fact-item dt {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .fact-item dd {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kinship-block {
+      margin-bottom: var(--space-md);
+    }
+    .kinship-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .kinship-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .kin-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .kin-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .kin-chip .kin-role {
+      color: var(--secondary);
+      font-size: 0.75rem;
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-summary {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .source-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quote-box {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .quote-ref {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Related Powers & Figures Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .figure-card-body {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-card-src {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Succession Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-align: left;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .kiln-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .kiln-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    .table-monarch-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .table-era {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .explorer-workspace {
+        grid-template-columns: 1fr;
+      }
+      .tree-viewport-wrap {
+        max-height: 62vh;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        padding: var(--space-sm);
+      }
+      .search-box {
+        width: 100%;
+      }
+      .tree-viewport-wrap {
+        min-height: 460px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="masthead-text">
+        <p class="kicker">略陽臨渭氐 / 五胡十六国・前秦（351–394）</p>
+        <h1 class="display-title">略陽臨渭 苻氏（前秦）詳細家系図</h1>
+        <p class="subhead-moss">蒲氏から「草付」改姓、華北統一と瓦解に至る五世代の宗室世系譜（接続線付きツリー版）</p>
+      </div>
+      <div class="seal-stamp" aria-label="前秦 苻氏世系">前秦 苻氏世系</div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <section aria-label="前秦苻氏の概観">
+      <div class="kpi-grid">
+        <div class="washi-card">
+          <p class="kpi-label">建国・在位期間</p>
+          <p class="kpi-value">351–394</p>
+          <p class="kpi-note">皇始元年（苻健）〜太初9年（苻登）</p>
+        </div>
+        <div class="washi-card">
+          <p class="kpi-label">収録人物・世代</p>
+          <p class="kpi-value">41名 / 5世代</p>
+          <p class="kpi-note">蒲懷歸より健12子・雄4子・宗室傍系</p>
+        </div>
+        <div class="washi-card">
+          <p class="kpi-label">歴代天王・皇帝</p>
+          <p class="kpi-value">5代（追尊1）</p>
+          <p class="kpi-note">洪［追尊］→健→生→堅→丕→登</p>
+        </div>
+        <div class="washi-card">
+          <p class="kpi-label">主要史料典拠</p>
+          <p class="kpi-value">晉書・通鑑</p>
+          <p class="kpi-note">『晉書』巻112–115・『資治通鑑』巻98–108</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tree Explorer -->
+    <section aria-labelledby="tree-section-heading">
+      <div class="section-header">
+        <h2 id="tree-section-heading" class="section-title">宗室世系ツリー（接続線・枝開閉対応）</h2>
+        <p class="section-note">人物カードを選択すると右側に事績・親族・『晉書』『資治通鑑』原文を表示します</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <span class="control-label">表示系統フィルタ</span>
+          <div class="btn-row" role="group" aria-label="表示系統フィルタ">
+            <button type="button" class="btn is-active" id="filter-all" onclick="setFilter('all')">全系図（41名）</button>
+            <button type="button" class="btn" id="filter-imperial" onclick="setFilter('imperial')">帝位継承線（5代）</button>
+            <button type="button" class="btn" id="filter-xiong" onclick="setFilter('xiong')">苻雄・苻堅系</button>
+            <button type="button" class="btn" id="filter-jian12" onclick="setFilter('jian12')">苻健・十二子系</button>
+            <button type="button" class="btn" id="filter-collateral" onclick="setFilter('collateral')">兄系・宗室傍系</button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="search-box">
+            <label class="control-label" for="tree-search">人物・字・爵位・史料語で検索</label>
+            <div class="search-input-wrap">
+              <input id="tree-search" class="search-input" type="search" placeholder="例：永固、王猛、三羊五眼、陽平" oninput="handleSearch(this.value)">
+              <button type="button" class="btn btn-compact" onclick="clearSearch()">消去</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="control-label">ツリー操作</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-cinnabar is-active" id="btn-imperial-glow" onclick="toggleImperialHighlight()">帝統強調</button>
+              <button type="button" class="btn btn-compact" onclick="adjustZoom(-0.12)" aria-label="縮小">−</button>
+              <button type="button" class="btn btn-compact" id="zoom-readout" onclick="resetZoom()">90%</button>
+              <button type="button" class="btn btn-compact" onclick="adjustZoom(0.12)" aria-label="拡大">＋</button>
+              <button type="button" class="btn btn-compact" onclick="fitTreeToViewport()">全体表示</button>
+              <button type="button" class="btn btn-compact" onclick="expandAllBranches()">全枝展開</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="search-results-bar" class="search-results-bar" aria-live="polite"></div>
+
+      <div class="legend-strip">
+        <div class="legend-items">
+          <span class="legend-item"><span class="legend-line solid-sumi"></span>実子・直系</span>
+          <span class="legend-item"><span class="legend-line solid-cinnabar"></span>帝位継承・追尊ルート</span>
+          <span class="legend-item"><span class="legend-line dashed-moss"></span>宗室傍系・同族</span>
+          <span class="legend-item"><span class="legend-line dashed-cinnabar"></span>傍系からの帝統継承（丕→登）</span>
+        </div>
+        <span>操作：カード下の「−」「＋」で枝開閉／背景ドラッグで移動</span>
+      </div>
+
+      <div class="explorer-workspace">
+        <div id="tree-viewport" class="tree-viewport-wrap" tabindex="0" aria-label="略陽臨渭 苻氏 家系図キャンバス">
+          <div id="tree-zoom-layer" class="tree-zoom-layer">
+            <div id="tree-stage" class="tree-stage">
+              <svg id="tree-lines" class="tree-svg" aria-hidden="true"></svg>
+              <div id="tree-nodes" class="tree-nodes"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="detail-panel" class="inspector-card" aria-live="polite" aria-label="人物詳細パネル"></aside>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Imperial Succession Table -->
+    <section aria-labelledby="succession-heading">
+      <div class="section-header">
+        <h2 id="succession-heading" class="section-title">前秦 歴代君主・帝位継承一覧</h2>
+        <p class="section-note">行をクリックすると家系図上の該当君主へ移動します</p>
+      </div>
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>代・位</th>
+              <th>姓名・諡号</th>
+              <th>続柄</th>
+              <th>在位・元号</th>
+              <th>主な事績と末路</th>
+              <th>典拠</th>
+            </tr>
+          </thead>
+          <tbody id="succession-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Related Figures & Splinter States -->
+    <section aria-labelledby="related-heading">
+      <div class="section-header">
+        <h2 id="related-heading" class="section-title">外戚・重臣・前秦瓦解後に分立した諸勢力</h2>
+        <p class="section-note">『晉書』載記・『資治通鑑』抜粋に見える苻氏政権の中枢と離反諸族</p>
+      </div>
+      <div id="related-grid" class="card-grid"></div>
+    </section>
+
+    <footer class="page-footer">
+      <p><strong>典拠史料：</strong>『晉書』巻112（苻洪・苻健・苻生）、巻113・114（苻堅）、巻115（苻丕・苻登）、巻111・122・123・125・130・58／『資治通鑑』巻98–108（晉紀二十〜二十九）。</p>
+      <p><strong>凡例：</strong>『晉書』と『資治通鑑』の間で爵位・続柄に補記がある箇所（例：苻健十二子の全名は『資治通鑑』巻99皇始元年条に依拠、苻洛は『晉書』巻113で「健之兄子」・巻115で「丕之從弟」、苻登は宗室傍系より継統）は各人物パネル内に典拠とともに明記しています。</p>
+    </footer>
+  </div>
+
+  <script>
+    const CLAN_DATA = [
+      {
+        id: 'huai_gui',
+        name: '蒲懷歸',
+        zi: '—',
+        xiaozhi: '—',
+        title: '部落小帥（始祖）',
+        reign: '西晋末',
+        gen: 1,
+        parentId: null,
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'imperial', 'xiong', 'jian12', 'collateral'],
+        summary: `略陽臨渭の氐族（先祖は有扈氏の苗裔で世々西戎の酋長）の部落小帥。家の池に長さ五丈・五節の竹のような蒲が生じたことから「蒲家」と呼ばれ、蒲氏を称したとされる。`,
+        sources: [
+          {
+            ref: `『晉書』巻112 載記第十二・苻洪`,
+            quote: `苻洪，字廣世，略陽臨渭氐人也。其先蓋有扈之苗裔，世為西戎酋長。始其家池中蒲生，長五丈，五節如竹形，時咸謂之蒲家，因以為氏焉。父懷歸，部落小帥。`
+          }
+        ]
+      },
+      {
+        id: 'hong',
+        name: '苻洪（蒲洪）',
+        zi: '廣世',
+        xiaozhi: '—',
+        title: '太祖 武惠皇帝（追尊）／三秦王',
+        reign: '追尊（350年卒）',
+        gen: 2,
+        parentId: 'huai_gui',
+        edgeType: 'emperor',
+        isEmperor: true,
+        isPosthumous: true,
+        emperorOrder: '追尊',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'imperial', 'xiong', 'jian12', 'collateral'],
+        summary: `隴右の大雨の際の童謡「雨若不止，洪水必起」によって洪と名付けられる。永嘉の乱に千金を散じて英傑を集め、劉曜・石虎に仕えた。石虎の死後、冉閔に忌まれて東晋に降り、また讖文により「苻」氏に改姓して大都督・大將軍・三秦王を称する。麻秋の勧めで関中攻略を志したが、宴席で麻秋に毒殺（鴆殺）され、死に際して子・健に急ぎ入関するよう遺言した。`,
+        sources: [
+          {
+            ref: `『晉書』巻112 載記第十二`,
+            quote: `屬永嘉之亂，乃散千金，召英傑之士訪安危變通之術……後石鑒殺遵，所在兵起，洪有眾十餘萬。`
+          },
+          {
+            ref: `『資治通鑑』巻98・99`,
+            quote: `洪謂健曰：「吾所以未入關者，以為中州可定；今不幸為豎子所困。中州非汝兄弟所能辦，我死，汝急入關！」言終而卒。……健追尊父洪為武惠皇帝，廟號太祖。`
+          }
+        ]
+      },
+      {
+        id: 'an',
+        name: '苻安',
+        zi: '—',
+        xiaozhi: '—',
+        title: '武都王・征大司馬・太尉',
+        reign: '皇始〜寿光年間',
+        gen: 2,
+        parentId: 'huai_gui',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻洪の弟で、苻健の叔父。洪が麻秋に毒殺されて健が衆を統べた際、東晋の朝廷へ喪を告げて命を請う使者として派遣された。苻生の代には征大司馬・武都王として太尉を領した。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻98・巻100`,
+            quote: `健代統其眾，乃去大都督、大將軍、三秦王之號，稱晉官爵，遣其叔父安來告喪，且請朝命。……征大司馬武都王安領太尉。`
+          }
+        ]
+      },
+      {
+        id: 'hou',
+        name: '苻侯',
+        zi: '—',
+        xiaozhi: '—',
+        title: '永安公・右光祿大夫・太尉',
+        reign: '永興年間（357年〜）',
+        gen: 2,
+        parentId: 'huai_gui',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻堅の從祖（大おじ）。苻堅が苻生を倒して大秦天王に即位した際、右光祿大夫・永安公から太尉に任ぜられた宗室の宿老。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻100・『晉書』巻113`,
+            quote: `以從祖右光祿大夫、永安公侯為太尉。`
+          }
+        ]
+      },
+      {
+        id: 'hong_elders',
+        name: '（苻洪の諸子・健の諸兄）',
+        zi: '—',
+        xiaozhi: '—',
+        title: '宗室諸兄（石虎により陰殺）',
+        reign: '後趙・石虎代',
+        gen: 3,
+        parentId: 'hong',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `『晉書』巻112に「季龍（石虎）は外面上は苻氏を礼遇しながら内心では深く忌み、密かに健の諸兄を殺害した（健のみは害さなかった）」と記される。『晉書』には健の兄の子として苻菁・苻洛が見える。`,
+        sources: [
+          {
+            ref: `『晉書』巻112 載記第十二`,
+            quote: `季龍雖外禮苻氏，心實忌之，乃陰殺其諸兄，而不害健也。`
+          }
+        ]
+      },
+      {
+        id: 'jing',
+        name: '苻菁',
+        zi: '—',
+        xiaozhi: '—',
+        title: '平昌公・衛大將軍・司空・太尉',
+        reign: '351–355年頃',
+        gen: 4,
+        parentId: 'hong_elders',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻健の兄の子（甥）。健の関中進出にあたって軹関より河東へ入り、至る所で諸城を下した。建国後は平昌公・衛大將軍として二宮を宿衛し、献哀太子没後は司空から太尉へ昇った。`,
+        sources: [
+          {
+            ref: `『晉書』巻112・『資治通鑑』巻99・100`,
+            quote: `兄子菁自軹關入河東。健執菁手曰：「事若不捷，汝死河北，我死河南，不及黃泉，無相見也。」……菁所至無不降者，三輔略定。`
+          }
+        ]
+      },
+      {
+        id: 'luo',
+        name: '苻洛',
+        zi: '—',
+        xiaozhi: '—',
+        title: '行唐公・征南大將軍・益州牧',
+        reign: '380年挙兵／385年没',
+        gen: 4,
+        parentId: 'hong_elders',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻健の兄の子（『晉書』巻115では苻丕の從弟）。雄勇絶倫であったため苻堅に深く警戒され、常に辺境の牧に置かれた。益州牧への転任に際して治中・平顏らの勧めを受け、和龍で七万を率いて大將軍・大都督・秦王を自称し挙兵。中山で竇沖・呂光に敗れて涼州へ流され、のち太元10年（385年）に西海で涼州刺史・梁熙に殺害された。`,
+        sources: [
+          {
+            ref: `『晉書』巻113 載記第十三`,
+            quote: `洛，健之兄子也。雄勇多力，而猛氣絕人，堅深忌之，故常為邊牧。……洛從之，乃率眾七萬發和龍，將圖長安。……沖等與洛戰於中山，大敗之，執洛……徙洛於涼州。`
+          },
+          {
+            ref: `『晉書』巻115 載記第十五`,
+            quote: `行唐公洛，上之從弟，勇冠一時。……熙又不從。殺洛於西海。`
+          }
+        ]
+      },
+      {
+        id: 'zhong',
+        name: '苻重',
+        zi: '—',
+        xiaozhi: '—',
+        title: '薊城鎮将（洛に呼応し敗死）',
+        reign: '380年没',
+        gen: 4,
+        parentId: 'hong_elders',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻洛の挙兵にあたり、薊城の兵を尽くして中山の洛に合流し十万の軍勢を形成した。中山の敗戦後、幽州へ退くも呂光に追撃されて斬られた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113 載記第十三`,
+            quote: `苻重亦盡薊城之眾會洛，次於中山，有眾十萬。……呂光追斬苻重于幽州。`
+          }
+        ]
+      },
+      {
+        id: 'jian',
+        name: '苻健',
+        zi: '建業',
+        xiaozhi: '—',
+        title: '初代・高祖 明帝（大秦天王）',
+        reign: '351–355（皇始）',
+        gen: 3,
+        parentId: 'hong',
+        edgeType: 'emperor',
+        isEmperor: true,
+        emperorOrder: '初代',
+        spouse: '強氏（天王后）',
+        mother: '姜氏（大羆を夢見て孕む）',
+        branches: ['all', 'imperial', 'jian12'],
+        summary: `苻洪の第三子。枋頭で麦を植えて西進の意図を偽装したのち、盟津の浮橋を焼き捨てて関中へ進撃、長安に拠る杜洪を破って入都した。永和7年（351年）正月、大秦天王・大單于に即位し皇始と改元、前秦を建国した。弟の苻雄を「我が姫旦（周公旦）」として深く信頼した。`,
+        sources: [
+          {
+            ref: `『晉書』巻112 載記第十二`,
+            quote: `健遂進軍，次赤水，遣雄略地渭北，又敗張先于陰槃，擒之，諸城盡陷……健引兵至長安，洪奔司竹。健入而都之。`
+          },
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `丙辰，健即天王、大單于位，國號大秦，大赦，改元皇始。追尊父洪為武惠皇帝，廟號太祖；立妻強氏為天王后，子萇為太子。`
+          }
+        ]
+      },
+      {
+        id: 'chang',
+        name: '苻萇',
+        zi: '—',
+        xiaozhi: '—',
+        title: '献哀太子',
+        reign: '皇始年間（早卒）',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '強氏',
+        branches: ['all', 'jian12'],
+        summary: `苻健の皇太子。建国直後の皇始元年（351年）に太子に立てられたが早世し、献哀太子と諡された。その死が弟・苻生の立太子に繋がった。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99・巻100`,
+            quote: `立妻強氏為天王后，子萇為太子……獻哀太子卒，強后欲立少子晉王柳；秦主健以讖文有「三羊五眼」，乃立生為太子。`
+          }
+        ]
+      },
+      {
+        id: 'jing_son',
+        name: '苻靚',
+        zi: '—',
+        xiaozhi: '—',
+        title: '平原公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）の建国叙爵において平原公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `靚為平原公，生為淮南公，覿為長樂公，方為高陽公，碩為北平公，騰為淮陽公，柳為晉公，桐為汝南公，廋為魏公，武為燕公，幼為趙公。`
+          }
+        ]
+      },
+      {
+        id: 'sheng',
+        name: '苻生',
+        zi: '長生（『晉書』諸本系）',
+        xiaozhi: '—',
+        title: '第2代・厲王（大秦皇帝）',
+        reign: '355–357（寿光）',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'emperor',
+        isEmperor: true,
+        emperorOrder: '二代',
+        spouse: '梁氏（梁安の女・皇后）',
+        mother: '強氏（皇太后）',
+        branches: ['all', 'imperial', 'jian12'],
+        summary: `苻健の子（初封は淮南公）。幼くして隻眼で、祖父・洪の戯言に怒り自ら佩刀で目を刺し「これまた一涙なり」と言った剛暴の持ち主。「三羊五眼」の讖文により太子となり即位したが、猜疑と暴虐から梁皇后や重臣（毛貴・梁楞・梁安・王墮・魚遵ら）を次々と誅殺し、従弟の苻堅・苻法らによって殺害された。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻100`,
+            quote: `生怒，引佩刀自刺出血，曰：「此亦一淚也。」……生殺梁后及毛貴、梁楞、梁安……堅遂殺生。`
+          },
+          {
+            ref: `『晉書』巻113 載記第十三`,
+            quote: `生既殘虐無度，梁平老等亟以為言，堅遂弑生，以偽位讓其兄法。`
+          }
+        ]
+      },
+      {
+        id: 'di',
+        name: '苻覿',
+        zi: '—',
+        xiaozhi: '—',
+        title: '長樂公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）の建国に際して長樂公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `覿為長樂公……`
+          }
+        ]
+      },
+      {
+        id: 'fang',
+        name: '苻方',
+        zi: '—',
+        xiaozhi: '—',
+        title: '高陽公・撫軍大將軍',
+        reign: '351年封〜384年守驪山',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年に高陽公に封ぜられ、のち淝水敗戦後の長安危急にあたり、撫軍大將軍として驪山に駐屯し防衛にあたった。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99・巻105`,
+            quote: `方為高陽公……秦王堅聞慕容沖去長安浸近，乃引兵歸，遣撫軍大將軍高陽公方戍驪山。`
+          }
+        ]
+      },
+      {
+        id: 'shuo',
+        name: '苻碩',
+        zi: '—',
+        xiaozhi: '—',
+        title: '北平公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）の建国時に北平公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `碩為北平公……`
+          }
+        ]
+      },
+      {
+        id: 'teng',
+        name: '苻騰',
+        zi: '—',
+        xiaozhi: '—',
+        title: '淮陽公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）の建国時に淮陽公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `騰為淮陽公……`
+          }
+        ]
+      },
+      {
+        id: 'liu',
+        name: '苻柳',
+        zi: '—',
+        xiaozhi: '—',
+        title: '晉公・并州牧・車騎大將軍・尚書令',
+        reign: '皇始〜永興年間',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '強氏',
+        branches: ['all', 'jian12'],
+        summary: `苻健の少子（強后が苻生に代えて立てようとした子）。皇始元年に晉公、苻生の代に征東大將軍・并州牧（鎮蒲板）。苻堅の即位後は車騎大將軍・尚書令に任ぜられた（※『晉書』巻113には堅の従兄柳との記述あり）。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99・巻100`,
+            quote: `獻哀太子卒，強后欲立少子晉王柳……以晉王柳為征東大將軍、并州牧，鎮蒲板……堅即位……晉公柳為車騎大將軍、尚書令。`
+          }
+        ]
+      },
+      {
+        id: 'tong',
+        name: '苻桐',
+        zi: '—',
+        xiaozhi: '—',
+        title: '汝南公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）に汝南公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `桐為汝南公……`
+          }
+        ]
+      },
+      {
+        id: 'sou',
+        name: '苻廋',
+        zi: '—',
+        xiaozhi: '—',
+        title: '魏公・鎮東大將軍・豫州牧',
+        reign: '皇始〜寿光年間',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年に魏公に封ぜられ、苻生の寿光年間に鎮東大將軍・豫州牧として陝城に鎮した。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99・巻100`,
+            quote: `廋為魏公……魏王廋為鎮東大將軍、豫州牧，鎮陝城。`
+          }
+        ]
+      },
+      {
+        id: 'wu',
+        name: '苻武',
+        zi: '—',
+        xiaozhi: '—',
+        title: '燕公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）に燕公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `武為燕公……`
+          }
+        ]
+      },
+      {
+        id: 'you',
+        name: '苻幼',
+        zi: '—',
+        xiaozhi: '—',
+        title: '趙公',
+        reign: '皇始元年封',
+        gen: 4,
+        parentId: 'jian',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'jian12'],
+        summary: `苻健の子。皇始元年（351年）に趙公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻99 永和七年`,
+            quote: `幼為趙公。`
+          }
+        ]
+      },
+      {
+        id: 'xiong',
+        name: '苻雄',
+        zi: '元才',
+        xiaozhi: '—',
+        title: '文桓皇帝（追諡）／丞相・東海公',
+        reign: '皇始年間没',
+        gen: 3,
+        parentId: 'hong',
+        edgeType: 'emperor',
+        isEmperor: false,
+        isPosthumous: true,
+        emperorOrder: '',
+        spouse: '苟氏（皇太后）',
+        mother: '—',
+        branches: ['all', 'imperial', 'xiong'],
+        summary: `苻洪の季子（末子）。兵法と謀略に通じ、権勢は主君に並ぶほどでありながら謙恭にして法を奉じた建国の元勲。兄・苻健から「元才は我が姫旦（周公旦）なり」と称えられた。早逝した際には健が血を吐いて慟哭した。子・苻堅の即位後に文桓皇帝と追諡された。`,
+        sources: [
+          {
+            ref: `『晉書』巻112 載記第十二・雄伝`,
+            quote: `健僭位，為佐命元勳，權侔人主，而謙恭奉法。健常曰：「元才，吾姬旦也。」及卒，健哭之歐血，曰：「天不欲吾定四海邪？何奪元才之速也！」子堅，別有載記。`
+          }
+        ]
+      },
+      {
+        id: 'fa',
+        name: '苻法',
+        zi: '—',
+        xiaozhi: '—',
+        title: '東海哀公・丞相・錄尚書事',
+        reign: '357年没',
+        gen: 4,
+        parentId: 'xiong',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '庶長子（雄の子）',
+        branches: ['all', 'xiong'],
+        summary: `苻雄の庶長子、苻堅の兄。苻生を討った後、堅から帝位を譲られるも「汝は嫡嗣にして且つ賢なり」と固辞し、都督中外諸軍事・丞相・錄尚書事・東海公として堅を補佐した。しかし堅の母・苟太后が法の人望と年長を懼れて殺害を命じ、堅は東堂で訣別して血を吐いて慟哭し、哀公と諡した。`,
+        sources: [
+          {
+            ref: `『晉書』巻113 載記第十三`,
+            quote: `初，堅母以法長而賢，又得眾心，懼終為變，至此，遣殺之。堅性仁友，與法決於東堂，慟哭嘔血，贈以本官，諡曰哀，封其子陽為東海公，敷為清河公。`
+          }
+        ]
+      },
+      {
+        id: 'yang',
+        name: '苻陽',
+        zi: '—',
+        xiaozhi: '—',
+        title: '東海公（のち高昌へ流罪）',
+        reign: '357年封・382年謀反',
+        gen: 5,
+        parentId: 'fa',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻法の子。父の死後に東海公に封ぜられた。太元7年（382年）、王猛の子・王皮と謀反を企て露見し、「父・哀公は罪なくして死んだ」と報復の志を述べる。堅は涙を流して「哀公の死は朕の本意ではない」と諭し、死を免じて高昌へ流した。`,
+        sources: [
+          {
+            ref: `『晉書』巻114 載記第十四`,
+            quote: `堅兄法子東海公陽與王猛子散騎侍郎皮謀反，事泄……陽曰：「《禮》云，父母之仇，不同天地。臣父哀公，死不以罪……」堅流涕謂陽曰：「哀公之薨，事不在朕，卿寧不知之！」皆赦不誅，徙陽于高昌。`
+          }
+        ]
+      },
+      {
+        id: 'fu',
+        name: '苻敷',
+        zi: '—',
+        xiaozhi: '—',
+        title: '清河公',
+        reign: '357年封',
+        gen: 5,
+        parentId: 'fa',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻法の子。父・法の死後、兄の苻陽（東海公）と共に清河公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113 載記第十三`,
+            quote: `封其子陽為東海公，敷為清河公。`
+          }
+        ]
+      },
+      {
+        id: 'jian_emperor',
+        name: '苻堅',
+        zi: '永固（一名文玉）',
+        xiaozhi: '堅頭',
+        title: '第3代・世祖 宣昭皇帝（大秦天王）',
+        reign: '357–385（永興・甘露・建元）',
+        gen: 4,
+        parentId: 'xiong',
+        edgeType: 'emperor',
+        isEmperor: true,
+        emperorOrder: '三代',
+        spouse: '苟氏（皇后）',
+        mother: '苟氏（西門豹祠に祈り孕む）',
+        branches: ['all', 'imperial', 'xiong'],
+        summary: `苻雄の子。背に「草付臣又土王咸陽」の赤文があったと伝わる。王猛・呂婆樓・薛贊・權翼らの輔佐を得て暴君苻生を討ち、357年に大秦天王に即位（永興改元）。王猛の用兵により前燕を滅ぼし華北を統一、農桑・学校・礼制を振興した。しかし太元8年（383年）の南征大敗後、慕容垂・慕容沖・姚萇らが自立して関中を失い、385年に姚萇の手に落ちた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113 載記第十三`,
+            quote: `苻堅，字永固，一名文玉，雄之子也……背有赤文，隱起成字，曰「草付臣又土王咸陽。」……以升平元年僭稱大秦天王……改元曰永興。`
+          },
+          {
+            ref: `『資治通鑑』巻102・105`,
+            quote: `秦王堅送王猛於灞上……猛克壺關……秦王堅聞慕容沖去長安浸近，乃引兵歸。`
+          }
+        ]
+      },
+      {
+        id: 'hong_prince',
+        name: '苻宏',
+        zi: '—',
+        xiaozhi: '—',
+        title: '皇太子（世子）',
+        reign: '永興元年立太子',
+        gen: 5,
+        parentId: 'jian_emperor',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '苟氏（皇后）',
+        branches: ['all', 'xiong'],
+        summary: `苻堅の嫡子。堅の即位にあたり皇太子に立てられた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113・『資治通鑑』巻100`,
+            quote: `尊母苟氏為皇太后，妻苟氏為皇后，子宏為皇太子。`
+          }
+        ]
+      },
+      {
+        id: 'pi',
+        name: '苻丕',
+        zi: '永叔',
+        xiaozhi: '—',
+        title: '第4代・哀平皇帝（長樂公）',
+        reign: '385–386（太安）',
+        gen: 5,
+        parentId: 'jian_emperor',
+        edgeType: 'emperor',
+        isEmperor: true,
+        emperorOrder: '四代',
+        spouse: '—',
+        mother: '長庶子（堅の子）',
+        branches: ['all', 'imperial', 'xiong'],
+        summary: `苻堅の長庶子（初封は長樂公）。文武の才幹は苻融に次ぎ、鄧羌から兵法を学んで鄴に鎮した。淝水敗戦後、慕容垂に圧迫されて鄴を去り晉陽へ入城。太元10年（385年）に父・堅の死を知ると晉陽南で皇帝に即位し太安と改元、王永や隴右の諸将を結集して再起を図った。`,
+        sources: [
+          {
+            ref: `『晉書』巻115 載記第十五`,
+            quote: `苻丕，字永叔，堅之長庶子也。……文武才幹亞於苻融……始知堅死問，舉哀于晉陽，三軍縞素……乃以太元十年僭即皇帝位於晉陽南……改元曰太安。`
+          }
+        ]
+      },
+      {
+        id: 'hui',
+        name: '苻暉',
+        zi: '—',
+        xiaozhi: '—',
+        title: '平原公・都督中外諸軍事・車騎大將軍',
+        reign: '永興〜建元末',
+        gen: 5,
+        parentId: 'jian_emperor',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻堅の子（平原公）。淝水敗戦後、洛陽・陝城の兵七万を率いて長安へ帰還し、都督中外諸軍事・車騎大將軍・錄尚書事に任ぜられて兵五万で西燕の慕容沖を迎え撃つも、鄭西にて大敗した。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻105`,
+            quote: `秦平原公暉帥洛陽、陝城之眾七萬歸於長安。……拜平原公暉為都督中外諸軍事、車騎大將軍、錄尚書事，配兵五萬以拒沖。沖與暉戰於鄭西，大破之。`
+          }
+        ]
+      },
+      {
+        id: 'xi',
+        name: '苻熙',
+        zi: '—',
+        xiaozhi: '—',
+        title: '廣平公',
+        reign: '357年封',
+        gen: 5,
+        parentId: 'jian_emperor',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻堅の子。堅の即位（永興元年・357年）に際し、諸王の爵位を公へ降格した中で廣平公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113・『資治通鑑』巻100`,
+            quote: `子丕長樂公，暉平原公，熙廣平公，睿鉅鹿公。`
+          }
+        ]
+      },
+      {
+        id: 'rui',
+        name: '苻睿',
+        zi: '—',
+        xiaozhi: '—',
+        title: '鉅鹿公',
+        reign: '357年封',
+        gen: 5,
+        parentId: 'jian_emperor',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻堅の子。永興元年（357年）の封爵にて鉅鹿公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113・『資治通鑑』巻100`,
+            quote: `睿鉅鹿公。`
+          }
+        ]
+      },
+      {
+        id: 'lin',
+        name: '苻琳',
+        zi: '—',
+        xiaozhi: '—',
+        title: '河間公（少子）',
+        reign: '384年没',
+        gen: 5,
+        parentId: 'jian_emperor',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻堅の少子（河間公）。慕容沖が長安に迫った際、前將軍・姜宇と共に兵三万を率いて灞上で迎撃するも敗死し、沖は阿房城に拠った。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻105`,
+            quote: `堅又遣前將軍姜宇與少子河間公琳帥眾三萬拒沖於灞上；琳、宇皆敗死，沖遂據阿房城。`
+          }
+        ]
+      },
+      {
+        id: 'rong',
+        name: '苻融',
+        zi: '博休（『晉書』諸本系）',
+        xiaozhi: '—',
+        title: '陽平公・車騎大將軍・征南大將軍・錄尚書事',
+        reign: '357年封〜383年',
+        gen: 4,
+        parentId: 'xiong',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻雄の子で堅の弟。陽平公に封ぜられ、苻洛の反乱鎮圧では大都督として節度を授かり、のち車騎大將軍・領宗正・錄尚書事となる。王皮・苻陽の謀反事件後は宗正として待罪し、司徒の任を固辞した上で、堅の荊・揚南征にあたり征南大將軍・開府儀同三司を拝命した。`,
+        sources: [
+          {
+            ref: `『晉書』巻113・巻114`,
+            quote: `封弟融為陽平公……以苻融為大都督，授之節度……征苻融為車騎大將軍、領宗正、錄尚書事。……堅銳意荊、揚，將謀入寇，乃改授融征南大將軍、開府儀同三司。`
+          }
+        ]
+      },
+      {
+        id: 'shuang',
+        name: '苻雙',
+        zi: '—',
+        xiaozhi: '—',
+        title: '河南公',
+        reign: '357年封',
+        gen: 4,
+        parentId: 'xiong',
+        edgeType: 'blood',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'xiong'],
+        summary: `苻雄の子で苻堅の弟。永興元年（357年）の封爵にて河南公に封ぜられた。`,
+        sources: [
+          {
+            ref: `『晉書』巻113・『資治通鑑』巻100`,
+            quote: `封弟融為陽平公，雙河南公……`
+          }
+        ]
+      },
+      {
+        id: 'collateral_hub',
+        name: '宗室傍系・諸王群',
+        zi: '—',
+        xiaozhi: '—',
+        title: '傍系継統・関東/隴右諸公',
+        reign: '355–394',
+        gen: 3,
+        parentId: 'huai_gui',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'imperial', 'collateral'],
+        summary: `苻洪・苻健の直系以外の宗室傍系（太宗苻登をはじめ、苻丕を推戴した東海王纂・西平王沖、河北を守り慕容垂に降った苻定・苻紹・苻謨・苻亮、苻生朝の諸王ら）を束ねる宗室群。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・『資治通鑑』巻100・106・108`,
+            quote: `堅尚書令、魏昌公苻纂自關中來奔，拜太尉，進封東海王。……定、紹據信都，謨、亮先據常山。`
+          }
+        ]
+      },
+      {
+        id: 'deng',
+        name: '苻登',
+        zi: '文高（『晉書』巻115）',
+        xiaozhi: '—',
+        title: '第5代・太宗 高皇帝',
+        reign: '386–394（太初）',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: true,
+        emperorOrder: '五代',
+        spouse: '—',
+        mother: '宗室傍系（苻丕より継統）',
+        branches: ['all', 'imperial', 'collateral'],
+        summary: `前秦第5代皇帝。苻丕の死後に隴右で即位し、後秦の姚萇および姚興と多年わたり激戦を繰り広げた。『資治通鑑』巻108には秦主登として見え、姚萇が臨終にあたり「苻登を取り滅ぼす策」を問われた際、興の才智に委ねた逸話や、竇沖が天水王を請うて登に許されず自立した経緯が記される。`,
+        sources: [
+          {
+            ref: `『晉書』巻115 載記第十五・『資治通鑑』巻108`,
+            quote: `秦右丞相竇沖矜才尚人，自請封天水王，秦主登不許。……姚晃垂涕問取苻登之策……今苻登未滅而骨肉相攻，是自亡也。`
+          }
+        ]
+      },
+      {
+        id: 'zuan',
+        name: '苻纂',
+        zi: '—',
+        xiaozhi: '—',
+        title: '東海王・魏昌公・太尉・大司馬',
+        reign: '385年〜',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `もと苻堅の尚書令・魏昌公。長安陥落後に関中より晉陽の苻丕のもとへ駆け付け、太尉・東海王からさらに大司馬に進み、王永らと共に四方へ檄を飛ばして姚萇・慕容垂討伐を主導した。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・『資治通鑑』巻106`,
+            quote: `堅尚書令、魏昌公苻纂自關中來奔，拜太尉，進封東海王。……太尉、東海王纂為大司馬。`
+          }
+        ]
+      },
+      {
+        id: 'chong',
+        name: '苻沖',
+        zi: '—',
+        xiaozhi: '—',
+        title: '西平王・平州刺史・尚書左僕射',
+        reign: '384–385年頃',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `平州刺史として幽州刺史・王永と協力し慕容垂の軍勢と戦った。のち壺関を守って苻丕を晉陽に迎え、丕の即位にあたり左光祿大夫・尚書左僕射・西平王に封ぜられた。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・『資治通鑑』巻105`,
+            quote: `秦幽州刺史王永、平州刺史苻沖帥二州之眾以擊燕。……王永留苻沖守壺關，率騎一萬會丕……苻沖為左光祿大夫、尚書左僕射、西平王。`
+          }
+        ]
+      },
+      {
+        id: 'ding',
+        name: '苻定',
+        zi: '—',
+        xiaozhi: '—',
+        title: '冀州牧・高城侯→郡公',
+        reign: '385–386年頃',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `信都に拠っていた宗室将。慕容垂が鄴城を囲んだ際に垂に降ったが、苻丕即位を聞いて謝罪の使者を送り、征東將軍・冀州牧・郡公に封ぜられた。のち後燕の慕容楷から禍福を説く書状を受け再び垂に降り、垂は「秦主（堅）の徳に酬いる」として定らを侯に封じた。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・巻123・『資治通鑑』巻106`,
+            quote: `定、紹據信都……聞丕稱尊號，遣使謝罪。……垂遣其征西慕容楷……攻苻堅冀州牧苻定……楷與定等書，喻以禍福，定等悉降。垂封定等為侯，曰：「以酬秦主之德。」`
+          }
+        ]
+      },
+      {
+        id: 'shao',
+        name: '苻紹',
+        zi: '—',
+        xiaozhi: '—',
+        title: '鎮東將軍・冀州都督・重合侯→郡公',
+        reign: '385–386年頃',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻定と共に信都を守備し、慕容垂への降伏と苻丕への帰順を経て、最終的に慕容楷の説得を受けて苻定・苻謨・苻亮らと共に後燕へ帰順した。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・巻123`,
+            quote: `苻紹為鎮東將軍、督冀州諸軍事、重合侯……並進爵郡公。`
+          }
+        ]
+      },
+      {
+        id: 'mo',
+        name: '苻謨',
+        zi: '—',
+        xiaozhi: '—',
+        title: '征西將軍・幽州牧・高邑侯→郡公',
+        reign: '385–386年頃',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻亮と共に常山に拠っていた宗室将。苻丕の即位に呼応して征西將軍・幽州牧・郡公を授かったのち、慕容楷の説得により後燕へ降った。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・『資治通鑑』巻106`,
+            quote: `謨、亮先據常山……丕以……謨為幽州牧……`
+          }
+        ]
+      },
+      {
+        id: 'liang',
+        name: '苻亮',
+        zi: '—',
+        xiaozhi: '—',
+        title: '鎮北大將軍・督幽并二州→郡公',
+        reign: '385–386年頃',
+        gen: 5,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `常山に拠り、苻丕より鎮北大將軍・督幽并二州諸軍事・郡公に任ぜられた。のちに慕容楷ら後燕軍の包囲を受け、定・紹・謨と共に帰順した。`,
+        sources: [
+          {
+            ref: `『晉書』巻115・巻123`,
+            quote: `苻亮為鎮北大將軍、督幽、并二州諸軍事，並進爵郡公。`
+          }
+        ]
+      },
+      {
+        id: 'huangmei',
+        name: '苻黃眉',
+        zi: '—',
+        xiaozhi: '—',
+        title: '廣平王・衛大將軍',
+        reign: '寿光年間（355年〜）',
+        gen: 4,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻生が平素より親しみ信任した人物。寿光年間（355年以降）、衛大將軍から廣平王に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻100`,
+            quote: `秦主生封衛大將軍黃眉為廣平王，前將軍飛為新興王，皆素所善也。`
+          }
+        ]
+      },
+      {
+        id: 'fei',
+        name: '苻飛',
+        zi: '—',
+        xiaozhi: '—',
+        title: '新興王・前將軍',
+        reign: '寿光年間（355年〜）',
+        gen: 4,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻生が平素より厚遇した将軍。前將軍から新興王に封ぜられた。`,
+        sources: [
+          {
+            ref: `『資治通鑑』巻100`,
+            quote: `前將軍飛為新興王，皆素所善也。`
+          }
+        ]
+      },
+      {
+        id: 'su',
+        name: '苻謏',
+        zi: '—',
+        xiaozhi: '—',
+        title: '陝城守将（前燕に帰順）',
+        reign: '建元年間初期',
+        gen: 4,
+        parentId: 'collateral_hub',
+        edgeType: 'collateral',
+        isEmperor: false,
+        emperorOrder: '',
+        spouse: '—',
+        mother: '—',
+        branches: ['all', 'collateral'],
+        summary: `苻堅の将。陝城に拠って前燕の慕容暐に降り、救援を求めた。当時「燕の馬が渭水を飲む」との讖書があり堅は恐れて華陰に精鋭を配したが、前燕では慕容評が苻堅の賄賂を受けて出兵を阻んだため救援は実現せず、謏は慕容垂・皇甫真に「苻堅・王猛は人傑であり、今乗じなければ後悔する」と書簡を送った。`,
+        sources: [
+          {
+            ref: `『晉書』巻111 載記第十一`,
+            quote: `苻堅將苻謏據陝，降於暐。……苻謏知評、暐之無遠略，恐救師弗至，乃箋于慕容垂、皇甫真曰：「苻堅、王猛皆人傑也，謀為燕患，為日久矣。今若乘機不赴，恐燕之君臣將有甬東之悔。」`
+          }
+        ]
+      }
+    ];
+
+    const RELATED_FIGURES = [
+      {
+        tag: `重臣・丞相 / 晉書113・114 / 通鑑102`,
+        title: `王猛（景略）＆ 子・王皮`,
+        body: `苻堅の「王佐之才」として中書侍郎から丞相へ昇り、壺関・上黨を抜いて前燕を滅ぼした。臨終には子・王皮に「十具の牛で耕せ」と遺言して地位を求めなかったが、太元7年に王皮が苻陽と謀反を起こした際、堅はその言を引いて皮を叱責しつつ死を赦し朔方へ流した。`,
+        src: `典拠：『晉書』巻113・114／『資治通鑑』巻102`
+      },
+      {
+        tag: `重臣・後涼建国 / 晉書113・115・122`,
+        title: `呂婆樓 ＆ 子・呂光（世明）`,
+        body: `略陽氐の酋豪。父・婆樓は苻堅の佐命として太尉に至り、子・呂光は王猛に見出されて鷹揚將軍・安西將軍を歴任。苻洛・苻重討伐や西域遠征に武勲を立て、前秦の混乱に乗じて涼州に入り太元14年（389年）に三河王（後涼）を称した。`,
+        src: `典拠：『晉書』巻113・115・122`
+      },
+      {
+        tag: `離反・後秦建国 / 晉書116・117 / 通鑑105・106・108`,
+        title: `姚萇（景茂）＆ 子・姚興`,
+        body: `もと苻堅の将。太元9年（384年）に北地で背き秦王を称し、趙氏塢では大雨の加護で堅を凌ぐ。太元11年（386年）長安で皇帝に即位し（建初）、かつて共に苻堅に仕えた群臣へ「今君臣となるを恥じることなかれ」と語った。子・興の代に苻登と対峙。`,
+        src: `典拠：『晉書』巻116・117／『資治通鑑』巻105・106・108`
+      },
+      {
+        tag: `離反・後燕と西燕 / 晉書123 / 通鑑105`,
+        title: `慕容垂 ＆ 慕容泓・慕容沖`,
+        body: `淝水敗戦後、慕容垂は鄴の苻丕から兵二千を借りて河内で自立、太元8年に燕王を称して後燕を建て鄴を包囲した。一方、北地長史・慕容泓と平陽太守・慕容沖も起兵し、沖が阿房城に拠って長安の苻暉・苻琳を破った。`,
+        src: `典拠：『晉書』巻9・123／『資治通鑑』巻105`
+      },
+      {
+        tag: `西秦建国 / 晉書125 / 通鑑108`,
+        title: `乞伏司繁 ＆ 乞伏國仁・乾歸`,
+        body: `隴西鮮卑の首長・司繁は王統の襲撃を受けて苻堅に降り、南單于・鎮西將軍として勇士川に鎮した。前秦の瓦解後、子の國仁および弟の乾歸が自立して西秦を形成した。`,
+        src: `典拠：『晉書』巻125／『資治通鑑』巻108`
+      },
+      {
+        tag: `外戚・初期忠臣 / 晉書112 / 通鑑99・100`,
+        title: `王墮・強平・梁安・麻秋`,
+        body: `王墮（安生）は洪の司馬・健の宰相として陰陽を和らげたが、苻生の寵臣・董榮（龍）を「雞狗」と罵り処刑された。強平は健の皇后・強氏の弟で太傅、梁安は苻生の梁皇后の父で誅殺された。麻秋は洪に西入を説いた直後に洪を毒殺し、健に斬られた。`,
+        src: `典拠：『晉書』巻112／『資治通鑑』巻98–100`
+      },
+      {
+        tag: `朔方自立 / 晉書130`,
+        title: `劉衛辰 ＆ 子・赫連勃勃`,
+        body: `衛辰は苻堅より西單于に任ぜられ河西諸虜を督して代來城に屯した。堅の國乱に際し朔方の地を領して控弦の士三万八千を擁し、のちにその子・勃勃が「赫連氏」を称して夏を建てた。`,
+        src: `典拠：『晉書』巻130`
+      },
+      {
+        tag: `東晋の忠節 / 晉書58`,
+        title: `周虓（孟威）`,
+        body: `東晋の西夷校尉・梓潼太守。寧康初に苻堅の将・楊安に攻められ母妻を捕らえられて降るも、尚書郎の任を拒み、堅の前で胡坐をかいて「氐賊」と呼び続けた。堅は「今これを殺せば名を成すのみ」と赦し、のちその忠節を讃えた。`,
+        src: `典拠：『晉書』巻58`
+      }
+    ];
+
+    const SUCCESSION_ROWS = [
+      { id: 'hong', order: '追尊 太祖', name: '苻洪（武惠皇帝）', kin: '蒲懷歸の子', era: '—350年（三秦王）', summary: '蒲氏より苻氏へ改姓し関中進出を企図。麻秋に鴆殺される。', ref: '『晉書』112／『通鑑』98' },
+      { id: 'jian', order: '初代 高祖', name: '苻健（明帝）', kin: '苻洪の第三子', era: '351–355（皇始）', summary: '長安に入り大秦天王に即位、前秦を建国。弟・苻雄と共に政権基盤を築く。', ref: '『晉書』112／『通鑑』99' },
+      { id: 'sheng', order: '二代 廢帝', name: '苻生（厲王）', kin: '苻健の第三子', era: '355–357（寿光）', summary: '隻眼の暴君。「三羊五眼」讖文で立太子。忠臣・皇后を殺し堅に弑される。', ref: '『晉書』112・113／『通鑑』100' },
+      { id: 'jian_emperor', order: '三代 世祖', name: '苻堅（宣昭皇帝）', kin: '苻雄の子・健の甥', era: '357–385（永興・甘露・建元）', summary: '王猛と華北を統一。淝水の敗戦後に諸族が叛乱し、姚萇に殺害される。', ref: '『晉書』113・114／『通鑑』100–105' },
+      { id: 'pi', order: '四代 哀平帝', name: '苻丕', kin: '苻堅の長庶子', era: '385–386（太安）', summary: '鄴から晉陽へ退き即位。王永・苻纂と再起を図るも西燕・東晋との抗争で没。', ref: '『晉書』115／『通鑑』106' },
+      { id: 'deng', order: '五代 太宗', name: '苻登（高皇帝）', kin: '宗室傍系（丕より継統）', era: '386–394（太初）', summary: '隴右で即位し後秦・姚萇および姚興と長年交戦。394年に敗死し前秦滅亡。', ref: '『晉書』115／『通鑑』108' }
+    ];
+
+    /* Fast lookup maps */
+    const NODE_MAP = {};
+    const CHILDREN_MAP = {};
+    CLAN_DATA.forEach(function(item) {
+      NODE_MAP[item.id] = item;
+      CHILDREN_MAP[item.id] = [];
+    });
+    CLAN_DATA.forEach(function(item) {
+      if (item.parentId && CHILDREN_MAP[item.parentId]) {
+        CHILDREN_MAP[item.parentId].push(item);
+      }
+    });
+
+    /* App state */
+    let currentFilter = 'all';
+    let selectedId = 'jian_emperor';
+    let highlightImperial = true;
+    let searchTerm = '';
+    let zoomLevel = 0.9;
+    const collapsedIds = new Set();
+
+    /* Layout constants */
+    const NODE_W = 152;
+    const NODE_H = 92;
+    const H_GAP = 16;
+    const V_GAP = 56;
+    const LEVEL_H = NODE_H + V_GAP;
+    const TRUNK_GAP = 18;
+    const TRUNK_ROW_STEP = NODE_H + 18;
+    const PAD_X = 36;
+    const PAD_Y = 28;
+
+    function getVisibleChildren(node) {
+      if (collapsedIds.has(node.id)) return [];
+      const allChildren = CHILDREN_MAP[node.id] || [];
+      if (currentFilter === 'all') return allChildren;
+      return allChildren.filter(function(child) {
+        return child.branches.indexOf(currentFilter) !== -1;
+      });
+    }
+
+    function usesVerticalTrunk(node, visibleChildren) {
+      if (visibleChildren.length < 4) return false;
+      for (let i = 0; i < visibleChildren.length; i++) {
+        if (getVisibleChildren(visibleChildren[i]).length > 0) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function measureSubtree(node) {
+      const children = getVisibleChildren(node);
+      if (children.length === 0) {
+        node._width = NODE_W;
+        node._trunk = false;
+        return;
+      }
+      if (usesVerticalTrunk(node, children)) {
+        node._trunk = true;
+        node._width = NODE_W * 2 + TRUNK_GAP * 2;
+        return;
+      }
+      node._trunk = false;
+      let total = 0;
+      for (let i = 0; i < children.length; i++) {
+        measureSubtree(children[i]);
+        total += children[i]._width;
+        if (i > 0) total += H_GAP;
+      }
+      node._childrenWidth = total;
+      node._width = Math.max(NODE_W, total);
+    }
+
+    function positionSubtree(node, leftX, topY) {
+      const children = getVisibleChildren(node);
+      node._y = topY;
+
+      if (children.length === 0) {
+        node._x = leftX + (node._width - NODE_W) / 2;
+        return;
+      }
+
+      if (node._trunk) {
+        const trunkX = leftX + node._width / 2;
+        node._x = trunkX - NODE_W / 2;
+        node._trunkX = trunkX;
+        const startY = topY + NODE_H + 38;
+        for (let i = 0; i < children.length; i++) {
+          const c = children[i];
+          const row = Math.floor(i / 2);
+          const isLeft = (i % 2 === 0);
+          c._x = isLeft ? (trunkX - TRUNK_GAP - NODE_W) : (trunkX + TRUNK_GAP);
+          c._y = startY + row * TRUNK_ROW_STEP;
+        }
+        return;
+      }
+
+      const startOffset = Math.max(0, (NODE_W - node._childrenWidth) / 2);
+      let cursorX = leftX + startOffset;
+      const childTopY = topY + LEVEL_H;
+      for (let i = 0; i < children.length; i++) {
+        positionSubtree(children[i], cursorX, childTopY);
+        cursorX += children[i]._width + H_GAP;
+      }
+
+      const firstC = children[0];
+      const lastC = children[children.length - 1];
+      const firstCenter = firstC._x + NODE_W / 2;
+      const lastCenter = lastC._x + NODE_W / 2;
+      node._x = (firstCenter + lastCenter) / 2 - NODE_W / 2;
+    }
+
+    function collectVisibleNodes(node, outList) {
+      outList.push(node);
+      const children = getVisibleChildren(node);
+      for (let i = 0; i < children.length; i++) {
+        collectVisibleNodes(children[i], outList);
+      }
+    }
+
+    function getAncestorSet(nodeId) {
+      const set = new Set();
+      let cur = NODE_MAP[nodeId];
+      while (cur) {
+        set.add(cur.id);
+        cur = cur.parentId ? NODE_MAP[cur.parentId] : null;
+      }
+      return set;
+    }
+
+    function getDescendantSet(nodeId) {
+      const set = new Set();
+      function walk(id) {
+        const kids = CHILDREN_MAP[id] || [];
+        for (let i = 0; i < kids.length; i++) {
+          set.add(kids[i].id);
+          walk(kids[i].id);
+        }
+      }
+      walk(nodeId);
+      return set;
+    }
+
+    function renderTree() {
+      const root = NODE_MAP['huai_gui'];
+      const stage = document.getElementById('tree-stage');
+      const svg = document.getElementById('tree-lines');
+      const nodesLayer = document.getElementById('tree-nodes');
+      if (!root || !stage || !svg || !nodesLayer) return;
+
+      measureSubtree(root);
+      positionSubtree(root, PAD_X, PAD_Y);
+
+      const visibleNodes = [];
+      collectVisibleNodes(root, visibleNodes);
+
+      let maxX = 0;
+      let maxY = 0;
+      for (let i = 0; i < visibleNodes.length; i++) {
+        const n = visibleNodes[i];
+        if (n._x + NODE_W > maxX) maxX = n._x + NODE_W;
+        if (n._y + NODE_H > maxY) maxY = n._y + NODE_H;
+      }
+      const stageW = Math.ceil(maxX + PAD_X);
+      const stageH = Math.ceil(maxY + PAD_Y + 42);
+
+      stage.style.width = stageW + 'px';
+      stage.style.height = stageH + 'px';
+      svg.setAttribute('width', String(stageW));
+      svg.setAttribute('height', String(stageH));
+      svg.setAttribute('viewBox', `0 0 ${stageW} ${stageH}`);
+
+      const selectedAncestors = getAncestorSet(selectedId);
+      const selectedDescendants = getDescendantSet(selectedId);
+      const hasSearch = searchTerm.trim().length > 0;
+      const searchMatches = new Set();
+      if (hasSearch) {
+        const q = searchTerm.trim();
+        for (let i = 0; i < visibleNodes.length; i++) {
+          if (matchesQuery(visibleNodes[i], q)) {
+            searchMatches.add(visibleNodes[i].id);
+          }
+        }
+      }
+
+      /* Build SVG connecting paths */
+      let svgHtml = '';
+      for (let i = 0; i < visibleNodes.length; i++) {
+        const parent = visibleNodes[i];
+        const children = getVisibleChildren(parent);
+        if (children.length === 0) continue;
+
+        if (parent._trunk) {
+          const trunkX = parent._trunkX;
+          const startY = parent._y + NODE_H;
+          const lastChild = children[children.length - 1];
+          const endY = lastChild._y + NODE_H / 2;
+
+          let trunkIsImperial = false;
+          let trunkIsSelected = false;
+          for (let j = 0; j < children.length; j++) {
+            if (children[j].edgeType === 'emperor') trunkIsImperial = true;
+            if (selectedAncestors.has(children[j].id) || selectedDescendants.has(children[j].id) || children[j].id === selectedId) {
+              trunkIsSelected = true;
+            }
+          }
+
+          let trunkCls = 'edge-path';
+          if (parent.id === 'collateral_hub') trunkCls += ' is-collateral';
+          if (highlightImperial && trunkIsImperial) trunkCls += ' is-imperial';
+          if (trunkIsSelected && (selectedAncestors.has(parent.id) || parent.id === selectedId)) {
+            trunkCls += ' is-selected-path';
+          }
+          svgHtml += `<path class="${trunkCls}" d="M ${trunkX} ${startY} V ${endY}" />`;
+
+          for (let j = 0; j < children.length; j++) {
+            const c = children[j];
+            const isLeft = (j % 2 === 0);
+            const cy = c._y + NODE_H / 2;
+            const cx = isLeft ? (c._x + NODE_W) : c._x;
+            let branchCls = 'edge-path';
+            if (c.edgeType === 'collateral') branchCls += ' is-collateral';
+            if (highlightImperial && c.edgeType === 'emperor') branchCls += ' is-imperial';
+            if (selectedAncestors.has(c.id) || (selectedId === parent.id && selectedDescendants.has(c.id))) {
+              branchCls += ' is-selected-path';
+            }
+            svgHtml += `<path class="${branchCls}" d="M ${trunkX} ${cy} H ${cx}" />`;
+          }
+        } else {
+          const px = parent._x + NODE_W / 2;
+          const py = parent._y + NODE_H;
+          const midY = py + V_GAP / 2;
+
+          for (let j = 0; j < children.length; j++) {
+            const c = children[j];
+            const cx = c._x + NODE_W / 2;
+            const cy = c._y;
+            let cls = 'edge-path';
+            if (c.edgeType === 'collateral') cls += ' is-collateral';
+            if (highlightImperial && c.edgeType === 'emperor') cls += ' is-imperial';
+            if (selectedAncestors.has(c.id) || (selectedId === parent.id && selectedDescendants.has(c.id))) {
+              cls += ' is-selected-path';
+            }
+            svgHtml += `<path class="${cls}" d="M ${px} ${py} V ${midY} H ${cx} V ${cy}" />`;
+          }
+        }
+      }
+
+      /* Draw succession bridge from Pi (4th Emperor) to Deng (5th Emperor) if both visible */
+      const piNode = visibleNodes.find(function(n) { return n.id === 'pi'; });
+      const dengNode = visibleNodes.find(function(n) { return n.id === 'deng'; });
+      if (piNode && dengNode && highlightImperial) {
+        const x1 = piNode._x + NODE_W / 2;
+        const y1 = piNode._y + NODE_H;
+        const x2 = dengNode._x + NODE_W / 2;
+        const y2 = dengNode._y + NODE_H;
+        const bridgeY = Math.max(maxY + 18, Math.max(y1, y2) + 22);
+        svgHtml += `<path class="edge-path is-imperial-bridge" d="M ${x1} ${y1} V ${bridgeY} H ${x2} V ${y2}" />`;
+      }
+
+      svg.innerHTML = svgHtml;
+
+      /* Build HTML nodes */
+      let nodesHtml = '';
+      for (let i = 0; i < visibleNodes.length; i++) {
+        const n = visibleNodes[i];
+        const allKids = CHILDREN_MAP[n.id] || [];
+        const hasToggleKids = allKids.some(function(k) {
+          return currentFilter === 'all' || k.branches.indexOf(currentFilter) !== -1;
+        });
+        const isCollapsed = collapsedIds.has(n.id);
+
+        let btnCls = 'node-btn';
+        if (n.isEmperor) btnCls += ' is-emperor';
+        else if (n.edgeType === 'collateral') btnCls += ' is-collateral';
+        if (n.id === selectedId) btnCls += ' is-selected';
+        if (hasSearch) {
+          if (searchMatches.has(n.id)) btnCls += ' is-highlighted-path';
+          else btnCls += ' is-dimmed';
+        }
+
+        let badgeHtml = '';
+        if (n.emperorOrder === '追尊') {
+          badgeHtml = `<span class="node-badge posthumous">追尊</span>`;
+        } else if (n.isEmperor && n.emperorOrder) {
+          badgeHtml = `<span class="node-badge emperor">${n.emperorOrder}</span>`;
+        } else if (n.isPosthumous) {
+          badgeHtml = `<span class="node-badge posthumous">追諡</span>`;
+        } else if (n.edgeType === 'collateral' && n.id !== 'collateral_hub') {
+          badgeHtml = `<span class="node-badge prince">傍系</span>`;
+        }
+
+        const subLine = n.zi && n.zi !== '—' ? `字:${n.zi} / ${n.title}` : n.title;
+        const genLabel = n.id === 'collateral_hub' ? '傍系群' : `第${n.gen}世`;
+
+        nodesHtml += `<div class="tree-node" style="left:${n._x}px; top:${n._y}px;">`;
+        nodesHtml += `<button type="button" class="${btnCls}" data-node-id="${n.id}" aria-pressed="${n.id === selectedId ? 'true' : 'false'}" onclick="selectNode('${n.id}')">`;
+        nodesHtml += `<div class="node-top"><span class="node-gen">${genLabel}</span>${badgeHtml}</div>`;
+        nodesHtml += `<div class="node-name">${n.name}</div>`;
+        nodesHtml += `<div class="node-meta">${subLine}</div>`;
+        nodesHtml += `</button>`;
+
+        if (hasToggleKids) {
+          const symbol = isCollapsed ? '＋' : '−';
+          const labelTxt = isCollapsed ? `${n.name}の子孫を展開` : `${n.name}の子孫を折りたたむ`;
+          nodesHtml += `<button type="button" class="collapse-btn" aria-label="${labelTxt}" title="${labelTxt}" onclick="toggleCollapse('${n.id}')">${symbol}</button>`;
+        }
+        nodesHtml += `</div>`;
+      }
+
+      nodesLayer.innerHTML = nodesHtml;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      const layer = document.getElementById('tree-zoom-layer');
+      const readout = document.getElementById('zoom-readout');
+      if (layer) {
+        layer.style.transform = `scale(${zoomLevel})`;
+      }
+      if (readout) {
+        readout.textContent = `${Math.round(zoomLevel * 100)}%`;
+      }
+    }
+
+    function selectNode(id) {
+      if (!NODE_MAP[id]) return;
+      selectedId = id;
+      /* Ensure parent chain is expanded if collapsed */
+      let cur = NODE_MAP[id];
+      while (cur && cur.parentId) {
+        collapsedIds.delete(cur.parentId);
+        cur = NODE_MAP[cur.parentId];
+      }
+      renderTree();
+      renderInspector();
+      centerOnNode(id);
+    }
+
+    function centerOnNode(id) {
+      const viewport = document.getElementById('tree-viewport');
+      const n = NODE_MAP[id];
+      if (!viewport || !n || typeof n._x !== 'number') return;
+      const targetX = Math.max(0, (n._x + NODE_W / 2) * zoomLevel - viewport.clientWidth / 2);
+      const targetY = Math.max(0, (n._y + NODE_H / 2) * zoomLevel - viewport.clientHeight / 2);
+      if (typeof viewport.scrollTo === 'function') {
+        viewport.scrollTo({
+          left: targetX,
+          top: targetY,
+          behavior: 'smooth'
+        });
+      } else {
+        viewport.scrollLeft = targetX;
+        viewport.scrollTop = targetY;
+      }
+    }
+
+    function toggleCollapse(id) {
+      if (collapsedIds.has(id)) collapsedIds.delete(id);
+      else collapsedIds.add(id);
+      renderTree();
+    }
+
+    function expandAllBranches() {
+      collapsedIds.clear();
+      renderTree();
+    }
+
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+      const keys = ['all', 'imperial', 'xiong', 'jian12', 'collateral'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`filter-${keys[i]}`);
+        if (btn) {
+          if (keys[i] === filterKey) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      collapsedIds.clear();
+      /* Ensure selected node is visible under new filter */
+      const cur = NODE_MAP[selectedId];
+      if (!cur || (filterKey !== 'all' && cur.branches.indexOf(filterKey) === -1)) {
+        if (filterKey === 'jian12') selectedId = 'jian';
+        else if (filterKey === 'collateral') selectedId = 'deng';
+        else selectedId = 'jian_emperor';
+      }
+      renderTree();
+      renderInspector();
+      fitTreeToViewport();
+    }
+
+    function toggleImperialHighlight() {
+      highlightImperial = !highlightImperial;
+      const btn = document.getElementById('btn-imperial-glow');
+      if (btn) {
+        if (highlightImperial) btn.classList.add('is-active');
+        else btn.classList.remove('is-active');
+      }
+      renderTree();
+    }
+
+    function adjustZoom(delta) {
+      zoomLevel = Math.min(1.3, Math.max(0.35, Number((zoomLevel + delta).toFixed(2))));
+      applyZoom();
+    }
+
+    function resetZoom() {
+      zoomLevel = 0.9;
+      applyZoom();
+      centerOnNode(selectedId);
+    }
+
+    function fitTreeToViewport() {
+      const viewport = document.getElementById('tree-viewport');
+      const stage = document.getElementById('tree-stage');
+      if (!viewport || !stage) return;
+      const stageW = parseFloat(stage.style.width) || 1200;
+      const ratio = (viewport.clientWidth - 24) / stageW;
+      zoomLevel = Math.min(1.0, Math.max(0.36, Number(ratio.toFixed(2))));
+      applyZoom();
+      if (typeof viewport.scrollTo === 'function') {
+        viewport.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+      } else {
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+      }
+    }
+
+    function matchesQuery(node, q) {
+      const lower = q.toLowerCase();
+      const hay = [
+        node.name,
+        node.zi,
+        node.xiaozhi,
+        node.title,
+        node.reign,
+        node.spouse,
+        node.mother,
+        node.summary,
+        node.sources.map(function(s) { return s.ref + ' ' + s.quote; }).join(' ')
+      ].join(' ').toLowerCase();
+      return hay.indexOf(lower) !== -1;
+    }
+
+    function handleSearch(val) {
+      searchTerm = val;
+      const bar = document.getElementById('search-results-bar');
+      if (!bar) return;
+
+      const trimmed = val.trim();
+      if (!trimmed) {
+        bar.classList.remove('is-visible');
+        bar.innerHTML = '';
+        renderTree();
+        return;
+      }
+
+      const hits = CLAN_DATA.filter(function(item) {
+        return matchesQuery(item, trimmed);
+      });
+
+      bar.classList.add('is-visible');
+      if (hits.length === 0) {
+        bar.innerHTML = `<span class="control-label">「${escapeHtml(trimmed)}」に該当する人物がいません。別の漢字や語句をお試しください。</span>`;
+      } else {
+        let html = `<span class="control-label">該当 ${hits.length}名：</span>`;
+        for (let i = 0; i < hits.length; i++) {
+          html += `<button type="button" class="search-hit-btn" onclick="jumpFromSearch('${hits[i].id}')">${hits[i].name}</button>`;
+        }
+        bar.innerHTML = html;
+      }
+      renderTree();
+    }
+
+    function jumpFromSearch(id) {
+      if (currentFilter !== 'all') {
+        const node = NODE_MAP[id];
+        if (node && node.branches.indexOf(currentFilter) === -1) {
+          setFilter('all');
+        }
+      }
+      selectNode(id);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('tree-search');
+      if (input) input.value = '';
+      handleSearch('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderInspector() {
+      const panel = document.getElementById('detail-panel');
+      const n = NODE_MAP[selectedId];
+      if (!panel || !n) return;
+
+      if (n.isEmperor) panel.classList.add('is-emperor-focus');
+      else panel.classList.remove('is-emperor-focus');
+
+      const kickerCls = n.isEmperor ? 'inspector-kicker is-emperor' : 'inspector-kicker';
+      const orderTag = n.emperorOrder ? ` ・ ${n.emperorOrder}` : '';
+      const genTxt = n.id === 'collateral_hub' ? '宗室傍系群' : `第${n.gen}世${orderTag}`;
+      const ziLine = [
+        n.zi && n.zi !== '—' ? `字：${n.zi}` : '',
+        n.xiaozhi && n.xiaozhi !== '—' ? `小字：${n.xiaozhi}` : ''
+      ].filter(Boolean).join(' ／ ');
+
+      /* Kinship cross-links */
+      const parent = n.parentId ? NODE_MAP[n.parentId] : null;
+      const children = CHILDREN_MAP[n.id] || [];
+      const siblings = parent
+        ? (CHILDREN_MAP[parent.id] || []).filter(function(s) { return s.id !== n.id; })
+        : [];
+
+      let kinHtml = '';
+      if (parent || children.length > 0 || siblings.length > 0) {
+        kinHtml += `<div class="kinship-block"><p class="kinship-label">親族リンク（クリックで該当人物へ移動）</p><div class="kinship-links">`;
+        if (parent) {
+          const pRole = n.edgeType === 'collateral' ? '系統' : '父';
+          kinHtml += `<button type="button" class="kin-chip" onclick="selectNode('${parent.id}')"><span class="kin-role">${pRole}</span>${parent.name}</button>`;
+        }
+        if (n.id === 'deng') {
+          kinHtml += `<button type="button" class="kin-chip" onclick="selectNode('pi')"><span class="kin-role">前代帝</span>苻丕</button>`;
+        } else if (n.id === 'pi') {
+          kinHtml += `<button type="button" class="kin-chip" onclick="selectNode('deng')"><span class="kin-role">継統</span>苻登</button>`;
+        }
+        for (let i = 0; i < children.length; i++) {
+          const cRole = n.id === 'collateral_hub' ? '人物' : '子';
+          kinHtml += `<button type="button" class="kin-chip" onclick="selectNode('${children[i].id}')"><span class="kin-role">${cRole}</span>${children[i].name}</button>`;
+        }
+        for (let i = 0; i < Math.min(siblings.length, 6); i++) {
+          kinHtml += `<button type="button" class="kin-chip" onclick="selectNode('${siblings[i].id}')"><span class="kin-role">同輩</span>${siblings[i].name}</button>`;
+        }
+        if (siblings.length > 6) {
+          kinHtml += `<span class="kin-chip" style="cursor:default;">ほか同輩 ${siblings.length - 6}名</span>`;
+        }
+        kinHtml += `</div></div>`;
+      }
+
+      let quotesHtml = '<div class="source-quotes">';
+      for (let i = 0; i < n.sources.length; i++) {
+        quotesHtml += `<div class="quote-box"><p class="quote-ref">${n.sources[i].ref}</p><p class="quote-text">${n.sources[i].quote}</p></div>`;
+      }
+      quotesHtml += '</div>';
+
+      panel.innerHTML = `
+        <p class="${kickerCls}">${genTxt}</p>
+        <h3 class="inspector-name">${n.name}</h3>
+        <p class="inspector-sub">${ziLine || n.title}</p>
+        <dl class="inspector-facts">
+          <div class="fact-item"><dt>爵位・称号</dt><dd>${n.title}</dd></div>
+          <div class="fact-item"><dt>時代・在位</dt><dd>${n.reign}</dd></div>
+          <div class="fact-item"><dt>母・出生</dt><dd>${n.mother}</dd></div>
+          <div class="fact-item"><dt>配偶者</dt><dd>${n.spouse}</dd></div>
+        </dl>
+        ${kinHtml}
+        <p class="inspector-summary">${n.summary}</p>
+        ${quotesHtml}
+      `;
+    }
+
+    function renderSuccessionTable() {
+      const tbody = document.getElementById('succession-tbody');
+      if (!tbody) return;
+      let html = '';
+      for (let i = 0; i < SUCCESSION_ROWS.length; i++) {
+        const r = SUCCESSION_ROWS[i];
+        html += `<tr onclick="jumpFromTable('${r.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpFromTable('${r.id}');}">`;
+        html += `<td class="table-era">${r.order}</td>`;
+        html += `<td><span class="table-monarch-name">${r.name}</span></td>`;
+        html += `<td>${r.kin}</td>`;
+        html += `<td class="table-era">${r.era}</td>`;
+        html += `<td>${r.summary}</td>`;
+        html += `<td class="table-era">${r.ref}</td>`;
+        html += `</tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function jumpFromTable(id) {
+      if (currentFilter !== 'all' && currentFilter !== 'imperial') {
+        setFilter('all');
+      }
+      selectNode(id);
+      const heading = document.getElementById('tree-section-heading');
+      if (heading && typeof heading.scrollIntoView === 'function') {
+        heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderRelatedCards() {
+      const grid = document.getElementById('related-grid');
+      if (!grid) return;
+      let html = '';
+      for (let i = 0; i < RELATED_FIGURES.length; i++) {
+        const f = RELATED_FIGURES[i];
+        html += `<article class="figure-card">`;
+        html += `<span class="figure-card-tag">${f.tag}</span>`;
+        html += `<h3 class="figure-card-title">${f.title}</h3>`;
+        html += `<p class="figure-card-body">${f.body}</p>`;
+        html += `<p class="figure-card-src">${f.src}</p>`;
+        html += `</article>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function setupDragPan() {
+      const viewport = document.getElementById('tree-viewport');
+      if (!viewport) return;
+      let isDown = false;
+      let startX = 0;
+      let startY = 0;
+      let scrollLeft = 0;
+      let scrollTop = 0;
+
+      viewport.addEventListener('mousedown', function(e) {
+        if (e.target.closest('button')) return;
+        isDown = true;
+        viewport.classList.add('is-dragging');
+        startX = e.pageX - viewport.offsetLeft;
+        startY = e.pageY - viewport.offsetTop;
+        scrollLeft = viewport.scrollLeft;
+        scrollTop = viewport.scrollTop;
+      });
+
+      window.addEventListener('mouseup', function() {
+        isDown = false;
+        viewport.classList.remove('is-dragging');
+      });
+
+      viewport.addEventListener('mousemove', function(e) {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - viewport.offsetLeft;
+        const y = e.pageY - viewport.offsetTop;
+        viewport.scrollLeft = scrollLeft - (x - startX);
+        viewport.scrollTop = scrollTop - (y - startY);
+      });
+    }
+
+    /* Initial boot */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderTree();
+      renderInspector();
+      renderSuccessionTable();
+      renderRelatedCards();
+      setupDragPan();
+      /* Center calmly on the central generation (苻雄・苻堅) after layout settles */
+      requestAnimationFrame(function() {
+        centerOnNode('jian_emperor');
+      });
+    });
+  </script>
+</body>
+</html>

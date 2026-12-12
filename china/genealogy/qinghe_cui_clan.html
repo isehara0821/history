@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="kiln">
+<title>清河崔氏 系譜・事績総覧 — 『魏書』『資治通鑑』に基づく清河郡東武城諸房の研究</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln palette */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  /* 2. Non-Latin Japanese font stacking + Kiln voices */
+  --font-headline: 'Shippori Mincho', 'Noto Sans JP', 'Jigmo', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --rule-cinnabar: 1px solid var(--tertiary);
+  --rule-moss: 2px solid var(--secondary);
+  --label-tracking: 0.08em;
+
+  /* 3. Shared semantic, focus, type scale, spacing, and motion tokens */
+  --positive: #3d5a3b;
+  --warning: #8a6220;
+  --focus: #1c1b18;
+
+  /* Dashboard / Data Explorer scale */
+  --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  max-width: 1320px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Title Header & Kiln Cinnabar Seal */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-linen);
+}
+
+.header-main {
+  flex: 1 1 auto;
+}
+
+.kicker-line {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: var(--label-tracking);
+  margin: 0 0 var(--space-sm);
+}
+
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: var(--space-sm) 0 var(--space-md);
+  max-width: 65ch;
+}
+
+.scope-note {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  max-width: 72ch;
+}
+.scope-note strong {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.seal-stamp {
+  border: var(--rule-cinnabar);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.16em;
+  padding: 0.55rem 0.4rem;
+  writing-mode: vertical-rl;
+  flex-shrink: 0;
+  user-select: none;
+  border-radius: var(--rounded);
+}
+
+/* Top KPI strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.washi-card .kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.washi-card .kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.washi-card .kpi-note {
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: var(--space-xs);
+}
+
+/* Section Headers */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-linen);
+}
+
+.section-heading-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.section-sub {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Controls Toolbar */
+.controls-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md) var(--space-lg);
+  align-items: end;
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.btn-filter {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: var(--rule-linen);
+  background: var(--background);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  text-align: left;
+}
+.btn-filter:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn-filter.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.search-select-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-input, .field-select {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+.field-select {
+  padding-right: 2rem;
+  cursor: pointer;
+}
+.field-input {
+  min-width: 220px;
+}
+
+/* Quick Jump Bar */
+.quick-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.quick-jump-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-right: var(--space-xs);
+}
+.btn-jump {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: var(--rule-linen);
+  background: var(--background);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  font-family: var(--font-headline);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-jump:hover {
+  background: var(--surface-container-high);
+}
+.btn-jump.is-selected {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+/* Explorer Workspace: Tree + Dossier */
+.explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Tree Canvas */
+.tree-viewport {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  overflow-x: auto;
+  position: relative;
+}
+
+.tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--rounded);
+  display: inline-block;
+}
+.swatch-direct { background: var(--on-surface); }
+.swatch-moss { background: var(--secondary); }
+.swatch-cinnabar { background: var(--tertiary); }
+.swatch-dashed {
+  border-top: 2px dashed var(--secondary);
+  height: 0;
+  width: 16px;
+}
+
+.tree-stage {
+  position: relative;
+  min-width: 820px;
+  padding-bottom: var(--space-md);
+}
+
+.tree-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.branch-headers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  position: relative;
+  z-index: 2;
+}
+
+.branch-col-head {
+  border-bottom: var(--rule-sumi);
+  padding-bottom: var(--space-xs);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+.branch-col-sub {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+
+.tree-generations {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.gen-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+  position: relative;
+}
+
+.gen-badge {
+  grid-column: 1 / -1;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--on-surface-variant);
+  border-bottom: 1px dotted var(--outline-variant);
+  padding-bottom: 2px;
+  margin-bottom: -1rem;
+}
+
+.gen-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+
+.node-btn {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  position: relative;
+}
+.node-btn:hover {
+  background: var(--surface-container);
+}
+.node-btn.is-selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+.node-btn.is-lineage {
+  background: var(--surface-container-high);
+  border-left-color: var(--secondary);
+}
+.node-btn.is-cinnabar {
+  border-left-color: var(--tertiary);
+}
+.node-btn.is-moss {
+  border-left-color: var(--secondary);
+}
+.node-btn.is-dimmed {
+  opacity: 0.25;
+}
+.node-btn.is-match {
+  box-shadow: 0 0 0 2px var(--tertiary);
+}
+
+.node-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.node-zi {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+.node-title {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--on-surface-variant);
+  margin-top: 2px;
+}
+.node-btn.is-selected .node-title {
+  color: var(--surface-container-low);
+}
+.node-tag-inline {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  padding: 0 0.3rem;
+  margin-top: 3px;
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  border-radius: var(--rounded);
+}
+.node-btn.is-selected .node-tag-inline {
+  border-color: var(--on-primary);
+  color: var(--on-primary);
+}
+
+/* Dossier Panel */
+.dossier-panel {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.dossier-head {
+  border-bottom: var(--rule-linen);
+  padding-bottom: var(--space-md);
+}
+.dossier-branch-tag {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  border: var(--rule-linen);
+  background: var(--background);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded);
+  margin-bottom: var(--space-xs);
+}
+.dossier-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--on-surface);
+}
+.dossier-meta {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+.dossier-section-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs);
+}
+
+.dossier-office {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dossier-deeds {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--on-surface);
+}
+
+.dossier-event-callout {
+  border-left: 2px solid var(--tertiary);
+  background: var(--background);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+.dossier-event-callout strong {
+  color: var(--tertiary);
+}
+
+.kin-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.85rem;
+}
+.kin-role {
+  color: var(--on-surface-variant);
+  min-width: 4.5em;
+}
+.kin-btn {
+  min-height: 44px;
+  padding: 0.3rem 0.65rem;
+  border: var(--rule-linen);
+  background: var(--background);
+  border-radius: var(--rounded);
+  font-family: var(--font-headline);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.kin-btn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+
+.dossier-sources {
+  border-top: var(--rule-linen);
+  padding-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+/* Branch Comparison & Tables */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.card-wrapper { container-type: inline-size; }
+
+.branch-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.branch-card-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.branch-card h3 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin: 0;
+}
+.branch-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.branch-card .branch-source {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--secondary);
+}
+
+/* Timeline / Major Events */
+.timeline-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.timeline-card {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.timeline-card.is-crisis {
+  border-left-color: var(--tertiary);
+}
+.timeline-date {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 500;
+}
+.timeline-card.is-crisis .timeline-date {
+  color: var(--tertiary);
+}
+.timeline-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  margin: 0;
+}
+.timeline-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.timeline-cite {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* Ruled Prosopography Table (Kiln table treatment) */
+.table-scroll {
+  overflow-x: auto;
+  border-bottom: var(--rule-sumi);
+}
+.kiln-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+.kiln-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  padding: 0.65rem 0.75rem;
+  white-space: nowrap;
+  background: var(--background);
+}
+.sort-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.sort-btn:hover {
+  color: var(--secondary);
+}
+.kiln-table td {
+  border-bottom: var(--rule-linen);
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+}
+.kiln-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.kiln-table tbody tr:hover {
+  background: var(--surface-container-low);
+}
+.kiln-table tbody tr.is-selected-row {
+  background: var(--surface-container);
+}
+.table-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.table-cite {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+/* Sources Footer */
+.sources-footer {
+  border-top: var(--rule-sumi);
+  padding-top: var(--space-lg);
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.sources-footer h3 {
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs);
+}
+.sources-footer p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .explorer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .page-header {
+    flex-direction: column;
+  }
+  .seal-stamp {
+    writing-mode: horizontal-tb;
+    align-self: flex-start;
+  }
+  .field-input {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+<main class="page-grid">
+
+  <!-- Opening Title & Seal -->
+  <header class="page-header">
+    <div class="header-main">
+      <p class="kicker-line">NORTHERN WEI PROSOPOGRAPHY / 魏書・資治通鑑 準拠</p>
+      <h1 class="display-title">清河崔氏 系譜・事績総覧</h1>
+      <p class="subhead-moss">清河郡東武城本宗および東清河・青州南渡系諸房の官歴・国史の獄・修史事業の記録</p>
+      <div class="scope-note">
+        <strong>対象範囲と史料基準：</strong>本系譜図は『魏書』および『資治通鑑』に拠り、<strong>清河郡東武城（清河崔氏およびその分流である東清河鄃・青州南渡系）のみ</strong>を収録しています。同時代のもう一つの河北名族である<strong>博陵崔氏（安平の崔綽・崔鑒・崔辯・崔挺・崔孝芬・崔季舒ら）は含みません</strong>。なお『魏書』巻89の崔暹は「本と清河東武城人と云う」と記されますが、世々滎陽・潁川に家し本宗との直接世系が未詳のため一覧注記にとどめます。
+      </div>
+    </div>
+    <div class="seal-stamp" aria-hidden="true">清河東武城</div>
+  </header>
+
+  <!-- KPI Summary Strip -->
+  <section aria-label="基本統計" class="kpi-strip">
+    <div class="washi-card">
+      <div class="kpi-label">収録人物（清河系限定）</div>
+      <div class="kpi-value" id="kpi-count">36名</div>
+      <div class="kpi-note">曹魏の遠祖・崔林／崔琰より7世代</div>
+    </div>
+    <div class="washi-card">
+      <div class="kpi-label">整理した主要諸房</div>
+      <div class="kpi-value">5系統</div>
+      <div class="kpi-note">白馬公系・大房系・武陵公系・青州南渡系・東清河系</div>
+    </div>
+    <div class="washi-card">
+      <div class="kpi-label">最大の歴史的画期</div>
+      <div class="kpi-value">450年 国史の獄</div>
+      <div class="kpi-note">太平真君11年・崔浩・崔恬ら伏誅</div>
+    </div>
+    <div class="washi-card">
+      <div class="kpi-label">主要典拠巻数</div>
+      <div class="kpi-value">魏書・通鑑 20余巻</div>
+      <div class="kpi-note">魏書 巻24・32・35・48・66・67・69 / 通鑑 巻122・125等</div>
+    </div>
+  </section>
+
+  <!-- Interactive Genealogy Tree & Dossier -->
+  <section class="section-block" aria-labelledby="tree-section-heading">
+    <div class="section-heading-wrap">
+      <h2 class="section-title" id="tree-section-heading">清河崔氏 インタラクティブ系譜図</h2>
+      <p class="section-sub">人物ノードをクリックすると直系尊属・卑属が強調され、右側の詳解パネルに官職・事績・出典が表示されます。</p>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="controls-panel" role="region" aria-label="系譜図フィルタと検索">
+      <div class="control-group">
+        <span class="control-label">系統・諸房フィルタ</span>
+        <div class="filter-row" id="branch-filters">
+          <button type="button" class="btn-filter is-active" onclick="setBranchFilter('all', this)">すべて表示</button>
+          <button type="button" class="btn-filter" onclick="setBranchFilter('baima', this)">白馬公系（玄伯・浩・簡・恬）</button>
+          <button type="button" class="btn-filter" onclick="setBranchFilter('dafang', this)">中丞公・大房系（逞・賾・休・寅）</button>
+          <button type="button" class="btn-filter" onclick="setBranchFilter('wuling', this)">武陵・斉郡公系（寛・衡・敞）</button>
+          <button type="button" class="btn-filter" onclick="setBranchFilter('qingzhou', this)">青州南渡・小房系（道固・僧淵・亮）</button>
+          <button type="button" class="btn-filter" onclick="setBranchFilter('dongqinghe', this)">東清河鄃系（光・鴻）</button>
+        </div>
+      </div>
+
+      <div class="search-select-wrap">
+        <div class="control-group">
+          <label class="control-label" for="event-highlight">事績ハイライト</label>
+          <select id="event-highlight" class="field-select" onchange="setEventHighlight(this.value)">
+            <option value="none">ハイライトなし</option>
+            <option value="guoshi">国史の獄（450年）連座・関係</option>
+            <option value="pingqi">三斉平定・平斉民としての北徙</option>
+            <option value="history">修史事業（国書・十六国春秋）</option>
+            <option value="yu">京兆王元愉の乱（508年）関係</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="person-search">氏名・字・官職・出典検索</label>
+          <input type="search" id="person-search" class="field-input" placeholder="例：崔浩、中書、巻67" oninput="handleSearch(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Jump Bar for Requested Core Figures -->
+    <div class="quick-jump-bar" aria-label="主要人物クイックジャンプ">
+      <span class="quick-jump-label">主要人物へ移動：</span>
+      <button type="button" class="btn-jump" data-jump="cui-xuanbo" onclick="selectPerson('cui-xuanbo')">崔玄伯（宏）</button>
+      <button type="button" class="btn-jump" data-jump="cui-hao" onclick="selectPerson('cui-hao')">崔浩</button>
+      <button type="button" class="btn-jump" data-jump="cui-jian" onclick="selectPerson('cui-jian')">崔簡</button>
+      <button type="button" class="btn-jump" data-jump="cui-tian" onclick="selectPerson('cui-tian')">崔恬</button>
+      <button type="button" class="btn-jump" data-jump="cui-cheng" onclick="selectPerson('cui-cheng')">崔逞</button>
+      <button type="button" class="btn-jump" data-jump="cui-xiu" onclick="selectPerson('cui-xiu')">崔休</button>
+      <button type="button" class="btn-jump" data-jump="cui-yin" onclick="selectPerson('cui-yin')">崔寅</button>
+      <button type="button" class="btn-jump" data-jump="cui-liang" onclick="selectPerson('cui-liang')">崔亮</button>
+      <button type="button" class="btn-jump" data-jump="cui-guang" onclick="selectPerson('cui-guang')">崔光</button>
+      <button type="button" class="btn-jump" data-jump="cui-hong" onclick="selectPerson('cui-hong')">崔鴻</button>
+    </div>
+
+    <!-- Main 2-Column Tree + Dossier -->
+    <div class="explorer-grid">
+      <div class="tree-viewport" id="tree-viewport">
+        <div class="tree-legend" aria-label="系譜図凡例">
+          <span class="legend-item"><span class="legend-swatch swatch-direct"></span>実線：直系親子</span>
+          <span class="legend-item"><span class="legend-swatch swatch-dashed"></span>破線：同族・遠祖・傍系継承</span>
+          <span class="legend-item"><span class="legend-swatch swatch-cinnabar"></span>朱枠：国史の獄 伏誅／主要処刑</span>
+          <span class="legend-item"><span class="legend-swatch swatch-moss"></span>苔枠：修史・文教・高官主軸</span>
+        </div>
+
+        <div class="tree-stage" id="tree-stage">
+          <svg class="tree-svg-layer" id="tree-svg-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+
+          <div class="branch-headers">
+            <div class="branch-col-head">白馬公系<span class="branch-col-sub">崔玄伯・浩・簡・恬（西祖系）</span></div>
+            <div class="branch-col-head">武陵・斉郡公系<span class="branch-col-sub">崔寛・衡・敞（隴右帰順）</span></div>
+            <div class="branch-col-head">中丞公・大房系<span class="branch-col-sub">崔逞・賾・休・寅（清河大房）</span></div>
+            <div class="branch-col-head">青州南渡・小房系<span class="branch-col-sub">崔道固・僧淵・崔亮</span></div>
+            <div class="branch-col-head">東清河鄃県系<span class="branch-col-sub">崔光・崔鴻（青州南渡）</span></div>
+          </div>
+
+          <div class="tree-generations" id="tree-generations">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Synchronized Dossier Panel -->
+      <aside class="dossier-panel" id="dossier-panel" aria-live="polite" aria-label="人物詳解">
+        <!-- Populated by JS -->
+      </aside>
+    </div>
+  </section>
+
+  <!-- Section 2: 清河崔氏 諸房の整理（東祖・西祖・南祖等） -->
+  <section class="section-block" aria-labelledby="branches-heading">
+    <div class="section-heading-wrap">
+      <h2 class="section-title" id="branches-heading">清河崔氏「諸房」の系統整理と博陵崔氏との区別</h2>
+      <p class="section-sub">『魏書』の立伝単位（清河東武城・東清河鄃・南渡青州系）と、南北朝〜唐代譜学における東祖・西祖・南祖等の呼称との対応関係</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card-wrapper">
+        <article class="branch-card">
+          <span class="branch-card-kicker">第一系統 / 白馬公房（西祖系中核）</span>
+          <h3>崔玄伯・崔浩・崔簡・崔恬の系譜</h3>
+          <p>曹魏の司空・崔林の6世孫にあたる清河東武城の正統。玄伯（崔宏）が道武帝を佐けて北魏草創の制度を建て、長子・崔浩は太武帝のもとで司徒・冀州中正に昇った。しかし太平真君11年（450年）の「国史の獄」で崔浩・崔恬らが伏誅し、清河崔氏の在朝勢力は一度大きな打撃を受けた。</p>
+          <span class="branch-source">出典：魏書 巻24・35・48 / 資治通鑑 巻122・125</span>
+        </article>
+      </div>
+
+      <div class="card-wrapper">
+        <article class="branch-card">
+          <span class="branch-card-kicker">第二系統 / 清河大房（中丞公系）</span>
+          <h3>崔逞・崔賾・崔休・崔寅の系譜</h3>
+          <p>曹魏の中尉・崔琰の6世孫である崔逞に発する系統。崔逞は北魏の御史中丞・尚書となるも罪を得て死を賜り、末子の崔賾が平城に留まって冀州刺史・清河侯を継いだ。一方、広固へ南渡した兄諸子（崔諲ら）の系から崔靈和・崔宗伯が出、その子である崔休・崔寅兄弟が孝文帝期に北帰して「清河大房」の清流を再建した。</p>
+          <span class="branch-source">出典：魏書 巻32・巻69</span>
+        </article>
+      </div>
+
+      <div class="card-wrapper">
+        <article class="branch-card">
+          <span class="branch-card-kicker">第三系統 / 隴右帰順系・青州南渡諸房（小房・臨淄子・東清河鄃）</span>
+          <h3>崔寛、崔道固・僧淵、崔亮、崔光・崔鴻</h3>
+          <p>西晋末の混乱で隴右へ逃れ太武帝西巡時に帰順した崔剖・崔寛・崔衡（武陵公・斉郡公）の一派と、永嘉の乱後に青州へ南渡した諸房（烏衣・青州崔氏）が並立する。青州系のうち歴城・青州で北魏に敗れた崔道固・崔亮・崔光らは平斉民として桑乾へ移されたが、孝文帝・宣武帝期に崔亮（「小崔生」）と崔光（「大崔生」）・崔鴻が再び枢要・修史の地位を築いた。</p>
+          <span class="branch-source">出典：魏書 巻24・66・67 / 資治通鑑 巻145・147</span>
+        </article>
+      </div>
+
+      <div class="card-wrapper">
+        <article class="branch-card">
+          <span class="branch-card-kicker">譜学上の注意 / 東祖・西祖・南祖と博陵崔氏の除外</span>
+          <h3>諸房呼称の整理と博陵安平との明確な峻別</h3>
+          <p>後世の譜学では清河崔氏は「清河大房（逞・休系）・小房（亮ら東武城支流）・青州房・南祖・東祖・西祖」等に分類され、太和19年（495年）以降の姓族分定で「四姓」の首座とされた。これに対し、同じく北魏で繁栄した<strong>崔綽・崔鑒・崔辯・崔挺・崔孝芬・崔季舒</strong>らは<strong>博陵郡安平県（博陵崔氏）</strong>であり、本宗を別にするため本総覧からは完全に除外している。</p>
+          <span class="branch-source">出典（比較対象外）：魏書 巻49・56・57 / 資治通鑑 巻122・158</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Major Events & Guoshi Incident -->
+  <section class="section-block" aria-labelledby="events-heading">
+    <div class="section-heading-wrap">
+      <h2 class="section-title" id="events-heading">主要事績と歴史的画期 — 「国史の獄」から太和の復興まで</h2>
+      <p class="section-sub">『魏書』・『資治通鑑』に記された清河崔氏の政治的転機</p>
+    </div>
+
+    <div class="timeline-list">
+      <article class="timeline-card">
+        <span class="timeline-date">天興年間（398–404年頃）</span>
+        <h3 class="timeline-title">崔玄伯・崔逞による北魏初期官制の整備</h3>
+        <p class="timeline-desc">道武帝の信頼を得た崔玄伯（宏）が天部・吏部の枢機を掌り、同時期に帰順した崔逞は尚書として三十六曹を統括し御史中丞を兼ねた。ただし崔逞は妻と四子を南燕に送った件で死を賜った。</p>
+        <span class="timeline-cite">出典：魏書 巻24（崔玄伯）・巻32（崔逞）・巻35</span>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-date">神䴥4年〜太延元年（431–435年）</span>
+        <h3 class="timeline-title">賢俊の徴召と「姓名・流品」整備をめぐる摩擦</h3>
+        <p class="timeline-desc">太武帝が盧玄・崔綽ら河北の賢俊を中書博士に徴召。崔浩はこれに乗じて姓族・流品を大いに整理しようとしたが、甥の盧玄に「創製立事は時宜を待つべし」と制止されても従わず、諸族の怨みを買った。</p>
+        <span class="timeline-cite">出典：資治通鑑 巻122</span>
+      </article>
+
+      <article class="timeline-card is-crisis">
+        <span class="timeline-date">太平真君11年（450年） / 最大の画期</span>
+        <h3 class="timeline-title">国史の獄 — 崔浩・崔恬らの伏誅と清河本宗の受難</h3>
+        <p class="timeline-desc">崔浩は冀・定・相・幽・并五州の士数十人を郡守に起家させ恭宗（拓跋晃）の反対を押し切ったため、高允に「自らの非を遂げ上と勝を校ぶ、何ぞ堪えん」と危惧された。のち『国書』編年の直筆（拓跋氏の先祖の事績を石碑に刻した件）が太武帝の逆鱗に触れ、崔浩・弟の崔恬ら宗族が伏誅した。</p>
+        <span class="timeline-cite">出典：魏書 巻24・35・48・62 / 資治通鑑 巻125</span>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-date">皇興3年（469年）前後</span>
+        <h3 class="timeline-title">三斉平定と「平斉民」としての平城北徙</h3>
+        <p class="timeline-desc">劉宋の冀州刺史・崔道固と長広太守・崔靈延らが北魏の慕容白曜に敗れ、道固の甥（叔孫）にあたる10歳の崔亮や靈延の子・崔光（孝伯）らが桑乾へ移住し「平斉民」となった。崔亮は傭書で生計を立てつつ李沖の知遇を得た。</p>
+        <span class="timeline-cite">出典：魏書 巻24（崔道固）・巻66（崔亮）・巻67（崔光）</span>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-date">太和11年〜正光年間（487–523年）</span>
+        <h3 class="timeline-title">紀伝体国史への転換と崔光・崔鴻・崔休の活躍</h3>
+        <p class="timeline-desc">孝文帝の命で崔光と李彪が崔浩・高允の編年体国書を紀伝体へ改め、のちに崔鴻が『十六国春秋』を編む礎となった。崔光は「二十年後に司空」の予言通り太傅・司徒に至り、崔休も孝文帝の侍席に列して清河大房の威信を取り戻した。</p>
+        <span class="timeline-cite">出典：魏書 巻7下・62・67・69</span>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-date">景明〜永平元年（500–508年）</span>
+        <h3 class="timeline-title">御史中尉・崔亮の弾劾と京兆王元愉の乱の明暗</h3>
+        <p class="timeline-desc">宣武帝期、御史中尉の崔亮は外戚・高肇の意を承けて北海王詳・茹皓・劉冑や元聡の貪縦を弾劾した。一方、永平元年（508年）の京兆王元愉の反乱では、清河の崔伯驥が従わず殺害されて東海太守を追贈されたのに対し、崔朏（崔衡の子）は乱に与して伏法した。</p>
+        <span class="timeline-cite">出典：魏書 巻21上・24・66・68・93 / 資治通鑑 巻145・147</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: Sortable Prosopography Table -->
+  <section class="section-block" aria-labelledby="table-heading">
+    <div class="section-heading-wrap">
+      <h2 class="section-title" id="table-heading">清河崔氏 人物・官職・出典一覧表</h2>
+      <p class="section-sub">行をクリックすると上の系譜図と詳解パネルが該当人物へ連動します。</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="kiln-table" id="prosopography-table">
+        <thead>
+          <tr>
+            <th><button type="button" class="sort-btn" onclick="sortTable('name')">氏名（字） <span id="sort-ind-name"></span></button></th>
+            <th><button type="button" class="sort-btn" onclick="sortTable('branchLabel')">系統・諸房 <span id="sort-ind-branchLabel"></span></button></th>
+            <th><button type="button" class="sort-btn" onclick="sortTable('gen')">世代 <span id="sort-ind-gen"></span></button></th>
+            <th>主要官職・爵位</th>
+            <th>主要事績</th>
+            <th><button type="button" class="sort-btn" onclick="sortTable('sources')">出典（魏書・資治通鑑） <span id="sort-ind-sources"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Sources Footer -->
+  <footer class="sources-footer">
+    <div>
+      <h3>主要典拠・参照巻数一覧</h3>
+      <p>
+        <strong>『魏書』</strong>：巻2（太祖紀）・巻4上/下（世祖紀）・巻7下（高祖紀）・巻8（世宗紀）・巻21上（北海王詳伝等）・巻24（崔玄伯・崔徽・崔寛・崔衡・崔敞・崔鍾・崔朏・崔道固・崔僧淵・崔伯驥）・巻27（穆亮伝）・巻28（陸俟・源賀等）・巻31（于忠伝）・巻32（崔逞・崔適・崔賾）・巻33（封懿・封叡伝）・巻35（崔浩伝）・巻43（房法寿・崔思安等）・巻48（高允伝）・巻62（李彪伝）・巻66（崔亮伝）・巻67（崔光・崔鴻伝）・巻68（甄琛・高聡伝）・巻69（崔休・崔寅伝）・巻72（賈思同・崔光韶）・巻83上（外戚伝）・巻93（茹皓伝）。
+      </p>
+    </div>
+    <div>
+      <h3>『資治通鑑』参照巻数および編集注記</h3>
+      <p>
+        <strong>『資治通鑑』</strong>：巻122（太延年間・崔浩と盧玄・李順の推挙と姓族論争）・巻125（太平真君11年・崔浩と恭宗の対立、高允の予見と国史の獄）・巻145（景明年間・中尉崔亮による北海王詳・茹皓らの弾劾）・巻147（永平元年・京兆王愉の乱における崔伯驥の殉節）。<br>
+        <strong>除外基準</strong>：『魏書』巻49（崔鑒）・巻56（崔辯）・巻57（崔挺）・『資治通鑑』巻122（崔綽）・巻158・171（崔季舒）等は博陵郡安平県（博陵崔氏）に属するため除外しています。
+      </p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+const BRANCH_NAMES = {
+  baima: `白馬公系（西祖・玄伯系）`,
+  wuling: `武陵・斉郡公系（隴右帰順）`,
+  dafang: `中丞公・清河大房系（逞・休系）`,
+  qingzhou: `青州南渡・小房系（道固・亮系）`,
+  dongqinghe: `東清河鄃県系（光・鴻系）`
+};
+
+const PEOPLE = [
+  {
+    id: `cui-lin`,
+    name: `崔林`,
+    zi: `德儒`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 1,
+    origin: `清河郡東武城人`,
+    offices: `曹魏の司空・安陽亭侯`,
+    summary: `曹魏の三公（司空）を務めた清河崔氏の遠祖。崔玄伯（崔宏）はその6世孫にあたり、白馬公系の名門的起点となった。`,
+    events: [],
+    parents: [],
+    kinNotes: `6世孫：崔玄伯（崔宏）`,
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-yan`,
+    name: `崔琰`,
+    zi: `季珪`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 1,
+    origin: `清河郡東武城人`,
+    offices: `曹魏の中尉`,
+    summary: `曹魏の名臣・中尉。清河大房の祖である崔逞はその6世孫、青州・臨淄子系の崔道固はその8世孫と記され、東武城諸房の多くが遠祖と仰いだ。`,
+    events: [],
+    parents: [],
+    kinNotes: `6世孫：崔逞 / 8世孫：崔道固`,
+    dashedParents: [],
+    sources: `魏書 巻24・巻32`
+  },
+  {
+    id: `cui-yue`,
+    name: `崔悅`,
+    zi: `道儒`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 2,
+    origin: `清河郡東武城人`,
+    offices: `後趙の司徒左長史・関内侯`,
+    summary: `崔玄伯の祖父。後趙の石虎に仕えて司徒左長史・関内侯となり、父・崔潛とともに才学を以て世に知られた。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-lin`],
+    kinNotes: `遠祖：崔林 / 子：崔潛`,
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-tong`,
+    name: `崔彤`,
+    zi: `—`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 2,
+    origin: `清河郡東武城人`,
+    offices: `西晋・南陽王保の属僚、のち沮渠氏・李暠に仕官`,
+    summary: `西晋末の混乱期に南陽王司馬保に随って隴右へ避地し、北涼（沮渠氏）や西涼（李暠）に仕えた清河崔氏の西遷支流の祖。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-lin`],
+    kinNotes: `子：崔剖`,
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-yu`,
+    name: `崔諒・崔遇・崔瑜`,
+    zi: `—`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 2,
+    origin: `清河郡東武城人`,
+    offices: `晋・中書令（諒）／石虎・特進（遇）／黄門郎（瑜）`,
+    summary: `崔逞の曾祖・祖父・父にあたる三代。西晋から後趙にかけてそれぞれ高位を歴任し、清河大房の門地を保った。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-yan`],
+    kinNotes: `遠祖：崔琰 / 子：崔適・崔逞`,
+    sources: `魏書 巻32`
+  },
+  {
+    id: `cui-qian`,
+    name: `崔潛`,
+    zi: `—`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 3,
+    origin: `清河郡東武城人`,
+    offices: `前燕（慕容暐）の黄門侍郎`,
+    summary: `崔玄伯の父。才学と書法で名高く、兄の崔渾を悼む誄の自筆草本は延昌初に王遵業に発見され、後代の書家・姚元標も「己に過ぐ」と絶賛した。`,
+    events: [],
+    parents: [`cui-yue`],
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-pou`,
+    name: `崔剖`,
+    zi: `伯宗`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 3,
+    origin: `清河郡東武城人（隴右在住）`,
+    offices: `追贈：散騎常侍・鎮西将軍・涼州刺史・武陵公（諡・元）`,
+    summary: `常に東土への帰還を懐い、太武帝の西巡にあたり同義の士を率いて長子・崔寛を遣わし帰順した。入朝途上で病没したが誠節を称えられ武陵公を追贈された。`,
+    events: [],
+    parents: [`cui-tong`],
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-xuanbo`,
+    name: `崔玄伯（崔宏）`,
+    zi: `玄伯`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 4,
+    origin: `清河郡東武城人`,
+    offices: `北魏の吏部尚書・天部大人・白馬公`,
+    summary: `本名は宏、高祖の諱を避け字の玄伯で記される。少時「冀州神童」と称され、苻融・苻堅・慕容垂に仕え「王佐之才」と評された。北魏太祖に帰順して官制・朝儀・文誥の整備を主導し、太祖崩御時の混乱も鎮定した清河本宗の中興の祖。`,
+    events: [],
+    parents: [`cui-qian`],
+    dashedParents: [],
+    kinNotes: `弟：崔徽 / 子：崔浩・崔簡・崔恬`,
+    sources: `魏書 巻24・巻33・巻35`
+  },
+  {
+    id: `cui-hui`,
+    name: `崔徽`,
+    zi: `玄猷`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 4,
+    origin: `清河郡東武城人`,
+    offices: `秘書監・貝丘侯・平西将軍・行楽安王傅・済南公（諡・元公）`,
+    summary: `玄伯の弟。文才に優れ、年少の楽安王拓跋範に従って長安を鎮守。政務は大体を存して小事に拘らず、賓客・後進を懇切に導いた。真君4年（443年）卒。`,
+    events: [],
+    parents: [`cui-qian`],
+    dashedParents: [],
+    kinNotes: `兄：崔玄伯`,
+    sources: `魏書 巻24・巻28`
+  },
+  {
+    id: `cui-kuan`,
+    name: `崔寬`,
+    zi: `景仁`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 4,
+    origin: `清河郡東武城人`,
+    offices: `威遠将軍・岐陽令・沂水男`,
+    summary: `父・崔剖の命を受けて太武帝のもとへ赴き帰順の誠を捧げた。使者と共に西へ戻り初附の民を安撫し、のちに子・崔衡が父祖の武陵公を継いだ。`,
+    events: [],
+    parents: [`cui-pou`],
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-cheng`,
+    name: `崔逞`,
+    zi: `叔祖`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 4,
+    origin: `清河郡東武城人`,
+    offices: `北魏の尚書（三十六曹を録す）・御史中丞`,
+    summary: `崔琰の6世孫。前燕で著作郎として『燕記』を撰し、前秦・東晋・後燕を歴仕したのち北魏太祖に帰順し重用された。しかし平城への内徙に際し、妻・張氏と四子を冀州に留めて南燕の慕容徳に帰順させた件が咎められ死を賜った。`,
+    events: [`history`],
+    parents: [`cui-yu`],
+    dashedParents: [],
+    kinNotes: `兄：崔適 / 子：崔義・崔諲・崔禕・崔嚴・崔賾`,
+    sources: `魏書 巻32`
+  },
+  {
+    id: `cui-shi`,
+    name: `崔適`,
+    zi: `寧祖`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 4,
+    origin: `清河郡東武城人`,
+    offices: `慕容垂の尚書左丞・范陽・昌黎二郡太守`,
+    summary: `崔逞の兄で当時名望が高かった。曾孫に崔延壽（冀州主簿）、玄孫に崔隆宗（冀州中正・長史、孝と諡される）、その子に崔敬保がある。`,
+    events: [],
+    parents: [`cui-yu`],
+    dashedParents: [],
+    kinNotes: `弟：崔逞 / 玄孫：崔隆宗`,
+    sources: `魏書 巻32`
+  },
+  {
+    id: `cui-ji`,
+    name: `崔瓊・崔輯`,
+    zi: `—`,
+    branch: `qingzhou`,
+    branchLabel: BRANCH_NAMES.qingzhou,
+    col: 3,
+    gen: 4,
+    origin: `清河郡東武城人（青州へ南徙）`,
+    offices: `慕容垂の車騎属（瓊）／劉宋の泰山太守（輯）`,
+    summary: `崔道固の祖父と父。崔輯は青州へ南徙して泰山太守となり、庶子であった道固の器量を「或は能く門戸を興さん」と見抜いた。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-yan`],
+    kinNotes: `遠祖：崔琰 / 子：崔道固`,
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-kuang`,
+    name: `崔曠`,
+    zi: `—`,
+    branch: `dongqinghe`,
+    branchLabel: BRANCH_NAMES.dongqinghe,
+    col: 4,
+    gen: 4,
+    origin: `東清河郡鄃県人`,
+    offices: `劉宋の楽陵太守`,
+    summary: `南燕の慕容徳に従って黄河を南へ渡り、青州の時水に定住した。慕容氏の滅亡後は劉宋に仕えて楽陵太守となった。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-yan`],
+    kinNotes: `子：崔靈延 / 孫：崔光`,
+    sources: `魏書 巻67`
+  },
+  {
+    id: `cui-hao`,
+    name: `崔浩`,
+    zi: `伯淵`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `司徒・東郡公・冀州中正・著作郎`,
+    summary: `玄伯の長子。経史・陰陽・兵法に通じ太武帝の帷幄で謀主を務め、李順や盧玄ら賢俊を推挙した。一方で姓族・流品の整備を強行して盧玄の諫めを退け（通鑑巻122）、五州の士を郡守に直任して恭宗と激しく対立、高允に破滅を予見された（通鑑巻125・魏書巻48）。太平真君11年（450年）、編年『国書』の直筆をめぐる「国史の獄」により伏誅。`,
+    eventNote: `国史の獄（450年）：『国書』の石刻公表と平素の専横が太武帝の怒りを買い、清河崔氏・姻戚の名族に及ぶ大獄の主因となって処刑された（魏書巻35・通鑑巻125）。`,
+    events: [`guoshi`, `history`],
+    parents: [`cui-xuanbo`],
+    dashedParents: [],
+    kinNotes: `弟：崔簡・崔恬 / 姪女が封叡に嫁す`,
+    sources: `魏書 巻24・27・35・48・62 / 資治通鑑 巻122・125`
+  },
+  {
+    id: `cui-jian`,
+    name: `崔簡`,
+    zi: `沖亮（一名・覽）`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `中書侍郎・征虜将軍・五等侯・参著作事`,
+    summary: `玄伯の次子。学問を好み書法で名を知られ、国史編纂（著作事）に参画した。世祖の寵臣・翟黒子が収賄発覚に際して相談した際、正直に告白すべきとする高允に対し、崔簡（崔覧）は罪を恐れて隠諱するよう助言した（魏書巻48）。`,
+    events: [`history`],
+    parents: [`cui-xuanbo`],
+    dashedParents: [],
+    sources: `魏書 巻24・巻48`
+  },
+  {
+    id: `cui-tian`,
+    name: `崔恬`,
+    zi: `叔玄（小名・白）`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `給事中・繹幕子・上党太守・平南将軍・豫州刺史・陽武侯`,
+    summary: `玄伯の三子。内外の要職を歴任し陽武侯に進爵したが、太平真君11年（450年）に兄・崔浩の国史の獄に連座して伏誅した。`,
+    eventNote: `国史の獄（450年）：兄・崔浩の獄に連座して誅殺され、白馬公系は嫡流・弟系ともに大打撃を受けた（魏書巻24）。`,
+    events: [`guoshi`],
+    parents: [`cui-xuanbo`],
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-heng`,
+    name: `崔衡`,
+    zi: `伯玉`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `内秘書中散・内都坐令・武陵公・泰州刺史・斉郡公（諡・惠公）`,
+    summary: `崔寛の長子。孝行で知られ、崔浩の書法を学んで酷似し御覧の詔命を多く書写した。李沖・李元愷・程駿を推挙して名器となし、河東飢饉では勧農策を徹底して一年で盗賊を鎮めた。`,
+    events: [],
+    parents: [`cui-kuan`],
+    dashedParents: [],
+    kinNotes: `弟：崔恕 / 子：崔敞・崔鍾・崔朏`,
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-shu`,
+    name: `崔恕`,
+    zi: `—`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `尚書郎`,
+    summary: `崔寛の次子、崔衡の弟。尚書郎を務めた。`,
+    events: [],
+    parents: [`cui-kuan`],
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-jin`,
+    name: `崔義・崔諲・崔禕・崔嚴`,
+    zi: `—`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 5,
+    origin: `清河郡東武城人（広固・江南へ南渡）`,
+    offices: `劉宋の冀州刺史（崔諲）`,
+    summary: `崔逞の諸子。父の命を受けた母・張氏と共に冀州から広固（南燕）へ逃れ、のち劉宋に仕えた。特に崔諲は劉宋の冀州刺史となり、太武帝が対抗して弟の崔賾を北魏の冀州刺史に任じる契機となった。`,
+    events: [],
+    parents: [`cui-cheng`],
+    dashedParents: [],
+    kinNotes: `弟：崔賾 / 孫・曾孫世代に崔靈和・崔宗伯・崔休が出る`,
+    sources: `魏書 巻32`
+  },
+  {
+    id: `cui-ze`,
+    name: `崔賾`,
+    zi: `泰沖`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `太子洗馬・散騎常侍・清河侯・平東将軍・冀州刺史・大鴻臚`,
+    summary: `崔逞の末子。ただ一人父と共に平城に留まる。劉宋が兄の崔諲を冀州刺史に用いたと聞いた太武帝より「我豈に冀州無からんや」と北魏の冀州刺史に抜擢され、大鴻臚として楊難當を南秦王に策拝した。真君初に卒。`,
+    events: [],
+    parents: [`cui-cheng`],
+    dashedParents: [],
+    sources: `魏書 巻32`
+  },
+  {
+    id: `cui-daogu`,
+    name: `崔道固`,
+    zi: `季堅`,
+    branch: `qingzhou`,
+    branchLabel: BRANCH_NAMES.qingzhou,
+    col: 3,
+    gen: 5,
+    origin: `清河郡東武城人（青州在住）`,
+    offices: `劉宋の冀州刺史・北魏の臨淄子`,
+    summary: `崔琰の8世孫。嫡母兄に軽んじられるも才識で身を起こし、劉宋の冀州刺史として歴城を守った。慕容白曜の三斉平定に降って平城へ内徙し、同族の崔亮らを庇護した縁を持つ。子に景徽（平州刺史）・景業（昌国子）・景淵（平斉太守）。`,
+    events: [`pingqi`],
+    parents: [`cui-ji`],
+    dashedParents: [],
+    kinNotes: `従弟：崔僧淵 / 族孫：崔亮`,
+    sources: `魏書 巻24・巻66・巻67`
+  },
+  {
+    id: `cui-sengyuan`,
+    name: `崔僧淵`,
+    zi: `—`,
+    branch: `qingzhou`,
+    branchLabel: BRANCH_NAMES.qingzhou,
+    col: 3,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `尚書儀曹郎・青州中正・広陵王羽諮議参軍・顕武将軍`,
+    summary: `崔道固の従弟。兄弟に連座して薄骨律鎮へ徙されたが太和初に帰還を許され、仏経と文学で孝文帝の知遇を得た。黄郭の海賊を大破し、南斉の崔慧景による誘降の書簡を毅然と退けた。`,
+    events: [`pingqi`],
+    parents: [],
+    dashedParents: [`cui-ji`],
+    kinNotes: `従兄：崔道固 / 子：崔伯驎・崔伯驥・崔伯鳳・崔祖螭ら`,
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-yuansun`,
+    name: `崔元孫`,
+    zi: `—`,
+    branch: `qingzhou`,
+    branchLabel: BRANCH_NAMES.qingzhou,
+    col: 3,
+    gen: 5,
+    origin: `清河郡東武城人`,
+    offices: `劉宋の尚書郎`,
+    summary: `崔亮の父。劉宋の明帝（劉彧）の命で青州の叛将・沈文秀を討伐した際、文秀に害された。遺児の崔亮は母・房氏に連れられて叔祖の崔道固を頼った。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-ji`],
+    kinNotes: `子：崔亮 / 叔父輩：崔道固`,
+    sources: `魏書 巻66`
+  },
+  {
+    id: `cui-lingyan`,
+    name: `崔靈延`,
+    zi: `—`,
+    branch: `dongqinghe`,
+    branchLabel: BRANCH_NAMES.dongqinghe,
+    col: 4,
+    gen: 5,
+    origin: `東清河郡鄃県人`,
+    offices: `劉宋の龍驤将軍・長広太守`,
+    summary: `崔曠の子、崔光の父。劉宋の冀州刺史・崔道固と共に北魏軍（慕容白曜）に抗戦して敗れ、これにより子の崔光らが平斉民として北徙することとなった。`,
+    events: [`pingqi`],
+    parents: [`cui-kuang`],
+    dashedParents: [],
+    sources: `魏書 巻67`
+  },
+  {
+    id: `cui-feng-wife`,
+    name: `崔氏（封叡の妻）`,
+    zi: `—`,
+    branch: `baima`,
+    branchLabel: BRANCH_NAMES.baima,
+    col: 0,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `渤海封氏（封叡）の室`,
+    summary: `崔浩の弟の娘。渤海蓨県の名門・封懿の孫である封叡に嫁し、尚書左丞の封良や封衡を生んだ。『魏書』巻33は同堂兄弟でも母・妻の門地（「崔氏の壻」）により士庶の格差が生じたと特筆する。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-hao`],
+    kinNotes: `伯父：崔浩 / 夫：封叡 / 子：封良・封衡`,
+    sources: `魏書 巻33`
+  },
+  {
+    id: `cui-chang`,
+    name: `崔敞`,
+    zi: `公世`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `斉郡侯・平原相・鉅鹿太守・趙郡太守`,
+    summary: `崔衡の長子。性質は狷急で刺史の楊椿と弾劾し合い免官されたことがある。弟・崔朏の謀反（元愉の乱）に連座し一家籍没となったが、黄木軍主韓文殊に匿われ、正光中に禁錮を解かれ斉郡侯に復した。`,
+    events: [`yu`],
+    parents: [`cui-heng`],
+    dashedParents: [],
+    kinNotes: `弟：崔鍾・崔朏`,
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-zhong`,
+    name: `崔鍾`,
+    zi: `公祿`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `尚書郎・国子博士・司徒右長史・金紫光禄大夫・冀州大中正`,
+    summary: `崔衡の次子。出後（養子）の身であったため弟・崔朏の罪を免れた。しかし兄・崔敞の没後に財物を貪り、敞の子・崔積ら3人を兄の実子ではないと誣告したため士人に憎まれ、爾朱世隆の奏上により除官・終身不歯となった。`,
+    events: [],
+    parents: [`cui-heng`],
+    dashedParents: [],
+    sources: `魏書 巻24`
+  },
+  {
+    id: `cui-fei`,
+    name: `崔朏`,
+    zi: `—`,
+    branch: `wuling`,
+    branchLabel: BRANCH_NAMES.wuling,
+    col: 1,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `治書侍御史・京兆王愉録事参軍`,
+    summary: `崔衡の三子。学問を好み文才に秀でたが、京兆王元愉の録事参軍在任中、永平元年（508年）に元愉の謀反に荷担し、鎮圧後に伏法した。`,
+    eventNote: `京兆王元愉の乱（508年）：冀州で挙兵した元愉に与して敗れ、兄・崔敞の家も一時籍没に追い込まれた（魏書巻24・通鑑巻147）。`,
+    events: [`yu`],
+    parents: [`cui-heng`],
+    dashedParents: [],
+    sources: `魏書 巻24 / 資治通鑑 巻147（乱の経緯）`
+  },
+  {
+    id: `cui-zongbo`,
+    name: `崔宗伯（父：靈和）`,
+    zi: `—`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `劉宋の員外散騎侍郎（靈和）／追贈・清河太守（宗伯）`,
+    summary: `崔逞の孫・崔靈和と、その子で崔休・崔寅の父にあたる崔宗伯。南渡した崔逞の諸子の系統を継ぎ、宗伯は宣武帝（世宗）の初めに清河太守を追贈された。`,
+    events: [],
+    parents: [],
+    dashedParents: [`cui-jin`],
+    kinNotes: `高祖父：崔逞 / 子：崔休・崔寅`,
+    sources: `魏書 巻69`
+  },
+  {
+    id: `cui-boji`,
+    name: `崔伯驥（附：伯驎・祖螭ら）`,
+    zi: `—`,
+    branch: `qingzhou`,
+    branchLabel: BRANCH_NAMES.qingzhou,
+    col: 3,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `京兆王愉法曹参軍・追贈東海太守`,
+    summary: `崔僧淵の次子。永平元年（508年）の京兆王元愉の反乱にあたり、ただ一人屈従を拒んで殺害され、忠節を称えられて東海太守を追贈された（通鑑巻147・魏書巻24）。長兄・伯驎は大乗賊討伐で戦死、三兄・伯鳳は丹谷で戦死、弟・祖螭は普泰初に反乱を起こした。`,
+    eventNote: `京兆王元愉の乱（508年）：同族の崔朏が乱に与したのとは対照的に、法曹参軍・崔伯驥は反乱軍に屈せず殉節した（資治通鑑巻147・魏書巻24）。`,
+    events: [`yu`],
+    parents: [`cui-sengyuan`],
+    dashedParents: [],
+    sources: `魏書 巻24 / 資治通鑑 巻147`
+  },
+  {
+    id: `cui-liang`,
+    name: `崔亮`,
+    zi: `敬儒`,
+    branch: `qingzhou`,
+    branchLabel: BRANCH_NAMES.qingzhou,
+    col: 3,
+    gen: 6,
+    origin: `清河郡東武城人`,
+    offices: `中書博士・議郎・尚書二千石郎・御史中尉`,
+    summary: `10歳で慕容白曜による三斉平定に遭い桑乾へ北徙（平斉民）。貧困の中で傭書しつつ、李沖の蔵書に頼ろうとする従兄・崔光に対し「市で書を観るべし」と気骨を示した。李沖に「小崔生峭整清徹」と抜擢され、御史中尉として北海王詳・茹皓・劉冑（通鑑巻145・魏書巻21上/93）や高聡（魏書巻68）を弾劾した。`,
+    eventNote: `平斉民からの立身と弾劾：三斉平定に伴う北徙の逆境から御史中尉へ昇り、高肇の信任下で諸王・近臣を峻烈に糾弾した（魏書巻66・通鑑巻145）。`,
+    events: [`pingqi`],
+    parents: [`cui-yuansun`],
+    dashedParents: [],
+    kinNotes: `従兄：崔光 / 叔祖：崔道固`,
+    sources: `魏書 巻21上・巻66・巻68・巻93 / 資治通鑑 巻145`
+  },
+  {
+    id: `cui-guang`,
+    name: `崔光`,
+    zi: `長仁（本名・孝伯）`,
+    branch: `dongqinghe`,
+    branchLabel: BRANCH_NAMES.dongqinghe,
+    col: 4,
+    gen: 6,
+    origin: `東清河郡鄃県人`,
+    offices: `中書博士・侍中・著作・太常卿・斉州大中正・太傅・司徒`,
+    summary: `平斉民として北徙後、李沖に「大崔生寬和篤雅」と重んじられた。太和末に李彪と国書を撰して編年体から紀伝体へ改め（魏書巻7下・62）、彪の失脚後も白衣修史の彪に著作の職を譲ろうと上表した。孝文帝より「二十年後に司空」と予言され三朝に歴事。霊太后の王公第宅への頻幸を切諫し（巻67）、于忠の専権下でも徳望を保った（巻31・83上）。`,
+    eventNote: `修史と諫言：李彪と共に紀伝体の魏史を確立し、さらに族弟の崔鴻へと修史の精神を繋いだ。宮省を出ずして台傅に至った名臣（魏書巻62・67）。`,
+    events: [`pingqi`, `history`],
+    parents: [`cui-lingyan`],
+    dashedParents: [],
+    kinNotes: `従弟：崔亮 / 族弟：崔榮先 / 一族：崔鴻`,
+    sources: `魏書 巻7下・31・62・67・83上`
+  },
+  {
+    id: `cui-xiu`,
+    name: `崔休`,
+    zi: `惠盛`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 7,
+    origin: `清河郡東武城人`,
+    offices: `尚書主客郎・通直正員郎・兼給事黄門侍郎`,
+    summary: `崔逞の玄孫、清河大房の代表。少くして孤貧ながら自立し、秀才に挙げられて入京。宋弁・邢巒と親交を結び、王嶷に重んじられて姉を嫁がせ、妹は孝文帝の嬪に迎えられた。軍旅の合間も手から書を離さず、孝文帝の侍席に列して厚遇された。`,
+    events: [],
+    parents: [`cui-zongbo`],
+    dashedParents: [],
+    kinNotes: `弟：崔寅`,
+    sources: `魏書 巻69`
+  },
+  {
+    id: `cui-yin`,
+    name: `崔寅`,
+    zi: `敬禮`,
+    branch: `dafang`,
+    branchLabel: BRANCH_NAMES.dafang,
+    col: 2,
+    gen: 7,
+    origin: `清河郡東武城人`,
+    offices: `太子洗馬`,
+    summary: `崔宗伯の子、崔休の弟。『魏書』巻69の崔休伝に附して立伝される。太子洗馬を務め、兄・崔休と共に清河大房（逞系）の門望を復興させたが早逝した。`,
+    events: [],
+    parents: [`cui-zongbo`],
+    dashedParents: [],
+    kinNotes: `兄：崔休`,
+    sources: `魏書 巻69`
+  },
+  {
+    id: `cui-hong`,
+    name: `崔鴻`,
+    zi: `彥鸞`,
+    branch: `dongqinghe`,
+    branchLabel: BRANCH_NAMES.dongqinghe,
+    col: 4,
+    gen: 7,
+    origin: `東清河郡鄃県人`,
+    offices: `散騎常侍・給事黄門侍郎（史官・『十六国春秋』撰者）`,
+    summary: `東清河の崔氏、崔光と同族。『魏書』巻67に崔光伝の末尾に附して立伝され、史評において「鴻は古今を博綜し、立言を事と為す、亦た才志の士なるかな」と讃えられた。五胡十六国の歴史を網羅した『十六国春秋』を撰述し、北朝史学に不朽の功績を残した。`,
+    events: [`history`],
+    parents: [],
+    dashedParents: [`cui-guang`],
+    kinNotes: `同族先達：崔光`,
+    sources: `魏書 巻67`
+  }
+];
+
+let activeBranch = `all`;
+let activeEvent = `none`;
+let searchQuery = ``;
+let selectedId = `cui-hao`;
+let sortKey = `gen`;
+let sortAsc = true;
+
+function getPerson(id) {
+  return PEOPLE.find(function(p) { return p.id === id; }) || null;
+}
+
+function getAncestorsAndDescendants(id) {
+  const set = new Set();
+  if (!id) return set;
+  set.add(id);
+
+  const upQueue = [id];
+  while (upQueue.length > 0) {
+    const cur = upQueue.shift();
+    const p = getPerson(cur);
+    if (!p) continue;
+    const allParents = p.parents.concat(p.dashedParents);
+    allParents.forEach(function(pid) {
+      if (!set.has(pid)) {
+        set.add(pid);
+        upQueue.push(pid);
+      }
+    });
+  }
+
+  const downQueue = [id];
+  while (downQueue.length > 0) {
+    const cur = downQueue.shift();
+    PEOPLE.forEach(function(child) {
+      const allParents = child.parents.concat(child.dashedParents);
+      if (allParents.indexOf(cur) !== -1 && !set.has(child.id)) {
+        set.add(child.id);
+        downQueue.push(child.id);
+      }
+    });
+  }
+  return set;
+}
+
+function matchesSearch(p) {
+  if (!searchQuery) return false;
+  const q = searchQuery.toLowerCase();
+  const hay = (p.name + ` ` + p.zi + ` ` + p.offices + ` ` + p.summary + ` ` + p.sources).toLowerCase();
+  return hay.indexOf(q) !== -1;
+}
+
+function renderTree() {
+  const container = document.getElementById(`tree-generations`);
+  if (!container) return;
+
+  const lineageSet = getAncestorsAndDescendants(selectedId);
+  const gens = [1, 2, 3, 4, 5, 6, 7];
+  const genTitles = {
+    1: `第I世代（曹魏・遠祖）`,
+    2: `第II世代（西晋〜後趙）`,
+    3: `第III世代（前燕・前秦・隴右）`,
+    4: `第IV世代（北魏太祖帰順・南渡）`,
+    5: `第V世代（世祖期・国史の獄・三斉）`,
+    6: `第VI世代（高祖〜世宗期・平斉民台頭）`,
+    7: `第VII世代（太和復興・修史大成）`
+  };
+
+  let html = ``;
+  gens.forEach(function(g) {
+    const genPeople = PEOPLE.filter(function(p) { return p.gen === g; });
+    if (genPeople.length === 0) return;
+
+    html += `<div class="gen-row" data-gen="${g}">`;
+    html += `<div class="gen-badge">${genTitles[g]}</div>`;
+
+    for (let c = 0; c < 5; c++) {
+      const cellPeople = genPeople.filter(function(p) { return p.col === c; });
+      html += `<div class="gen-cell">`;
+      cellPeople.forEach(function(p) {
+        const isSelected = p.id === selectedId;
+        const isLineage = !isSelected && lineageSet.has(p.id);
+        const branchMatch = activeBranch === `all` || p.branch === activeBranch;
+        const eventMatch = activeEvent === `none` || p.events.indexOf(activeEvent) !== -1;
+        const searchHit = matchesSearch(p);
+
+        let dimmed = false;
+        if (!branchMatch) dimmed = true;
+        if (activeEvent !== `none` && !eventMatch) dimmed = true;
+        if (searchQuery && !searchHit) dimmed = true;
+
+        const classes = [`node-btn`];
+        if (isSelected) classes.push(`is-selected`);
+        else if (isLineage) classes.push(`is-lineage`);
+
+        if (p.events.indexOf(`guoshi`) !== -1) classes.push(`is-cinnabar`);
+        else if (p.events.indexOf(`history`) !== -1) classes.push(`is-moss`);
+
+        if (dimmed && !isSelected) classes.push(`is-dimmed`);
+        if (searchHit && searchQuery) classes.push(`is-match`);
+
+        let badgeHtml = ``;
+        if (p.events.indexOf(`guoshi`) !== -1) {
+          badgeHtml = `<span class="node-tag-inline">国史の獄 伏誅</span>`;
+        } else if (p.events.indexOf(`yu`) !== -1) {
+          badgeHtml = `<span class="node-tag-inline">元愉の乱 関係</span>`;
+        }
+
+        html += `<button type="button" class="${classes.join(' ')}" id="node-${p.id}" data-person-id="${p.id}" onclick="selectPerson('${p.id}')">`;
+        html += `<span class="node-name"><span>${p.name}</span><span class="node-zi">${p.zi !== '—' ? '字:' + p.zi : ''}</span></span>`;
+        html += `<span class="node-title">${p.offices}</span>`;
+        html += badgeHtml;
+        html += `</button>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+  updateQuickJumpButtons();
+  requestAnimationFrame(drawTreeEdges);
+}
+
+function drawTreeEdges() {
+  const svg = document.getElementById(`tree-svg-layer`);
+  const stage = document.getElementById(`tree-stage`);
+  if (!svg || !stage) return;
+
+  const stageRect = stage.getBoundingClientRect();
+  if (stageRect.width === 0 || stageRect.height === 0) return;
+
+  svg.setAttribute(`viewBox`, `0 0 ` + stageRect.width + ` ` + stageRect.height);
+
+  const lineageSet = getAncestorsAndDescendants(selectedId);
+  let paths = ``;
+
+  PEOPLE.forEach(function(child) {
+    const childEl = document.getElementById(`node-` + child.id);
+    if (!childEl) return;
+    const cRect = childEl.getBoundingClientRect();
+    const cx = cRect.left - stageRect.left + cRect.width / 2;
+    const cy = cRect.top - stageRect.top;
+
+    function addEdge(parentId, isDashed) {
+      const parentEl = document.getElementById(`node-` + parentId);
+      if (!parentEl) return;
+      const pRect = parentEl.getBoundingClientRect();
+      const px = pRect.left - stageRect.left + pRect.width / 2;
+      const py = pRect.top - stageRect.top + pRect.height;
+
+      const midY = py + (cy - py) * 0.5;
+      const d = `M ` + px + ` ` + py + ` L ` + px + ` ` + midY + ` L ` + cx + ` ` + midY + ` L ` + cx + ` ` + cy;
+
+      const inLineage = lineageSet.has(parentId) && lineageSet.has(child.id);
+      const strokeColor = inLineage ? `var(--secondary)` : (isDashed ? `var(--secondary)` : `var(--outline-variant)`);
+      const strokeWidth = inLineage ? `2.2` : `1.3`;
+      const opacity = inLineage ? `0.95` : `0.75`;
+      const dashAttr = isDashed ? ` stroke-dasharray="4 3"` : ``;
+
+      paths += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-opacity="${opacity}"${dashAttr} />`;
+    }
+
+    child.parents.forEach(function(pid) { addEdge(pid, false); });
+    child.dashedParents.forEach(function(pid) { addEdge(pid, true); });
+  });
+
+  svg.innerHTML = paths;
+}
+
+function renderDossier() {
+  const panel = document.getElementById(`dossier-panel`);
+  if (!panel) return;
+  const p = getPerson(selectedId);
+  if (!p) return;
+
+  const parentsList = p.parents.concat(p.dashedParents).map(getPerson).filter(Boolean);
+  const childrenList = PEOPLE.filter(function(other) {
+    return other.parents.indexOf(p.id) !== -1 || other.dashedParents.indexOf(p.id) !== -1;
+  });
+
+  let html = ``;
+  html += `<div class="dossier-head">`;
+  html += `<span class="dossier-branch-tag">${p.branchLabel}</span>`;
+  html += `<h3 class="dossier-name">${p.name}</h3>`;
+  html += `<div class="dossier-meta">字：${p.zi} ／ 本貫：${p.origin} ／ 第${p.gen}世代</div>`;
+  html += `</div>`;
+
+  html += `<div>`;
+  html += `<div class="dossier-section-label">主要官職・爵位・諡号</div>`;
+  html += `<div class="dossier-office">${p.offices}</div>`;
+  html += `</div>`;
+
+  html += `<div>`;
+  html += `<div class="dossier-section-label">事績・人物評価</div>`;
+  html += `<p class="dossier-deeds">${p.summary}</p>`;
+  html += `</div>`;
+
+  if (p.eventNote) {
+    html += `<div class="dossier-event-callout"><strong>歴史的画期：</strong>${p.eventNote}</div>`;
+  }
+
+  html += `<div>`;
+  html += `<div class="dossier-section-label">系譜関係（クリックで移動）</div>`;
+  html += `<div class="kin-links">`;
+
+  if (parentsList.length > 0) {
+    html += `<div class="kin-row"><span class="kin-role">父・先祖：</span>`;
+    parentsList.forEach(function(par) {
+      html += `<button type="button" class="kin-btn" onclick="selectPerson('${par.id}')">${par.name}</button>`;
+    });
+    html += `</div>`;
+  }
+
+  if (childrenList.length > 0) {
+    html += `<div class="kin-row"><span class="kin-role">子・後継：</span>`;
+    childrenList.forEach(function(ch) {
+      html += `<button type="button" class="kin-btn" onclick="selectPerson('${ch.id}')">${ch.name}</button>`;
+    });
+    html += `</div>`;
+  }
+
+  if (p.kinNotes) {
+    html += `<div class="kin-row"><span class="kin-role">親族注記：</span><span>${p.kinNotes}</span></div>`;
+  }
+  html += `</div></div>`;
+
+  html += `<div class="dossier-sources">出典：${p.sources}</div>`;
+  panel.innerHTML = html;
+}
+
+function updateQuickJumpButtons() {
+  const btns = document.querySelectorAll(`.btn-jump`);
+  btns.forEach(function(btn) {
+    if (btn.getAttribute(`data-jump`) === selectedId) {
+      btn.classList.add(`is-selected`);
+    } else {
+      btn.classList.remove(`is-selected`);
+    }
+  });
+}
+
+function renderTable() {
+  const tbody = document.getElementById(`table-body`);
+  if (!tbody) return;
+
+  const filtered = PEOPLE.filter(function(p) {
+    const branchOk = activeBranch === `all` || p.branch === activeBranch;
+    const eventOk = activeEvent === `none` || p.events.indexOf(activeEvent) !== -1;
+    const searchOk = !searchQuery || matchesSearch(p);
+    return branchOk && eventOk && searchOk;
+  });
+
+  filtered.sort(function(a, b) {
+    let va = a[sortKey];
+    let vb = b[sortKey];
+    if (typeof va === `number` && typeof vb === `number`) {
+      return sortAsc ? va - vb : vb - va;
+    }
+    va = String(va);
+    vb = String(vb);
+    return sortAsc ? va.localeCompare(vb, `ja`) : vb.localeCompare(va, `ja`);
+  });
+
+  let html = ``;
+  if (filtered.length === 0) {
+    html = `<tr><td colspan="6">条件に一致する清河崔氏の人物が見つかりません。フィルタまたは検索語を解除してください。</td></tr>`;
+  } else {
+    filtered.forEach(function(p) {
+      const rowClass = p.id === selectedId ? ` class="is-selected-row"` : ``;
+      html += `<tr${rowClass} onclick="selectPersonAndScroll('${p.id}')">`;
+      html += `<td class="table-name">${p.name}${p.zi !== '—' ? '（' + p.zi + '）' : ''}</td>`;
+      html += `<td>${p.branchLabel}</td>`;
+      html += `<td>第${p.gen}代</td>`;
+      html += `<td>${p.offices}</td>`;
+      html += `<td>${p.summary}</td>`;
+      html += `<td class="table-cite">${p.sources}</td>`;
+      html += `</tr>`;
+    });
+  }
+
+  tbody.innerHTML = html;
+
+  const kpi = document.getElementById(`kpi-count`);
+  if (kpi) {
+    kpi.textContent = filtered.length + `名` + (filtered.length < PEOPLE.length ? `（全` + PEOPLE.length + `名中）` : ``);
+  }
+}
+
+function selectPerson(id) {
+  if (!getPerson(id)) return;
+  selectedId = id;
+  renderTree();
+  renderDossier();
+  renderTable();
+}
+
+function selectPersonAndScroll(id) {
+  selectPerson(id);
+  const heading = document.getElementById(`tree-section-heading`);
+  if (heading) {
+    heading.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function setBranchFilter(branch, btnEl) {
+  activeBranch = branch;
+  const allBtns = document.querySelectorAll(`#branch-filters .btn-filter`);
+  allBtns.forEach(function(b) { b.classList.remove(`is-active`); });
+  if (btnEl) btnEl.classList.add(`is-active`);
+  renderTree();
+  renderTable();
+}
+
+function setEventHighlight(ev) {
+  activeEvent = ev;
+  renderTree();
+  renderTable();
+}
+
+function handleSearch(val) {
+  searchQuery = val.trim();
+  renderTree();
+  renderTable();
+}
+
+function sortTable(key) {
+  if (sortKey === key) {
+    sortAsc = !sortAsc;
+  } else {
+    sortKey = key;
+    sortAsc = true;
+  }
+  const inds = [`name`, `branchLabel`, `gen`, `sources`];
+  inds.forEach(function(k) {
+    const el = document.getElementById(`sort-ind-` + k);
+    if (el) {
+      el.textContent = k === sortKey ? (sortAsc ? `▲` : `▼`) : ``;
+    }
+  });
+  renderTable();
+}
+
+document.addEventListener(`DOMContentLoaded`, function() {
+  renderTree();
+  renderDossier();
+  renderTable();
+
+  const stage = document.getElementById(`tree-stage`);
+  if (stage && typeof ResizeObserver !== `undefined`) {
+    const ro = new ResizeObserver(function() {
+      drawTreeEdges();
+    });
+    ro.observe(stage);
+  }
+  window.addEventListener(`resize`, drawTreeEdges);
+  window.addEventListener(`load`, drawTreeEdges);
+});
+</script>
+</body>
+</html>

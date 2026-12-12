@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>高平金郷 郗氏 詳細家系図 — 『晉書』準拠 接続線付き系譜</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', 'Jigmo', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-ochre-left: 3px solid var(--data-4);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Tree surface tokens */
+      --paper-card: #f9f7f2;
+      --paper-card-selected: #ebe6db;
+      --moss-tint: #dfe5dc;
+      --cinnabar-tint: #f2e1de;
+      --ochre-tint: #ede5d6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1420px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header & Seal Stamp */
+    .title-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .title-main {
+      flex: 1 1 auto;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+    }
+    .seal-stamp {
+      flex: 0 0 auto;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .search-input,
+    .select-input {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--paper-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      min-width: 240px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      min-width: 190px;
+      padding-right: var(--space-xl);
+    }
+    .search-input:hover,
+    .select-input:hover {
+      border-color: var(--on-surface-variant);
+    }
+    .search-input:focus,
+    .select-input:focus {
+      border-color: var(--outline);
+      background: var(--background);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--paper-card);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.secondary-toggle.active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Workspace: Tree + Detail Inspector */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tree Container */
+    .tree-shell {
+      background: var(--paper-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tree-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .legend-line {
+      width: 24px;
+      height: 0;
+      display: inline-block;
+    }
+    .legend-line.blood { border-top: 2px solid var(--outline); }
+    .legend-line.collateral { border-top: 1.5px dashed var(--on-surface-variant); }
+    .legend-line.marriage { border-top: 3px double var(--tertiary); }
+    .legend-line.adopt { border-top: 2px dashed var(--secondary); }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--paper-card);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-btn:hover { background: var(--surface-container); }
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .tree-viewport {
+      position: relative;
+      overflow: auto;
+      max-height: 760px;
+      min-height: 540px;
+      background-color: var(--paper-card);
+      background-image: linear-gradient(to bottom, transparent 99%, var(--outline-variant) 100%);
+      background-size: 100% 136px;
+    }
+    .tree-scale-wrapper {
+      position: relative;
+      transform-origin: top left;
+    }
+    .tree-stage {
+      position: relative;
+      width: 1580px;
+      height: 980px;
+      transform-origin: top left;
+    }
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 1580px;
+      height: 980px;
+      pointer-events: none;
+    }
+
+    /* SVG Connector Classes */
+    .gen-band-line {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+    }
+    .gen-band-label {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+    }
+    .gen-band-sub {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--secondary);
+      letter-spacing: 0.08em;
+    }
+    .edge-blood {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.6;
+      stroke-linecap: square;
+      stroke-linejoin: round;
+      transition: opacity var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .edge-collateral {
+      fill: none;
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.3;
+      stroke-dasharray: 5 4;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .edge-adopt {
+      fill: none;
+      stroke: var(--secondary);
+      stroke-width: 1.8;
+      stroke-dasharray: 6 3;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .edge-marriage-outer {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 4.5;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .edge-marriage-inner {
+      fill: none;
+      stroke: var(--paper-card);
+      stroke-width: 1.6;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .edge-label-bg {
+      fill: var(--paper-card);
+    }
+    .edge-label-text {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--tertiary);
+      text-anchor: middle;
+    }
+    .edge-adopt-text {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--secondary);
+      text-anchor: middle;
+    }
+    .edge-dimmed { opacity: 0.16; }
+    .edge-highlighted {
+      stroke: var(--tertiary);
+      stroke-width: 2.4;
+      opacity: 1;
+    }
+
+    /* Tree Node Cards */
+    .tree-node {
+      position: absolute;
+      width: 168px;
+      min-height: 82px;
+      padding: 8px 10px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tree-node:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+      z-index: 4;
+    }
+    .tree-node.selected {
+      background: var(--paper-card-selected);
+      border-color: var(--outline);
+      box-shadow: 0 0 0 2px var(--outline);
+      z-index: 5;
+    }
+    .tree-node.branch-main {
+      border-left: var(--rule-moss-left);
+    }
+    .tree-node.branch-tan {
+      border-left: var(--rule-ochre-left);
+    }
+    .tree-node.branch-marriage {
+      border-left: var(--rule-cinnabar-left);
+      background: var(--cinnabar-tint);
+    }
+    .tree-node.branch-marriage.selected {
+      background: var(--cinnabar-tint);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .tree-node.branch-bridge {
+      background: var(--surface-container-low);
+      border-left: 2px dashed var(--on-surface-variant);
+      border-style: dashed;
+      min-height: 62px;
+    }
+    .tree-node.dimmed {
+      opacity: 0.24;
+    }
+    .tree-node.search-match {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .node-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .node-zi {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .node-title {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+    }
+    .node-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .node-tag {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      padding: 1px 4px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--paper-card);
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .node-tag.peerage {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .node-tag.clan {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    /* Detail Inspector Panel */
+    .inspector {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .inspector-head {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .inspector-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-gen {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .inspector-branch-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border: 1px solid var(--outline-variant);
+      background: var(--paper-card);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+    .inspector-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .inspector-name {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .inspector-zi {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .inspector-lifespan {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .inspector-facts {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fact-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      align-items: baseline;
+    }
+    .fact-label {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+    .fact-val {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .fact-val.cinnabar {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .inspector-section-title {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .inspector-bio {
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .rel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .rel-chip {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--paper-card);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .rel-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .rel-chip-role {
+      font-size: 0.72rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .rel-chip-role.marriage {
+      color: var(--tertiary);
+    }
+    .inspector-source {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      background: var(--paper-card);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.5;
+    }
+
+    /* Supporting Essays & Analysis */
+    .section-divider {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-sm);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 72ch;
+    }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .analysis-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .analysis-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .analysis-card p {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .analysis-card p:last-child { margin-bottom: 0; }
+
+    /* Directory Table */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--paper-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    table.directory-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.directory-table thead th {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      padding: 12px 14px;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.directory-table tbody tr {
+      border-bottom: var(--rule-linen);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.directory-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    table.directory-table tbody tr.active-row {
+      background: var(--moss-tint);
+    }
+    table.directory-table td {
+      padding: 10px 14px;
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .td-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sources-footer strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .empty-banner {
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      margin: var(--space-md);
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .inspector {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .title-block {
+        flex-direction: column-reverse;
+        gap: var(--space-sm);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        letter-spacing: 0.14em;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .controls-panel {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .search-input {
+        min-width: 0;
+        width: 100%;
+      }
+      .tree-viewport {
+        max-height: 540px;
+        min-height: 420px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="title-block">
+      <div class="title-main">
+        <p class="kicker">GAOPING JINXIANG XI CLAN · 『晉書』卷六十七・『資治通鑑』準拠</p>
+        <h1 class="display">高平金郷 郗氏 詳細家系図</h1>
+        <p class="subhead-moss">後漢の御史大夫・郗慮を源流とし、東晋の中興を支えた郗鑒から郗愔・郗曇・郗超・郗恢・郗僧施への展開、および琅邪王氏との二重の姻戚関係を辿る接続線付き系譜</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">高平郗氏系譜</div>
+    </header>
+
+    <!-- KPI Overview Strip -->
+    <section class="kpi-grid" aria-label="系譜の概観">
+      <article class="washi-card">
+        <div class="label-mono">LINEAGE SPAN</div>
+        <div class="value">8世代</div>
+        <div class="note">後漢末・郗慮（五世祖）〜東晋末・郗僧施（義熙8年）</div>
+      </article>
+      <article class="washi-card">
+        <div class="label-mono">CATALOGED FIGURES</div>
+        <div class="value">18名＋補記4項</div>
+        <div class="note">直系・旁系と王羲之・王獻之・周翼（計22ノード収録）</div>
+      </article>
+      <article class="washi-card">
+        <div class="label-mono">NOBLE FIEFS</div>
+        <div class="value">二大爵位</div>
+        <div class="note">南昌県公（鑒→愔→超→僧施）・東安県開国伯（曇→恢）</div>
+      </article>
+      <article class="washi-card">
+        <div class="label-mono">ALLIANCE &amp; FAITH</div>
+        <div class="value">王氏・天師道</div>
+        <div class="note">王羲之・王獻之父子との重縁／天師道と仏教の世代交錯</div>
+      </article>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls-panel" aria-label="表示フィルタと検索">
+      <div class="control-group">
+        <label for="search-input" class="control-label">人物検索（名・字・官職・爵位・事績）</label>
+        <div class="search-wrap">
+          <input id="search-input" type="search" class="search-input" placeholder="例：郗超、道徽、王羲之、南昌公">
+          <button type="button" id="clear-search-btn" class="btn" onclick="clearSearch()">解除</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">系統・姻戚フィルタ</span>
+        <div class="filter-row" role="group" aria-label="系統フィルタ">
+          <button type="button" class="btn active" data-filter="all" onclick="setBranchFilter('all', this)">すべて表示</button>
+          <button type="button" class="btn" data-filter="main" onclick="setBranchFilter('main', this)">直系・南昌公系</button>
+          <button type="button" class="btn" data-filter="tan" onclick="setBranchFilter('tan', this)">次男・東安伯系</button>
+          <button type="button" class="btn" data-filter="collateral" onclick="setBranchFilter('collateral', this)">旁系・従属</button>
+          <button type="button" class="btn" data-filter="marriage" onclick="setBranchFilter('marriage', this)">婚姻（王氏・周氏）</button>
+          <button type="button" id="toggle-marriage-btn" class="btn secondary-toggle active" onclick="toggleMarriageLines(this)">婚姻線を強調</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Tree + Detail Inspector -->
+    <main class="workspace">
+      <section class="tree-shell" aria-label="接続線付き家系図ツリー">
+        <div class="tree-header">
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-line blood" aria-hidden="true"></span>親子・直系血縁</span>
+            <span class="legend-item"><span class="legend-line collateral" aria-hidden="true"></span>世代省略・旁系接続</span>
+            <span class="legend-item"><span class="legend-line adopt" aria-hidden="true"></span>嗣子継承（養子）</span>
+            <span class="legend-item"><span class="legend-line marriage" aria-hidden="true"></span>婚姻関係（王氏・周氏）</span>
+          </div>
+          <div class="zoom-controls" aria-label="ツリー拡大縮小">
+            <button type="button" class="zoom-btn" onclick="adjustZoom(-0.1)" aria-label="縮小">−</button>
+            <span id="zoom-readout" class="zoom-readout">85%</span>
+            <button type="button" class="zoom-btn" onclick="adjustZoom(0.1)" aria-label="拡大">＋</button>
+            <button type="button" class="zoom-btn" onclick="fitTreeToView()">全体</button>
+            <button type="button" class="zoom-btn" onclick="setZoom(1)">100%</button>
+          </div>
+        </div>
+
+        <div id="tree-viewport" class="tree-viewport">
+          <div id="empty-banner" class="empty-banner">該当する人物が見つかりませんでした。検索語や系統フィルタを解除してください。</div>
+          <div id="tree-scale-wrapper" class="tree-scale-wrapper">
+            <div id="tree-stage" class="tree-stage">
+              <svg id="tree-svg" class="tree-svg" viewBox="0 0 1580 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+              <div id="tree-nodes"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Adjacent Detail Inspector -->
+      <aside id="inspector" class="inspector" aria-live="polite" aria-label="選択人物の詳細解説">
+        <!-- Populated dynamically by JS; initial render sets 郗鑒 -->
+      </aside>
+    </main>
+
+    <!-- Historical Analysis & Source Notes -->
+    <section class="section-divider" aria-label="歴史的背景と考証">
+      <h2 class="section-heading">宗族の形成・信仰の交錯・史料考証</h2>
+      <p class="section-sub">『晉書』卷六十七を中心とし、王氏・何氏・謝氏・桓氏との政治的・宗教的関係を整理した要点</p>
+
+      <div class="analysis-grid">
+        <article class="analysis-card">
+          <h3>琅邪王氏との二重の姻戚と「舅甥の礼」</h3>
+          <p>郗鑒は娘（郗璿）を琅邪の王羲之に嫁がせ、王羲之は郗愔の「姉夫」となった（『晉書』卷67）。羲之の七子（玄之・凝之・徽之・操之・獻之ら）はいずれも郗氏の出であり、王獻之兄弟にとって郗愔・郗曇は母方の伯叔父（舅）にあたる。</p>
+          <p>さらに郗曇の娘（郗道茂）が王獻之の前妻となり、両家は二世代にわたり重縁を結んだ。後に獻之は新安公主を娶るため離縁を強いられ、臨終に際して「ただ郗家と離婚せしことのみを憶う」と悔悟を述べている（『晉書』卷80）。また『晉書』卷67は、郗超の生前には王獻之兄弟が郗愔に対し履を履いて舅甥の礼を尽くしたのに、超の死後は木屐のまま無礼を働いたため、愔が「嘉賓（超）死せずんば、鼠子敢て爾らんや」と嘆じたと伝える。</p>
+        </article>
+
+        <article class="analysis-card">
+          <h3>「二郗は道に諂ひ、二何は佛に佞す」と郗超の転向</h3>
+          <p>東晋の士族社会では宗教信仰も家門の風格を分けた。郗鑒の長子・郗愔と次子・郗曇は五斗米道（天師道）を篤く奉じ、姉妹の夫である王羲之や高士・許詢とも黄老・養生を語らった。これに対し、廬江の何充・何準兄弟が熱心な仏教徒であったため、謝萬は「二郗諂於道、二何佞於佛」と評した（『晉書』卷77）。</p>
+          <p>ところが愔の長子・郗超は父と異なり仏教を深く信奉し、高僧・支遁と清談を交わして深く重んじられた（『晉書』卷67）。超はまた政治的にも父（晋室への忠節）と袂を分かち、桓温の密室参謀として簒奪計画に関与したため、死後に遺言で開封された密書箱を見た父・愔を激怒させている。</p>
+        </article>
+
+        <article class="analysis-card">
+          <h3>「郗（ち）」と「郤（げき）」の異姓峻別</h3>
+          <p>『晉書』の伝記を読む上で注意を要するのが、高平金郷の「<strong>郗</strong>（ち）」氏と、濟陰単父の「<strong>郤</strong>（げき）」氏の区別である。『晉書』卷五十二に立伝される郤詵（字：廣基、泰始中の賢良直言の士で「桂林の一枝、崑山の片玉」の故事で知られる）は「郤」姓であり、高平金郷・郗慮の系統である「郗」氏とは別姓・別族である。</p>
+          <p>高平の郗氏は漢の御史大夫・郗慮に発し、永嘉の乱に際して郗鑒が兄の子・邁と外甥・周翼を頬に含んだ飯で養い渡江した（『晉書』卷67）ことで、東晋南渡後の京口・北府軍団の基盤と江南一流士族としての地位を確立した。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Searchable Directory Table -->
+    <section class="section-divider" aria-label="収録人物一覧表">
+      <div class="table-controls">
+        <div>
+          <h2 class="section-heading">収録人物一覧・官職爵位対照表</h2>
+          <p class="section-sub" style="margin-bottom: 0;">行をクリックすると上の家系図と詳細解説パネルが連動します。</p>
+        </div>
+        <div class="control-group">
+          <label for="table-sort-select" class="control-label">並び順</label>
+          <select id="table-sort-select" class="select-input" onchange="renderDirectoryTable()">
+            <option value="gen">世代順（第一世〜第八世）</option>
+            <option value="branch">系統・氏族順</option>
+            <option value="name">人物名順</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="directory-table">
+          <thead>
+            <tr>
+              <th>世代</th>
+              <th>人物名</th>
+              <th>字</th>
+              <th>系統・続柄</th>
+              <th>主な官職</th>
+              <th>爵位・諡号</th>
+              <th>主な事績・備考</th>
+            </tr>
+          </thead>
+          <tbody id="directory-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <div><strong>典拠史料：</strong>『晉書』卷六十七（列傳第三十七・郗鑒伝 附 隆・愔・超・曇・恢・僧施）、同 卷七（成帝紀）、同 卷六十八（紀瞻伝）、同 卷七十三（庾亮伝）、同 卷七十七（何充伝）、同 卷七十九（謝玄伝）、同 卷八十（王羲之伝・王獻之伝）、同 卷八十一（羊鑒伝）、同 卷九十一（范宣伝）、『資治通鑑』卷九十六・卷一百・卷一百三・卷一百四。</div>
+      <div><strong>系譜注記：</strong>『晉書』卷六十七は郗鑒を「漢御史大夫慮之玄孫」と記すため、郗慮（第一世）から郗鑒（第五世）の間には史書に諱を伝えない二〜三世代が存在する。また郗璿（字：子房）および郗道茂の名は書法史料・譜牒伝承（『法書要録』等）による通称として補記し、『晉書』本文の表記（鑒の女・曇の女）と区別して明示している。</div>
+    </footer>
+  </div>
+
+  <script>
+    const PEOPLE = [
+      {
+        id: `xi_lu`,
+        name: `郗慮`,
+        zi: `鴻豫`,
+        gen: 1,
+        genLabel: `第一世 · 後漢末`,
+        branch: `main`,
+        branchLabel: `遠祖（高平郗氏）`,
+        era: `後漢末〜建安年間`,
+        offices: `侍中・光禄勲・御史大夫`,
+        peerage: `—`,
+        summary: `高平金郷郗氏の源流。経学者・鄭玄に師事し、建安年間に御史大夫に至る。`,
+        bio: `山陽郡高平の人。後漢末の大儒・鄭玄に学んで清名を知られ、建安年間に侍中・光禄勲を経て御史大夫に昇った。曹操の重臣として朝政に連なり、高平郗氏が名門士族として立つ源流となった。『晉書』卷六十七は郗鑒を「漢御史大夫慮之玄孫」と明記している。`,
+        col: 3.6,
+        row: 0,
+        sources: `『晉書』卷六十七 郗鑒伝（後漢・御史大夫として玄孫・郗鑒の源流に明記）`,
+        relations: [
+          { role: `子孫（玄孫）`, targetId: `xi_jian`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_bridge`,
+        name: `中間世系（二世〜三世）`,
+        zi: `史諱未詳`,
+        gen: 2,
+        genLabel: `第二・三世 · 漢魏際`,
+        branch: `collateral`,
+        branchLabel: `世系補記（玄孫接続）`,
+        era: `曹魏〜西晋初`,
+        offices: `史料上諱・官職不詳`,
+        peerage: `—`,
+        summary: `郗慮と郗鑒の父世代を結ぶ二世代（孫・曾孫世代）。`,
+        bio: `『晉書』卷六十七に「漢御史大夫慮之玄孫也」とある通り、郗慮（一世）から見て孫・曾孫にあたる世代は史書に個人名が記録されていないが、鑒（五世）および叔父・郗隆、従兄・郗旭らがこの系統から分かれた。`,
+        col: 3.6,
+        row: 1,
+        isBridge: true,
+        sources: `『晉書』卷六十七 郗鑒伝（「慮之玄孫」の記述より世代を補記）`,
+        relations: [
+          { role: `祖（一世）`, targetId: `xi_lu`, isMarriage: false },
+          { role: `孫・曾孫系`, targetId: `xi_father`, isMarriage: false },
+          { role: `孫・曾孫系`, targetId: `xi_long`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_long`,
+        name: `郗隆`,
+        zi: `弘始`,
+        gen: 4,
+        genLabel: `第四世 · 西晋`,
+        branch: `collateral`,
+        branchLabel: `旁系（鑒の叔父）`,
+        era: `西晋（太康〜永寧年間）`,
+        offices: `尚書郎・散騎常侍・揚州刺史`,
+        peerage: `—`,
+        summary: `郗鑒の叔父。八王の乱の最中に揚州刺史となり、趙王倫と三王の戦乱に巻き込まれ敗死。`,
+        bio: `『晉書』卷六十七の冒頭目録および附伝に記される郗鑒の叔父。西晋で清官を歴任して揚州刺史に任じられたが、趙王倫の簒奪後に斉王冏らが起義した際、去就を決めかねて部下の王邃らに攻められ、敗れて命を落とした。`,
+        col: 1.0,
+        row: 2,
+        sources: `『晉書』卷六十七 郗鑒伝（附：叔父隆）`,
+        relations: [
+          { role: `甥`, targetId: `xi_jian`, isMarriage: false },
+          { role: `族兄・子世代`, targetId: `xi_xu`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_father`,
+        name: `郗鑒の父（諱未詳）`,
+        zi: `—`,
+        gen: 4,
+        genLabel: `第四世 · 西晋`,
+        branch: `main`,
+        branchLabel: `直系（鑒の父）`,
+        era: `西晋初`,
+        offices: `早世（詳細未詳）`,
+        peerage: `—`,
+        summary: `郗鑒・兄・姉妹の父。鑒が幼少の頃に没したため鑒は「少孤貧」となった。`,
+        bio: `『晉書』卷六十七に郗鑒について「少孤貧、博覽經籍、躬耕隴畝」とあることから、鑒の幼少期に早世したことが知られる。高平金郷に家を保ち、鑒およびその兄（郗邁の父）・姉妹（周翼の母）を遺した。`,
+        col: 3.6,
+        row: 2,
+        isBridge: true,
+        sources: `『晉書』卷六十七 郗鑒伝（「少孤貧」および「兄子邁・外甥周翼」の記述）`,
+        relations: [
+          { role: `弟`, targetId: `xi_long`, isMarriage: false },
+          { role: `次男等`, targetId: `xi_jian`, isMarriage: false },
+          { role: `長男（邁の父）`, targetId: `xi_bro`, isMarriage: false },
+          { role: `娘（周翼の母）`, targetId: `xi_sis`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_xu`,
+        name: `郗旭`,
+        zi: `不詳`,
+        gen: 5,
+        genLabel: `第五世 · 西晋末`,
+        branch: `collateral`,
+        branchLabel: `旁系（鑒の従兄）`,
+        era: `永嘉年間`,
+        offices: `征東大将軍苟晞の別駕`,
+        peerage: `—`,
+        summary: `郗鑒の従兄。苟晞の別駕を務め、晞に辟召された鑒へ出仕を勧めたが断られた。`,
+        bio: `『晉書』卷六十七に見える郗鑒の従兄。征東大将軍・苟晞が東海王越と武力で対立した際、旭は苟晞の別駕として仕えていた。晞が鑒を従事中郎に招いたとき、旭は禍が及ぶのを恐れて赴任を勧めたが、鑒は「晞は必ずしも忠義の士にあらず」として終に応じなかった。`,
+        col: 0.0,
+        row: 3,
+        sources: `『晉書』卷六十七 郗鑒伝（「從兄旭，晞之別駕」）`,
+        relations: [
+          { role: `従弟`, targetId: `xi_jian`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_bro`,
+        name: `郗鑒の兄（諱未詳）`,
+        zi: `—`,
+        gen: 5,
+        genLabel: `第五世 · 西晋末`,
+        branch: `collateral`,
+        branchLabel: `旁系（邁の実父）`,
+        era: `永嘉の乱頃`,
+        offices: `不詳`,
+        peerage: `—`,
+        summary: `郗鑒の兄、郗邁の実父。永嘉の乱の飢饉の中で幼い邁を鑒に託した。`,
+        bio: `『晉書』卷六十七に「時兄子邁、外甥周翼並小、常攜之就食」と見える人物の父。永嘉の喪乱で郷里が極度に困窮した際、幼少の邁は叔父である郗鑒によって育てられ、共に江南へ渡った。`,
+        col: 1.25,
+        row: 3,
+        isBridge: true,
+        sources: `『晉書』卷六十七 郗鑒伝（「兄子邁」）`,
+        relations: [
+          { role: `弟`, targetId: `xi_jian`, isMarriage: false },
+          { role: `子`, targetId: `xi_mai`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_jian`,
+        name: `郗鑒`,
+        zi: `道徽`,
+        gen: 5,
+        genLabel: `第五世 · 東晋`,
+        branch: `main`,
+        branchLabel: `宗族中興の祖`,
+        era: `269年–339年（享年71）`,
+        offices: `輔国将軍・車騎将軍・司空・太尉・都督徐兗青三州諸軍事`,
+        peerage: `南昌県公（諡：文成）`,
+        summary: `東晋高平郗氏の実質的な中興の祖。永嘉の乱で嶧山に拠り千余家を率いて南渡、北府軍団の礎を築く。`,
+        bio: `字は道徽。後漢の御史大夫・郗慮の玄孫。幼くして父を失い貧しかったが経籍を博覧し、趙王倫や苟晞の招きを峻拒して節を守った。永嘉の乱では陳午の賊中から逃れて郷党を救済し、千余家に推されて魯の嶧山に拠り石勒の侵攻を防いだ。飢饉の際には郷人から得た飯を両頬に含んで持ち帰り、幼い甥の郗邁と外甥の周翼に吐き与えて生き延びさせたという逸話が残る。渡江後は王導・紀瞻らに重んじられ、蘇峻の乱の平定に大功を立てて南昌県公・太尉に進み、京口に鎮して流民を安撫した。庾亮が王導排除を謀った際もこれを抑え、臨終には蔡謨を後任に推して咸康五年（339年）に没した。娘は王羲之に嫁いだ。`,
+        col: 4.0,
+        row: 3,
+        sources: `『晉書』卷六十七 郗鑒伝、卷七 成帝紀、卷六十八 紀瞻伝、卷七十三 庾亮伝、卷八十一 羊鑒伝、卷九十一 范宣伝、『資治通鑑』卷九十六`,
+        relations: [
+          { role: `五世祖`, targetId: `xi_lu`, isMarriage: false },
+          { role: `叔父`, targetId: `xi_long`, isMarriage: false },
+          { role: `長男`, targetId: `xi_yin`, isMarriage: false },
+          { role: `次男`, targetId: `xi_tan`, isMarriage: false },
+          { role: `娘（王羲之妻）`, targetId: `xi_xuan`, isMarriage: false },
+          { role: `女婿`, targetId: `wang_xizhi`, isMarriage: true },
+          { role: `甥（兄子）`, targetId: `xi_mai`, isMarriage: false },
+          { role: `外甥`, targetId: `zhou_yi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_sis`,
+        name: `郗鑒の姉妹（周氏室）`,
+        zi: `—`,
+        gen: 5,
+        genLabel: `第五世 · 西晋末`,
+        branch: `marriage`,
+        branchLabel: `婚姻関係（周氏へ嫁す）`,
+        era: `西晋末〜東晋初`,
+        offices: `周氏に嫁す`,
+        peerage: `—`,
+        summary: `郗鑒の姉妹で周翼の母。早世または乱離により、子・周翼を鑒が養育した。`,
+        bio: `『晉書』卷六十七に「外甥周翼並小」と見えることから、周氏に嫁して周翼を生んだ郗鑒の姉妹。永嘉の乱の飢饉に際して周翼は鑒に引き取られて養育され、共に渡江を果たした。`,
+        col: 7.2,
+        row: 3,
+        isBridge: true,
+        sources: `『晉書』卷六十七 郗鑒伝（「外甥周翼」）`,
+        relations: [
+          { role: `兄弟`, targetId: `xi_jian`, isMarriage: false },
+          { role: `子（鑒の外甥）`, targetId: `zhou_yi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_mai`,
+        name: `郗邁`,
+        zi: `思遠`,
+        gen: 6,
+        genLabel: `第六世 · 東晋`,
+        branch: `collateral`,
+        branchLabel: `旁系（鑒の兄の子）`,
+        era: `4世紀前半`,
+        offices: `護軍将軍`,
+        peerage: `—`,
+        summary: `郗鑒の兄の子。幼少時の飢饉で鑒の頬に含んだ飯によって命を繋がれ、共に渡江し護軍に至る。`,
+        bio: `『晉書』卷六十七に記録される郗鑒の兄の子。永嘉の乱の飢饉の折、郷人が鑒の徳を敬って食を贈った際、食料が足らず二児を養えないと見た鑒は自らのみ食べ、飯を両頬に蓄えて持ち帰り、邁と外甥の周翼に与えた。この恩によって生き延びて渡江し、東晋では護軍将軍にまで昇った。`,
+        col: 0.0,
+        row: 4,
+        sources: `『晉書』卷六十七 郗鑒伝（「兄子邁……位至護軍」）`,
+        relations: [
+          { role: `養育した叔父`, targetId: `xi_jian`, isMarriage: false },
+          { role: `同育の外甥`, targetId: `zhou_yi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_yin`,
+        name: `郗愔`,
+        zi: `方回`,
+        gen: 6,
+        genLabel: `第六世 · 東晋`,
+        branch: `main`,
+        branchLabel: `長男・南昌公系`,
+        era: `313年–384年（享年72）`,
+        offices: `黄門侍郎・臨海太守・会稽内史・都督徐兗等諸軍事・鎮軍将軍・司空（固辞）`,
+        peerage: `南昌県公（襲爵・諡：文穆）`,
+        summary: `鑒の長子。至孝かつ恬淡で天師道を篤信。姉夫・王羲之や許詢と隠棲を好んだが、晩年は桓温・謝安の政局に関わる。`,
+        bio: `字は方回。郗鑒の長子で南昌公を嗣ぐ。若くして名利を競わず、父母の喪には命を危うくするほど孝を尽くした。何充・褚裒の幕府で長史を務めた後、臨海太守に転じ、弟・曇の死後は処世の念を絶って姉夫の王羲之・高士の許詢と共に黄老・天師道を修めた（『晉書』卷77「二郗諂於道」）。後に簡文帝や桓温に起用されて会稽内史・徐兗二州刺史等を歴任したが、子・郗超の進言で軍職を桓温に譲って退いた。太元九年（384年）に72歳で没し、司空を追贈。生前、超と桓温の密謀を知らず、超の死後に密書箱を見て「小子、死すること恨むらくは晩し」と激怒した逸話は有名。`,
+        col: 1.25,
+        row: 4,
+        sources: `『晉書』卷六十七 郗愔伝、卷七十七 何充伝`,
+        relations: [
+          { role: `父`, targetId: `xi_jian`, isMarriage: false },
+          { role: `弟`, targetId: `xi_tan`, isMarriage: false },
+          { role: `姉夫`, targetId: `wang_xizhi`, isMarriage: true },
+          { role: `長男`, targetId: `xi_chao`, isMarriage: false },
+          { role: `次男`, targetId: `xi_rong`, isMarriage: false },
+          { role: `三男`, targetId: `xi_chong`, isMarriage: false },
+          { role: `外甥（姉の子）`, targetId: `wang_xianzhi`, isMarriage: true }
+        ]
+      },
+      {
+        id: `wang_xizhi`,
+        name: `王羲之`,
+        zi: `逸少`,
+        gen: 6,
+        genLabel: `第六世 · 琅邪王氏`,
+        branch: `marriage`,
+        branchLabel: `婚姻・他氏（琅邪王氏）`,
+        era: `303年–361年頃`,
+        offices: `秘書郎・江州刺史・右軍将軍・会稽内史`,
+        peerage: `—（書聖）`,
+        summary: `琅邪王氏の俊英にして「書聖」。郗鑒の女（郗璿）を娶り、郗愔・郗曇と親交・信仰を共有した。`,
+        bio: `琅邪臨沂の人（王導の従甥、王曠の子）。郗鑒の女婿となり、郗愔とは「姉夫」として親しく交わった（『晉書』卷67）。愔や高士・許詢と共に邁世の風を共有して天師道・養生を修め、東晋文化の黄金時代を築いた。郗氏との間に玄之・凝之・徽之・操之・獻之らの七子一女を儲け、特に末子の王獻之は再び郗曇の娘を娶った。`,
+        col: 3.45,
+        row: 4,
+        sources: `『晉書』卷六十七 郗愔伝（「與姊夫王羲之」）、卷八十 王羲之伝・王獻之伝`,
+        relations: [
+          { role: `妻（鑒の女）`, targetId: `xi_xuan`, isMarriage: true },
+          { role: `岳父`, targetId: `xi_jian`, isMarriage: true },
+          { role: `義弟（妻の弟）`, targetId: `xi_yin`, isMarriage: true },
+          { role: `子（七男）`, targetId: `wang_xianzhi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_xuan`,
+        name: `郗璿（郗鑒の女）`,
+        zi: `子房（書譜伝承）`,
+        gen: 6,
+        genLabel: `第六世 · 東晋`,
+        branch: `marriage`,
+        branchLabel: `婚姻（王羲之妻）`,
+        era: `4世紀`,
+        offices: `王羲之室（王氏宗婦）`,
+        peerage: `—`,
+        summary: `郗鑒の娘で郗愔の姉。王羲之に嫁ぎ、王獻之らの母となった。`,
+        bio: `『晉書』卷六十七 郗愔伝に「姊夫王羲之」とあることで存在が確認される郗鑒の娘（『法書要録』等の書法史料では名・字を「郗璿、字子房」と伝える）。東晋を代表する名門・琅邪王氏と高平郗氏の結合の要であり、王獻之にとっては実母かつ郗家との舅甥の縁の原点である。`,
+        col: 4.6,
+        row: 4,
+        sources: `『晉書』卷六十七 郗愔伝（「姊夫王羲之」）、巻八十（王羲之・王獻之伝）、名諱は書譜伝承による`,
+        relations: [
+          { role: `父`, targetId: `xi_jian`, isMarriage: false },
+          { role: `夫`, targetId: `wang_xizhi`, isMarriage: true },
+          { role: `弟`, targetId: `xi_yin`, isMarriage: false },
+          { role: `子（七男）`, targetId: `wang_xianzhi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_tan`,
+        name: `郗曇`,
+        zi: `重熙`,
+        gen: 6,
+        genLabel: `第六世 · 東晋`,
+        branch: `tan`,
+        branchLabel: `次男・東安伯系`,
+        era: `320年–361年（享年42）`,
+        offices: `秘書郎・中書侍郎・尚書吏部郎・御史中丞・北中郎将・徐兗二州刺史`,
+        peerage: `東安県開国伯（諡：簡）`,
+        summary: `鑒の次子。東安県開国伯に封ぜられ、荀羨の後を承けて北府（徐兗二州）を鎮守。娘は王獻之の前妻。`,
+        bio: `字は重熙。郗鑒の次子。少くして東安県開国伯を賜り、王導・簡文帝に重用された。兄・愔と同じく天師道を奉じた（『晉書』卷77）。北中郎将・荀羨が病で召還されると、その後任として都督徐兗青幽等諸軍事・徐兗二州刺史に任じられ下邳に鎮したが、傅末波らとの戦いに敗れて建威将軍に降格され、間もなく42歳で没した。娘（郗道茂）は従甥にあたる王獻之に嫁いだ。`,
+        col: 6.0,
+        row: 4,
+        sources: `『晉書』卷六十七 郗曇伝、卷七十七 何充伝、卷八十 王獻之伝、『資治通鑑』卷一百`,
+        relations: [
+          { role: `父`, targetId: `xi_jian`, isMarriage: false },
+          { role: `兄`, targetId: `xi_yin`, isMarriage: false },
+          { role: `嗣子（長男）`, targetId: `xi_hui`, isMarriage: false },
+          { role: `娘（献之前妻）`, targetId: `xi_daomao`, isMarriage: false },
+          { role: `女婿`, targetId: `wang_xianzhi`, isMarriage: true }
+        ]
+      },
+      {
+        id: `zhou_yi`,
+        name: `周翼`,
+        zi: `不詳`,
+        gen: 6,
+        genLabel: `第六世 · 周氏`,
+        branch: `marriage`,
+        branchLabel: `外甥（周氏）`,
+        era: `4世紀前半`,
+        offices: `剡県令`,
+        peerage: `—`,
+        summary: `郗鑒の外甥。幼時に鑒が口に含んだ飯で育てられ、鑒の死後は官を辞して心喪三年に服した。`,
+        bio: `『晉書』卷六十七 郗鑒伝に記される鑒の姉妹の子（外甥）。永嘉の乱の飢饉の中で郗邁と共に幼くして鑒に引き取られ、鑒が両頬に蓄えた飯によって命を救われ、共に渡江した。後に剡県令となり、鑒が没すると養育の恩に報いるため職を解いて郷里へ帰り、苫の上に座して三年の心喪に服した。`,
+        col: 7.2,
+        row: 4,
+        sources: `『晉書』卷六十七 郗鑒伝（「外甥周翼……為剡縣令」）`,
+        relations: [
+          { role: `母（鑒の姉妹）`, targetId: `xi_sis`, isMarriage: false },
+          { role: `養育した伯叔父`, targetId: `xi_jian`, isMarriage: false },
+          { role: `同育の従兄弟`, targetId: `xi_mai`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_jianzhi`,
+        name: `郗儉之`,
+        zi: `不詳`,
+        gen: 7,
+        genLabel: `第七世 · 東晋`,
+        branch: `collateral`,
+        branchLabel: `旁系（超の従弟）`,
+        era: `4世紀後半`,
+        offices: `不詳`,
+        peerage: `—`,
+        summary: `郗超の従弟。実子・郗僧施を子なき超の嗣子に出し、南昌公の爵系を継がせた。`,
+        bio: `『晉書』卷六十七 郗超伝に「超無子，從弟儉之以子僧施嗣」と見える人物。高平郗氏の旁系（超から見て同世代の従兄弟）にあたり、南昌公の封爵が絶えるのを防ぐため、実子の僧施を超の養子（嗣子）とした。`,
+        col: 0.0,
+        row: 5,
+        sources: `『晉書』卷六十七 郗超伝（「從弟儉之以子僧施嗣」）`,
+        relations: [
+          { role: `従兄（養父）`, targetId: `xi_chao`, isMarriage: false },
+          { role: `実子`, targetId: `xi_sengshi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_chao`,
+        name: `郗超`,
+        zi: `景興（一字：嘉賓）`,
+        gen: 7,
+        genLabel: `第七世 · 東晋`,
+        branch: `main`,
+        branchLabel: `長男系（南昌公継承予定）`,
+        era: `336年–377年（享年42）`,
+        offices: `中書侍郎・司徒左長史・臨海太守（不拝）`,
+        peerage: `—（父に先立ち没）`,
+        summary: `愔の長子。稀代の才弁と仏教への帰依で知られ、桓温の「入幕之賓」として権勢を振るう一方、謝玄の軍才を見抜いた。`,
+        bio: `字は景興、一字は嘉賓。少くして卓犖不羈、父・愔が蓄えた数千万の銭を一日で親故に散じ尽くし、寒門の後進も抜擢した。父が天師道を奉じたのとは対照的に仏教を深く信奉し、支遁に絶賛された。桓温の腹心参謀として中書侍郎・司徒左長史となり、謝安や王坦之が面会を待たされるほどの権勢を誇った。簡文帝に「百口を以て之を保つ」と答えた逸話（『資治通鑑』卷103）や、謝氏と反目しながらも謝安の謝玄推挙（北府兵）を「履屐の間も任を得る」と高く評価した識見（『晉書』卷67・79）は名高い。父に先立ち42歳で没し、死後に桓温との密書箱が父の怒りを招いた。子なく従弟・儉之の子僧施が嗣いだ。`,
+        col: 1.08,
+        row: 5,
+        sources: `『晉書』卷六十七 郗超伝、卷七十九 謝玄伝、『資治通鑑』卷一百三・卷一百四`,
+        relations: [
+          { role: `父`, targetId: `xi_yin`, isMarriage: false },
+          { role: `弟`, targetId: `xi_rong`, isMarriage: false },
+          { role: `弟`, targetId: `xi_chong`, isMarriage: false },
+          { role: `従弟（実父）`, targetId: `xi_jianzhi`, isMarriage: false },
+          { role: `嗣子（養子）`, targetId: `xi_sengshi`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_rong`,
+        name: `郗融`,
+        zi: `不詳`,
+        gen: 7,
+        genLabel: `第七世 · 東晋`,
+        branch: `main`,
+        branchLabel: `長男系（愔の次子）`,
+        era: `4世紀後半`,
+        offices: `（諸史伝に専伝なし）`,
+        peerage: `—`,
+        summary: `郗愔の次子。兄の郗超、弟の郗沖と共に『晉書』卷六十七に名を連ねる。`,
+        bio: `『晉書』卷六十七 郗愔伝に「三子。超、融、沖。超最知名」と記載される郗愔の次子。兄・超が42歳で早世したため、南昌公の爵位は後に超の嗣子・僧施が襲いだ。なお『晉書』卷九十三（王氏伝）の「次子融、元熙中為大司農」は別族の王融であり注意を要する。`,
+        col: 2.15,
+        row: 5,
+        sources: `『晉書』卷六十七 郗愔伝（「三子。超、融、沖」）`,
+        relations: [
+          { role: `父`, targetId: `xi_yin`, isMarriage: false },
+          { role: `兄`, targetId: `xi_chao`, isMarriage: false },
+          { role: `弟`, targetId: `xi_chong`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_chong`,
+        name: `郗沖`,
+        zi: `不詳`,
+        gen: 7,
+        genLabel: `第七世 · 東晋`,
+        branch: `main`,
+        branchLabel: `長男系（愔の三子）`,
+        era: `4世紀後半`,
+        offices: `（諸史伝に専伝なし）`,
+        peerage: `—`,
+        summary: `郗愔の三子。『晉書』卷六十七に郗超・郗融の弟として記される。`,
+        bio: `『晉書』卷六十七 郗愔伝に「三子。超、融、沖」と見える郗愔の三子。長兄・超の才名があまりに高かったため、融・沖の事績は正史に詳しく残されていない。`,
+        col: 3.22,
+        row: 5,
+        sources: `『晉書』卷六十七 郗愔伝（「三子。超、融、沖」）`,
+        relations: [
+          { role: `父`, targetId: `xi_yin`, isMarriage: false },
+          { role: `兄`, targetId: `xi_chao`, isMarriage: false },
+          { role: `兄`, targetId: `xi_rong`, isMarriage: false }
+        ]
+      },
+      {
+        id: `wang_xianzhi`,
+        name: `王獻之`,
+        zi: `子敬`,
+        gen: 7,
+        genLabel: `第七世 · 琅邪王氏`,
+        branch: `marriage`,
+        branchLabel: `婚姻・他氏（琅邪王氏）`,
+        era: `344年–386年`,
+        offices: `州主簿・秘書郎・建威将軍・呉興太守・中書令`,
+        peerage: `太宰（追贈）・諡：憲`,
+        summary: `王羲之と郗璿の子。従妹にあたる郗曇の娘（郗道茂）を前妻としたが離縁し、臨終に深く後悔した。`,
+        bio: `字は子敬。王羲之の七男であり、母は郗鑒の娘（郗璿）。母方の叔父である郗愔に対しては郗超の生前まで「舅甥の礼」を丁重に修めていた（『晉書』卷67）。また母方の叔父・郗曇の娘（郗道茂）を前妻としたが、後に簡文帝の娘・新安公主の婿に望まれてやむなく離婚した。病篤くして道家の首過（懺悔）を行った際、「余事を覚えず、惟だ郗家と離婚せしことを憶う」と告白して世を去った（『晉書』卷80）。`,
+        col: 4.3,
+        row: 5,
+        sources: `『晉書』卷六十七 郗超伝、卷八十 王獻之伝、卷九十一 徐邈伝`,
+        relations: [
+          { role: `父`, targetId: `wang_xizhi`, isMarriage: false },
+          { role: `母（鑒の女）`, targetId: `xi_xuan`, isMarriage: false },
+          { role: `前妻（曇の女）`, targetId: `xi_daomao`, isMarriage: true },
+          { role: `舅（母の弟）`, targetId: `xi_yin`, isMarriage: true },
+          { role: `岳父・舅`, targetId: `xi_tan`, isMarriage: true }
+        ]
+      },
+      {
+        id: `xi_daomao`,
+        name: `郗道茂（郗曇の女）`,
+        zi: `—`,
+        gen: 7,
+        genLabel: `第七世 · 東晋`,
+        branch: `marriage`,
+        branchLabel: `婚姻（王獻之の前妻）`,
+        era: `4世紀後半`,
+        offices: `王獻之の前妻`,
+        peerage: `—`,
+        summary: `郗曇の娘。従兄にあたる王獻之と結ばれたが、皇室との婚姻（新安公主）のため離縁された。`,
+        bio: `『晉書』卷八十 王獻之伝に「獻之前妻，郗曇女也」と明記される人物（『法書要録』等の書論・伝承において名「道茂」として知られる）。高平郗氏と琅邪王氏の二度目の縁組であったが、朝廷・皇室（簡文帝の公主）との政略的婚姻によって離縁を余儀なくされ、王獻之は死の床に至るまでこの離婚を悔い続けた。`,
+        col: 5.45,
+        row: 5,
+        sources: `『晉書』卷八十 王獻之伝（「獻之前妻，郗曇女也」）、名諱は書譜伝承による`,
+        relations: [
+          { role: `父`, targetId: `xi_tan`, isMarriage: false },
+          { role: `兄`, targetId: `xi_hui`, isMarriage: false },
+          { role: `前夫`, targetId: `wang_xianzhi`, isMarriage: true }
+        ]
+      },
+      {
+        id: `xi_hui`,
+        name: `郗恢`,
+        zi: `道胤`,
+        gen: 7,
+        genLabel: `第七世 · 東晋`,
+        branch: `tan`,
+        branchLabel: `次男・東安伯系`,
+        era: `4世紀後半〜398年頃`,
+        offices: `散騎侍郎・太子右衛率・散騎常侍・雍州刺史・鎮軍将軍`,
+        peerage: `東安県開国伯（襲爵）`,
+        summary: `郗曇の子。東安県開国伯を嗣ぎ、孝武帝に重用されて雍州刺史（襄陽）に鎮するも、殷仲堪らとの政争で殺害。`,
+        bio: `字は道胤。郗曇の子として東安県開国伯の爵位を嗣いだ（『晉書』卷67「子恢嗣」）。体躯堂々として武幹と器量に優れ、孝武帝の信任を受けて雍州刺史・假節となり襄陽に鎮守した。しかし後に荊州刺史・殷仲堪および桓玄らの勢力争いの渦中で仲堪に忌まれ、建康への召還途上に刺客に襲われて没した。`,
+        col: 6.65,
+        row: 5,
+        sources: `『晉書』卷六十七 郗曇伝（「子恢嗣」および附伝）`,
+        relations: [
+          { role: `父`, targetId: `xi_tan`, isMarriage: false },
+          { role: `姉妹`, targetId: `xi_daomao`, isMarriage: false }
+        ]
+      },
+      {
+        id: `xi_sengshi`,
+        name: `郗僧施`,
+        zi: `惠脫`,
+        gen: 8,
+        genLabel: `第八世 · 東晋末`,
+        branch: `main`,
+        branchLabel: `南昌公系 末代`,
+        era: `4世紀末〜412年`,
+        offices: `宣城内史・丹陽尹・南蛮校尉（假節）`,
+        peerage: `南昌県公（襲爵・のち国除）`,
+        summary: `郗儉之の実子、郗超の嗣子。王綏・桓胤と斉名し丹陽尹に至るが、劉毅に与して劉裕に誅され南昌公国除。`,
+        bio: `字は惠脫。郗超に子がなかったため、従弟・郗儉之の子である僧施が入嗣して南昌県公を襲いだ。弱冠にして王綏・桓胤と並び称される名流貴公子であり、清顕な官を歴任して宣城内史・丹陽尹に昇った。後に劉毅が江陵に鎮すると請われて南蛮校尉・假節となったが、劉裕と劉毅の決戦に敗れて劉毅と共に誅殺され（義熙八年・412年）、郗鑒以来の南昌公の封国は除かれた。`,
+        col: 0.54,
+        row: 6,
+        sources: `『晉書』卷六十七 郗超伝（附：嗣子僧施）`,
+        relations: [
+          { role: `養父（嗣父）`, targetId: `xi_chao`, isMarriage: false },
+          { role: `実父`, targetId: `xi_jianzhi`, isMarriage: false }
+        ]
+      }
+    ];
+
+    const EDGES = [
+      // Ancestral blood & bridge
+      { type: `collateral`, from: `xi_lu`, to: `xi_bridge`, label: `玄孫系譜` },
+      { type: `collateral`, from: `xi_bridge`, to: `xi_long` },
+      { type: `collateral`, from: `xi_bridge`, to: `xi_father` },
+      { type: `collateral`, from: `xi_bridge`, to: `xi_xu`, label: `従兄`, bendY: 263 },
+
+      // Gen 4 -> Gen 5
+      { type: `blood`, from: `xi_father`, to: `xi_bro` },
+      { type: `blood`, from: `xi_father`, to: `xi_jian` },
+      { type: `blood`, from: `xi_father`, to: `xi_sis` },
+
+      // Gen 5 -> Gen 6
+      { type: `blood`, from: `xi_bro`, to: `xi_mai` },
+      { type: `blood`, from: `xi_jian`, to: `xi_yin` },
+      { type: `blood`, from: `xi_jian`, to: `xi_xuan` },
+      { type: `blood`, from: `xi_jian`, to: `xi_tan` },
+      { type: `blood`, from: `xi_sis`, to: `zhou_yi` },
+
+      // Gen 6 -> Gen 7
+      { type: `blood`, from: `xi_yin`, to: `xi_chao` },
+      { type: `blood`, from: `xi_yin`, to: `xi_rong` },
+      { type: `blood`, from: `xi_yin`, to: `xi_chong` },
+      { type: `blood`, from: `xi_tan`, to: `xi_daomao` },
+      { type: `blood`, from: `xi_tan`, to: `xi_hui` },
+      { type: `collateral`, from: `xi_mai`, to: `xi_jianzhi`, label: `従弟系` },
+
+      // Wang Xizhi + Xi Xuan -> Wang Xianzhi
+      { type: `dual-parent`, fromA: `wang_xizhi`, fromB: `xi_xuan`, to: `wang_xianzhi` },
+
+      // Gen 7 -> Gen 8
+      { type: `blood`, from: `xi_jianzhi`, to: `xi_sengshi`, targetOffsetX: -24 },
+      { type: `adopt`, from: `xi_chao`, to: `xi_sengshi`, label: `嗣子（入嗣）` },
+
+      // Marriages
+      { type: `marriage`, from: `wang_xizhi`, to: `xi_xuan`, label: `婚姻` },
+      { type: `marriage`, from: `wang_xianzhi`, to: `xi_daomao`, label: `前妻` }
+    ];
+
+    const GEN_BANDS = [
+      { row: 0, title: `第一世`, sub: `LATE HAN · 後漢末` },
+      { row: 1, title: `第二・三世`, sub: `GAP · 中間世代` },
+      { row: 2, title: `第四世`, sub: `W. JIN · 西晋` },
+      { row: 3, title: `第五世`, sub: `SOUTHWARD · 南渡` },
+      { row: 4, title: `第六世`, sub: `E. JIN II · 東晋中期` },
+      { row: 5, title: `第七世`, sub: `E. JIN III · 東晋後期` },
+      { row: 6, title: `第八世`, sub: `LATE E. JIN · 東晋末` }
+    ];
+
+    const LAYOUT = {
+      leftMargin: 132,
+      topMargin: 28,
+      colStep: 192,
+      rowStep: 136,
+      nodeW: 168,
+      nodeH: 82,
+      bridgeH: 62
+    };
+
+    const STATE = {
+      selectedId: `xi_jian`,
+      branchFilter: `all`,
+      searchQuery: ``,
+      highlightMarriage: true,
+      zoom: 0.85
+    };
+
+    function getPerson(id) {
+      return PEOPLE.find((p) => p.id === id) || null;
+    }
+
+    function getNodeRect(person) {
+      const x = LAYOUT.leftMargin + person.col * LAYOUT.colStep;
+      const y = LAYOUT.topMargin + person.row * LAYOUT.rowStep;
+      const h = person.isBridge ? LAYOUT.bridgeH : LAYOUT.nodeH;
+      return {
+        x: x,
+        y: y,
+        w: LAYOUT.nodeW,
+        h: h,
+        cx: x + LAYOUT.nodeW / 2,
+        cy: y + h / 2,
+        bottom: y + h
+      };
+    }
+
+    function matchesFilter(person) {
+      const q = STATE.searchQuery.trim().toLowerCase();
+      const branchOk = STATE.branchFilter === `all` || person.branch === STATE.branchFilter;
+      if (!q) return branchOk;
+      const haystack = [
+        person.name,
+        person.zi,
+        person.offices,
+        person.peerage,
+        person.summary,
+        person.branchLabel
+      ].join(` `).toLowerCase();
+      return branchOk && haystack.includes(q);
+    }
+
+    function isConnectedToSelected(personId) {
+      if (personId === STATE.selectedId) return true;
+      const sel = getPerson(STATE.selectedId);
+      if (!sel) return false;
+      return sel.relations.some((r) => r.targetId === personId);
+    }
+
+    function renderTree() {
+      const svg = document.getElementById(`tree-svg`);
+      const nodesLayer = document.getElementById(`tree-nodes`);
+      const emptyBanner = document.getElementById(`empty-banner`);
+      if (!svg || !nodesLayer || !emptyBanner) return;
+
+      const visiblePeople = PEOPLE.filter(matchesFilter);
+      const visibleIds = new Set(visiblePeople.map((p) => p.id));
+      const anyQuery = STATE.searchQuery.trim().length > 0 || STATE.branchFilter !== `all`;
+
+      if (anyQuery && visiblePeople.length === 0) {
+        emptyBanner.style.display = `block`;
+      } else {
+        emptyBanner.style.display = `none`;
+      }
+
+      // Render SVG bands & edges
+      let svgMarkup = ``;
+
+      GEN_BANDS.forEach((band) => {
+        const bandY = LAYOUT.topMargin + band.row * LAYOUT.rowStep;
+        svgMarkup += `<line class="gen-band-line" x1="16" y1="${bandY - 12}" x2="1564" y2="${bandY - 12}" />`;
+        svgMarkup += `<text class="gen-band-label" x="20" y="${bandY + 26}">${band.title}</text>`;
+        svgMarkup += `<text class="gen-band-sub" x="20" y="${bandY + 42}">${band.sub}</text>`;
+      });
+
+      // Group blood edges by parent so sibling busbars align cleanly
+      EDGES.forEach((edge) => {
+        if (edge.type === `marriage`) {
+          const a = getNodeRect(getPerson(edge.from));
+          const b = getNodeRect(getPerson(edge.to));
+          const left = a.x < b.x ? a : b;
+          const right = a.x < b.x ? b : a;
+          const x1 = left.x + left.w;
+          const x2 = right.x;
+          const y = left.cy;
+          const midX = (x1 + x2) / 2;
+          const active = STATE.highlightMarriage && (!anyQuery || (visibleIds.has(edge.from) && visibleIds.has(edge.to)));
+          const dimCls = active ? `` : `edge-dimmed`;
+          svgMarkup += `<path class="edge-marriage-outer ${dimCls}" d="M ${x1} ${y} L ${x2} ${y}" />`;
+          svgMarkup += `<path class="edge-marriage-inner ${dimCls}" d="M ${x1} ${y} L ${x2} ${y}" />`;
+          if (edge.label) {
+            svgMarkup += `<rect class="edge-label-bg ${dimCls}" x="${midX - 15}" y="${y - 18}" width="30" height="14" rx="2" />`;
+            svgMarkup += `<text class="edge-label-text ${dimCls}" x="${midX}" y="${y - 8}">${edge.label}</text>`;
+          }
+          return;
+        }
+
+        if (edge.type === `dual-parent`) {
+          const a = getNodeRect(getPerson(edge.fromA));
+          const b = getNodeRect(getPerson(edge.fromB));
+          const child = getNodeRect(getPerson(edge.to));
+          const midX = (a.x + a.w + b.x) / 2;
+          const startY = a.cy;
+          const midY = startY + (child.y - startY) * 0.62;
+          const dimCls = (!anyQuery || visibleIds.has(edge.to) || visibleIds.has(edge.fromA) || visibleIds.has(edge.fromB)) ? `` : `edge-dimmed`;
+          const hiCls = (STATE.selectedId === edge.to || STATE.selectedId === edge.fromA || STATE.selectedId === edge.fromB) ? `edge-highlighted` : ``;
+          svgMarkup += `<path class="edge-blood ${dimCls} ${hiCls}" d="M ${midX} ${startY + 3} L ${midX} ${midY} L ${child.cx} ${midY} L ${child.cx} ${child.y}" />`;
+          return;
+        }
+
+        const pFrom = getPerson(edge.from);
+        const pTo = getPerson(edge.to);
+        if (!pFrom || !pTo) return;
+        const rFrom = getNodeRect(pFrom);
+        const rTo = getNodeRect(pTo);
+
+        const isVisibleEdge = !anyQuery || (visibleIds.has(edge.from) && visibleIds.has(edge.to));
+        const isHi = STATE.selectedId === edge.from || STATE.selectedId === edge.to;
+        const dimCls = isVisibleEdge ? `` : `edge-dimmed`;
+
+        if (edge.type === `adopt`) {
+          const startX = rFrom.cx;
+          const startY = rFrom.bottom;
+          const endX = rTo.cx + 28;
+          const endY = rTo.y;
+          const midY = startY + (endY - startY) * 0.5;
+          svgMarkup += `<path class="edge-adopt ${dimCls}" d="M ${startX} ${startY} L ${startX} ${midY} L ${endX} ${midY} L ${endX} ${endY}" />`;
+          if (edge.label) {
+            const lx = (startX + endX) / 2 + 12;
+            svgMarkup += `<rect class="edge-label-bg ${dimCls}" x="${lx - 34}" y="${midY - 14}" width="68" height="14" rx="2" />`;
+            svgMarkup += `<text class="edge-adopt-text ${dimCls}" x="${lx}" y="${midY - 3}">${edge.label}</text>`;
+          }
+          return;
+        }
+
+        const x1 = rFrom.cx;
+        const y1 = rFrom.bottom;
+        const x2 = rTo.cx + (edge.targetOffsetX || 0);
+        const y2 = rTo.y;
+        const midY = edge.bendY !== undefined ? edge.bendY : y1 + (y2 - y1) * 0.5;
+        const cls = edge.type === `collateral` ? `edge-collateral` : `edge-blood`;
+        const hiCls = (isHi && edge.type === `blood`) ? `edge-highlighted` : ``;
+
+        svgMarkup += `<path class="${cls} ${dimCls} ${hiCls}" d="M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}" />`;
+        if (edge.label) {
+          const lx = edge.bendY !== undefined ? (x2 + 120) : (x1 + x2) / 2;
+          svgMarkup += `<rect class="edge-label-bg ${dimCls}" x="${lx - 24}" y="${midY - 14}" width="48" height="13" rx="2" />`;
+          svgMarkup += `<text class="edge-adopt-text ${dimCls}" x="${lx}" y="${midY - 4}">${edge.label}</text>`;
+        }
+      });
+
+      svg.innerHTML = svgMarkup;
+
+      // Render HTML Node Cards
+      let nodesMarkup = ``;
+      PEOPLE.forEach((p) => {
+        const rect = getNodeRect(p);
+        const match = visibleIds.has(p.id);
+        const isSel = STATE.selectedId === p.id;
+        const branchCls = p.isBridge ? `branch-bridge` : `branch-${p.branch}`;
+        const dimCls = anyQuery && !match ? `dimmed` : ``;
+        const selCls = isSel ? `selected` : ``;
+        const searchCls = STATE.searchQuery.trim() && match ? `search-match` : ``;
+
+        let tagsHtml = ``;
+        if (p.peerage && p.peerage !== `—` && !p.peerage.startsWith(`—`)) {
+          const shortPeerage = p.peerage.split(`（`)[0];
+          tagsHtml += `<span class="node-tag peerage">${shortPeerage}</span>`;
+        }
+        if (p.branch === `marriage` && !p.isBridge) {
+          const clanText = p.name.startsWith(`王`) ? `琅邪王氏` : (p.name.startsWith(`周`) ? `周氏外甥` : `婚嫁`);
+          tagsHtml += `<span class="node-tag clan">${clanText}</span>`;
+        }
+
+        const ziDisp = p.zi && p.zi !== `—` && p.zi !== `不詳` ? `字 ${p.zi}` : ``;
+        const shortOffice = p.offices.length > 20 ? `${p.offices.slice(0, 20)}…` : p.offices;
+
+        nodesMarkup += `
+          <button
+            type="button"
+            class="tree-node ${branchCls} ${dimCls} ${selCls} ${searchCls}"
+            style="left: ${rect.x}px; top: ${rect.y}px;"
+            onclick="selectPerson('${p.id}')"
+            aria-pressed="${isSel}"
+          >
+            <div class="node-top">
+              <span class="node-name">${p.name}</span>
+              <span class="node-zi">${ziDisp}</span>
+            </div>
+            <div class="node-title">${shortOffice}</div>
+            ${tagsHtml ? `<div class="node-tags">${tagsHtml}</div>` : ``}
+          </button>
+        `;
+      });
+
+      nodesLayer.innerHTML = nodesMarkup;
+    }
+
+    function renderInspector() {
+      const container = document.getElementById(`inspector`);
+      if (!container) return;
+      const p = getPerson(STATE.selectedId) || PEOPLE[0];
+      if (!p) return;
+
+      const relButtons = p.relations.map((rel) => {
+        const target = getPerson(rel.targetId);
+        if (!target) return ``;
+        const roleCls = rel.isMarriage ? `marriage` : ``;
+        return `
+          <button type="button" class="rel-chip" onclick="selectPerson('${target.id}', true)">
+            <span class="rel-chip-role ${roleCls}">${rel.role}</span>
+            <span>${target.name}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const ziText = p.zi && p.zi !== `—` ? `字：${p.zi}` : `字：不詳`;
+      const peerageCls = p.peerage && p.peerage !== `—` ? `cinnabar` : ``;
+
+      container.innerHTML = `
+        <div class="inspector-head">
+          <div class="inspector-meta-row">
+            <span class="inspector-gen">${p.genLabel}</span>
+            <span class="inspector-branch-badge">${p.branchLabel}</span>
+          </div>
+          <div class="inspector-name-line">
+            <h2 class="inspector-name">${p.name}</h2>
+            <span class="inspector-zi">${ziText}</span>
+          </div>
+          <div class="inspector-lifespan">活動時期・享年：${p.era}</div>
+        </div>
+
+        <div class="inspector-facts">
+          <div class="fact-row">
+            <span class="fact-label">主な官職</span>
+            <span class="fact-val">${p.offices}</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">爵位・諡号</span>
+            <span class="fact-val ${peerageCls}">${p.peerage}</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="inspector-section-title">事績・人物解説</h3>
+          <p class="inspector-bio">${p.bio}</p>
+        </div>
+
+        ${relButtons ? `
+          <div>
+            <h3 class="inspector-section-title">系譜上の接続人物（クリックで移動）</h3>
+            <div class="rel-chips">${relButtons}</div>
+          </div>
+        ` : ``}
+
+        <div class="inspector-source">
+          <strong>典拠：</strong>${p.sources}
+        </div>
+      `;
+    }
+
+    function renderDirectoryTable() {
+      const tbody = document.getElementById(`directory-tbody`);
+      const sortEl = document.getElementById(`table-sort-select`);
+      if (!tbody || !sortEl) return;
+
+      const sortMode = sortEl.value;
+      const list = PEOPLE.filter((p) => !p.isBridge).slice();
+
+      if (sortMode === `gen`) {
+        list.sort((a, b) => a.gen - b.gen || a.col - b.col);
+      } else if (sortMode === `branch`) {
+        list.sort((a, b) => a.branchLabel.localeCompare(b.branchLabel, `ja`) || a.gen - b.gen);
+      } else if (sortMode === `name`) {
+        list.sort((a, b) => a.name.localeCompare(b.name, `ja`));
+      }
+
+      tbody.innerHTML = list.map((p) => {
+        const isActive = p.id === STATE.selectedId ? `active-row` : ``;
+        return `
+          <tr class="${isActive}" onclick="selectPerson('${p.id}', true, true)">
+            <td class="td-mono">第${p.gen}世</td>
+            <td class="td-name">${p.name}</td>
+            <td>${p.zi}</td>
+            <td>${p.branchLabel}</td>
+            <td>${p.offices}</td>
+            <td>${p.peerage}</td>
+            <td>${p.summary}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function applyZoom() {
+      const stage = document.getElementById(`tree-stage`);
+      const wrapper = document.getElementById(`tree-scale-wrapper`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (!stage || !wrapper || !readout) return;
+
+      const z = STATE.zoom;
+      stage.style.transform = `scale(${z})`;
+      wrapper.style.width = `${Math.round(1580 * z)}px`;
+      wrapper.style.height = `${Math.round(980 * z)}px`;
+      readout.textContent = `${Math.round(z * 100)}%`;
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(1.25, Math.max(0.45, Math.round((STATE.zoom + delta) * 100) / 100));
+      STATE.zoom = next;
+      applyZoom();
+    }
+
+    function setZoom(val) {
+      STATE.zoom = val;
+      applyZoom();
+    }
+
+    function fitTreeToView() {
+      const viewport = document.getElementById(`tree-viewport`);
+      if (!viewport) return;
+      const availW = viewport.clientWidth - 16;
+      const fit = Math.min(1, Math.max(0.42, Math.floor((availW / 1580) * 100) / 100));
+      STATE.zoom = fit;
+      applyZoom();
+    }
+
+    function selectPerson(id, centerOnTree, scrollToTree) {
+      const target = getPerson(id);
+      if (!target) return;
+      STATE.selectedId = id;
+      renderTree();
+      renderInspector();
+      renderDirectoryTable();
+
+      if (centerOnTree) {
+        const viewport = document.getElementById(`tree-viewport`);
+        if (viewport) {
+          const rect = getNodeRect(target);
+          const targetLeft = rect.cx * STATE.zoom - viewport.clientWidth / 2;
+          const targetTop = rect.cy * STATE.zoom - viewport.clientHeight / 2;
+          viewport.scrollTo({
+            left: Math.max(0, targetLeft),
+            top: Math.max(0, targetTop),
+            behavior: `smooth`
+          });
+        }
+      }
+
+      if (scrollToTree) {
+        const shell = document.querySelector(`.tree-shell`);
+        if (shell) {
+          shell.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+    }
+
+    function setBranchFilter(filterKey, btnEl) {
+      STATE.branchFilter = filterKey;
+      const buttons = document.querySelectorAll(`.filter-row .btn[data-filter]`);
+      buttons.forEach((b) => b.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderTree();
+    }
+
+    function toggleMarriageLines(btnEl) {
+      STATE.highlightMarriage = !STATE.highlightMarriage;
+      if (btnEl) {
+        btnEl.classList.toggle(`active`, STATE.highlightMarriage);
+      }
+      renderTree();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`search-input`);
+      if (input) input.value = ``;
+      STATE.searchQuery = ``;
+      renderTree();
+    }
+
+    function init() {
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput) {
+        searchInput.addEventListener(`input`, function (e) {
+          STATE.searchQuery = e.target.value || ``;
+          renderTree();
+        });
+      }
+
+      renderTree();
+      renderInspector();
+      renderDirectoryTable();
+      fitTreeToView();
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>

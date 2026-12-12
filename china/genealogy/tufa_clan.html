@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>河西鮮卑・禿髪氏（南涼）詳細家系図</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data & semantic accents */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Extended Kiln-harmonized surface tokens (all named in :root) */
+      --tertiary-container: #f0e2de;
+      --on-tertiary-container: #7d291c;
+      --secondary-container: #e2e8df;
+      --on-secondary-container: #334230;
+      --ochre-container: #efe9dc;
+      --on-ochre-container: #634d2e;
+      --surface-paper: #f9f7f2;
+
+      /* Fonts (Japanese-first + Kiln voices) */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', 'Jigmo', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', 'Jigmo', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', 'Jigmo', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-tertiary-left: 3px solid var(--tertiary);
+      --rule-secondary-left: 3px solid var(--secondary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* 3. Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+
+    .lede {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Kiln treatment #1: Vertical cinnabar seal stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      padding: 0.5rem 0.35rem;
+      writing-mode: vertical-rl;
+      line-height: 1.3;
+      user-select: none;
+      background-color: var(--surface-paper);
+      border-radius: var(--rounded);
+    }
+
+    /* KPI Washi Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .washi-card .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .washi-card .kpi-note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Explorer Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-subtle {
+      border-color: var(--outline-variant);
+      background-color: var(--background);
+    }
+
+    .btn-subtle[aria-pressed="true"],
+    .btn-subtle.is-active {
+      border-color: var(--secondary);
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      width: 220px;
+    }
+
+    .text-input::placeholder {
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Workspace: Tree + Inspector */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tree Frame */
+    .tree-panel {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .tree-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 24px;
+      height: 0;
+      border-top: 2px solid var(--outline);
+    }
+
+    .legend-swatch--dashed {
+      border-top: 2px dashed var(--on-surface-variant);
+    }
+
+    .legend-swatch--succession {
+      border-top: 2px solid var(--tertiary);
+      height: 4px;
+      border-bottom: 1px solid var(--tertiary);
+    }
+
+    .legend-swatch--marriage {
+      border-top: 2px solid var(--secondary);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zoom-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-width: 3.2rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tree-status-bar {
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border-bottom: var(--rule-linen);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tree-viewport {
+      overflow: auto;
+      padding: var(--space-lg);
+      position: relative;
+      cursor: grab;
+      background-color: var(--surface-paper);
+      min-height: 620px;
+    }
+
+    .tree-viewport:active {
+      cursor: grabbing;
+    }
+
+    .tree-stage {
+      position: relative;
+      transform-origin: top left;
+      width: max-content;
+      min-width: 1180px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .tree-sizer {
+      position: relative;
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    /* SVG Connector styling via CSS tokens */
+    .conn-line {
+      fill: none;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  stroke var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out);
+    }
+
+    .conn-child {
+      stroke: var(--outline);
+      stroke-width: 1.75;
+    }
+
+    .conn-grandchild,
+    .conn-collateral {
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 4;
+    }
+
+    .conn-cousin {
+      stroke: var(--data-4);
+      stroke-width: 1.75;
+      stroke-dasharray: 6 3;
+    }
+
+    .conn-succession {
+      stroke: var(--tertiary);
+      stroke-width: 2;
+      stroke-dasharray: none;
+    }
+
+    .conn-marriage {
+      stroke: var(--secondary);
+      stroke-width: 1.75;
+    }
+
+    .conn-line.is-dimmed {
+      opacity: 0.16;
+    }
+
+    .conn-line.is-highlighted {
+      stroke: var(--tertiary);
+      stroke-width: 2.75;
+      opacity: 1;
+    }
+
+    .conn-label-bg {
+      fill: var(--surface-paper);
+      stroke: var(--outline-variant);
+      stroke-width: 0.75;
+    }
+
+    .conn-label-text {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .conn-label-text--accent {
+      fill: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .conn-label-group.is-dimmed {
+      opacity: 0.18;
+    }
+
+    /* Tree Grid: 9 columns (including left generation rail + 9 clan columns -> 10 tracks) */
+    .tree-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 76px repeat(9, minmax(116px, 128px));
+      grid-template-rows: repeat(8, auto);
+      column-gap: 26px;
+      row-gap: 54px;
+      align-items: center;
+    }
+
+    .gen-marker {
+      grid-column: 1;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-right: var(--rule-linen);
+      text-align: right;
+      line-height: 1.35;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .gen-marker strong {
+      color: var(--on-surface);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Person Node Cards */
+    .node-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .node-btn:hover {
+      background-color: var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .node-btn[data-role="ruler"] {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      border-left: var(--rule-tertiary-left);
+    }
+
+    .node-btn[data-role="ruler"]:hover {
+      background-color: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+
+    .node-btn[data-role="wei"] {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      border-left: var(--rule-secondary-left);
+    }
+
+    .node-btn[data-role="spouse"] {
+      background-color: var(--ochre-container);
+      border-color: var(--data-4);
+      border-left: 2px solid var(--data-4);
+    }
+
+    .node-btn.is-selected {
+      box-shadow: 0 0 0 2px var(--tertiary);
+      background-color: var(--surface-paper);
+    }
+
+    .node-btn.is-selected[data-role="ruler"] {
+      background-color: var(--tertiary-container);
+    }
+
+    .node-btn.is-lineage {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .node-btn.is-selected.is-lineage {
+      box-shadow: 0 0 0 2.5px var(--tertiary);
+    }
+
+    .node-btn.is-dimmed {
+      opacity: 0.24;
+    }
+
+    .node-btn.is-search-match {
+      box-shadow: 0 0 0 2px var(--data-4);
+    }
+
+    .node-badge {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface-variant);
+      margin-bottom: 3px;
+    }
+
+    .node-btn[data-role="ruler"] .node-badge {
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .node-btn[data-role="wei"] .node-badge {
+      color: var(--on-secondary-container);
+      font-weight: 600;
+    }
+
+    .node-btn[data-role="spouse"] .node-badge {
+      color: var(--on-ochre-container);
+      font-weight: 600;
+    }
+
+    .node-name {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .node-sub {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+      margin-top: 3px;
+    }
+
+    .table-subnote {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .table-person-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--outline-variant);
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .table-person-btn:hover {
+      color: var(--tertiary);
+      text-decoration-color: var(--tertiary);
+    }
+
+    .subhead-tight {
+      margin-top: 0;
+    }
+
+    .note-spaced {
+      margin-top: var(--space-sm);
+    }
+
+    /* Detail Inspector Panel */
+    .inspector {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .inspector-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+
+    .inspector-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-paper);
+      color: var(--secondary);
+    }
+
+    .tag--ruler {
+      border-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .tag--wei {
+      border-color: var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .inspector-name {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    @container (max-width: 310px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+
+    .meta-item {
+      display: grid;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-val {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .relations-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .rel-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .rel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .rel-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .rel-chip:hover {
+      background-color: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .bio-text {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quote-box {
+      background-color: var(--surface-paper);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .source-cite {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-paper);
+      border-radius: var(--rounded);
+    }
+
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-align: left;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      white-space: nowrap;
+    }
+
+    .kiln-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .kiln-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .kiln-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Two-column supporting layout */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Chronology list */
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-sumi);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-linen);
+      align-items: baseline;
+    }
+
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-md);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .inspector {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .toolbar {
+        padding: var(--space-md);
+      }
+      .text-input {
+        width: 100%;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Site Header (History Notebook Integration) */
+    .notebook-header {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 10px max(20px, calc((100% - 1320px) / 2 + 24px));
+      border-bottom: 4px double #c29b40;
+      background: linear-gradient(135deg, #0f3628, #194d3a);
+      color: #fbf7eb;
+    }
+    .notebook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fbf7eb;
+      text-decoration: none;
+      font-family: var(--font-headline, serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .notebook-brand::before {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 2px solid #e0c376;
+      border-radius: 50%;
+      background: #000 url("../../favicon.png") center / 82% no-repeat;
+      content: "";
+      flex-shrink: 0;
+    }
+    .notebook-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .notebook-nav a {
+      color: #e9e4d4;
+      text-decoration: none;
+      font-family: var(--font-label, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .notebook-nav a:hover {
+      color: #f3dc9b;
+      border-bottom-color: #c29b40;
+    }
+
+    .mobile-dossier-bar { display: none; }
+    .mobile-back-to-tree { display: none; }
+
+    @media (max-width: 1024px) {
+      .tree-viewport, .table-wrap, [class*="scroll"], [class*="viewport"] {
+        -webkit-overflow-scrolling: touch;
+      }
+      .mobile-dossier-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 30;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(26, 24, 23, 0.94);
+        color: #f7f3eb;
+        border-left: 4px solid var(--primary, #990f3d);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.875rem;
+      }
+      .mobile-dossier-bar strong {
+        font-family: var(--font-headline, serif);
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .mobile-dossier-bar button {
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #e0c376;
+        background: var(--primary, #990f3d);
+        color: #ffffff;
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-back-to-tree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 1px solid var(--outline, #33302e);
+        background: var(--background, #f7f3eb);
+        color: var(--on-surface, #1a1817);
+        font-family: var(--font-label, sans-serif);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html, body {
+        font-size: calc(15px + 1pt);
+      }
+      .notebook-header {
+        padding: 10px 14px;
+      }
+      .notebook-nav a {
+        font-size: 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="notebook-header">
+    <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+    <nav class="notebook-nav" aria-label="ページ">
+      <a href="../index.html">中国史トップ</a>
+      <a href="index.html">家系図一覧へ戻る</a>
+      <a href="../person/index.html">人物一覧</a>
+      <a href="../chronicle/index.html">編年体</a>
+    </nav>
+  </header>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">河西鮮卑 ・ 五胡十六国 南涼政権（397–414）</p>
+        <h1 class="display">河西鮮卑・禿髪氏（南涼）詳細家系図</h1>
+        <p class="subhead-moss">拓跋同祖の氏族伝承から兄終弟及の三王統治、そして北魏「源氏」への継承</p>
+        <p class="lede">
+          『晋書』載記第二十六および『資治通鑑』の記述に基づき、八世祖・禿髪匹孤の河西移住から、壽闐の氏姓起源、樹機能の晋朝への叛乱、烏孤・利鹿孤・傉檀による南涼三代の興亡、さらには滅亡後の北魏帰順（源氏賜姓）と西秦王室との通婚に至るまでを接続線付き家系図として体系化しています。図中の人物をクリックすると、直系・継承ルートと詳細な史料事績が表示されます。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="出典区分">晋書載記廿六</div>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="南涼禿髪氏の基本指標">
+      <article class="washi-card">
+        <div class="kpi-label">政権存続期間</div>
+        <div class="kpi-value">397–414年</div>
+        <div class="kpi-note">隆安元年（太初元年）〜義熙10年・三世十九年</div>
+      </article>
+      <article class="washi-card">
+        <div class="kpi-label">南涼歴代君主</div>
+        <div class="kpi-value">3代（兄弟相承）</div>
+        <div class="kpi-note">武王 烏孤・康王 利鹿孤・景王 傉檀の兄終弟及</div>
+      </article>
+      <article class="washi-card">
+        <div class="kpi-label">氏姓の由来</div>
+        <div class="kpi-value">「被」（禿髪）</div>
+        <div class="kpi-note">胡掖氏が寝床の被中で壽闐を産んだ鮮卑語に由来</div>
+      </article>
+      <article class="washi-card">
+        <div class="kpi-label">滅亡後の転帰</div>
+        <div class="kpi-value">北魏で五王公</div>
+        <div class="kpi-note">傉檀の子・賀（破羌）は北魏太宗より源氏を賜姓</div>
+      </article>
+    </section>
+
+    <!-- Interactive Genealogy Tree Section -->
+    <section class="section-block" aria-labelledby="tree-section-heading">
+      <div class="section-head">
+        <h2 id="tree-section-heading" class="section-title">禿髪氏 世系・継承ツリー（接続線図）</h2>
+        <p class="section-caption">各人物カードを選択すると、祖先・子孫・婚姻・継承の接続経路が強調され、右側の詳細録が切り替わります。</p>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="toolbar" role="region" aria-label="家系図フィルタと表示操作">
+        <div class="control-group">
+          <span class="control-label">系統・時代フィルタ</span>
+          <div class="filter-row" role="group" aria-label="系統フィルタ">
+            <button type="button" class="btn is-active" data-filter="all" aria-pressed="true" onclick="setFilter('all')">すべて表示（18名）</button>
+            <button type="button" class="btn" data-filter="rulers" aria-pressed="false" onclick="setFilter('rulers')">南涼三王と王室</button>
+            <button type="button" class="btn" data-filter="early" aria-pressed="false" onclick="setFilter('early')">先祖・部族時代</button>
+            <button type="button" class="btn" data-filter="wei" aria-pressed="false" onclick="setFilter('wei')">北魏亡命・源氏</button>
+            <button type="button" class="btn" data-filter="collateral" aria-pressed="false" onclick="setFilter('collateral')">宗室支系（俱延・文支）</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">経路・注記表示</span>
+          <div class="filter-row">
+            <button type="button" id="btn-lineage-toggle" class="btn btn-subtle is-active" aria-pressed="true" onclick="toggleLineageHighlight()">直系・継承ルート強調</button>
+            <button type="button" id="btn-labels-toggle" class="btn btn-subtle is-active" aria-pressed="true" onclick="toggleEdgeLabels()">続柄ラベル表示</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="person-search" class="control-label">人物名・爵位・号で検索</label>
+          <div class="search-wrap">
+            <input type="text" id="person-search" class="text-input" placeholder="例：烏孤、源賀、昌松…" oninput="handleSearch(this.value)">
+            <button type="button" class="btn btn-subtle" onclick="clearSearch()">解除</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tree + Inspector Workspace -->
+      <div class="workspace">
+        <div class="tree-panel">
+          <div class="tree-topbar">
+            <div class="legend" aria-label="接続線の凡例">
+              <span class="legend-item"><span class="legend-swatch"></span>実線：親子関係</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--dashed"></span>破線：孫（世代略）・宗室支系</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--succession"></span>朱線：兄終弟及（①→②→③）</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--marriage"></span>苔緑：婚姻関係</span>
+            </div>
+            <div class="zoom-controls" role="group" aria-label="家系図拡大縮小">
+              <button type="button" class="btn btn-subtle" onclick="adjustZoom(-0.12)" aria-label="縮小">縮小 −</button>
+              <span id="zoom-readout" class="zoom-readout">100%</span>
+              <button type="button" class="btn btn-subtle" onclick="adjustZoom(0.12)" aria-label="拡大">拡大 ＋</button>
+              <button type="button" class="btn btn-subtle" onclick="resetZoom()">原寸</button>
+            </div>
+          </div>
+
+          <div class="tree-status-bar">
+            <span id="tree-status-text">選択中：禿髪烏孤（初代・烈祖武王）— ドラッグまたは横スクロールで全体を確認できます</span>
+            <span id="filter-count-text">表示対象：18名（全一族）</span>
+          </div>
+
+          <div id="tree-viewport" class="tree-viewport">
+            <div id="tree-sizer" class="tree-sizer">
+              <div id="tree-stage" class="tree-stage">
+                <svg id="tree-svg" class="tree-svg" aria-hidden="true"></svg>
+
+                <div id="tree-grid" class="tree-grid">
+                <!-- Generation Markers (Column 1) -->
+                <div class="gen-marker" style="grid-row: 1;"><strong>第1世</strong>河西遷住</div>
+                <div class="gen-marker" style="grid-row: 2;"><strong>第2世</strong>氏姓起源</div>
+                <div class="gen-marker" style="grid-row: 3;"><strong>第4世</strong>晋初・反乱</div>
+                <div class="gen-marker" style="grid-row: 4;"><strong>第6世</strong>部族中興</div>
+                <div class="gen-marker" style="grid-row: 5;"><strong>第7世</strong>父祖・宗室</div>
+                <div class="gen-marker" style="grid-row: 6;"><strong>第8世</strong>南涼三王</div>
+                <div class="gen-marker" style="grid-row: 7;"><strong>第9世</strong>王室子女</div>
+                <div class="gen-marker" style="grid-row: 8;"><strong>第10世</strong>孫代・北魏</div>
+
+                <!-- Row 1: 匹孤 -->
+                <div style="grid-row: 1; grid-column: 4;">
+                  <button type="button" class="node-btn" id="node-pigu" data-id="pigu" data-role="ancestor" onclick="selectPerson('pigu')">
+                    <span class="node-badge">八世祖・始祖</span>
+                    <span class="node-name">禿髪 匹孤</span>
+                    <span class="node-sub">塞北より河西へ移住</span>
+                  </button>
+                </div>
+
+                <!-- Row 2: 壽闐 -->
+                <div style="grid-row: 2; grid-column: 4;">
+                  <button type="button" class="node-btn" id="node-shoutian" data-id="shoutian" data-role="ancestor" onclick="selectPerson('shoutian')">
+                    <span class="node-badge">氏姓の祖</span>
+                    <span class="node-name">禿髪 壽闐</span>
+                    <span class="node-sub">被中で出生・禿髪氏を称す</span>
+                  </button>
+                </div>
+
+                <!-- Row 3: 樹機能 & 務丸 -->
+                <div style="grid-row: 3; grid-column: 3;">
+                  <button type="button" class="node-btn" id="node-shujineng" data-id="shujineng" data-role="ancestor" onclick="selectPerson('shujineng')">
+                    <span class="node-badge">壽闐の孫・泰始の乱</span>
+                    <span class="node-name">禿髪 樹機能</span>
+                    <span class="node-sub">涼州を一時制圧・馬隆に敗死</span>
+                  </button>
+                </div>
+                <div style="grid-row: 3; grid-column: 5;">
+                  <button type="button" class="node-btn" id="node-wuwu" data-id="wuwu" data-role="ancestor" onclick="selectPerson('wuwu')">
+                    <span class="node-badge">樹機能の従弟</span>
+                    <span class="node-name">禿髪 務丸</span>
+                    <span class="node-sub">樹機能死後に部衆を継承</span>
+                  </button>
+                </div>
+
+                <!-- Row 4: 推斤 -->
+                <div style="grid-row: 4; grid-column: 5;">
+                  <button type="button" class="node-btn" id="node-tuijin" data-id="tuijin" data-role="ancestor" onclick="selectPerson('tuijin')">
+                    <span class="node-badge">務丸の孫</span>
+                    <span class="node-name">禿髪 推斤</span>
+                    <span class="node-sub">思復鞬の父</span>
+                  </button>
+                </div>
+
+                <!-- Row 5: 思復鞬 & 俱延 & 文支 -->
+                <div style="grid-row: 5; grid-column: 4;">
+                  <button type="button" class="node-btn" id="node-sifujian" data-id="sifujian" data-role="ancestor" onclick="selectPerson('sifujian')">
+                    <span class="node-badge">推斤の子・三王の父</span>
+                    <span class="node-name">禿髪 思復鞬</span>
+                    <span class="node-sub">部衆強盛・建国の基盤を築く</span>
+                  </button>
+                </div>
+                <div style="grid-row: 5; grid-column: 9;">
+                  <button type="button" class="node-btn" id="node-juyan" data-id="juyan" data-role="collateral" onclick="selectPerson('juyan')">
+                    <span class="node-badge">宗室支系（父系未詳）</span>
+                    <span class="node-name">禿髪 俱延</span>
+                    <span class="node-sub">昌松侯・太尉</span>
+                  </button>
+                </div>
+                <div style="grid-row: 5; grid-column: 10;">
+                  <button type="button" class="node-btn" id="node-wenzhi" data-id="wenzhi" data-role="collateral" onclick="selectPerson('wenzhi')">
+                    <span class="node-badge">宗室将領（父系未詳）</span>
+                    <span class="node-name">禿髪 文支</span>
+                    <span class="node-sub">鎮南将軍・姑臧入城を主導</span>
+                  </button>
+                </div>
+
+                <!-- Row 6: 烏孤, 利鹿孤, 傉檀+折掘氏, 覆龍 -->
+                <div style="grid-row: 6; grid-column: 2;">
+                  <button type="button" class="node-btn" id="node-wugu" data-id="wugu" data-role="ruler" onclick="selectPerson('wugu')">
+                    <span class="node-badge">初代・烈祖 武王</span>
+                    <span class="node-name">禿髪 烏孤</span>
+                    <span class="node-sub">在位 397–399・西平/武威王</span>
+                  </button>
+                </div>
+                <div style="grid-row: 6; grid-column: 4;">
+                  <button type="button" class="node-btn" id="node-lilugu" data-id="lilugu" data-role="ruler" onclick="selectPerson('lilugu')">
+                    <span class="node-badge">第2代・康王</span>
+                    <span class="node-name">禿髪 利鹿孤</span>
+                    <span class="node-sub">在位 399–402・西平に遷居</span>
+                  </button>
+                </div>
+                <div style="grid-row: 6; grid-column: 6;">
+                  <button type="button" class="node-btn" id="node-nutan" data-id="nutan" data-role="ruler" onclick="selectPerson('nutan')">
+                    <span class="node-badge">第3代・景王</span>
+                    <span class="node-name">禿髪 傉檀</span>
+                    <span class="node-sub">在位 402–414・涼王</span>
+                  </button>
+                </div>
+                <div style="grid-row: 6; grid-column: 7;">
+                  <button type="button" class="node-btn" id="node-zhejue" data-id="zhejue" data-role="spouse" onclick="selectPerson('zhejue')">
+                    <span class="node-badge">王后（折掘部）</span>
+                    <span class="node-name">折掘氏</span>
+                    <span class="node-sub">嘉平元年 立后</span>
+                  </button>
+                </div>
+                <div style="grid-row: 6; grid-column: 9;">
+                  <button type="button" class="node-btn" id="node-fulong" data-id="fulong" data-role="wei" onclick="selectPerson('fulong')">
+                    <span class="node-badge">俱延の子・北魏帰順</span>
+                    <span class="node-name">禿髪 覆龍</span>
+                    <span class="node-sub">北魏にて酒泉公に封ず</span>
+                  </button>
+                </div>
+
+                <!-- Row 7: 羌奴, 武台(虎台), 保周, 賀(破羌/源賀), 禿髪氏(熾磐妃) -->
+                <div style="grid-row: 7; grid-column: 2;">
+                  <button type="button" class="node-btn" id="node-qiangnu" data-id="qiangnu" data-role="prince" onclick="selectPerson('qiangnu')">
+                    <span class="node-badge">烏孤の子（幼少）</span>
+                    <span class="node-name">禿髪 羌奴</span>
+                    <span class="node-sub">幼沖のため叔父へ譲位</span>
+                  </button>
+                </div>
+                <div style="grid-row: 7; grid-column: 5;">
+                  <button type="button" class="node-btn" id="node-wutai" data-id="wutai" data-role="prince" onclick="selectPerson('wutai')">
+                    <span class="node-badge">傉檀の世子・太子</span>
+                    <span class="node-name">禿髪 武台（虎台）</span>
+                    <span class="node-sub">録尚書事・西秦にて殺害</span>
+                  </button>
+                </div>
+                <div style="grid-row: 7; grid-column: 6;">
+                  <button type="button" class="node-btn" id="node-baozhou" data-id="baozhou" data-role="wei" onclick="selectPerson('baozhou')">
+                    <span class="node-badge">傉檀の少子・北魏帰順</span>
+                    <span class="node-name">禿髪 保周</span>
+                    <span class="node-sub">北魏にて張掖王に封ず</span>
+                  </button>
+                </div>
+                <div style="grid-row: 7; grid-column: 7;">
+                  <button type="button" class="node-btn" id="node-yuanhe" data-id="yuanhe" data-role="wei" onclick="selectPerson('yuanhe')">
+                    <span class="node-badge">傉檀の少子・源氏始祖</span>
+                    <span class="node-name">禿髪 賀（破羌）</span>
+                    <span class="node-sub">西平公・北魏より源氏賜姓</span>
+                  </button>
+                </div>
+                <div style="grid-row: 7; grid-column: 8;">
+                  <button type="button" class="node-btn" id="node-princess" data-id="princess" data-role="spouse" onclick="selectPerson('princess')">
+                    <span class="node-badge">傉檀の娘・西秦王后</span>
+                    <span class="node-name">禿髪氏（熾磐妃）</span>
+                    <span class="node-sub">乞伏熾磐に嫁ぎ王后となる</span>
+                  </button>
+                </div>
+
+                <!-- Row 8: 承鉢, 副周 -->
+                <div style="grid-row: 8; grid-column: 3;">
+                  <button type="button" class="node-btn" id="node-chengbo" data-id="chengbo" data-role="wei" onclick="selectPerson('chengbo')">
+                    <span class="node-badge">烏孤の孫・北魏帰順</span>
+                    <span class="node-name">禿髪 承鉢</span>
+                    <span class="node-sub">北魏にて昌松公に封ず</span>
+                  </button>
+                </div>
+                <div style="grid-row: 8; grid-column: 4;">
+                  <button type="button" class="node-btn" id="node-fuzhou" data-id="fuzhou" data-role="wei" onclick="selectPerson('fuzhou')">
+                    <span class="node-badge">利鹿孤の孫・北魏帰順</span>
+                    <span class="node-name">禿髪 副周</span>
+                    <span class="node-sub">北魏にて永平公に封ず</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adjacent Detail Inspector -->
+        <aside id="inspector" class="inspector" aria-label="選択人物の詳細情報">
+          <div class="inspector-header">
+            <div id="insp-tags" class="inspector-tag-row"></div>
+            <h3 id="insp-name" class="inspector-name">禿髪 烏孤</h3>
+            <p id="insp-title" class="inspector-title">南涼 初代・武王（廟号：烈祖）</p>
+          </div>
+
+          <div id="insp-meta" class="meta-grid"></div>
+
+          <div id="insp-relations" class="relations-block"></div>
+
+          <div class="control-group">
+            <span class="control-label">史書に基づく事績</span>
+            <p id="insp-bio" class="bio-text"></p>
+          </div>
+
+          <div id="insp-quote" class="quote-box"></div>
+
+          <p id="insp-source" class="source-cite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Supporting Reference Tables -->
+    <section class="section-block" aria-labelledby="tables-heading">
+      <div class="section-head">
+        <h2 id="tables-heading" class="section-title">南涼君主一覧・滅亡後の北魏封爵対照</h2>
+        <p class="section-caption">行をクリックすると家系図上の該当人物へ直接移動します。</p>
+      </div>
+
+      <div class="support-grid">
+        <div>
+          <h3 class="subhead-moss subhead-tight">南涼歴代君主（三世十九年）</h3>
+          <div class="table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th>代</th>
+                  <th>君主名</th>
+                  <th>年号・称号</th>
+                  <th>在位（西暦）</th>
+                  <th>主な都城・鎮所</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr onclick="selectPerson('wugu')">
+                  <td class="num-col">初代</td>
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('wugu')">禿髪 烏孤</button><span class="table-subnote">廟号：烈祖／偽諡：武王</span></td>
+                  <td>太初（397–399）<br>西平王→武威王</td>
+                  <td class="num-col">397–399<br>（3年）</td>
+                  <td>廉川堡 → 楽都</td>
+                </tr>
+                <tr onclick="selectPerson('lilugu')">
+                  <td class="num-col">第2代</td>
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('lilugu')">禿髪 利鹿孤</button><span class="table-subnote">偽諡：康王</span></td>
+                  <td>建和（400–402）<br>武威王（河西王）</td>
+                  <td class="num-col">399–402<br>（3年）</td>
+                  <td>西平</td>
+                </tr>
+                <tr onclick="selectPerson('nutan')">
+                  <td class="num-col">第3代</td>
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('nutan')">禿髪 傉檀</button><span class="table-subnote">偽諡：景王</span></td>
+                  <td>弘昌（402–404）<br>嘉平（408–414）<br>涼王</td>
+                  <td class="num-col">402–414<br>（13年）</td>
+                  <td>楽都 → 姑臧 → 楽都</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead-moss subhead-tight">南涼滅亡後の亡命宗室と北魏封爵（史書異同）</h3>
+          <div class="table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th>人物名</th>
+                  <th>系譜上の位置</th>
+                  <th>『晋書』巻126</th>
+                  <th>『資治通鑑』巻116</th>
+                  <th>北魏での封爵</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr onclick="selectPerson('baozhou')">
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('baozhou')">保周</button></td>
+                  <td>傉檀の少子</td>
+                  <td>保周</td>
+                  <td>保周</td>
+                  <td>張掖王</td>
+                </tr>
+                <tr onclick="selectPerson('yuanhe')">
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('yuanhe')">賀（破羌）</button></td>
+                  <td>傉檀の少子</td>
+                  <td>臘於破羌（※注）</td>
+                  <td>賀（賜姓 源氏）</td>
+                  <td>西平公</td>
+                </tr>
+                <tr onclick="selectPerson('fulong')">
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('fulong')">覆龍</button></td>
+                  <td>俱延の子</td>
+                  <td>覆龍</td>
+                  <td>覆龍</td>
+                  <td>酒泉公</td>
+                </tr>
+                <tr onclick="selectPerson('fuzhou')">
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('fuzhou')">副周</button></td>
+                  <td>利鹿孤の孫</td>
+                  <td>副周</td>
+                  <td>副周</td>
+                  <td>永平公</td>
+                </tr>
+                <tr onclick="selectPerson('chengbo')">
+                  <td><button type="button" class="table-person-btn" onclick="selectPerson('chengbo')">承鉢</button></td>
+                  <td>烏孤の孫</td>
+                  <td>承鉢</td>
+                  <td>承鉢</td>
+                  <td>昌松公</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="section-caption note-spaced">
+            注記：『晋書』巻126は「傉檀少子保周、臘於破羌」と記し、後の封爵条に「破羌西平公」と載せる一方、『資治通鑑』巻116は「傉檀子保周、賀」とし、北魏太宗拓跋嗣が「卿之先與朕同源」と述べて「源氏」を賜姓したと記します。いずれも沮渠蒙遜（北涼）のもとへ逃れたのち北魏に帰順しました。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chronology -->
+    <section class="section-block" aria-labelledby="chronology-heading">
+      <div class="section-head">
+        <h2 id="chronology-heading" class="section-title">河西鮮卑・禿髪氏 主要沿革年表</h2>
+        <p class="section-caption">史料記載に基づく部族勃興から南涼滅亡までの節目</p>
+      </div>
+
+      <ul class="timeline-list">
+        <li class="timeline-item">
+          <span class="timeline-year">晋・泰始年間</span>
+          <span class="timeline-desc">壽闐の孫・<strong>禿髪樹機能</strong>が万斛堆で秦州刺史胡烈を殺害し、金山で涼州刺史蘇愉を破って涼州全域を制圧。武帝が「旰食」するほどの脅威となるも、のち馬隆に敗れて殺害され、従弟の務丸が継ぐ。</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">394年（太元19）</span>
+          <span class="timeline-desc">思復鞬が没し、子の<strong>禿髪烏孤</strong>が継ぐ。後涼の呂光より冠軍大将軍・河西鮮卑大都統・広武県侯を授けられ、石真若留の献策を容れて一時受諾し、乙弗・折掘諸部を破って廉川堡を築く。</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">397年（隆安元）</span>
+          <span class="timeline-desc">呂光からの征南大将軍・益州牧の拝命を拒絶し、<strong>禿髪烏孤</strong>が大都督・大将軍・大単于・西平王を自称、年号を太初と定めて南涼を建国。街亭で呂光軍を破り、楽都・湟河・澆河の三郡を降して武威王と称す。</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">399年（隆安3）</span>
+          <span class="timeline-desc">烏孤が落馬傷により死去。長子羌奴が幼少のため、遺命により弟の<strong>禿髪利鹿孤</strong>が即位し、西平へ遷居。麹梁明を北涼の段業へ遣わし「兄終弟及」の正当性を説く。</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">401年–402年</span>
+          <span class="timeline-desc">後涼の呂纂が侵攻するも、傉檀が三堆の戦いで撃破。402年（元興元年）、利鹿孤が没して弟の<strong>禿髪傉檀</strong>が即位し、涼王を自称して弘昌と改元、楽都へ遷都。</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">406年–408年</span>
+          <span class="timeline-desc">傉檀が後秦の姚興に臣事して涼州刺史に任ぜられ姑臧へ入城。407年、求婚拒絶に怒った夏の赫連勃勃と陽武下峡で戦い大敗（髑髏台）。408年（嘉平元年）再び涼王を称し、妻の折掘氏を王后、世子武台（虎台）を太子に立てる。</span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">414年（義熙10）</span>
+          <span class="timeline-desc">傉檀の西方・乙弗部遠征の隙を突かれ、西秦の乞伏熾磐が楽都を十日で陥落させ、太子武台ら一万余戸を枹罕へ連行。傉檀は西秦に降伏し左南公に封ぜられるも一年余りのち毒殺され、南涼は三世十九年で滅亡。保周・賀（破羌）・覆龍・副周・承鉢らは北涼を経て北魏へ亡命した。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="page-footer">
+      <span>典拠：『晋書』巻百二十六 載記第二十六（禿髪烏孤・利鹿孤・傉檀）、同巻百二十五（乞伏熾磐）、同巻百三十（赫連勃勃）、同巻百十五（呂光・梁熙）／『資治通鑑』巻百八・百十・百十一・百十二・百十四・百十六</span>
+      <span>河西鮮卑・禿髪氏（南涼）系譜資料</span>
+    </footer>
+  </main>
+
+  <script>
+    const PEOPLE = {
+      pigu: {
+        id: `pigu`,
+        name: `禿髪 匹孤`,
+        reading: `とくはつ ひつこ`,
+        title: `八世祖・河西移住の始祖`,
+        era: `魏晋期（詳細生没年不詳）`,
+        roleLabel: `先祖・始祖`,
+        tagClass: ``,
+        seat: `塞北 → 河西（東は麦田・牽屯、西は湿羅、南は澆河、北は大漠）`,
+        parents: [],
+        spouses: [],
+        children: [`shoutian`],
+        grandchildren: [],
+        successionPrev: null,
+        successionNext: `shoutian`,
+        lineageAncestors: [],
+        lineageDescendants: [`shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `wugu`, `lilugu`, `nutan`],
+        bio: `河西鮮卑の八世祖。その祖先は後魏（拓跋氏）と同出と伝えられる。匹孤が部族を率いて塞北より河西地方へ移住し、東は麦田・牽屯から西は湿羅、南は澆河、北は大漠に接する広大な領域に拠点を築いた。匹孤の死後、子の壽闐が部衆を継いだ。`,
+        quote: `「禿髪烏孤，河西鮮卑人也。其先與後魏同出。八世祖匹孤率其部自塞北遷於河西，其地東至麥田、牽屯，西至濕羅，南至澆河，北接大漠。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `early`]
+      },
+      shoutian: {
+        id: `shoutian`,
+        name: `禿髪 壽闐`,
+        reading: `とくはつ じゅてん`,
+        title: `匹孤の子・禿髪氏姓の起源`,
+        era: `魏末〜西晋初（詳細不詳）`,
+        roleLabel: `先祖・氏祖`,
+        tagClass: ``,
+        seat: `河西`,
+        parents: [`pigu`],
+        spouses: [],
+        children: [],
+        grandchildren: [`shujineng`],
+        successionPrev: `pigu`,
+        successionNext: `shujineng`,
+        lineageAncestors: [`pigu`],
+        lineageDescendants: [`shujineng`, `wuwu`, `tuijin`, `sifujian`, `wugu`, `lilugu`, `nutan`],
+        bio: `匹孤の子。母の胡掖氏が懐妊中、寝ている間に被（ふとん・夜具）の中で壽闐を産み落とした。鮮卑語では被のことを「禿髪（トファ／トゥファ）」と称したことから、これに因んで「禿髪」を氏としたと伝えられる。壽闐の死後、孫の樹機能が立った（父世代の名は史書に記されない）。`,
+        quote: `「匹孤卒，子壽闐立。初，壽闐之在孕，母胡掖氏因寢而產於被中，鮮卑謂被為『禿髮』，因而氏焉。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `early`]
+      },
+      shujineng: {
+        id: `shujineng`,
+        name: `禿髪 樹機能`,
+        reading: `とくはつ じゅきのう`,
+        title: `壽闐の孫・河西鮮卑の雄`,
+        era: `西晋・泰始年間（265–274）頃〜敗死`,
+        roleLabel: `部族首長`,
+        tagClass: ``,
+        seat: `涼州・万斛堆・金山`,
+        parents: [],
+        grandparents: [`shoutian`],
+        spouses: [],
+        children: [],
+        cousins: [`wuwu`],
+        successionPrev: `shoutian`,
+        successionNext: `wuwu`,
+        lineageAncestors: [`pigu`, `shoutian`],
+        lineageDescendants: [`wuwu`, `tuijin`, `sifujian`, `wugu`, `lilugu`, `nutan`],
+        bio: `壽闐の孫。勇壮果断にして謀略に長けた首長であった。西晋の泰始年間、万斛堆の戦いで秦州刺史の胡烈を殺害し、さらに金山で涼州刺史の蘇愉を撃破して涼州全域を手中に収め、晋の武帝をして憂慮のあまり日暮れまで食事をとれなく（「旰食」）させるほどの大反乱を展開した。のち晋の名将・馬隆に敗れ、部下に殺害されて晋に投降された。`,
+        quote: `「泰始中，殺秦州刺史胡烈于萬斛堆，敗涼州刺史蘇愉于金山，盡有涼州之地，武帝為之旰食。後為馬隆所敗，部下殺之以降。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `early`]
+      },
+      wuwu: {
+        id: `wuwu`,
+        name: `禿髪 務丸`,
+        reading: `とくはつ むがん`,
+        title: `樹機能の従弟・部族継承者`,
+        era: `西晋中期`,
+        roleLabel: `部族首長`,
+        tagClass: ``,
+        parents: [],
+        cousins: [`shujineng`],
+        spouses: [],
+        children: [],
+        grandchildren: [`tuijin`],
+        successionPrev: `shujineng`,
+        successionNext: `tuijin`,
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`],
+        lineageDescendants: [`tuijin`, `sifujian`, `wugu`, `lilugu`, `nutan`],
+        bio: `樹機能の従弟。樹機能が馬隆に敗れて殺害された後、残された部族を率いて跡を継いだ。務丸の死後は、その孫である推斤が立った（子の世代の名は史書に記されない）。`,
+        quote: `「從弟務丸立。死，孫推斤立。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `early`]
+      },
+      tuijin: {
+        id: `tuijin`,
+        name: `禿髪 推斤`,
+        reading: `とくはつ すいきん`,
+        title: `務丸の孫・思復鞬の父`,
+        era: `東晋前半頃`,
+        roleLabel: `部族首長`,
+        tagClass: ``,
+        parents: [],
+        grandparents: [`wuwu`],
+        spouses: [],
+        children: [`sifujian`],
+        successionPrev: `wuwu`,
+        successionNext: `sifujian`,
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`],
+        lineageDescendants: [`sifujian`, `wugu`, `lilugu`, `nutan`],
+        bio: `務丸の孫。務丸の没後に部族を継ぎ、子の思復鞬へと部衆の統率を引き継いだ。`,
+        quote: `「死，孫推斤立。死，子思復鞬立，部眾稍盛。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `early`]
+      },
+      sifujian: {
+        id: `sifujian`,
+        name: `禿髪 思復鞬`,
+        reading: `とくはつ しふくけん`,
+        title: `推斤の子・南涼三王の父`,
+        era: `〜394年（太元19年）頃没`,
+        roleLabel: `部族首長`,
+        tagClass: ``,
+        seat: `河西`,
+        parents: [`tuijin`],
+        spouses: [],
+        children: [`wugu`, `lilugu`, `nutan`],
+        successionPrev: `tuijin`,
+        successionNext: `wugu`,
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`],
+        lineageDescendants: [`wugu`, `lilugu`, `nutan`, `qiangnu`, `wutai`, `baozhou`, `yuanhe`, `princess`, `chengbo`, `fuzhou`],
+        bio: `推斤の子。思復鞬の代に至って禿髪氏の部衆は大いに盛んとなった。後に南涼の君主となる烏孤・利鹿孤・傉檀の三兄弟の父である。特に末弟の傉檀の器量と見識を早くから見抜き、諸子に向かって「傉檀の器識は汝らの及ぶところではない」と評して重んじたことが、後の兄弟継承の伏線となった。`,
+        quote: `「子思復鞬立，部眾稍盛。烏孤即思復鞬之子也。」「初，禿髮思復鞬愛重傉檀，謂諸子曰：『傉檀器識，非汝曹所及也。』」（『晋書』巻126・『資治通鑑』巻112）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻108, 112`,
+        categories: [`all`, `early`, `rulers`]
+      },
+      wugu: {
+        id: `wugu`,
+        name: `禿髪 烏孤`,
+        reading: `とくはつ うこ`,
+        title: `南涼 初代・武王（廟号：烈祖）`,
+        era: `在位 397–399年（太初元〜3年）`,
+        roleLabel: `初代君主`,
+        tagClass: `tag--ruler`,
+        seat: `廉川堡 → 広武 → 楽都`,
+        parents: [`sifujian`],
+        spouses: [],
+        children: [`qiangnu`],
+        grandchildren: [`chengbo`],
+        successionPrev: `sifujian`,
+        successionNext: `lilugu`,
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`],
+        lineageDescendants: [`qiangnu`, `chengbo`],
+        bio: `思復鞬の子、南涼の建国者。父の死後に嗣位すると農桑を奨励し隣好を修めた。当初は後涼の呂光から冠軍大将軍・広武県侯・広武郡公を受けた（石真若留の進言に従い力を蓄えた）が、乙弗・折掘二部を討ち廉川堡を築いて拠点を固めると、隆安元年（397年）に大都督・大将軍・大単于・西平王を自称して建元（太初）し、独立を果たした。金城を攻め取り街亭で呂光の将竇苟を大破、楽都・湟河・澆河を降して武威王と称し、楽都へ遷都。楊軌・王乞基らを受け入れ、趙振・陰訓ら諸豪を適材に任用した。隆安3年、酒を飲んで落馬し脇を傷つけ、「国家多難の折には年長の君主を立てよ」と遺言して死去（在位3年）。`,
+        quote: `「帝王之起，豈有常哉！無道則滅，有德則昌，吾將順天人之望，為天下主。」／「方難未靜，宜立長君。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻108, 110, 111`,
+        categories: [`all`, `rulers`]
+      },
+      lilugu: {
+        id: `lilugu`,
+        name: `禿髪 利鹿孤`,
+        reading: `とくはつ りろくこ`,
+        title: `南涼 第2代・康王`,
+        era: `在位 399–402年（建和元〜3年）`,
+        roleLabel: `第2代君主`,
+        tagClass: `tag--ruler`,
+        seat: `安夷 → 西平`,
+        parents: [`sifujian`],
+        spouses: [],
+        children: [],
+        grandchildren: [`fuzhou`],
+        successionPrev: `wugu`,
+        successionNext: `nutan`,
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`],
+        lineageDescendants: [`fuzhou`],
+        bio: `思復鞬の子、烏孤の弟。烏孤時代は驃騎大将軍・西平公として安夷に鎮し、次いで涼州牧として西平に鎮して北涼の段業を救援した。隆安3年（399年）、兄烏孤の遺命により幼少の甥・羌奴に代わって即位し、西平へ遷居。北涼の段業から「なぜ前王の幼子を立てぬか」と問われた際、使者の麹梁明に「兄終弟及は殷湯の制、孫策が孫権に委ねた故事と同じ」と答えさせた。在位中は後秦の姚興に臣礼をとりつつ、401年の後涼呂纂の侵攻を弟の傉檀に命じて三堆で撃破。自らは垂拱して軍国の大事を傉檀に委ね、病篤くなるや「車騎（傉檀）に業を嗣がせ、先王の志を成せ」と遺命して在位3年で没した。`,
+        quote: `「宋宣能以國讓，《春秋》美之；孫伯符委事仲謀，終開有吳之業。且兄終弟及，殷湯之制也」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻111, 112`,
+        categories: [`all`, `rulers`]
+      },
+      nutan: {
+        id: `nutan`,
+        name: `禿髪 傉檀`,
+        reading: `とくはつ じょくたん`,
+        title: `南涼 第3代・景王`,
+        era: `在位 402–414年（享年51）`,
+        roleLabel: `第3代君主`,
+        tagClass: `tag--ruler`,
+        seat: `西平 → 楽都 → 姑臧 → 楽都`,
+        parents: [`sifujian`],
+        spouses: [`zhejue`],
+        children: [`wutai`, `baozhou`, `yuanhe`, `princess`],
+        successionPrev: `lilugu`,
+        successionNext: null,
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`],
+        lineageDescendants: [`wutai`, `baozhou`, `yuanhe`, `princess`],
+        bio: `思復鞬の子、烏孤・利鹿孤の弟。若年より機敏にして才略あり、父や二兄から最も嘱望された。元興元年（402年）に即位して涼王を称し、弘昌と改元して楽都に遷る。かつて西平で人質にしていた西秦の乞伏熾磐の逃亡を「臣子が君父のもとへ帰るのは通義」として赦し妻子まで返還する寛量を示した。また一時年号を廃して後秦の姚興に臣従し涼州刺史として姑臧を得たが、求婚を断った夏の赫連勃勃に攻められ、陽武下峡の戦いで大敗を喫した。408年（嘉平元年）再び涼王を称して折掘氏を王后、武台を太子としたが、連年の外征で国力を消耗。義熙10年（414年）、西方の乙弗部を征伐中の隙に乞伏熾磐に楽都を急襲され降伏、左南公に封ぜられたのち熾磐に毒殺された。享年51。`,
+        quote: `「左右勸傉檀解藥，傉檀曰：『吾病豈宜療邪！』遂死，時年五十一，在位十三年，偽諡景王。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126, 130・『資治通鑑』巻112, 114, 116`,
+        categories: [`all`, `rulers`]
+      },
+      zhejue: {
+        id: `zhejue`,
+        name: `折掘氏`,
+        reading: `せつくつし`,
+        title: `南涼 景王王后（傉檀の妃）`,
+        era: `嘉平元年（408年）立后`,
+        roleLabel: `王后・婚姻`,
+        tagClass: ``,
+        seat: `姑臧 → 楽都`,
+        parents: [],
+        spouses: [`nutan`],
+        children: [`wutai`, `baozhou`, `yuanhe`, `princess`],
+        lineageAncestors: [],
+        lineageDescendants: [],
+        bio: `折掘部の出身。折掘部は烏孤の初期に討伐・服属した河西諸部のひとつであり、その後、南涼王室と通婚関係を結んだとみられる。嘉平元年（408年）11月、傉檀が再び涼王を称して百官を置いた際、夫人折掘氏が正式に王后に立てられた。`,
+        quote: `「十一月，禿髮傉檀復稱涼王，大赦，改元嘉平，置百官。立夫人折掘氏為王后，世子武台為太子，錄尚書事。」（『資治通鑑』巻114）`,
+        source: `典拠：『資治通鑑』巻114`,
+        categories: [`all`, `rulers`]
+      },
+      qiangnu: {
+        id: `qiangnu`,
+        name: `禿髪 羌奴`,
+        reading: `とくはつ きょうど`,
+        title: `烏孤の子`,
+        era: `399年当時幼少`,
+        roleLabel: `王族`,
+        tagClass: ``,
+        parents: [`wugu`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `wugu`],
+        lineageDescendants: [],
+        bio: `初代・烏孤の子。隆安3年（399年）に父烏孤が落馬傷で急逝した際、羌奴はまだ幼少（「沖幼」）であったため、難局を乗り切るために年長の弟・利鹿孤を立てるよう遺命が下り、位を継ぐことはなかった。なお烏孤の孫・承鉢との関係（羌奴の子か兄弟の子か）については史料に明記がない。`,
+        quote: `「業曰：『貴主先王創業啟運，功高先世，宜為國之太祖，有子何以不立？』梁明曰：『有子羌奴，先王之命也。』」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `rulers`]
+      },
+      wutai: {
+        id: `wutai`,
+        name: `禿髪 武台（虎台）`,
+        reading: `とくはつ ぶたい／こだい`,
+        title: `傉檀の世子・南涼太子・録尚書事`,
+        era: `408年立太子〜414年以降没`,
+        roleLabel: `太子`,
+        tagClass: ``,
+        seat: `楽都 → 枹罕（西秦）`,
+        parents: [`nutan`, `zhejue`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `nutan`],
+        lineageDescendants: [],
+        bio: `傉檀の世子（『資治通鑑』では「虎台」、唐太祖李虎の避諱により『晋書』では「武台」と表記）。嘉平元年（408年）に太子となり、録尚書事を務めた。義熙10年（414年）、父傉檀が乙弗部へ出征している留守を預かり楽都を守備したが、西秦の乞伏熾磐の歩騎2万による急襲を受け、十日間城を守ったものの陥落。文武百官および百姓1万余戸とともに西秦の都・枹罕へ連行され、のち父の傉檀と同様に乞伏熾磐によって殺害された。`,
+        quote: `「禿髮武台憑城距守，熾磐攻之，一旬而克。遂入樂都…徙武台與其文武及百姓萬餘戶於枹罕。」／「武台後亦為熾磐所殺。」（『晋書』巻125, 126）`,
+        source: `典拠：『晋書』巻125, 126・『資治通鑑』巻114, 116`,
+        categories: [`all`, `rulers`]
+      },
+      baozhou: {
+        id: `baozhou`,
+        name: `禿髪 保周`,
+        reading: `とくはつ ほしゅう`,
+        title: `傉檀の少子・北魏 張掖王`,
+        era: `414年南涼滅亡後、北魏へ帰順`,
+        roleLabel: `北魏封爵`,
+        tagClass: `tag--wei`,
+        seat: `楽都 → 北涼 → 北魏`,
+        parents: [`nutan`, `zhejue`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `nutan`],
+        lineageDescendants: [],
+        bio: `傉檀の少子。義熙10年（414年）の南涼滅亡と父の投降後、弟の賀（破羌）や従兄弟・宗族たちとともに北涼の沮渠蒙遜のもとへ逃れ、久しくして北魏へ帰順した。北魏朝廷は保周を張掖王に封じた。`,
+        quote: `「傉檀少子保周、臘於破羌、俱延子覆龍、鹿孤孫副周、烏孤孫承缽皆奔沮渠蒙遜。久之，歸魏，魏以保周為張掖王」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻116`,
+        categories: [`all`, `rulers`, `wei`]
+      },
+      yuanhe: {
+        id: `yuanhe`,
+        name: `禿髪 賀（破羌／源賀）`,
+        reading: `とくはつ が／はきょう（げんが）`,
+        title: `傉檀の少子・北魏 西平公・源氏始祖`,
+        era: `414年南涼滅亡後、北魏へ帰順`,
+        roleLabel: `北魏源氏始祖`,
+        tagClass: `tag--wei`,
+        seat: `楽都 → 北涼 → 北魏（平城）`,
+        parents: [`nutan`, `zhejue`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `nutan`],
+        lineageDescendants: [],
+        bio: `傉檀の少子。『晋書』巻126では「臘於破羌」および「破羌西平公」、『資治通鑑』巻116では「傉檀子…賀」と記される人物。南涼滅亡後、兄の保周らとともに北涼の沮渠蒙遜に身を寄せ、のちに北魏へ帰順した。北魏の太宗（拓跋嗣）はその才能を愛し、西平公に封じた上で「卿の先祖は朕と源を同じくする（拓跋部と河西鮮卑禿髪氏は同祖）」と告げて「源氏」を賜姓し、後世の「源賀」の祖となった。`,
+        quote: `「魏主嗣愛賀之才，謂曰：『卿之先與朕同源。』賜姓源氏。」（『資治通鑑』巻116）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻116`,
+        categories: [`all`, `rulers`, `wei`]
+      },
+      princess: {
+        id: `princess`,
+        name: `禿髪氏（乞伏熾磐の王后）`,
+        reading: `とくはつし（きふくしはんのおうこう）`,
+        title: `傉檀の娘・西秦 王后`,
+        era: `402年以前より婚姻・414年立后`,
+        roleLabel: `西秦王后・婚姻`,
+        tagClass: ``,
+        seat: `西平 → 苑川 → 枹罕`,
+        parents: [`nutan`, `zhejue`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `nutan`],
+        lineageDescendants: [],
+        bio: `傉檀の娘。西秦の乞伏乾帰が南涼の晋興に身を寄せ、世子の乞伏熾磐を人質としていた頃から、熾磐に嫁いで妻となっていた。のちに熾磐が允街へ逃亡した際も、傉檀は妻子を送り届けた。414年に熾磐が南涼を滅ぼし楽都を併呑すると、妻の禿髪氏は西秦の王后に立てられた。`,
+        quote: `「熾磐既兼傉檀，兵強地廣，置百官，立其妻禿髮氏為王后。」（『晋書』巻125）`,
+        source: `典拠：『晋書』巻125, 126・『資治通鑑』巻112`,
+        categories: [`all`, `rulers`]
+      },
+      chengbo: {
+        id: `chengbo`,
+        name: `禿髪 承鉢`,
+        reading: `とくはつ しょうはつ`,
+        title: `烏孤の孫・北魏 昌松公`,
+        era: `414年以降・北魏帰順`,
+        roleLabel: `北魏封爵`,
+        tagClass: `tag--wei`,
+        seat: `南涼 → 北涼 → 北魏`,
+        parents: [],
+        grandparents: [`wugu`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `wugu`],
+        lineageDescendants: [],
+        bio: `南涼初代・烏孤の孫（親の名は史書に記されず）。義熙10年（414年）の南涼滅亡後、保周や賀（破羌）、副周、覆龍らとともに一度北涼の沮渠蒙遜のもとに逃れ、のちに北魏に帰順して昌松公の爵位を授けられた。`,
+        quote: `「烏孤孫承缽皆奔沮渠蒙遜。久之，歸魏，魏以…承缽昌松公。」（『晋書』巻126・『資治通鑑』巻116）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻116`,
+        categories: [`all`, `rulers`, `wei`]
+      },
+      fuzhou: {
+        id: `fuzhou`,
+        name: `禿髪 副周`,
+        reading: `とくはつ ふくしゅう`,
+        title: `利鹿孤の孫・北魏 永平公`,
+        era: `414年以降・北魏帰順`,
+        roleLabel: `北魏封爵`,
+        tagClass: `tag--wei`,
+        seat: `南涼 → 北涼 → 北魏`,
+        parents: [],
+        grandparents: [`lilugu`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`pigu`, `shoutian`, `shujineng`, `wuwu`, `tuijin`, `sifujian`, `lilugu`],
+        lineageDescendants: [],
+        bio: `南涼第2代・利鹿孤の孫（親の名は史書に記されず）。414年の南涼滅亡後、他の宗族とともに北涼の沮渠蒙遜に身を寄せ、のちに北魏へ帰順して永平公に封ぜられた。`,
+        quote: `「利鹿孤孫副周…皆奔河西王蒙遜；久之，又奔魏。魏以…副周永平公」（『資治通鑑』巻116）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻116`,
+        categories: [`all`, `rulers`, `wei`]
+      },
+      juyan: {
+        id: `juyan`,
+        name: `禿髪 俱延`,
+        reading: `とくはつ くえん`,
+        title: `南涼 昌松侯・太尉`,
+        era: `嘉平元年（408年）太尉就任`,
+        roleLabel: `宗室支系`,
+        tagClass: ``,
+        seat: `楽都`,
+        parents: [],
+        spouses: [],
+        children: [`fulong`],
+        lineageAncestors: [],
+        lineageDescendants: [`fulong`],
+        bio: `禿髪氏の宗室（提供史料では父系の続柄は明記されていない）。傉檀の時代、嘉平元年（408年）11月に傉檀が再び涼王を称して百官を整備した際、昌松侯の爵位にあった俱延が太尉に任ぜられた。子の覆龍は南涼滅亡後に北魏へ帰順した。`,
+        quote: `「十一月，禿髮傉檀復稱涼王…昌松侯俱延為太尉。」（『資治通鑑』巻114）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻114, 116`,
+        categories: [`all`, `collateral`]
+      },
+      fulong: {
+        id: `fulong`,
+        name: `禿髪 覆龍`,
+        reading: `とくはつ ふくりゅう`,
+        title: `俱延の子・北魏 酒泉公`,
+        era: `414年以降・北魏帰順`,
+        roleLabel: `北魏封爵`,
+        tagClass: `tag--wei`,
+        seat: `南涼 → 北涼 → 北魏`,
+        parents: [`juyan`],
+        spouses: [],
+        children: [],
+        lineageAncestors: [`juyan`],
+        lineageDescendants: [],
+        bio: `太尉・昌松侯俱延の子。414年の南涼滅亡後、傉檀の子である保周・賀（破羌）や、烏孤の孫承鉢、利鹿孤の孫副周らとともに北涼の沮渠蒙遜に亡命し、のちに北魏に帰順して酒泉公に封ぜられた。`,
+        quote: `「俱延子覆龍…皆奔沮渠蒙遜。久之，歸魏，魏以…覆龍酒泉公」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126・『資治通鑑』巻116`,
+        categories: [`all`, `collateral`, `wei`]
+      },
+      wenzhi: {
+        id: `wenzhi`,
+        name: `禿髪 文支`,
+        reading: `とくはつ ぶんし`,
+        title: `南涼 鎮南将軍`,
+        era: `弘昌〜嘉平年間（傉檀在位中）`,
+        roleLabel: `宗室将領`,
+        tagClass: ``,
+        seat: `姑臧・南涼諸軍`,
+        parents: [],
+        spouses: [],
+        children: [],
+        lineageAncestors: [],
+        lineageDescendants: [],
+        bio: `傉檀麾下の将領・一門（提供史料では父系の続柄は未詳）。南羌や西虜を討伐して大破する武功を挙げたほか、後秦の姚興が傉檀を涼州刺史に任じて姑臧を譲り渡した際、傉檀が五澗から進軍する中で「鎮南文支」が涼風門から姑臧城へ入城し、南涼の姑臧接収を担った。`,
+        quote: `「傉檀遣其將文支討南羌、西虜，大破之。」「興涼州刺史王尚…出自清陽門，鎮南文支入自涼風門。」（『晋書』巻126）`,
+        source: `典拠：『晋書』巻126 載記第26`,
+        categories: [`all`, `collateral`]
+      }
+    };
+
+    /* Connector definitions */
+    const EDGES = [
+      { id: `e-pigu-shoutian`, from: `pigu`, to: `shoutian`, type: `child`, label: `子` },
+      { id: `e-shoutian-shujineng`, from: `shoutian`, to: `shujineng`, type: `grandchild`, label: `孫（父名略）` },
+      { id: `e-shujineng-wuwu`, from: `shujineng`, to: `wuwu`, type: `cousin`, label: `従弟継承` },
+      { id: `e-wuwu-tuijin`, from: `wuwu`, to: `tuijin`, type: `grandchild`, label: `孫（父名略）` },
+      { id: `e-tuijin-sifujian`, from: `tuijin`, to: `sifujian`, type: `child`, label: `子` },
+
+      { id: `e-sifujian-wugu`, from: `sifujian`, to: `wugu`, type: `child`, label: `長子` },
+      { id: `e-sifujian-lilugu`, from: `sifujian`, to: `lilugu`, type: `child`, label: `子` },
+      { id: `e-sifujian-nutan`, from: `sifujian`, to: `nutan`, type: `child`, label: `子` },
+
+      { id: `e-wugu-lilugu`, from: `wugu`, to: `lilugu`, type: `succession`, label: `①→② 弟へ` },
+      { id: `e-lilugu-nutan`, from: `lilugu`, to: `nutan`, type: `succession`, label: `②→③ 弟へ` },
+
+      { id: `e-nutan-zhejue`, from: `nutan`, to: `zhejue`, type: `marriage`, label: `妃` },
+
+      { id: `e-wugu-qiangnu`, from: `wugu`, to: `qiangnu`, type: `child`, label: `子` },
+      { id: `e-wugu-chengbo`, from: `wugu`, to: `chengbo`, type: `grandchild`, label: `孫` },
+      { id: `e-lilugu-fuzhou`, from: `lilugu`, to: `fuzhou`, type: `grandchild`, label: `孫` },
+
+      { id: `e-nutan-wutai`, from: `nutan`, to: `wutai`, type: `child`, label: `世子` },
+      { id: `e-nutan-baozhou`, from: `nutan`, to: `baozhou`, type: `child`, label: `少子` },
+      { id: `e-nutan-yuanhe`, from: `nutan`, to: `yuanhe`, type: `child`, label: `少子` },
+      { id: `e-nutan-princess`, from: `nutan`, to: `princess`, type: `child`, label: `娘` },
+
+      { id: `e-sifujian-juyan`, from: `sifujian`, to: `juyan`, type: `collateral`, label: `宗室支系` },
+      { id: `e-juyan-wenzhi`, from: `juyan`, to: `wenzhi`, type: `collateral`, label: `同族` },
+      { id: `e-juyan-fulong`, from: `juyan`, to: `fulong`, type: `child`, label: `子` }
+    ];
+
+    let state = {
+      selectedId: `wugu`,
+      filter: `all`,
+      searchQuery: ``,
+      highlightLineage: true,
+      showEdgeLabels: true,
+      zoom: 1
+    };
+
+    /* Helper: get relative coordinates of an element inside #tree-stage */
+    function getBoxInStage(el) {
+      const stage = document.getElementById(`tree-stage`);
+      if (!el || !stage) return null;
+      const stageRect = stage.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const z = state.zoom || 1;
+      return {
+        left: (elRect.left - stageRect.left) / z,
+        right: (elRect.right - stageRect.left) / z,
+        top: (elRect.top - stageRect.top) / z,
+        bottom: (elRect.bottom - stageRect.top) / z,
+        width: elRect.width / z,
+        height: elRect.height / z,
+        cx: (elRect.left - stageRect.left + elRect.width / 2) / z,
+        cy: (elRect.top - stageRect.top + elRect.height / 2) / z
+      };
+    }
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(`http://www.w3.org/2000/svg`, tag);
+      for (const key in attrs) {
+        el.setAttribute(key, attrs[key]);
+      }
+      return el;
+    }
+
+    function syncSizer() {
+      const grid = document.getElementById(`tree-grid`);
+      const sizer = document.getElementById(`tree-sizer`);
+      if (!grid || !sizer) return;
+      const w = grid.scrollWidth;
+      const h = grid.scrollHeight;
+      sizer.style.width = `${Math.ceil(w * state.zoom)}px`;
+      sizer.style.height = `${Math.ceil(h * state.zoom)}px`;
+    }
+
+    function drawConnectors() {
+      const svg = document.getElementById(`tree-svg`);
+      const grid = document.getElementById(`tree-grid`);
+      const stage = document.getElementById(`tree-stage`);
+      if (!svg || !grid || !stage) return;
+
+      const w = grid.scrollWidth;
+      const h = grid.scrollHeight;
+      stage.style.width = `${w}px`;
+      stage.style.height = `${h}px`;
+      syncSizer();
+      svg.setAttribute(`viewBox`, `0 0 ${w} ${h}`);
+      svg.setAttribute(`width`, `${w}`);
+      svg.setAttribute(`height`, `${h}`);
+
+      while (svg.firstChild) {
+        svg.removeChild(svg.firstChild);
+      }
+
+      /* Arrowhead defs for succession lines */
+      const defs = createSvgEl(`defs`, {});
+      const marker = createSvgEl(`marker`, {
+        id: `arrow-succession`,
+        viewBox: `0 0 10 10`,
+        refX: `8`,
+        refY: `5`,
+        markerWidth: `6`,
+        markerHeight: `6`,
+        orient: `auto`
+      });
+      const arrowPath = createSvgEl(`path`, {
+        d: `M 0 1 L 9 5 L 0 9 z`,
+        fill: `var(--tertiary)`
+      });
+      marker.appendChild(arrowPath);
+      defs.appendChild(marker);
+      svg.appendChild(defs);
+
+      const selected = PEOPLE[state.selectedId];
+      const activeLineageSet = new Set();
+      if (selected && state.highlightLineage) {
+        activeLineageSet.add(selected.id);
+        (selected.lineageAncestors || []).forEach(id => activeLineageSet.add(id));
+        (selected.lineageDescendants || []).forEach(id => activeLineageSet.add(id));
+        (selected.spouses || []).forEach(id => activeLineageSet.add(id));
+      }
+
+      EDGES.forEach(edge => {
+        const fromEl = document.getElementById(`node-${edge.from}`);
+        const toEl = document.getElementById(`node-${edge.to}`);
+        const a = getBoxInStage(fromEl);
+        const b = getBoxInStage(toEl);
+        if (!a || !b) return;
+
+        let d = ``;
+        let labelX = 0;
+        let labelY = 0;
+
+        if (edge.type === `marriage`) {
+          const x1 = a.right;
+          const x2 = b.left;
+          const y = (a.cy + b.cy) / 2;
+          d = `M ${x1} ${y - 2} L ${x2} ${y - 2} M ${x1} ${y + 2} L ${x2} ${y + 2}`;
+          labelX = (x1 + x2) / 2;
+          labelY = y - 12;
+        } else if (edge.type === `succession`) {
+          const x1 = a.right;
+          const x2 = b.left - 3;
+          const y = (a.cy + b.cy) / 2;
+          d = `M ${x1} ${y} L ${x2} ${y}`;
+          labelX = (x1 + x2) / 2;
+          labelY = y - 12;
+        } else if (edge.type === `cousin` || edge.type === `collateral`) {
+          if (Math.abs(a.cy - b.cy) < 18) {
+            const x1 = a.right;
+            const x2 = b.left;
+            const y = (a.cy + b.cy) / 2;
+            d = `M ${x1} ${y} L ${x2} ${y}`;
+            labelX = (x1 + x2) / 2;
+            labelY = y - 12;
+          } else {
+            const midY = (a.bottom + b.top) / 2;
+            d = `M ${a.cx} ${a.bottom} L ${a.cx} ${midY} L ${b.cx} ${midY} L ${b.cx} ${b.top}`;
+            labelX = (a.cx + b.cx) / 2;
+            labelY = midY;
+          }
+        } else if (edge.id === `e-wugu-chengbo`) {
+          /* Custom path from right-bottom of Wugu down clean gap to Chengbo */
+          const startX = a.right - 14;
+          const startY = a.bottom;
+          const midY = b.top - 18;
+          d = `M ${startX} ${startY} L ${startX} ${a.bottom + 20} L ${b.cx} ${a.bottom + 20} L ${b.cx} ${b.top}`;
+          labelX = b.cx;
+          labelY = (a.bottom + 20 + b.top) / 2;
+        } else if (edge.from === `sifujian`) {
+          /* Shared bus between row 5 and row 6 */
+          const busY = a.bottom + 20;
+          d = `M ${a.cx} ${a.bottom} L ${a.cx} ${busY} L ${b.cx} ${busY} L ${b.cx} ${b.top}`;
+          labelX = b.cx;
+          labelY = busY + (b.top - busY) / 2;
+        } else if (edge.from === `nutan`) {
+          /* Shared bus between row 6 and row 7 */
+          const busY = a.bottom + 20;
+          d = `M ${a.cx} ${a.bottom} L ${a.cx} ${busY} L ${b.cx} ${busY} L ${b.cx} ${b.top}`;
+          labelX = b.cx;
+          labelY = busY + (b.top - busY) / 2;
+        } else {
+          if (Math.abs(a.cx - b.cx) < 4) {
+            d = `M ${a.cx} ${a.bottom} L ${b.cx} ${b.top}`;
+            labelX = a.cx + 22;
+            labelY = (a.bottom + b.top) / 2;
+          } else {
+            const midY = (a.bottom + b.top) / 2;
+            d = `M ${a.cx} ${a.bottom} L ${a.cx} ${midY} L ${b.cx} ${midY} L ${b.cx} ${b.top}`;
+            labelX = (a.cx + b.cx) / 2;
+            labelY = midY;
+          }
+        }
+
+        const isHighlighted = state.highlightLineage &&
+          activeLineageSet.has(edge.from) &&
+          activeLineageSet.has(edge.to);
+
+        const fromVisible = isPersonVisible(edge.from);
+        const toVisible = isPersonVisible(edge.to);
+        const isDimmed = !(fromVisible && toVisible) ||
+          (state.highlightLineage && !isHighlighted && activeLineageSet.size > 1);
+
+        const pathAttrs = {
+          d: d,
+          class: `conn-line conn-${edge.type}${isHighlighted ? ' is-highlighted' : ''}${isDimmed ? ' is-dimmed' : ''}`
+        };
+        if (edge.type === `succession`) {
+          pathAttrs[`marker-end`] = `url(#arrow-succession)`;
+        }
+        const pathEl = createSvgEl(`path`, pathAttrs);
+        svg.appendChild(pathEl);
+
+        if (state.showEdgeLabels && edge.label) {
+          const grp = createSvgEl(`g`, {
+            class: `conn-label-group${isDimmed ? ' is-dimmed' : ''}`
+          });
+          const textLen = edge.label.length;
+          const rectW = Math.max(24, textLen * 11 + 10);
+          const rectH = 18;
+          const bg = createSvgEl(`rect`, {
+            x: labelX - rectW / 2,
+            y: labelY - rectH / 2,
+            width: rectW,
+            height: rectH,
+            rx: 2,
+            class: `conn-label-bg`
+          });
+          const txt = createSvgEl(`text`, {
+            x: labelX,
+            y: labelY,
+            class: `conn-label-text${edge.type === 'succession' ? ' conn-label-text--accent' : ''}`
+          });
+          txt.textContent = edge.label;
+          grp.appendChild(bg);
+          grp.appendChild(txt);
+          svg.appendChild(grp);
+        }
+      });
+    }
+
+    function isPersonVisible(id) {
+      const p = PEOPLE[id];
+      if (!p) return false;
+      const matchesFilter = state.filter === `all` || p.categories.includes(state.filter);
+      if (!matchesFilter) return false;
+      if (!state.searchQuery) return true;
+      const q = state.searchQuery.trim().toLowerCase();
+      const hay = `${p.name} ${p.reading} ${p.title} ${p.bio} ${p.seat || ''}`.toLowerCase();
+      return hay.includes(q);
+    }
+
+    function applyVisualState() {
+      const selected = PEOPLE[state.selectedId];
+      const lineageSet = new Set();
+      if (selected && state.highlightLineage) {
+        lineageSet.add(selected.id);
+        (selected.lineageAncestors || []).forEach(id => lineageSet.add(id));
+        (selected.lineageDescendants || []).forEach(id => lineageSet.add(id));
+        (selected.spouses || []).forEach(id => lineageSet.add(id));
+      }
+
+      let visibleCount = 0;
+      Object.keys(PEOPLE).forEach(id => {
+        const node = document.getElementById(`node-${id}`);
+        if (!node) return;
+        const visible = isPersonVisible(id);
+        if (visible) visibleCount++;
+
+        node.classList.toggle(`is-selected`, id === state.selectedId);
+        node.classList.toggle(`is-lineage`, state.highlightLineage && lineageSet.has(id) && id !== state.selectedId);
+        node.classList.toggle(`is-search-match`, Boolean(state.searchQuery) && visible);
+
+        const dimByFilter = !visible;
+        const dimByLineage = state.highlightLineage && lineageSet.size > 1 && !lineageSet.has(id);
+        node.classList.toggle(`is-dimmed`, dimByFilter || (state.filter === `all` && !state.searchQuery && dimByLineage));
+      });
+
+      const countEl = document.getElementById(`filter-count-text`);
+      if (countEl) {
+        countEl.textContent = state.searchQuery
+          ? `検索一致：${visibleCount}名`
+          : `表示対象：${visibleCount}名`;
+      }
+
+      drawConnectors();
+    }
+
+    function buildRelationChipGroup(label, ids) {
+      if (!ids || ids.length === 0) return null;
+      const row = document.createElement(`div`);
+      row.className = `rel-row`;
+
+      const lbl = document.createElement(`span`);
+      lbl.className = `meta-label`;
+      lbl.textContent = label;
+      row.appendChild(lbl);
+
+      const chips = document.createElement(`div`);
+      chips.className = `rel-chips`;
+      ids.forEach(relId => {
+        const target = PEOPLE[relId];
+        if (!target) return;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `rel-chip`;
+        btn.textContent = target.name;
+        btn.onclick = function() {
+          selectPerson(relId);
+        };
+        chips.appendChild(btn);
+      });
+      row.appendChild(chips);
+      return row;
+    }
+
+    function renderInspector() {
+      const p = PEOPLE[state.selectedId];
+      if (!p) return;
+
+      const tagsEl = document.getElementById(`insp-tags`);
+      const nameEl = document.getElementById(`insp-name`);
+      const titleEl = document.getElementById(`insp-title`);
+      const metaEl = document.getElementById(`insp-meta`);
+      const relEl = document.getElementById(`insp-relations`);
+      const bioEl = document.getElementById(`insp-bio`);
+      const quoteEl = document.getElementById(`insp-quote`);
+      const sourceEl = document.getElementById(`insp-source`);
+      const statusEl = document.getElementById(`tree-status-text`);
+
+      if (tagsEl) {
+        tagsEl.innerHTML = ``;
+        const roleTag = document.createElement(`span`);
+        roleTag.className = `tag ${p.tagClass || ''}`;
+        roleTag.textContent = p.roleLabel;
+        tagsEl.appendChild(roleTag);
+
+        const readTag = document.createElement(`span`);
+        readTag.className = `tag`;
+        readTag.textContent = p.reading;
+        tagsEl.appendChild(readTag);
+      }
+
+      if (nameEl) nameEl.textContent = p.name;
+      if (titleEl) titleEl.textContent = p.title;
+      if (statusEl) statusEl.textContent = `選択中：${p.name}（${p.title}）`;
+
+      if (metaEl) {
+        metaEl.innerHTML = ``;
+        const metaItems = [
+          { label: `活動・在位期`, val: p.era || `詳細不詳` },
+          { label: `主な拠地・都城`, val: p.seat || `河西（詳細不詳）` }
+        ];
+        metaItems.forEach(item => {
+          const div = document.createElement(`div`);
+          div.className = `meta-item`;
+          const l = document.createElement(`span`);
+          l.className = `meta-label`;
+          l.textContent = item.label;
+          const v = document.createElement(`span`);
+          v.className = `meta-val`;
+          v.textContent = item.val;
+          div.appendChild(l);
+          div.appendChild(v);
+          metaEl.appendChild(div);
+        });
+      }
+
+      if (relEl) {
+        relEl.innerHTML = ``;
+        const groups = [
+          buildRelationChipGroup(`父・母`, p.parents),
+          buildRelationChipGroup(`祖父（世代省略）`, p.grandparents),
+          buildRelationChipGroup(`従兄弟`, p.cousins),
+          buildRelationChipGroup(`配偶者`, p.spouses),
+          buildRelationChipGroup(`子・子女`, p.children),
+          buildRelationChipGroup(`孫`, p.grandchildren),
+          buildRelationChipGroup(`前代継承元`, p.successionPrev ? [p.successionPrev] : []),
+          buildRelationChipGroup(`次代継承先`, p.successionNext ? [p.successionNext] : [])
+        ];
+        groups.forEach(g => {
+          if (g) relEl.appendChild(g);
+        });
+      }
+
+      if (bioEl) bioEl.textContent = p.bio;
+      if (quoteEl) quoteEl.textContent = p.quote;
+      if (sourceEl) sourceEl.textContent = p.source;
+    }
+
+    function selectPerson(id) {
+      if (!PEOPLE[id]) return;
+      state.selectedId = id;
+      renderInspector();
+      applyVisualState();
+
+      const node = document.getElementById(`node-${id}`);
+      if (node && typeof node.scrollIntoView === `function`) {
+        node.scrollIntoView({ behavior: `smooth`, block: `nearest`, inline: `nearest` });
+      }
+    }
+
+    function setFilter(filterName) {
+      state.filter = filterName;
+      document.querySelectorAll(`[data-filter]`).forEach(btn => {
+        const active = btn.getAttribute(`data-filter`) === filterName;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      applyVisualState();
+    }
+
+    function toggleLineageHighlight() {
+      state.highlightLineage = !state.highlightLineage;
+      const btn = document.getElementById(`btn-lineage-toggle`);
+      if (btn) {
+        btn.classList.toggle(`is-active`, state.highlightLineage);
+        btn.setAttribute(`aria-pressed`, state.highlightLineage ? `true` : `false`);
+      }
+      applyVisualState();
+    }
+
+    function toggleEdgeLabels() {
+      state.showEdgeLabels = !state.showEdgeLabels;
+      const btn = document.getElementById(`btn-labels-toggle`);
+      if (btn) {
+        btn.classList.toggle(`is-active`, state.showEdgeLabels);
+        btn.setAttribute(`aria-pressed`, state.showEdgeLabels ? `true` : `false`);
+      }
+      drawConnectors();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || ``;
+      applyVisualState();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`person-search`);
+      if (input) input.value = ``;
+      state.searchQuery = ``;
+      applyVisualState();
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(1.36, Math.max(0.64, Math.round((state.zoom + delta) * 100) / 100));
+      state.zoom = next;
+      const stage = document.getElementById(`tree-stage`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (stage) stage.style.transform = `scale(${state.zoom})`;
+      if (readout) readout.textContent = `${Math.round(state.zoom * 100)}%`;
+      syncSizer();
+      drawConnectors();
+    }
+
+    function resetZoom() {
+      state.zoom = 1;
+      const stage = document.getElementById(`tree-stage`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (stage) stage.style.transform = `scale(1)`;
+      if (readout) readout.textContent = `100%`;
+      syncSizer();
+      drawConnectors();
+    }
+
+    /* Drag-to-pan on tree viewport */
+    function initDragPan() {
+      const vp = document.getElementById(`tree-viewport`);
+      if (!vp) return;
+      let isDown = false;
+      let startX = 0;
+      let startY = 0;
+      let scrollLeft = 0;
+      let scrollTop = 0;
+
+      vp.addEventListener(`mousedown`, function(e) {
+        if (e.target.closest(`button`)) return;
+        isDown = true;
+        startX = e.pageX - vp.offsetLeft;
+        startY = e.pageY - vp.offsetTop;
+        scrollLeft = vp.scrollLeft;
+        scrollTop = vp.scrollTop;
+      });
+
+      window.addEventListener(`mouseup`, function() {
+        isDown = false;
+      });
+
+      vp.addEventListener(`mousemove`, function(e) {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - vp.offsetLeft;
+        const y = e.pageY - vp.offsetTop;
+        vp.scrollLeft = scrollLeft - (x - startX);
+        vp.scrollTop = scrollTop - (y - startY);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderInspector();
+      applyVisualState();
+      initDragPan();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          drawConnectors();
+        });
+      }
+
+      const grid = document.getElementById(`tree-grid`);
+      if (grid && typeof ResizeObserver !== `undefined`) {
+        const ro = new ResizeObserver(function() {
+          drawConnectors();
+        });
+        ro.observe(grid);
+      }
+
+      window.addEventListener(`resize`, drawConnectors);
+    });
+  </script>
+</body>
+</html>
