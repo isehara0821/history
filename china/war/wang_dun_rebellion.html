@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="broadsheet">
+<title>王敦の乱（322–324年）— 東晋初期の政局と内乱の全貌</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-jigmo@0.0.1/dist/index.css">
+  <script src="../../history.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Broadsheet tokens */
+  --background: #f7f3eb;
+  --surface-container-low: #efe8da;
+  --surface-container: #e6ddcc;
+  --surface-container-high: #ddd2be;
+
+  --on-surface: #1a1817;
+  --on-surface-variant: #4d4845;
+
+  --outline: #33302e;
+  --outline-variant: #cdc3b2;
+
+  --primary: #990f3d;
+  --on-primary: #ffffff;
+  --primary-container: #f4dce2;
+  --on-primary-container: #6b0a2a;
+  --secondary: #0d7680;
+  --tertiary: #0f5499;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #990f3d;
+  --data-2: #0d7680;
+  --data-3: #0f5499;
+  --data-4: #9a6312;
+  --data-context: #bfb5a4;
+
+  /* Typography with Japanese coverage first */
+  --font-headline: 'Noto Serif JP', 'Bitter', 'Jigmo', serif;
+  --font-body: 'Noto Serif JP', 'Source Serif 4', 'Jigmo', serif;
+  --font-label: 'Noto Sans JP', 'Source Sans 3', 'Jigmo', sans-serif;
+
+  /* Shape (square broadsheet) */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --rule-masthead: 3px double var(--on-surface);
+  --rule-ink: 1px solid var(--on-surface);
+  --rule-section: 2px solid var(--outline);
+  --rule-column: 1px solid var(--outline-variant);
+
+  /* 3. Shared tokens */
+  --positive: #0d7680;
+  --warning: #9a6312;
+  --focus: #990f3d;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.1rem);
+  --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+  --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.7;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Masthead */
+.masthead-wrap {
+  border-bottom: var(--rule-ink);
+  padding-bottom: var(--space-lg);
+}
+.masthead-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  border-bottom: var(--rule-masthead);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.masthead-tag {
+  color: var(--primary);
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+.hero-subtitle {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.35;
+  color: var(--primary);
+  margin: 0 0 var(--space-md) 0;
+}
+.lede {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: 0 0 var(--space-lg) 0;
+}
+
+/* Hairline summary columns */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+  padding-block: var(--space-md);
+}
+.col-cell {
+  border-left: var(--rule-column);
+  padding: var(--space-xs) var(--space-lg);
+  background: transparent;
+}
+.col-cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.col-cell:last-child {
+  padding-right: 0;
+}
+.col-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.col-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+.col-delta {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin-top: var(--space-xs);
+}
+
+/* In-page TOC */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  padding-top: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.toc-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-xs);
+  color: var(--on-surface);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.toc-bar a:hover, .toc-bar a.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Section structure */
+.article-section {
+  border-top: var(--rule-section);
+  padding-top: var(--space-lg);
+}
+.section-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+}
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  margin: var(--space-xl) 0 var(--space-sm) 0;
+  color: var(--on-surface);
+  border-bottom: var(--rule-column);
+  padding-bottom: var(--space-xs);
+}
+.prose-col {
+  max-width: 65ch;
+}
+.prose-col p {
+  margin: 0 0 var(--space-md) 0;
+}
+.prose-col ul {
+  margin: 0 0 var(--space-md) 0;
+  padding-left: var(--space-lg);
+}
+.prose-col li {
+  margin-bottom: var(--space-sm);
+}
+
+/* Editorial two-column split for narrative + side dossier */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.aside-panel {
+  background: var(--surface-container-low);
+  border-top: var(--rule-section);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-md) var(--space-lg);
+}
+.aside-panel h4 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.aside-panel p, .aside-panel li {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
+.aside-panel .tag {
+  color: var(--tertiary);
+}
+.aside-panel .tag.tag-primary {
+  color: var(--primary);
+}
+.aside-panel .tag.tag-ochre {
+  color: var(--data-4);
+}
+.briefing-note {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.timeline-count {
+  margin-bottom: var(--space-sm);
+}
+.person-meta-line {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: 0;
+}
+.person-links-line {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Pull quote */
+.pull-quote {
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding-block: var(--space-md);
+  margin-block: var(--space-lg);
+  max-width: 60ch;
+}
+.pull-quote blockquote {
+  font-family: var(--font-headline);
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.pull-quote cite {
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+/* Bare teal tags */
+.tag {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: transparent;
+  padding: 0;
+}
+.tag-primary {
+  color: var(--primary);
+}
+.tag-tertiary {
+  color: var(--tertiary);
+}
+.tag-ochre {
+  color: var(--data-4);
+}
+
+/* Broadsheet Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin-block: var(--space-lg);
+}
+table.broadsheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+table.broadsheet-table th {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-align: left;
+  color: var(--on-surface);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  vertical-align: bottom;
+}
+table.broadsheet-table td {
+  border-bottom: var(--rule-column);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  vertical-align: top;
+}
+table.broadsheet-table tbody tr:last-child td {
+  border-bottom: var(--rule-ink);
+}
+table.broadsheet-table tr.row-highlight {
+  background-color: var(--primary-container);
+}
+.num-col {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* Buttons & Controls */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background-color: var(--surface-container-high);
+}
+.btn.is-active, .btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover, .btn.is-active:hover {
+  background-color: var(--on-primary-container);
+  color: var(--on-primary);
+}
+
+/* Form controls */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border-top: var(--rule-ink);
+  border-bottom: var(--rule-ink);
+  margin-bottom: var(--space-lg);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-group label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.field-control {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+}
+select.field-control {
+  padding-right: var(--space-xl);
+}
+.field-control:focus {
+  border-color: var(--primary);
+}
+
+/* Interactive Campaign Map & Stepper */
+.interactive-desk {
+  container-type: inline-size;
+  border-top: var(--rule-section);
+  border-bottom: var(--rule-ink);
+  padding-block: var(--space-lg);
+  margin-block: var(--space-lg);
+}
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.svg-stage {
+  background: var(--background);
+  border: var(--rule-column);
+  padding: var(--space-sm);
+  min-height: 360px;
+}
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.briefing-box {
+  border-left: var(--rule-column);
+  padding-left: var(--space-lg);
+}
+.briefing-box h4 {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+  line-height: 1.3;
+}
+.briefing-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+  padding-block: var(--space-sm);
+  margin-block: var(--space-md);
+  font-size: 0.875rem;
+}
+.briefing-meta strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Network Diagram Nodes */
+.graph-node {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.graph-node rect {
+  transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+}
+.graph-node:hover rect {
+  stroke-width: 2.5;
+}
+.graph-node.is-dimmed {
+  opacity: 0.28;
+}
+.graph-edge {
+  transition: opacity var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+}
+.graph-edge.is-dimmed {
+  opacity: 0.14;
+}
+.graph-edge.is-highlighted {
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+}
+.swatch-primary { background: var(--primary); }
+.swatch-secondary { background: var(--secondary); }
+.swatch-tertiary { background: var(--tertiary); }
+.swatch-ochre { background: var(--data-4); }
+
+/* Collapsible secondary details */
+details.source-details {
+  border-top: var(--rule-column);
+  border-bottom: var(--rule-column);
+  padding-block: var(--space-sm);
+  margin-block: var(--space-md);
+}
+details.source-details summary {
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--primary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+details.source-details .details-body {
+  padding-top: var(--space-sm);
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.article-footer {
+  border-top: var(--rule-masthead);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-2xl);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Responsive adjustments */
+@container (max-width: 720px) {
+  .desk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .briefing-box {
+    border-left: 0;
+    border-top: var(--rule-column);
+    padding-left: 0;
+    padding-top: var(--space-md);
+  }
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col-cell:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .col-cell:nth-child(n+3) {
+    border-top: var(--rule-column);
+    margin-top: var(--space-sm);
+    padding-top: var(--space-md);
+  }
+  .split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .col-cell {
+    border-left: 0;
+    border-top: var(--rule-column);
+    padding: var(--space-sm) 0;
+  }
+  .col-cell:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .col-cell:nth-child(n+3) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Site Header (History Notebook Integration) */
+.notebook-header {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 10px max(20px, calc((100% - 1280px) / 2 + 24px));
+  border-bottom: 4px double #c29b40;
+  background: linear-gradient(135deg, #0f3628, #194d3a);
+  color: #fbf7eb;
+}
+.notebook-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fbf7eb;
+  text-decoration: none;
+  font-family: var(--font-headline, serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.notebook-brand::before {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #e0c376;
+  border-radius: 50%;
+  background: #000 url("../../favicon.png") center / 82% no-repeat;
+  content: "";
+  flex-shrink: 0;
+}
+.notebook-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.notebook-nav a {
+  color: #e9e4d4;
+  text-decoration: none;
+  font-family: var(--font-label, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+.notebook-nav a:hover {
+  color: #f3dc9b;
+  border-bottom-color: #c29b40;
+}
+
+.mobile-map-hint {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .table-wrap,
+  .map-canvas-wrap,
+  [class*="table-scroll"],
+  [class*="map-wrap"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .broadsheet-table {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 680px) {
+  html, body {
+    font-size: calc(15px + 1pt);
+  }
+  .notebook-header {
+    padding: 10px 14px;
+  }
+  .notebook-nav a {
+    font-size: 14px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .page-grid {
+    padding: 14px 12px 28px;
+    gap: 22px;
+  }
+  .lede, p {
+    line-height: 1.75;
+  }
+  .mobile-map-hint {
+    display: block;
+    font-family: var(--font-label, sans-serif);
+    font-size: 0.78rem;
+    color: var(--on-surface-variant, #4d4845);
+    margin: 0 0 6px 0;
+  }
+  #campaign-svg {
+    min-width: 560px;
+    height: auto;
+    display: block;
+  }
+  .map-stage,
+  .campaign-map-wrap,
+  .map-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--outline-variant, #cdc3b2);
+  }
+  button {
+    min-height: 42px;
+  }
+  input, select, textarea {
+    font-size: 16px;
+    width: 100%;
+    min-width: 0;
+  }
+}
+</style>
+</head>
+<body>
+<header class="notebook-header">
+  <a class="notebook-brand" href="../../index.html">歴史ノート</a>
+  <nav class="notebook-nav" aria-label="ページ">
+    <a href="../index.html">中国史トップ</a>
+    <a href="index.html">戦い・政変一覧へ戻る</a>
+    <a href="../person/index.html">人物一覧</a>
+    <a href="../chronicle/index.html">編年体</a>
+    <a href="../genealogy/index.html">家系図</a>
+  </nav>
+</header>
+
+<div class="page-grid">
+  <!-- MASTHEAD -->
+  <header class="masthead-wrap">
+    <div class="masthead-line">
+      <span class="masthead-tag">東晋初期政治史資料 · 322年—325年</span>
+      <span>『晉書』・『資治通鑑』・『魏書』準拠</span>
+    </div>
+    <h1 class="hero-title">王敦の乱</h1>
+    <p class="hero-subtitle">「王與馬、共天下」の均衡崩壊から明帝親征による鎮圧、戦後の名誉回復まで</p>
+    <p class="lede">
+      西暦322年（永昌元年）から324年（太寧2年）にかけて東晋初期に発生した二度にわたる大反乱。建国の元勲であり長江中上流域に強大な軍権を握った大将軍・王敦が、元帝による皇権強化策（劉隗・刁協の起用）に反発して武昌で挙兵し、一度は建康を制圧したものの、明帝の即位後に再び姑孰より東下して敗死し、その後の東晋における中央と上流藩鎮の統治体制再編へとつながった。
+    </p>
+
+    <div class="columns" role="region" aria-label="王敦の乱 概略指標">
+      <div class="col-cell">
+        <div class="col-kicker">発生期間</div>
+        <div class="col-value">322年正月 — 324年7月</div>
+        <div class="col-delta">戦後追贈：325年2月</div>
+      </div>
+      <div class="col-cell">
+        <div class="col-kicker">朝廷側中核</div>
+        <div class="col-value">元帝・明帝／劉隗・刁協・溫嶠</div>
+        <div class="col-delta">劉遐・蘇峻らが援軍参戦</div>
+      </div>
+      <div class="col-cell">
+        <div class="col-kicker">反乱側中核</div>
+        <div class="col-value">王敦・王含・錢鳳・沈充</div>
+        <div class="col-delta">五州軍権・水陸五万を動員</div>
+      </div>
+      <div class="col-cell">
+        <div class="col-kicker">政治的帰結</div>
+        <div class="col-value">王敦の病死と一党平定</div>
+        <div class="col-delta">荊・湘など上流四州を分割</div>
+      </div>
+    </div>
+
+    <nav class="toc-bar" aria-label="記事目次">
+      <a href="#sec-background">1. 背景と対立構造</a>
+      <a href="#sec-first-rebellion">2. 第一次王敦の乱（322年）</a>
+      <a href="#sec-second-rebellion">3. 第二次王敦の乱（323–324年）</a>
+      <a href="#sec-campaign-map">戦役展開図</a>
+      <a href="#sec-aftermath">4. 戦後処置と名誉回復</a>
+      <a href="#sec-timeline">5. 年表</a>
+      <a href="#sec-relations">6. 主要人物関係図</a>
+      <a href="#sec-sources">7. 史料と典拠</a>
+    </nav>
+  </header>
+
+  <!-- SECTION 1: BACKGROUND -->
+  <section id="sec-background" class="article-section reveal">
+    <div class="section-label">SECTION 01 · BACKGROUND</div>
+    <h2>背景：「王與馬、共天下」と皇権強化をめぐる対立</h2>
+
+    <div class="split-layout">
+      <div class="prose-col">
+        <h3>琅邪王氏の二頭体制による東晋建国</h3>
+        <p>
+          西晋が匈奴漢（前趙）の侵攻により長安で滅亡し（316年）、江南の建康で琅邪王司馬睿（元帝）が東晋を建国するにあたり（317年晋王即位、318年皇帝即位）、これを全面的に支えたのは北方から南渡した名族・琅邪王氏であった。王導（字は茂弘）は朝廷の中枢にあって「心膂」（腹心）として政務を統括し、従兄の王敦（字は処仲）は外鎮の大将軍・江州牧として五州の軍事を委ねられ、内外相応じて政権を創設した。
+        </p>
+        <p>
+          建国時の推戴にあたっては、王氏一族が天下を専断しようとする気運が強く、王敦は元帝が賢明で御しがたいことを憚って別の人物の擁立を議そうとしたが、王導が固く争ってこれを制止したという経緯がある。このように皇室（司馬氏）と王氏が政権を分かち合う構造は後に「王與馬、共天下」と評されたが、王敦が長江中上流（武昌）に強大な兵権と威望を蓄えるにつれ、朝廷と外鎮の均衡は次第に緊張を孕むようになった。
+        </p>
+
+        <h3>元帝による劉隗・刁協の起用と抑止策</h3>
+        <p>
+          王氏の専権と王敦の跋扈を警戒した元帝は、親政と皇権強化を図るため、法家的な厳格さで知られる<strong>劉隗</strong>（鎮北将軍）および<strong>刁協</strong>（尚書令）、さらに江南名士の<strong>戴淵</strong>（字は若思、征西将軍）らを側近として重用した。劉隗らは法を厳格に運用して王氏一族の権限を抑え、淮水・長江方面の防備と兵員徴発を強化して王敦に対抗しうる中央直属の軍事力を整備しようとした。さらに元帝は宗室の<strong>譙王司馬承</strong>を湘州刺史に任じて長沙に配し、王敦の背後を牽制する布陣を敷いた。
+        </p>
+        <p>
+          これに対し王敦は、劉隗・刁協が「佞邪讒賊、威福自由」であり、みだりに賦役を課して士民の怨嗟を招いていると非難を強めた。あるとき元帝が王敦の不遜な上表を司馬承に示したところ、司馬承は「陛下が早急にこれを裁かなければ、必ずや難が起こりましょう」と答えており、王敦もまた司馬承を深く憎むようになった。
+        </p>
+
+        <h3>抑止力の喪失と開戦前夜（320–321年）</h3>
+        <p>
+          長らく王敦が武力発動を控えていた最大の要因は、背後に強硬な牽制勢力が存在した点にある。梁州刺史として襄陽に駐屯していた<strong>周訪</strong>は、王敦が荊州の約束を反故にしたことに怒り、農政と軍備を修めて密かに王敦討伐を窺っていたため、王敦も「周訪の世を終えるまで」挙兵できなかった。しかし太興3年（320年）8月辛未に周訪が病没し、さらに太興4年（321年）9月壬寅に河南で対趙戦線を維持していた豫州刺史・<strong>祖逖</strong>が憤死すると、王敦はもはや憚る存在を失った。
+        </p>
+      </div>
+
+      <aside class="aside-panel" aria-label="対立構図の要約">
+        <h4>東晋建国期の権力二極化</h4>
+        <p>
+          王敦の乱の根本原因は、建国の功臣である琅邪王氏の外鎮軍閥化と、元帝および南渡官僚・江南士族による中央集権化の衝突にあった。
+        </p>
+        <div class="table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>陣営</th>
+                <th>主要人物</th>
+                <th>政治・軍事的基盤</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag">朝廷側</span></td>
+                <td>元帝・劉隗・刁協・戴淵</td>
+                <td>建康の禁軍・淮南の兵備、厳格な法秩序による王氏抑制</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-primary">王敦側</span></td>
+                <td>王敦・王含・錢鳳・沈充</td>
+                <td>武昌を拠点とする五州軍権、呉興の沈充ら江南豪族の呼応</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-ochre">中立・牽制</span></td>
+                <td>王導・譙王承・甘卓・周訪</td>
+                <td>王導は内政維持、周訪・祖逖の死後に司馬承らが湘・梁に残存</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FIRST REBELLION -->
+  <section id="sec-first-rebellion" class="article-section reveal">
+    <div class="section-label">SECTION 02 · FIRST REBELLION (322)</div>
+    <h2>第一次王敦の乱（永昌元年 / 322年）</h2>
+
+    <div class="prose-col">
+      <h3>武昌挙兵と「清君側」の上疏（正月）</h3>
+      <p>
+        永昌元年（322年）正月戊辰、王敦はついに武昌で挙兵し、劉隗の罪状を弾劾する上疏を提出した。王敦は「劉隗は佞邪讒賊にして威福をほしいままにし、賦役を重くして怨声が路に満ちている。劉隗の首が朝に懸けられれば、諸軍は夕べに退くであろう」と述べて「君側の奸を除く（清君側）」大義名分を掲げ、さらに殷の太甲を一時放逐して王朝を正した伊尹に自らをなぞらえた。同時に呉興の<strong>沈充</strong>も呼応して挙兵し、王敦は沈充を大都督・督護東吳諸軍事とした。
+      </p>
+      <p>
+        王敦が蕪湖に進出して刁協をも弾劾すると、元帝は乙亥に激怒の詔を下し、「王敦は寵愛を恃んで狂逆をほしいままにし、朕を太甲になぞらえて幽閉しようとしている。これを忍ぶことができようか」と親征を宣言し、王敦を殺害した者には五千戸侯を封ずると布告した。建康で光禄勲を務めていた王敦の兄・<strong>王含</strong>は軽舟に乗って武昌の王敦のもとへ逃亡した。
+      </p>
+
+      <h3>建康の動揺と王導の待罪・周顗の弁護</h3>
+      <p>
+        元帝は征西将軍・戴淵および鎮北将軍・劉隗を建康防衛に召還した。建康に入った劉隗と刁協は王氏一族を悉く誅殺するよう進言したが、元帝は許可しなかった。この報に接した司空・王導は、中領軍の王邃や左衛将軍の王廙ら一族二十余人を率いて毎朝宮門（台）に出頭し、罪を待った。
+      </p>
+      <p>
+        その際、参内する尚書左僕射・<strong>周顗</strong>（字は伯仁）に対し、王導は「伯仁よ、一族百口の命を卿に託す」と呼びかけたが、周顗は振り返りもせずに入殿した。しかし周顗は元帝の御前で王導の忠誠を力説し、退出後も上表して極めて切実に王導の無罪を訴えた。大酒を好む周顗は酔って宮門を出た際、門前にいた王導に向かって「今年こそ賊奴どもを殺し、斗ほども大きい金印を肘の後ろに懸けてやる」と放言したため、事情を知らない王導は周顗が自分を売ったと思い込み、深く恨むこととなった。元帝は王導に「茂弘よ、百里の命を卿に託そうというのに、何を言うか」と安東将軍時代の節を貸し与えて慰撫した。
+      </p>
+
+      <h3>石頭城の陥落と官軍の敗北（4月）</h3>
+      <p>
+        建康に迫った王敦は当初劉隗の陣営を攻めようとしたが、部将・杜弘が「劉隗は死士が多く容易に落とせない。石頭城の<strong>周札</strong>は恩賞に薄く兵が用命しないので、まず石頭を攻めれば必ず敗れ、周札が敗れれば劉隗も自ら潰走する」と進言したためこれに従った。4月、杜弘が石頭城を攻めると、周札は城門を開いて王敦軍を招き入れ、奮威将軍・侯禮が戦死した。
+      </p>
+      <p>
+        元帝は刁協・劉隗・戴淵、さらに王導・周顗・郭逸・虞潭らに三道から石頭城を攻撃させたが、官軍は総崩れとなった（六軍敗績）。皇太子司馬紹（後の明帝）は自ら将士を率いて決戦に出ようとしたが、中庶子の<strong>溫嶠</strong>が剣を抜いて馬の鞅（むながい）を斬り、「殿下は国の儲副であられます、どうして一時の軽挙で天下を危うくされましょうか」と諫止した。官省が逃散する中、元帝は軍服を脱いで朝服に着替え、「我が位が欲しければ早く言えばよいのに、なぜこれほど百姓を苦しめるのか」と嘆き、王敦へ和議と兵の停止を求める使者を送った。敗れた刁協は江乗へ逃れる途上で見捨てられて殺害され、劉隗は後趙の石勒のもとへ亡命した。
+      </p>
+
+      <h3>王敦の専権と周顗・戴淵の殺害</h3>
+      <p>
+        石頭城を占拠した王敦は自ら丞相・都督中外諸軍事・録尚書事・江州牧となり、武昌郡公（食邑万戸）を称した。王敦の参軍・呂猗はかつて戴淵に嫌われていたことを恨み、「周顗・戴淵は名望が高く衆を惑わす恐れがある。今除かねば必ず再挙の憂いとなる」と讒言した。王敦自身も二人の才名を忌んでいたため、王導に対して「周・戴は三司に登るべき人物だな」「三司でなくとも令僕（尚書令・僕射）か」「それも不可ならば誅殺するしかないな」と三度問いかけたが、周顗への誤解から恨みを抱いていた王導はいずれにも答えなかった。
+      </p>
+      <p>
+        丙子の日、王敦は部将・鄧岳に命じて周顗と戴淵を逮捕した。太廟の前を引かれていく際、周顗は「賊臣王敦が社稷を傾け忠臣を枉殺している。神祇に霊あらば速やかに敦を殺せ」と叫び、護送兵が戟で口を突いて血が踵まで流れても平然としていたという。二人は石頭城南門外で処刑された。王敦の弟・王彬は周顗の遺体に慟哭したうえで王敦を面詰し、激怒した王敦に「脚が痛くて拝礼できぬ」と答えて「脚の痛みと首の痛みとどちらが重いか」と脅されても屈しなかった。後日、王導は中書省の文書を整理して周顗が自分を救おうとした上表文を発見し、「我は伯仁を殺さずといえども、伯仁は我によりて死せり。幽冥の中、この良友に負く」と号泣した。また沈充は呉国を攻め落とし、呉国内史・張茂を殺害した。王敦は天子に拝謁することなく百官を恣意的に更迭したのち、夏4月に武昌へ引き揚げた。
+      </p>
+
+      <h3>長沙の譙王司馬承と甘卓の敗死・元帝の崩御</h3>
+      <p>
+        建康制圧の裏で、王敦は背後を脅かす二人の外鎮、湘州刺史・譙王司馬承と梁州刺史・甘卓の排除に動いた。王敦は従母弟の南蛮校尉・魏乂と李恆に兵二万を与えて長沙の司馬承を攻めさせた。長沙は城壁も備蓄も不十分であったが、司馬承は「志は忠義に死するにあり」と一歩も引かず、百日近くにわたり嬰城固守を貫いた。救援を求めに出た<strong>周崎</strong>や<strong>周該</strong>は敵に捕らえられ、周崎は「大将軍が建康を落とし甘卓も退いた、外援は絶えたと城下に伝えれば助命する」と迫られた際、偽って承諾しながら城下に至ると「王敦軍は敗れ、援軍はすぐ至る、努力して堅守せよ」と大呼して殺された。周該も拷問の末に叔父周級の名を明かさず絶命した。しかし孤立無援の長沙はついに陥落し（癸巳）、虞悝ら一族は殉難し、武昌へ護送される司馬承は道中で王廙が遣わした刺客（『晉書』巻37では王暠と記す）によって殺害された。
+      </p>
+      <p>
+        一方、襄陽の<strong>甘卓</strong>は忠義を慕いながらも多疑少決の性格で、沶口（猪口）に出陣したまま諸方の同調を待って数十日も進撃しなかった。都尉の秦康や楽道融が「兵を分けて彭澤を断ち、王敦の上下を遮断すれば一戦して擒にできる」と諫言したが聞き入れず（楽道融は憂憤して死去）、周顗・戴淵の死を聞くと襄陽へ撤退して軍を散じて農耕に戻してしまった。永昌元年5月乙亥、甘卓は王敦の密命を受けた襄陽太守・周慮に寝室を襲われ、諸子とともに殺害された。
+      </p>
+      <p>
+        建康を実質的に支配した王敦は、皇太子司馬紹が神武明略で朝野の信望を集めているのを忌み、「不孝」の罪を着せて廃立しようと企てた。百官を集めて「皇太子にいかなる徳があるか」と威圧的に問うた際、溫嶠が「深遠なる徳は浅学の測りうるところではありませんが、礼を以て観れば孝と称すべきです」と堂々と答えたため、衆人も納得して王敦は廃立を断念せざるを得なかった。同年閏月己丑、失意と憤懣のうちに元帝が崩御し、翌日庚寅に皇太子司馬紹が即位した（<strong>明帝</strong>）。
+      </p>
+    </div>
+
+    <div class="pull-quote">
+      <blockquote>「吾雖不殺伯仁，伯仁由我而死，幽冥之中，負此良友！」</blockquote>
+      <cite>『資治通鑑』巻九十二 — 周顗の救命上表文を発見した王導の嘆息</cite>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SECOND REBELLION -->
+  <section id="sec-second-rebellion" class="article-section reveal">
+    <div class="section-label">SECTION 03 · SECOND REBELLION (323–324)</div>
+    <h2>第二次王敦の乱（太寧元年–二年 / 323–324年）</h2>
+
+    <div class="prose-col">
+      <h3>姑孰への移鎮と周札一族の粛清</h3>
+      <p>
+        太寧元年（323年）4月、王敦は帝位簒奪の野心を露骨にし、朝廷に自らを召還させて黄鉞・班剣・奏事不名・剣履上殿の特権を獲得したうえで、武昌から都・建康の目と鼻の先である<strong>姑孰（于湖）</strong>へ鎮を移し、自ら揚州牧を領した。王彬が再び苦諫すると王敦は側近に捕縛させようとしたが、王彬が「君は昔は兄を殺し、今また弟を殺すのか」と正色で窘めたため思いとどまり、豫章太守へ左遷するに留めた。
+      </p>
+      <p>
+        太寧2年（324年）正月、王敦はかつて石頭城を開門して自分を迎え入れた<strong>周札</strong>の一族に対する粛清に踏み切った。当時、周札の一族は「一門五侯」と称されるほど江東随一の貴盛を誇り、王敦は深くこれを忌んでいた。腹心の銭鳳が「江東の豪族は周氏と沈充が最強であり、公の死後に二族が争えば国家を保てない」と進言すると、王敦は妖術使いの道士・李脫（李八百）・李弘と結託して不軌を図ったという冤罪を捏造し、軍中にいた周莚・周嵩を殺害、さらに賀鸞と沈充に周札の兄の子らを悉く殺させ、会稽内史となっていた周札を急襲して殺害した。
+      </p>
+
+      <h3>溫嶠の帰還と明帝の反攻準備</h3>
+      <p>
+        王敦は朝廷の動静を探らせるため、溫嶠を丹陽尹として建康に送り込んだ。ところが溫嶠は建康に到着するやいなや、王敦の逆謀を逐一明帝へ密告した。この頃、王敦は病が重篤化し（夢に天から降りた白犬に噛まれ、また刁協や甘卓の祟りを見たという）、兄王含の子である王應を養子・武衛将軍として副官に据えた。王敦は銭鳳に対し「我が死後は兵を解散して朝廷に帰順するのが上計、武昌へ退いて自守するのが中計、我が存命中に全軍で東下し一か八か勝負するのが下計」と語ったが、銭鳳と沈充はこの「下計」こそ上策であるとして王敦の死に乗じた挙兵を謀議した。
+      </p>
+      <p>
+        明帝は自ら微服（お忍び）で蕪湖へ潜入して王敦の陣営を視察したのち、王敦がなお民心に畏服されていることを見抜き、あえて「王敦はすでに死んだ」と偽の詔書を下して王敦軍の動揺を誘うとともに、銭鳳らの逆心を糾弾する討伐の詔を発した。激怒した王敦は記室の<strong>郭璞</strong>に占筮させたが「成らず」、さらに寿命を問うと「今日の日中に尽きる」と答えたため、怒って郭璞を斬首した。
+      </p>
+
+      <h3>明帝の親征と朱雀桁・越城・青溪の決戦（324年7月）</h3>
+      <p>
+        太寧2年（324年）7月壬申朔、王敦は兄・王含を元帥とし、銭鳳・周撫・鄧岳ら水陸五万の大軍を率いて建康南岸へ迫らせた。これに対し溫嶠は秦淮河の北岸に布陣し、渡河路である<strong>朱雀桁（朱雀橋）</strong>を焼き払って王敦軍の進撃を挫いた。明帝は当初、橋を焼いたことに怒ったが、溫嶠が「今、宿衛は寡弱で援軍もまだ至っていません。賊が猪突すれば社稷が危うく、宗廟さえ保てません。どうして一本の橋を惜しみましょうか」と諫めると即座に納得した。
+      </p>
+      <p>
+        明帝は自ら六軍を率いて南皇堂に出陣した。癸酉の夜、決死の壮士を募り、段秀・曹渾ら甲卒千人を渡河させて敵の不意を突き、翌朝<strong>越城</strong>で王含軍を大破して前鋒将・何康を斬った。敗報を聞いた王敦は「我が兄は老婢に過ぎぬ、門戸は衰え、世事は去った」と激怒し、自ら出陣しようと起き上がったが力尽きて倒れ、王應に「我が死なば即位して百官を立てよ」と遺言して没した（享年59）。王應は喪を秘匿し、遺体を莚で包んで外に蠟を塗り、庁事の床下に埋めたうえで諸葛瑤らと連日酒色に耽った。
+      </p>
+      <p>
+        やがて丁亥、北方から精兵一万を率いる<strong>劉遐</strong>・<strong>蘇峻</strong>が建康に到着し、明帝は夜間に親しく労をねぎらった。また会稽では虞潭が義兵を挙げ、寿春では祖約が王敦の任命した淮南太守・任台を駆逐した。乙未の夜、一万余の兵を率いて合流した沈充と銭鳳が竹格渚から渡河して宣陽門に迫ったが、劉遐・蘇峻が南塘から横撃して大破（水死者三千人）、さらに劉遐は青溪で沈充を破った。丙申、叛乱軍は陣営を焼いて夜陰に敗走した。
+      </p>
+
+      <h3>王含・錢鳳・沈充の敗亡</h3>
+      <p>
+        尋陽太守の周光は千余人を率いて援軍に駆けつけたが、王應が病を理由に王敦との面会を拒んだため王敦の死を看破し、兄の周撫に「王公はすでに死んでいるのに、なぜ銭鳳らと賊を働くのか」と告げたことで叛乱軍は完全に瓦解した。その後、銭鳳は周光に斬られ、沈充は部下の呉儒に斬られて建康へ首級が送られた。王含父子は単船で荊州刺史・王舒（王導の従弟）のもとへ逃れたが、王舒は二人を長江に沈めて処刑した。周撫と鄧岳は西陽の蛮中に逃亡したが、翌年の恩赦で自首し、死罪を免れて禁錮とされた。
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CAMPAIGN SCHEMATIC -->
+  <section id="sec-campaign-map" class="interactive-desk reveal" aria-label="王敦の乱 戦役展開図">
+    <div class="section-label">INTERACTIVE SCHEMATIC · 322–324 CAMPAIGNS</div>
+    <h2>戦役展開ビューア：武昌挙兵から朱雀桁決戦まで</h2>
+    <p class="prose-col">
+      下記の段階ボタンを選択すると、長江中上流（武昌・襄陽・長沙）と建康周辺（姑孰・石頭城・朱雀桁・越城・青溪）における軍勢の移動と戦局の推移を確認できます。
+    </p>
+
+    <div class="btn-group" role="tablist" aria-label="戦役段階の選択">
+      <button type="button" class="btn is-active" data-step="0" onclick="selectCampaignStep(0)">1. 武昌挙兵（322.1）</button>
+      <button type="button" class="btn" data-step="1" onclick="selectCampaignStep(1)">2. 石頭城陥落（322.4）</button>
+      <button type="button" class="btn" data-step="2" onclick="selectCampaignStep(2)">3. 湘州・襄陽平定（322.4–5）</button>
+      <button type="button" class="btn" data-step="3" onclick="selectCampaignStep(3)">4. 姑孰移鎮と粛清（323–324.1）</button>
+      <button type="button" class="btn" data-step="4" onclick="selectCampaignStep(4)">5. 朱雀桁・越城決戦（324.7）</button>
+      <button type="button" class="btn" data-step="5" onclick="selectCampaignStep(5)">6. 王敦死去と鎮圧（324.7–325）</button>
+    </div>
+
+    <div class="desk-grid">
+      <div class="svg-stage">
+        <p class="mobile-map-hint">← 戦役図は左右にスワイプして全体を確認できます →</p><div class="map-container"><svg id="campaign-svg" viewBox="0 0 720 420" role="img" aria-label="長江流域および建康周辺の戦役模式図">
+          <!-- Geographic Schematic Background -->
+          <rect x="0" y="0" width="720" height="420" fill="var(--background)"></rect>
+          <!-- Gridlines -->
+          <line x1="0" y1="105" x2="720" y2="105" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+          <line x1="0" y1="210" x2="720" y2="210" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+          <line x1="0" y1="315" x2="720" y2="315" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+
+          <!-- Yangtze River Schematic Path -->
+          <path d="M 30 225 C 120 220, 170 250, 240 235 C 310 220, 390 180, 480 155 C 550 135, 620 135, 690 120"
+                fill="none" stroke="var(--secondary)" stroke-width="7" stroke-opacity="0.24"></path>
+          <path d="M 30 225 C 120 220, 170 250, 240 235 C 310 220, 390 180, 480 155 C 550 135, 620 135, 690 120"
+                fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="6 4"></path>
+          <!-- Xiang River -->
+          <path d="M 195 365 C 205 320, 225 275, 240 235" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-opacity="0.45"></path>
+          <!-- Han River -->
+          <path d="M 120 110 C 155 150, 195 190, 240 235" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-opacity="0.45"></path>
+
+          <text x="58" y="210" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">長江（上流 → 下流）</text>
+          <text x="615" y="106" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">東海・三呉方面</text>
+
+          <!-- Movement Vectors (Toggled by JS) -->
+          <g id="vec-wuchang-jiankang" style="display:none;">
+            <path d="M 245 232 Q 370 185 488 154" fill="none" stroke="var(--primary)" stroke-width="3"></path>
+            <polygon points="488,154 475,151 479,162" fill="var(--primary)"></polygon>
+            <text x="340" y="176" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">王敦本軍 東下</text>
+          </g>
+
+          <g id="vec-wuxing-jiankang" style="display:none;">
+            <path d="M 592 232 Q 565 188 538 156" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 3"></path>
+            <polygon points="538,156 540,168 549,162" fill="var(--primary)"></polygon>
+            <text x="572" y="198" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">沈充 呉興より呼応</text>
+          </g>
+
+          <g id="vec-wuchang-changsha" style="display:none;">
+            <path d="M 238 242 L 200 345" fill="none" stroke="var(--primary)" stroke-width="2.5"></path>
+            <polygon points="200,345 208,336 198,332" fill="var(--primary)"></polygon>
+            <text x="220" y="302" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">魏乂・李恆（2万）</text>
+          </g>
+
+          <g id="vec-ganzhuo" style="display:none;">
+            <path d="M 122 115 L 180 180" fill="none" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3"></path>
+            <text x="72" y="160" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">甘卓 沶口で滞陣→撤退</text>
+          </g>
+
+          <g id="vec-gushu-move" style="display:none;">
+            <path d="M 248 232 Q 350 198 446 168" fill="none" stroke="var(--primary)" stroke-width="3"></path>
+            <polygon points="446,168 433,167 438,177" fill="var(--primary)"></polygon>
+            <text x="322" y="218" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">323年 姑孰（于湖）移鎮</text>
+          </g>
+
+          <g id="vec-purge-zhou" style="display:none;">
+            <path d="M 465 170 Q 545 215 628 248" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"></path>
+            <text x="498" y="230" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--error)">周札一族 粛清</text>
+          </g>
+
+          <g id="vec-gushu-attack" style="display:none;">
+            <path d="M 455 162 L 512 146" fill="none" stroke="var(--primary)" stroke-width="3.5"></path>
+            <polygon points="512,146 499,144 503,155" fill="var(--primary)"></polygon>
+            <text x="410" y="138" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">王含・錢鳳（水陸5万）</text>
+          </g>
+
+          <g id="vec-north-relief" style="display:none;">
+            <path d="M 472 55 L 516 125" fill="none" stroke="var(--secondary)" stroke-width="3"></path>
+            <polygon points="516,125 516,112 506,117" fill="var(--secondary)"></polygon>
+            <text x="388" y="75" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">劉遐・蘇峻 援軍（精兵1万）</text>
+          </g>
+
+          <g id="vec-counterattack" style="display:none;">
+            <path d="M 530 144 C 550 175, 495 190, 465 170" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3"></path>
+            <text x="536" y="182" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">越城・青溪 反撃平定</text>
+          </g>
+
+          <!-- Key City Nodes -->
+          <!-- Xiangyang -->
+          <g transform="translate(115,105)">
+            <rect x="-44" y="-14" width="88" height="28" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+            <text x="0" y="4" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">襄陽（甘卓）</text>
+          </g>
+
+          <!-- Wuchang -->
+          <g transform="translate(240,235)">
+            <rect x="-48" y="-16" width="96" height="32" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></rect>
+            <text x="0" y="-1" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary-container)">武昌</text>
+            <text x="0" y="12" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">王敦拠点</text>
+          </g>
+
+          <!-- Changsha -->
+          <g transform="translate(195,360)">
+            <rect x="-52" y="-16" width="104" height="32" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.8"></rect>
+            <text x="0" y="-1" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">長沙（湘州）</text>
+            <text x="0" y="12" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">譙王・司馬承</text>
+          </g>
+
+          <!-- Gushu / Yuhu -->
+          <g transform="translate(450,165)">
+            <rect x="-44" y="-15" width="88" height="30" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text x="0" y="-1" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">姑孰・于湖</text>
+            <text x="0" y="11" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">323年移鎮</text>
+          </g>
+
+          <!-- Jiankang / Shitou / Zhuque -->
+          <g transform="translate(525,138)">
+            <rect x="-56" y="-22" width="112" height="44" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="2"></rect>
+            <text x="0" y="-4" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--background)">建康（都）</text>
+            <text x="0" y="12" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--surface-container)">石頭城・朱雀桁・越城</text>
+          </g>
+
+          <!-- Wuxing -->
+          <g transform="translate(595,245)">
+            <rect x="-40" y="-14" width="80" height="28" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"></rect>
+            <text x="0" y="4" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">呉興（沈充）</text>
+          </g>
+
+          <!-- Kuaiji -->
+          <g transform="translate(642,295)">
+            <rect x="-44" y="-14" width="88" height="28" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+            <text x="0" y="4" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">会稽（周札・虞潭）</text>
+          </g>
+
+          <!-- Shouchun / North -->
+          <g transform="translate(465,45)">
+            <rect x="-58" y="-14" width="116" height="28" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"></rect>
+            <text x="0" y="4" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">北府・淮南（劉遐・蘇峻）</text>
+          </g>
+        </svg></div>
+      </div>
+
+      <div id="campaign-briefing" class="briefing-box" aria-live="polite">
+        <span class="tag" id="step-tag">STAGE 01 · 322年正月</span>
+        <h4 id="step-title">武昌挙兵と「清君側」の布告</h4>
+        <p id="step-desc">
+          永昌元年正月戊辰、王敦は劉隗の排除を名目に武昌で挙兵。呉興の沈充も呼応して東晋朝廷を挟み撃ちにする態勢をとった。元帝は王敦を斬った者に五千戸侯を封ずる詔を発し、親征を宣言した。
+        </p>
+        <div class="briefing-meta">
+          <div>
+            <strong>主要司令官</strong>
+            <span id="step-commanders">王敦・沈充 vs 元帝・戴淵・劉隗・刁協</span>
+          </div>
+          <div>
+            <strong>戦局の焦点</strong>
+            <span id="step-focus">建康の防衛と石頭城の帰趨</span>
+          </div>
+        </div>
+        <p id="step-outcome" class="briefing-note">
+          王含は建康から武昌へ逃亡。王導は一族を率いて待罪し、周顗の陰の弁護と元帝の信任により処刑を免れた。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: AFTERMATH -->
+  <section id="sec-aftermath" class="article-section reveal">
+    <div class="section-label">SECTION 04 · AFTERMATH &amp; REHABILITATION</div>
+    <h2>戦後の処置と名誉回復（太寧二年–三年 / 324–325年）</h2>
+
+    <div class="split-layout">
+      <div class="prose-col">
+        <h3>王敦の戮屍と郗鑒の建言による私葬許可</h3>
+        <p>
+          乱の平定後、朝廷の有司は「王敦は天を滔（お）かす大逆をなし、無君の心を抱いた。崔杼・王浚の故事に倣い、棺を暴いて屍を斬り（剖棺戮屍）、元悪を彰かにすべきである」と議決した。これに基づき王敦の埋葬地から遺体が掘り起こされ、衣冠を焼いたうえで跪かせて斬首刑（戮屍）に処され、沈充の首級と同日に朱雀桁（南桁）に晒された。建康の見物人は皆これを慶賀したという。
+        </p>
+        <p>
+          誰も王敦の首を収葬しようとする者がいない中、尚書令・<strong>郗鑒</strong>は「かつて楊駿を誅した際も官刑を極めたのちに私殯を許した。『春秋』は斉の襄公が紀侯を葬ったことを許し、魏の武帝（曹操）は王修が袁譚の死を哭したことを義とした。王誅は上に加えられ、私義は下に行われるべきである」と上奏し、明帝がこれを許可したため、王敦の遺族による埋葬が認められた。
+        </p>
+
+        <h3>「強本弱枝」による上流四州の分割と功臣封賞</h3>
+        <p>
+          第二次乱の平定に際し、明帝は王導をはじめ建寧県開国公に封じられた溫嶠、さらに劉遐・蘇峻・祖約ら諸将に封賞を行った。何より重要な制度改革として、明帝は王敦のように長江中上流域の広大な管轄権を一人の外鎮に集中させたことが危機の根源であると総括し、<strong>荊州・湘州など四州の管轄を分割して諸将に改授</strong>し、上流の勢力を分散させて中央（建康）を強化する「強本弱枝」の方針を断行した（『晉書』巻6「改授荊、湘等四州，以分上流之勢，撥亂反正，強本弱枝」）。
+        </p>
+
+        <h3>太寧三年二月の名誉回復と周札贈諡論争</h3>
+        <p>
+          太寧3年（325年）2月、乱の過程で忠節を貫いて命を落とした人々――<strong>譙王司馬承</strong>、<strong>甘卓</strong>、<strong>戴淵</strong>、<strong>周顗</strong>、<strong>虞望</strong>、<strong>郭璞</strong>、<strong>王澄</strong>らに対し、官位と諡号の追贈が行われた。
+        </p>
+        <p>
+          この際、第一次乱で石頭城を開門して王敦に降伏し、第二次乱で一族もろとも王敦に粛清された<strong>周札</strong>への贈諡をめぐり、朝廷で激しい議論が交わされた。尚書・<strong>卞壺</strong>および<strong>郗鑒</strong>は「周顗・戴淵は節に死し、周札は城門を開いて賊を招き入れた。行いが異なるのに賞が同じでは、どうして忠義を勧め悪を沮むことができようか」と強く反対した。これに対して司徒・<strong>王導</strong>は「往年の当初は私のような識者さえ王敦の奸逆を悟らず、周札と変わらなかった。後に奸計を悟るや身を国に許し、一族を滅ぼされるに至ったのであるから、周・戴と同例に扱うべきだ」と弁護した。郗鑒は「もし王敦の前回の挙兵が斉桓・晋文の義挙と同じだというなら、先帝（元帝）は幽王・厲王だということになるのか」と痛烈に反論したが、最終的には王導の意見が採用され、周札にも「衛尉」が追贈された。
+        </p>
+      </div>
+
+      <aside class="aside-panel" aria-label="戦後の影響と蘇峻の乱">
+        <h4>歴史的評価と「蘇峻の乱」への伏線</h4>
+        <p>
+          明帝はわずか在位3年余、太寧3年（325年）閏月戊子に27歳で崩御した。『晉書』巻6の史臣は「明皇負圖、以弱制強、潛謀獨斷、廓清大祲」と明帝の指導力を高く評価しつつ、その70余年後に桓玄（敬道）の簒奪を招いたことを対比している。
+        </p>
+        <p>
+          また王敦の乱の鎮圧に決定的な武功を立てた<strong>蘇峻</strong>および<strong>祖約</strong>は、戦後に歴陽・豫州に強大な兵力を擁して朝廷の輔政・庾亮と対立するに至り、わずか3年後の咸和2年（327年）11月に「蘇峻の乱」を引き起こすこととなった。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE TIMELINE -->
+  <section id="sec-timeline" class="article-section reveal">
+    <div class="section-label">SECTION 05 · CHRONOLOGY</div>
+    <h2>王敦の乱 編年表（317–325年）</h2>
+    <p class="prose-col">
+      『晉書』帝紀・列伝および『資治通鑑』に基づき、前史から戦後の追贈までを時系列で整理しています。時期区分や人物・キーワードで絞り込むことができます。
+    </p>
+
+    <div class="filter-bar">
+      <div class="field-group">
+        <label for="timeline-phase">時期区分で絞り込み</label>
+        <select id="timeline-phase" class="field-control" onchange="filterTimeline()">
+          <option value="all">すべて表示（317–325年）</option>
+          <option value="background">背景・前史（317–321年）</option>
+          <option value="first">第一次王敦の乱（322年）</option>
+          <option value="second">第二次王敦の乱（323–324年）</option>
+          <option value="aftermath">戦後処置・名誉回復（324–325年）</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="timeline-query">人物・地名・語句で検索</label>
+        <input id="timeline-query" type="text" class="field-control" placeholder="例：周顗、石頭、朱雀桁、司馬承" oninput="filterTimeline()">
+      </div>
+      <div class="field-group">
+        <button type="button" class="btn" onclick="resetTimelineFilter()">条件をリセット</button>
+      </div>
+    </div>
+
+    <p id="timeline-count" class="tag timeline-count">全 22 件を表示中</p>
+
+    <div class="table-wrap">
+      <table class="broadsheet-table">
+        <thead>
+          <tr>
+            <th>年号・西暦</th>
+            <th>区分</th>
+            <th>出来事</th>
+            <th>主な登場人物・地点</th>
+            <th>典拠</th>
+          </tr>
+        </thead>
+        <tbody id="timeline-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: RELATIONSHIP NETWORK -->
+  <section id="sec-relations" class="article-section reveal">
+    <div class="section-label">SECTION 06 · ACTOR NETWORK</div>
+    <h2>主要人物関係図・人物ファイル</h2>
+    <p class="prose-col">
+      図中の人物をクリック（または陣営ボタンで抽出）すると、朝廷側・王敦側・中道派の相関関係と各人物の動向・最期を確認できます。
+    </p>
+
+    <div class="btn-group" role="group" aria-label="陣営フィルター">
+      <button type="button" class="btn is-active" data-faction="all" onclick="filterFaction('all')">全人物を表示</button>
+      <button type="button" class="btn" data-faction="court" onclick="filterFaction('court')">朝廷・忠臣・援軍</button>
+      <button type="button" class="btn" data-faction="rebel" onclick="filterFaction('rebel')">王敦陣営・叛乱側</button>
+      <button type="button" class="btn" data-faction="middle" onclick="filterFaction('middle')">王導・中道・動揺層</button>
+    </div>
+
+    <div class="interactive-desk">
+      <div class="desk-grid">
+        <div class="svg-stage">
+          <svg id="network-svg" viewBox="0 0 740 460" role="img" aria-label="王敦の乱 主要人物関係図">
+            <rect x="0" y="0" width="740" height="460" fill="var(--background)"></rect>
+            <!-- Zone Labels -->
+            <text x="16" y="24" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">朝廷中枢・忠臣・援軍</text>
+            <text x="480" y="24" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">王敦陣営（武昌・姑孰・呉興）</text>
+            <line x1="370" y1="32" x2="370" y2="440" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+
+            <g id="network-edges"></g>
+            <g id="network-nodes"></g>
+          </svg>
+          <div class="legend-strip">
+            <span class="legend-item"><span class="legend-swatch swatch-secondary"></span>君臣・忠誠・援軍・弁護</span>
+            <span class="legend-item"><span class="legend-swatch swatch-primary"></span>王氏同族・叛乱同盟・従属</span>
+            <span class="legend-item"><span class="legend-swatch swatch-ochre"></span>対立・弾劾・処刑・粛清</span>
+          </div>
+        </div>
+
+        <div id="person-detail" class="briefing-box" aria-live="polite">
+          <span class="tag" id="person-faction-tag">人物を選択してください</span>
+          <h4 id="person-name">王敦（おう とん）</h4>
+          <p id="person-meta" class="person-meta-line">字：処仲 ／ 官職：大将軍・丞相・武昌郡公</p>
+          <p id="person-bio">
+            琅邪王氏の実力者。従弟の王導が内政を統括する一方、自身は外鎮として五州の軍権を掌握した。元帝が劉隗・刁協を起用して王氏の権限削減を図ると、322年に武昌で挙兵して石頭城を陥落させ、周顗・戴淵を処刑。323年に姑孰へ移鎮して簒奪を窺ったが、324年7月に明帝の反攻軍に敗れる最中に病死した（享年59）。死後に棺を暴かれ戮屍された。
+          </p>
+          <div class="briefing-meta">
+            <div>
+              <strong>乱における役割</strong>
+              <span id="person-role">両次の乱の首謀者</span>
+            </div>
+            <div>
+              <strong>最終的帰結</strong>
+              <span id="person-fate">病死後、戮屍・南桁に梟首（後に私葬許可）</span>
+            </div>
+          </div>
+          <p id="person-links" class="person-links-line"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: HISTORIOGRAPHY & SOURCES -->
+  <section id="sec-sources" class="article-section reveal">
+    <div class="section-label">SECTION 07 · HISTORIOGRAPHY &amp; SOURCES</div>
+    <h2>史料・編纂方針および典拠一覧</h2>
+
+    <div class="prose-col">
+      <p>
+        本解説記事は、唐代に編纂された正史『晉書』および北宋の司馬光『資治通鑑』、北斉の魏収『魏書』の記述に基づき構成している。『晉書』と『資治通鑑』の間では、第一次・第二次乱の大枠と日付・官職はほぼ一致しているが、いくつかの人物評価や細部（王導が周札の追贈を主張した理由をめぐる卞壺・郗鑒との論争、王敦の臨終の言葉、郭璞の占筮など）において『資治通鑑』が諸書を統合してより詳細な経緯を収録している。
+      </p>
+
+      <details class="source-details">
+        <summary>使用した主要典拠（『晉書』『資治通鑑』『魏書』）を展開する</summary>
+        <div class="details-body">
+          <ul>
+            <li>『晉書』巻6「帝紀第六 元帝・明帝」：元帝の親政と王敦の乱の概要、明帝の越城夜襲、上流四州の分割統治（「強本弱枝」）、史臣曰の評価。</li>
+            <li>『晉書』巻37「宗室伝」・巻89「忠義伝」：譙王司馬承の長沙籠城、周崎・周該の殉節。</li>
+            <li>『晉書』巻58「周處伝（付・周札）」：周札の開門と一門五侯の繁栄、銭鳳の讒言と李脫事件による周氏一族粛清。</li>
+            <li>『晉書』巻65「王導伝」・巻67「溫嶠伝」・巻69「周顗伝」：王導の待罪、溫嶠の斬鞅諫止と朱雀桁焼却、周顗の剛直な最期。</li>
+            <li>『晉書』巻98「王敦伝」：王敦の挙兵上疏、元帝・明帝の詔勅、郭璞・刁協らの処遇、王敦の死と戮屍・私葬許可。</li>
+            <li>『資治通鑑』巻90–93（晋紀十二〜十五）：周訪・祖逖の死から、第一次乱（322年）、甘卓の敗死、姑孰移鎮（323年）、第二次乱（324年）、太寧3年2月の周札贈諡論争までの編年記録。</li>
+            <li>『魏書』巻96「僭偽司馬叡・紹伝」：元帝・明帝期の王敦の乱に関する北朝側史書の記録。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="article-footer">
+    <p>
+      出典：『晉書』（巻6・37・58・65・67・69・89・98）、『資治通鑑』（巻90–93）、『魏書』（巻96）。本文中の西暦表記および干支・元号は上記原典の紀年に準拠している。
+    </p>
+  </footer>
+</div>
+
+<script>
+// Campaign steps data
+const campaignSteps = [
+  {
+    tag: `STAGE 01 · 322年正月（永昌元年）`,
+    title: `武昌挙兵と「清君側」の布告`,
+    desc: `永昌元年正月戊辰、王敦は劉隗・刁協の排除を掲げて武昌で挙兵し、呉興の沈充もこれに呼応した。元帝は激怒して親征と五千戸侯の懸賞を布告し、王敦の兄・王含は建康から武昌へ逃走した。`,
+    commanders: `王敦・沈充 vs 元帝・戴淵・劉隗・刁協`,
+    focus: `建康の防衛線と王導一族の去就`,
+    outcome: `建康では劉隗・刁協が王氏一族の誅殺を進言したが元帝は許さず。周顗の陰の上表と元帝の信任により王導は保全された。`,
+    vectors: [`vec-wuchang-jiankang`, `vec-wuxing-jiankang`]
+  },
+  {
+    tag: `STAGE 02 · 322年4月（永昌元年）`,
+    title: `石頭城の陥落と官軍の敗北`,
+    desc: `杜弘の献策により石頭城を攻撃すると、守将・周札が開門投降し侯禮が戦死。官軍の三道反撃も敗れ、太子（明帝）の出陣を溫嶠が馬の鞅を斬って止めた。刁協は殺され、劉隗は後趙へ亡命した。`,
+    commanders: `王敦・杜弘・沈充 vs 刁協・劉隗・戴淵・王導`,
+    focus: `石頭城の帰趨と朝廷首脳の粛清`,
+    outcome: `王敦は丞相・武昌郡公を称し、名望を忌んだ周顗と戴淵を石頭南門外で処刑。沈充は呉国を落とし張茂を殺害した。王敦は拝謁せず武昌へ帰還。`,
+    vectors: [`vec-wuchang-jiankang`, `vec-wuxing-jiankang`]
+  },
+  {
+    tag: `STAGE 03 · 322年4–5月（永昌元年）`,
+    title: `長沙の譙王司馬承と甘卓の敗死`,
+    desc: `建康を制圧した王敦は魏乂・李恆（兵2万）に長沙を攻めさせた。譙王司馬承は周崎・周該の殉節に支えられ百日近く籠城したが陥落し、護送中に殺害された。襄陽の甘卓は沶口で滞陣したまま撤退し、5月に周慮に暗殺された。`,
+    commanders: `魏乂・李恆・周慮 vs 譙王司馬承・甘卓`,
+    focus: `湘州・梁州における反王敦拠点の瓦解`,
+    outcome: `同年閏月己丑に元帝が失意のうちに崩御し、翌日庚寅に溫嶠の弁護で廃立を免れていた皇太子司馬紹（明帝）が即位した。`,
+    vectors: [`vec-wuchang-changsha`, `vec-ganzhuo`]
+  },
+  {
+    tag: `STAGE 04 · 323–324年正月（太寧元–二年）`,
+    title: `姑孰移鎮と周札一族の粛清`,
+    desc: `323年4月、王敦は特権を得て武昌から建康間近の姑孰（于湖）へ移鎮し揚州牧を兼ねた。324年正月には銭鳳の讒言を容れ、「一門五侯」と栄えていた周札・周莚・周嵩ら周氏一族を李脫事件に連座させて粛清した。`,
+    commanders: `王敦・錢鳳・沈充・賀鸞 vs 周札一族`,
+    focus: `簒奪準備と江東豪族の整理`,
+    outcome: `建康に丹陽尹として送り込まれた溫嶠が王敦の逆謀を明帝に密告。明帝は蕪湖へ微服潜入して敵情を視察し、反攻の機を窺った。`,
+    vectors: [`vec-gushu-move`, `vec-purge-zhou`]
+  },
+  {
+    tag: `STAGE 05 · 324年7月（太寧二年）`,
+    title: `朱雀桁の戦いと明帝の越城親征`,
+    desc: `病篤い王敦に代わり、王含・錢鳳らが水陸5万で東下。溫嶠は朱雀桁を焼き払って渡河を阻み、明帝は南皇堂に親征。段秀・曹渾の甲卒千人が夜襲を決行して越城で王含軍を破り、何康を斬った。`,
+    commanders: `明帝・溫嶠・段秀・劉遐・蘇峻 vs 王含・錢鳳・沈充`,
+    focus: `秦淮河の渡河阻止と北府援軍の到着`,
+    outcome: `劉遐・蘇峻の精兵1万が到着し、南塘・青溪の戦いで沈充・錢鳳を撃破（水死者3千人）。叛乱軍は陣営を焼いて敗走した。`,
+    vectors: [`vec-gushu-attack`, `vec-north-relief`, `vec-counterattack`]
+  },
+  {
+    tag: `STAGE 06 · 324年7月—325年2月`,
+    title: `王敦の病死・一党の平定と戦後処置`,
+    desc: `越城敗戦に激怒した王敦は「我が死なば即位せよ」と言い残して病死（59歳）。王應が秘喪するも周光に看破され全軍崩壊。王含父子は王舒に長江へ沈められ、錢鳳・沈充は斬首された。`,
+    commanders: `明帝・王導・郗鑒・王舒・周光 vs 王應・王含・錢鳳・沈充`,
+    focus: `王敦戮屍・上流四州分割・忠臣追贈`,
+    outcome: `王敦の遺体は戮屍・梟首されたのち郗鑒の進言で私葬を許可。上流四州が分割され、325年2月に司馬承・周顗・戴淵・周札らが追贈された。`,
+    vectors: [`vec-counterattack`]
+  }
+];
+
+function selectCampaignStep(index) {
+  const step = campaignSteps[index];
+  if (!step) return;
+
+  const buttons = document.querySelectorAll('[data-step]');
+  buttons.forEach(function(btn) {
+    const isMatch = Number(btn.getAttribute('data-step')) === index;
+    btn.classList.toggle('is-active', isMatch);
+  });
+
+  const allVectorIds = [
+    `vec-wuchang-jiankang`,
+    `vec-wuxing-jiankang`,
+    `vec-wuchang-changsha`,
+    `vec-ganzhuo`,
+    `vec-gushu-move`,
+    `vec-purge-zhou`,
+    `vec-gushu-attack`,
+    `vec-north-relief`,
+    `vec-counterattack`
+  ];
+  allVectorIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.display = step.vectors.indexOf(id) !== -1 ? `block` : `none`;
+    }
+  });
+
+  const tagEl = document.getElementById(`step-tag`);
+  const titleEl = document.getElementById(`step-title`);
+  const descEl = document.getElementById(`step-desc`);
+  const cmdEl = document.getElementById(`step-commanders`);
+  const focusEl = document.getElementById(`step-focus`);
+  const outEl = document.getElementById(`step-outcome`);
+
+  if (tagEl) tagEl.textContent = step.tag;
+  if (titleEl) titleEl.textContent = step.title;
+  if (descEl) descEl.textContent = step.desc;
+  if (cmdEl) cmdEl.textContent = step.commanders;
+  if (focusEl) focusEl.textContent = step.focus;
+  if (outEl) outEl.textContent = step.outcome;
+}
+
+// Chronological timeline dataset
+const timelineData = [
+  {
+    date: `建武元年・太興元年（317–318年）`,
+    phase: `background`,
+    phaseLabel: `背景・前史`,
+    event: `琅邪王司馬睿（元帝）が建康で即位し東晋を建国。王導が内政、王敦が外鎮五州を握る「王與馬、共天下」体制が成立。`,
+    actors: `元帝・王導・王敦／建康・武昌`,
+    source: `晉書巻6・98`
+  },
+  {
+    date: `太興3年8月辛未（320年）`,
+    phase: `background`,
+    phaseLabel: `背景・前史`,
+    event: `王敦の野心を警戒し襄陽で兵を養っていた梁州刺史・周訪が卒去。王敦の最大の抑止力が失われる。`,
+    actors: `周訪・王敦・甘卓／襄陽`,
+    source: `資治通鑑巻91`
+  },
+  {
+    date: `太興4年9月壬寅（321年）`,
+    phase: `background`,
+    phaseLabel: `背景・前史`,
+    event: `王敦と朝廷の対立を憂慮しつつ河南で北伐を進めていた豫州刺史・祖逖が雍丘で没。王敦はもはや憚るものがなくなる。`,
+    actors: `祖逖・戴淵・王敦／雍丘`,
+    source: `資治通鑑巻91`
+  },
+  {
+    date: `永昌元年正月戊辰（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `王敦が劉隗排除を名目に武昌で挙兵。呉興の沈充も呼応して挙兵。元帝は王敦を斬った者に五千戸侯を封ずる詔を発し、王含が王敦側へ逃亡。`,
+    actors: `王敦・沈充・元帝・王含／武昌・呉興・建康`,
+    source: `晉書巻98・資治通鑑巻92`
+  },
+  {
+    date: `永昌元年春（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `劉隗・刁協が王氏一族の皆殺しを進言するも元帝は拒否。王導が一族20余人と待罪し、周顗が御前および上表で王導の忠誠を弁護。`,
+    actors: `王導・周顗・劉隗・刁協／建康`,
+    source: `晉書巻65・資治通鑑巻92`
+  },
+  {
+    date: `永昌元年4月（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `王敦が石頭城を攻撃し、周札が開門して降伏（侯禮戦死）。刁協・劉隗らの反攻軍が大敗し、溫嶠が馬の鞅を斬って太子出陣を阻止。刁協は江乗で殺され、劉隗は石勒のもとへ亡命。`,
+    actors: `王敦・杜弘・周札・溫嶠・刁協・劉隗／石頭城・建康`,
+    source: `晉書巻6・98・資治通鑑巻92`
+  },
+  {
+    date: `永昌元年4月丙子（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `王敦が丞相・武昌郡公を称し、周顗および戴淵（戴若思）を石頭城南門外で処刑。沈充が呉国を陥落させ張茂を殺害。のちに王導は周顗の救命上表を見て慟哭。`,
+    actors: `王敦・周顗・戴淵・王導・王彬・沈充／石頭城・呉国`,
+    source: `晉書巻6・69・資治通鑑巻92`
+  },
+  {
+    date: `永昌元年4月癸巳（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `王敦が朝廷に拝謁せず武昌へ帰還。魏乂・李恆が長沙を約百日の攻防の末に陥落させ（周崎・周該が殉節）、湘州刺史・譙王司馬承を捕縛し武昌への護送途上で殺害。`,
+    actors: `魏乂・李恆・司馬承・周崎・周該・王廙／長沙`,
+    source: `晉書巻37・89・資治通鑑巻92`
+  },
+  {
+    date: `永昌元年5月乙亥（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `沶口で滞陣したのち襄陽へ撤退して軍を散じた甘卓が、王敦の密命を受けた襄陽太守・周慮に寝室で襲撃され、諸子とともに殺害される。`,
+    actors: `甘卓・楽道融・周慮／沶口・襄陽`,
+    source: `資治通鑑巻92`
+  },
+  {
+    date: `永昌元年閏月己丑・庚寅（322年）`,
+    phase: `first`,
+    phaseLabel: `第一次乱`,
+    event: `溫嶠の機転により王敦の太子廃立の企てが挫かれたのち、元帝が崩御。翌日、皇太子司馬紹（明帝）が即位。`,
+    actors: `元帝・明帝・溫嶠・王敦／建康`,
+    source: `晉書巻6`
+  },
+  {
+    date: `太寧元年4月（323年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `王敦が簒奪を企てて黄鉞・班剣・剣履上殿の特権を得、武昌から建康に近い姑孰（于湖）へ移鎮して揚州牧を兼領。王彬が苦諫し豫章太守へ左遷される。`,
+    actors: `王敦・王彬／姑孰・于湖`,
+    source: `資治通鑑巻92`
+  },
+  {
+    date: `太寧2年正月（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `銭鳳の進言により、王敦が李脫・李弘事件を口実に周嵩・周莚を殺害し、賀鸞・沈充に会稽を襲わせて周札一族を粛清。`,
+    actors: `王敦・錢鳳・沈充・周札・周嵩・周莚／姑孰・会稽`,
+    source: `晉書巻58・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年夏（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `丹陽尹となった溫嶠が王敦の逆謀を明帝に密告。病篤い王敦は王應を副官とし、銭鳳・沈充の「下計」を容れて挙兵準備。明帝は蕪湖を微服偵察したのち「王敦死去」の偽詔を発布。王敦は凶兆を占った郭璞を斬る。`,
+    actors: `溫嶠・明帝・王敦・王應・錢鳳・郭璞／建康・蕪湖・姑孰`,
+    source: `晉書巻98・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年7月壬申朔（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `王含を元帥とし、銭鳳・周撫・鄧岳ら水陸5万が建康南岸へ進撃。溫嶠が朱雀桁を焼き払って渡河を阻止。`,
+    actors: `王含・錢鳳・周撫・鄧岳・溫嶠／朱雀桁`,
+    source: `晉書巻6・67・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年7月癸酉夜（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `南皇堂に親征した明帝が段秀・曹渾ら決死の甲卒千人を渡河させ、翌朝の越城の戦いで王含軍を大破、前鋒将・何康を斬る。`,
+    actors: `明帝・段秀・曹渾・何康・王含／南皇堂・越城`,
+    source: `晉書巻6・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年7月（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `王含の敗戦に激怒した王敦が「我が死なば即位せよ」と王應に言い残して病死（享年59）。王應が喪を秘して庁事に埋葬。`,
+    actors: `王敦・王應・羊鑒／姑孰`,
+    source: `晉書巻98・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年7月丁亥・乙未・丙申（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `劉遐・蘇峻の精兵1万が建康に到着。虞潭が会稽で挙兵し祖約が寿春で任台を追放。乙未夜に沈充・銭鳳が宣陽門に迫るも劉遐・蘇峻が南塘・青溪で撃破し、翌夜叛乱軍は敗走。`,
+    actors: `劉遐・蘇峻・虞潭・祖約・沈充・錢鳳／宣陽門・南塘・青溪`,
+    source: `晉書巻6・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年7月（324年）`,
+    phase: `second`,
+    phaseLabel: `第二次乱`,
+    event: `周光が王敦の死を看破して叛乱軍が崩壊。銭鳳は周光に、沈充は呉儒に斬られ、王含父子は荊州で王舒により長江に沈められた。周撫・鄧岳は逃亡（翌年自首し禁錮）。`,
+    actors: `周光・周撫・錢鳳・沈充・王含・王應・王舒／建康・荊州`,
+    source: `晉書巻98・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年7月以降（324年）`,
+    phase: `aftermath`,
+    phaseLabel: `戦後処置`,
+    event: `王敦の遺体が発掘されて戮屍・斬首され、沈充の首とともに南桁に晒される。尚書令・郗鑒の進言により明帝が王敦の私葬を許可。`,
+    actors: `明帝・郗鑒・王敦／南桁（朱雀桁）`,
+    source: `晉書巻98・資治通鑑巻93`
+  },
+  {
+    date: `太寧2年—3年（324–325年）`,
+    phase: `aftermath`,
+    phaseLabel: `戦後処置`,
+    event: `王導・溫嶠ら功臣への封賞とともに、荊・湘など上流四州の管轄を分割改授して外鎮の肥大化を防ぐ「強本弱枝」策を実施。`,
+    actors: `明帝・王導・溫嶠／建康・上流四州`,
+    source: `晉書巻6`
+  },
+  {
+    date: `太寧3年2月（325年）`,
+    phase: `aftermath`,
+    phaseLabel: `戦後処置`,
+    event: `譙王司馬承・甘卓・戴淵・周顗・虞望・郭璞・王澄らに官位を追贈。卞壺・郗鑒の反対を押し切り王導の主張により周札にも衛尉が追贈される。`,
+    actors: `王導・卞壺・郗鑒・周札・周顗・戴淵・司馬承／建康`,
+    source: `資治通鑑巻93`
+  },
+  {
+    date: `太寧3年閏月戊子（325年）`,
+    phase: `aftermath`,
+    phaseLabel: `戦後処置`,
+    event: `明帝が東堂にて27歳で崩御（廟号・粛祖）。幼帝（成帝）のもとで蘇峻・祖約ら鎮圧功臣の軍閥化が進み、327年の「蘇峻の乱」へ至る。`,
+    actors: `明帝・庾亮・蘇峻・祖約／建康`,
+    source: `晉書巻6・7`
+  }
+];
+
+function renderTimeline(rows) {
+  const tbody = document.getElementById(`timeline-tbody`);
+  const countEl = document.getElementById(`timeline-count`);
+  if (!tbody) return;
+
+  if (countEl) {
+    countEl.textContent = `全 ${rows.length} 件を表示中`;
+  }
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5">該当する記録がありません。「条件をリセット」で全件を再表示できます。</td></tr>`;
+    return;
+  }
+
+  let html = ``;
+  rows.forEach(function(item) {
+    let tagClass = `tag`;
+    if (item.phase === `first`) tagClass = `tag tag-primary`;
+    else if (item.phase === `second`) tagClass = `tag tag-tertiary`;
+    else if (item.phase === `aftermath`) tagClass = `tag tag-ochre`;
+
+    html += `<tr>
+      <td class="num-col">${item.date}</td>
+      <td><span class="${tagClass}">${item.phaseLabel}</span></td>
+      <td>${item.event}</td>
+      <td>${item.actors}</td>
+      <td class="num-col">${item.source}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function filterTimeline() {
+  const phaseEl = document.getElementById(`timeline-phase`);
+  const queryEl = document.getElementById(`timeline-query`);
+  const phaseVal = phaseEl ? phaseEl.value : `all`;
+  const queryVal = queryEl ? queryEl.value.trim().toLowerCase() : ``;
+
+  const filtered = timelineData.filter(function(item) {
+    const matchPhase = phaseVal === `all` || item.phase === phaseVal;
+    if (!matchPhase) return false;
+    if (!queryVal) return true;
+    const haystack = `${item.date} ${item.event} ${item.actors} ${item.source}`.toLowerCase();
+    return haystack.indexOf(queryVal) !== -1;
+  });
+
+  renderTimeline(filtered);
+}
+
+function resetTimelineFilter() {
+  const phaseEl = document.getElementById(`timeline-phase`);
+  const queryEl = document.getElementById(`timeline-query`);
+  if (phaseEl) phaseEl.value = `all`;
+  if (queryEl) queryEl.value = ``;
+  renderTimeline(timelineData);
+}
+
+// Actor network data
+const actors = [
+  {
+    id: `yuandi`,
+    name: `元帝（司馬睿）`,
+    short: `元帝`,
+    x: 95,
+    y: 72,
+    faction: `court`,
+    factionLabel: `朝廷中枢`,
+    meta: `東晋初代皇帝（在位317–322年）`,
+    role: `親政・皇権強化の推進者`,
+    fate: `322年閏月己丑に失意のうちに崩御`,
+    bio: `琅邪王氏の助けを得て建康で東晋を建国したが、王氏の専権を抑えるため劉隗・刁協を抜擢。第一次乱で石頭城を奪われると朝服に着替えて和を求め、王敦の太子廃立策には苦慮したまま322年に崩御した。`
+  },
+  {
+    id: `mingdi`,
+    name: `明帝（司馬紹）`,
+    short: `明帝`,
+    x: 245,
+    y: 72,
+    faction: `court`,
+    factionLabel: `朝廷中枢`,
+    meta: `東晋第2代皇帝（在位322–325年）`,
+    role: `第二次乱の親征・鎮圧指導者`,
+    fate: `乱平定後、上流四州分割を断行し325年崩御（27歳）`,
+    bio: `太子時代、王敦による「不孝」の誣告廃立を溫嶠の弁護で退けて即位。324年には自ら蕪湖を微服偵察し、「王敦死去」の偽詔で敵を動揺させ、南皇堂への親征で越城夜襲を成功させた。`
+  },
+  {
+    id: `liu_diao`,
+    name: `劉隗・刁協`,
+    short: `劉隗・刁協`,
+    x: 95,
+    y: 165,
+    faction: `court`,
+    factionLabel: `朝廷側強硬派`,
+    meta: `鎮北将軍（劉隗）／尚書令（刁協）`,
+    role: `王氏抑制策の実行者・第一次乱の標的`,
+    fate: `石頭城敗戦後、刁協は江乗で殺害、劉隗は後趙へ亡命`,
+    bio: `元帝の信任を受けて法を厳格に運用し、王氏の権勢を削ごうとしたことで王敦の挙兵名目（「清君側」）の標的となった。敗戦時に王氏一族の誅殺を進言したが元帝に却下された。`
+  },
+  {
+    id: `zhou_dai`,
+    name: `周顗・戴淵`,
+    short: `周顗・戴淵`,
+    x: 245,
+    y: 165,
+    faction: `court`,
+    factionLabel: `朝廷側名臣`,
+    meta: `尚書左僕射（周顗）／征西将軍（戴淵）`,
+    role: `第一次乱の防衛指揮・名望の犠牲者`,
+    fate: `322年4月石頭南門外で王敦に処刑。325年に追贈`,
+    bio: `周顗（字は伯仁）は王導を陰で懸命に弁護したが、放言ゆえに誤解され王導の沈黙を招いた。戴淵（字は若思）とともに名望を忌まれ処刑され、周顗は太廟の前で王敦を罵倒しつつ刑死した。`
+  },
+  {
+    id: `wenqiao`,
+    name: `溫嶠（おん きょう）`,
+    short: `溫嶠`,
+    x: 95,
+    y: 260,
+    faction: `court`,
+    factionLabel: `朝廷側功臣`,
+    meta: `字：太真 ／ 中庶子・丹陽尹・前将軍`,
+    role: `朱雀桁焼却と明帝補佐の立役者`,
+    fate: `鎮圧の功により建寧県開国公に封じられる`,
+    bio: `第一次乱では馬の鞅を斬って太子（明帝）の出陣を止め、さらに王敦の太子廃立謀議を機転で封じた。第二次乱前夜には丹陽尹として帰朝し逆謀を密告、朱雀桁を焼いて王敦軍の渡河を阻んだ。`
+  },
+  {
+    id: `cheng_zhuo`,
+    name: `司馬承・甘卓`,
+    short: `司馬承・甘卓`,
+    x: 245,
+    y: 260,
+    faction: `court`,
+    factionLabel: `外鎮・忠臣`,
+    meta: `湘州刺史（譙王承）／梁州刺史（甘卓）`,
+    role: `第一次乱における武昌背後の牽制勢力`,
+    fate: `322年4–5月に長沙陥落・襄陽暗殺で共に敗死。325年追贈`,
+    bio: `司馬承は長沙で兵糧乏しい中を百日近く籠城して散り、周崎・周該も忠義に殉じた。甘卓は襄陽から沶口へ出たが多疑少決で進まず、撤退後に王敦の密命を受けた周慮に寝室で殺害された。`
+  },
+  {
+    id: `liu_su`,
+    name: `劉遐・蘇峻・祖約`,
+    short: `劉遐・蘇峻`,
+    x: 95,
+    y: 355,
+    faction: `court`,
+    factionLabel: `北方援軍`,
+    meta: `北中郎将（劉遐）／臨淮・歴陽の精兵（蘇峻）`,
+    role: `第二次乱における決定的な救援軍`,
+    fate: `南塘・青溪で沈充・錢鳳を撃破。のち蘇峻・祖約は327年に反乱`,
+    bio: `324年7月、精兵一万を率いて建康に駆けつけ、明帝親征軍と連携して南塘・青溪で叛乱軍を壊滅させた。また祖約・虞潭も呼応して王敦派を駆逐したが、戦後に蘇峻は強藩化し「蘇峻の乱」を起こす。`
+  },
+  {
+    id: `xijian`,
+    name: `郗鑒・王彬`,
+    short: `郗鑒・王彬`,
+    x: 245,
+    y: 355,
+    faction: `court`,
+    factionLabel: `朝廷・剛直派`,
+    meta: `尚書令（郗鑒）／侍中・豫章太守（王彬）`,
+    role: `法理と節義の擁護者`,
+    fate: `王彬は王敦を直諫。郗鑒は王敦私葬を認め周札追贈には反対`,
+    bio: `王敦の弟である王彬は周顗処刑や姑孰移鎮を面と向かって諫めて左遷された。郗鑒は王敦の戮屍後に『春秋』を引いて私葬を許すよう進言する一方、周札への追贈には「開門延寇」として厳しく異議を唱えた。`
+  },
+  {
+    id: `wangdao`,
+    name: `王導（おう どう）`,
+    short: `王導`,
+    x: 370,
+    y: 118,
+    faction: `middle`,
+    factionLabel: `中枢・調停`,
+    meta: `字：茂弘 ／ 司空・司徒・尚書令`,
+    role: `王氏の重鎮かつ元帝・明帝政権の柱石`,
+    fate: `第一次乱で一族保全、第二次乱では討伐功臣として封賞`,
+    bio: `王敦の従弟でありながら終始東晋皇室への忠誠を保ち、建国時の王敦の別君擁立論を制止。第一次乱で待罪し、元帝から節を仮された。戦後は周札の追贈を主張して卞壺・郗鑒と論争した。`
+  },
+  {
+    id: `zhouzha`,
+    name: `周札（しゅう さつ）`,
+    short: `周札`,
+    x: 370,
+    y: 308,
+    faction: `middle`,
+    factionLabel: `江東豪族・動揺層`,
+    meta: `石頭城守将・右将軍・会稽内史`,
+    role: `石頭城開門により第一次乱の勝敗を決した人物`,
+    fate: `324年正月に王敦に粛清。325年2月に論争の末、衛尉を追贈`,
+    bio: `周處の子。第一次乱で石頭城の城門を開いて王敦軍に投降し、一族「一門五侯」の栄華を得たが、かえって王敦・銭鳳に忌まれ324年正月に殺害された。戦後の名誉回復をめぐって激しい論争の対象となった。`
+  },
+  {
+    id: `wangdun`,
+    name: `王敦（おう とん）`,
+    short: `王敦`,
+    x: 540,
+    y: 118,
+    faction: `rebel`,
+    factionLabel: `王敦陣営・首謀者`,
+    meta: `字：処仲 ／ 大将軍・丞相・武昌郡公`,
+    role: `両次の乱の首謀者`,
+    fate: `324年7月病死（59歳）。のちに戮屍・梟首、私葬許可`,
+    bio: `武昌を拠点に五州の軍権を掌握し、322年に劉隗排除を掲げて挙兵。石頭城を落として朝廷を屈服させたのち、323年に姑孰へ移鎮して簒奪を窺ったが、324年7月の敗戦の最中に病没した。`
+  },
+  {
+    id: `wanghan`,
+    name: `王含・王應`,
+    short: `王含・王應`,
+    x: 645,
+    y: 195,
+    faction: `rebel`,
+    factionLabel: `王敦陣営・一族`,
+    meta: `光禄勲・驃騎大将軍（王含）／武衛将軍（王應）`,
+    role: `第二次乱の元帥（王含）および王敦の後継養子（王應）`,
+    fate: `越城で敗れ、王敦の死を秘匿したのち荊州で王舒に沈江刑死`,
+    bio: `王敦の兄・王含は第一次乱で武昌へ逃亡、第二次乱では元帥として5万の軍を率いたが越城で敗北。子の王應は王敦の養子として後事を託され、喪を秘して酒色に耽った末に父とともに長江に沈められた。`
+  },
+  {
+    id: `qianfeng`,
+    name: `錢鳳・沈充`,
+    short: `錢鳳・沈充`,
+    x: 525,
+    y: 265,
+    faction: `rebel`,
+    factionLabel: `王敦陣営・謀主`,
+    meta: `王敦の謀主（錢鳳）／呉興豪族・大都督（沈充）`,
+    role: `周氏粛清と第二次乱東下の推進者`,
+    fate: `青溪・南塘で敗北後、錢鳳は周光に、沈充は呉儒に斬首`,
+    bio: `錢鳳は王敦の謀主として忠良を誣告し、周札一族の殺害を画策、さらに「下計」を推して第二次乱を決行した。沈充は呉興の兵で両次の乱に呼応し張茂を殺害したが、324年7月に敗走し部下に斬られた。`
+  },
+  {
+    id: `weiyi`,
+    name: `魏乂・杜弘・王廙`,
+    short: `魏乂・杜弘`,
+    x: 625,
+    y: 355,
+    faction: `rebel`,
+    factionLabel: `王敦陣営・諸将`,
+    meta: `南蛮校尉（魏乂）／先鋒（杜弘）／荊州刺史（王廙）`,
+    role: `石頭城攻略および長沙攻略の実行部隊`,
+    fate: `長沙・石頭城で王敦の覇権確立に貢献`,
+    bio: `杜弘は石頭城攻略を進言して開門降伏を引き出した。王敦の従母弟・魏乂は長沙を陥落させて周崎・周該を殺害し、王敦の従弟・王廙は護送中の司馬承を道中で殺害させた。`
+  }
+];
+
+const actorEdges = [
+  { from: `yuandi`, to: `liu_diao`, type: `court`, label: `起用・信任` },
+  { from: `yuandi`, to: `wangdao`, type: `court`, label: `信任（仮節）` },
+  { from: `yuandi`, to: `cheng_zhuo`, type: `court`, label: `牽制配置` },
+  { from: `wangdao`, to: `wangdun`, type: `rebel`, label: `従兄弟・牽制` },
+  { from: `zhou_dai`, to: `wangdao`, type: `court`, label: `御前・上表弁護` },
+  { from: `wangdun`, to: `liu_diao`, type: `conflict`, label: `挙兵弾劾・排除` },
+  { from: `wangdun`, to: `zhou_dai`, type: `conflict`, label: `石頭城で処刑` },
+  { from: `wangdun`, to: `wanghan`, type: `rebel`, label: `兄と後継養子` },
+  { from: `wangdun`, to: `qianfeng`, type: `rebel`, label: `謀主・呉興呼応` },
+  { from: `wangdun`, to: `weiyi`, type: `rebel`, label: `石頭・長沙派遣` },
+  { from: `weiyi`, to: `cheng_zhuo`, type: `conflict`, label: `長沙陥落・殺害` },
+  { from: `wangdun`, to: `zhouzha`, type: `conflict`, label: `開門利用後、324年粛清` },
+  { from: `qianfeng`, to: `zhouzha`, type: `conflict`, label: `一族粛清を献策` },
+  { from: `mingdi`, to: `wenqiao`, type: `court`, label: `密告・朱雀桁防御` },
+  { from: `mingdi`, to: `liu_su`, type: `court`, label: `建康救援・撃破` },
+  { from: `mingdi`, to: `wangdun`, type: `conflict`, label: `親征・偽詔で討伐` },
+  { from: `wenqiao`, to: `wangdun`, type: `conflict`, label: `廃立阻止・逆謀暴露` },
+  { from: `xijian`, to: `zhouzha`, type: `conflict`, label: `戦後追贈に反対` },
+  { from: `wangdao`, to: `zhouzha`, type: `court`, label: `衛尉追贈を主張` },
+  { from: `xijian`, to: `wangdun`, type: `conflict`, label: `直諫（王彬）・私葬許可（郗鑒）` }
+];
+
+let selectedActorId = `wangdun`;
+let activeFactionFilter = `all`;
+
+function renderNetwork() {
+  const edgesGroup = document.getElementById(`network-edges`);
+  const nodesGroup = document.getElementById(`network-nodes`);
+  if (!edgesGroup || !nodesGroup) return;
+
+  const actorMap = {};
+  actors.forEach(function(a) {
+    actorMap[a.id] = a;
+  });
+
+  let edgesHtml = ``;
+  actorEdges.forEach(function(edge) {
+    const src = actorMap[edge.from];
+    const dst = actorMap[edge.to];
+    if (!src || !dst) return;
+
+    let strokeColor = `var(--secondary)`;
+    let dash = ``;
+    if (edge.type === `rebel`) strokeColor = `var(--primary)`;
+    if (edge.type === `conflict`) {
+      strokeColor = `var(--data-4)`;
+      dash = `stroke-dasharray="5 3"`;
+    }
+
+    const isConnected = edge.from === selectedActorId || edge.to === selectedActorId;
+    const cls = isConnected ? `graph-edge is-highlighted` : `graph-edge is-dimmed`;
+
+    edgesHtml += `<line class="${cls}" x1="${src.x}" y1="${src.y}" x2="${dst.x}" y2="${dst.y}" stroke="${strokeColor}" stroke-width="1.6" ${dash}></line>`;
+  });
+  edgesGroup.innerHTML = edgesHtml;
+
+  let nodesHtml = ``;
+  actors.forEach(function(actor) {
+    const isSelected = actor.id === selectedActorId;
+    const isConnected = actorEdges.some(function(e) {
+      return (e.from === selectedActorId && e.to === actor.id) || (e.to === selectedActorId && e.from === actor.id);
+    });
+    const matchesFaction = activeFactionFilter === `all` || actor.faction === activeFactionFilter;
+    const dimmed = !matchesFaction || (!isSelected && !isConnected);
+
+    let fill = `var(--surface-container-low)`;
+    let stroke = `var(--outline)`;
+    let textColor = `var(--on-surface)`;
+
+    if (actor.faction === `court`) stroke = `var(--secondary)`;
+    if (actor.faction === `rebel`) stroke = `var(--primary)`;
+    if (actor.faction === `middle`) stroke = `var(--data-4)`;
+
+    if (isSelected) {
+      fill = actor.faction === `rebel` ? `var(--primary)` : (actor.faction === `court` ? `var(--secondary)` : `var(--on-surface)`);
+      textColor = `var(--background)`;
+      stroke = `var(--on-surface)`;
+    }
+
+    const cls = dimmed ? `graph-node is-dimmed` : `graph-node`;
+    nodesHtml += `<g class="${cls}" transform="translate(${actor.x},${actor.y})" tabindex="0" role="button" aria-label="${actor.name}" onclick="selectActor('${actor.id}')" onkeydown="handleNodeKey(event, '${actor.id}')">
+      <rect x="-52" y="-17" width="104" height="34" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? '2.5' : '1.5'}"></rect>
+      <text x="0" y="4" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="${textColor}">${actor.short}</text>
+    </g>`;
+  });
+  nodesGroup.innerHTML = nodesHtml;
+}
+
+function handleNodeKey(evt, id) {
+  if (evt.key === `Enter` || evt.key === ` `) {
+    evt.preventDefault();
+    selectActor(id);
+  }
+}
+
+function selectActor(id) {
+  selectedActorId = id;
+  const actor = actors.find(function(a) { return a.id === id; });
+  if (!actor) return;
+
+  const tagEl = document.getElementById(`person-faction-tag`);
+  const nameEl = document.getElementById(`person-name`);
+  const metaEl = document.getElementById(`person-meta`);
+  const bioEl = document.getElementById(`person-bio`);
+  const roleEl = document.getElementById(`person-role`);
+  const fateEl = document.getElementById(`person-fate`);
+  const linksEl = document.getElementById(`person-links`);
+
+  if (tagEl) {
+    tagEl.textContent = actor.factionLabel;
+    tagEl.className = actor.faction === `rebel` ? `tag tag-primary` : (actor.faction === `middle` ? `tag tag-ochre` : `tag`);
+  }
+  if (nameEl) nameEl.textContent = actor.name;
+  if (metaEl) metaEl.textContent = actor.meta;
+  if (bioEl) bioEl.textContent = actor.bio;
+  if (roleEl) roleEl.textContent = actor.role;
+  if (fateEl) fateEl.textContent = actor.fate;
+
+  if (linksEl) {
+    const actorMap = {};
+    actors.forEach(function(a) { actorMap[a.id] = a.short; });
+    const related = actorEdges.filter(function(e) {
+      return e.from === id || e.to === id;
+    }).map(function(e) {
+      const otherId = e.from === id ? e.to : e.from;
+      return `${actorMap[otherId]}（${e.label}）`;
+    });
+    linksEl.textContent = related.length > 0 ? `主な関係：${related.join(` ／ `)}` : ``;
+  }
+
+  renderNetwork();
+}
+
+function filterFaction(faction) {
+  activeFactionFilter = faction;
+  const buttons = document.querySelectorAll('[data-faction]');
+  buttons.forEach(function(btn) {
+    btn.classList.toggle('is-active', btn.getAttribute('data-faction') === faction);
+  });
+
+  if (faction !== `all`) {
+    const firstMatch = actors.find(function(a) { return a.faction === faction; });
+    if (firstMatch) {
+      selectActor(firstMatch.id);
+      return;
+    }
+  }
+  renderNetwork();
+}
+
+// Scroll reveal observer
+function initReveal() {
+  const targets = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function(el) { el.classList.add('is-visible'); });
+    return;
+  }
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  targets.forEach(function(el) { observer.observe(el); });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  selectCampaignStep(0);
+  renderTimeline(timelineData);
+  selectActor(`wangdun`);
+  initReveal();
+});
+</script>
+</body>
+</html>

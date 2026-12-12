@@ -355,6 +355,10 @@ function buildHistoryEntryHtml(template, record) {
     <tr><th>${escapeHistoryHtml(label)}</th><td>${escapeHistoryHtml(record.fields[key] || "")}</td></tr>
   `).join("");
 
+  const oneLineSection = template.directoryName === "person"
+    ? ""
+    : `\n    <section>\n      <h2>一言</h2>\n      <p class="entry-copy">${escapeHistoryHtml(record.oneLine || "")}</p>\n    </section>`;
+
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -376,11 +380,7 @@ function buildHistoryEntryHtml(template, record) {
   <main class="page-wrap page-wrap-narrow">
     <p class="eyebrow">${escapeHistoryHtml(regionLabel)} / ${escapeHistoryHtml(template.categoryLabel)}</p>
     <h1>${escapeHistoryHtml(title)}</h1>
-    <table class="entry-page-table"><tbody>${rows}</tbody></table>
-    <section>
-      <h2>一言</h2>
-      <p class="entry-copy">${escapeHistoryHtml(record.oneLine || "")}</p>
-    </section>
+    <table class="entry-page-table"><tbody>${rows}</tbody></table>${oneLineSection}
     <section>
       <h2>概要</h2>
       <div class="entry-overview">${buildHistoryOverviewHtml(record.overview)}</div>
