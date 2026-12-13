@@ -1624,3 +1624,397 @@ a.china-timeline-chip.has-records:hover {
   .pdg-node.depth-3 { margin-left: 28px; }
   .pdg-node.depth-4 { margin-left: 34px; }
 }
+
+/* ============================================================
+   Chronicle Visual Layouts (Timeline, Roster, Matrix, Relations)
+   ============================================================ */
+.chr-intro {
+  margin: 0 0 12px;
+  color: #45564d;
+  font-size: 0.94em;
+  line-height: 1.65;
+}
+
+/* --- Chronicle Timeline (.chr-timeline) --- */
+.chr-timeline {
+  position: relative;
+  margin: 14px 0 22px;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chr-timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, #1b5e43 0%, #68997e 55%, #c5d7ca 100%);
+  border-radius: 2px;
+}
+.chr-tl-item {
+  position: relative;
+}
+.chr-tl-node {
+  position: absolute;
+  left: -23px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1a5c42;
+  border: 2px solid #f4f8f4;
+  box-shadow: 0 0 0 2px #8ab39c;
+}
+.chr-tl-card {
+  background: linear-gradient(180deg, #fbfdfb 0%, #f3f7f3 100%);
+  border: 1px solid #cddbce;
+  border-left: 4px solid #1d5d43;
+  border-radius: 6px;
+  padding: 11px 14px;
+  box-shadow: 0 2px 6px rgba(15, 54, 40, 0.05);
+}
+.chr-tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.chr-tl-date {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #0f3628;
+  color: #edf5ef;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+}
+.chr-tl-title {
+  font-weight: 700;
+  color: #12261d;
+  font-size: 0.98em;
+}
+.chr-tl-desc {
+  margin: 0;
+  color: #24352c;
+  line-height: 1.7;
+  font-size: 0.95em;
+}
+
+/* --- Faction / Domain Roster (.chr-roster-grid) --- */
+.chr-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+.chr-faction-card {
+  background: #fbfdfb;
+  border: 1px solid #c9d8ca;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 54, 40, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+.chr-faction-head {
+  background: linear-gradient(135deg, #0f3628 0%, #1d5740 100%);
+  color: #f2f7f3;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid #b89446;
+}
+.chr-faction-title {
+  font-weight: 700;
+  font-size: 0.96em;
+  line-height: 1.4;
+}
+.chr-faction-count {
+  flex-shrink: 0;
+  font-size: 0.75em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #eef6f0;
+  letter-spacing: 0.03em;
+}
+.chr-faction-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chr-member {
+  background: #f4f8f4;
+  border: 1px solid #d9e4da;
+  border-left: 3px solid #2b7054;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.chr-member-name {
+  display: block;
+  font-weight: 700;
+  color: #103225;
+  font-size: 0.94em;
+  margin-bottom: 3px;
+  line-height: 1.45;
+}
+.chr-member-desc {
+  display: block;
+  color: #304238;
+  font-size: 0.91em;
+  line-height: 1.6;
+}
+
+/* --- Conflict / Alliance Matrix (.chr-matrix-grid) --- */
+.chr-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.chr-matrix-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8f4 100%);
+  border: 1px solid #c9d8ca;
+  border-top: 3px solid #1b5a41;
+  border-radius: 7px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 6px rgba(15, 54, 40, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chr-matrix-card.is-conflict {
+  border-top-color: #8f352e;
+}
+.chr-mx-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.chr-mx-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #e3eee5;
+  color: #0f3628;
+  font-size: 0.76em;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.chr-matrix-card.is-conflict .chr-mx-num {
+  background: #f5e5e3;
+  color: #7d2922;
+}
+.chr-mx-topic {
+  font-weight: 700;
+  color: #13281f;
+  font-size: 0.97em;
+  line-height: 1.45;
+}
+.chr-mx-actors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed #d3e0d4;
+}
+.chr-mx-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  background: #eaf2ec;
+  border: 1px solid #c3d5c6;
+  border-radius: 5px;
+  color: #16382a;
+  font-size: 0.89em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.chr-mx-arrow {
+  font-weight: 800;
+  color: #9e3d33;
+  font-size: 0.92em;
+  padding: 0 2px;
+}
+.chr-mx-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 4px;
+  border-top: 1px dashed #d3e0d4;
+}
+.chr-mx-kv {
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: #25382e;
+}
+.chr-mx-kv-label {
+  display: inline-block;
+  font-weight: 700;
+  color: #0f3628;
+  margin-right: 4px;
+}
+
+/* --- Chronicle Correlation Board (.chr-rel-board) --- */
+.chr-rel-board {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+.chr-rel-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.chr-rel-group {
+  background: #fbfdfb;
+  border: 1px solid #c8d7c9;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 54, 40, 0.05);
+}
+.chr-rel-ghead {
+  background: linear-gradient(135deg, #134130 0%, #216047 100%);
+  color: #f3f8f4;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 0.92em;
+  border-bottom: 2px solid #b89446;
+}
+.chr-rel-members {
+  list-style: none;
+  margin: 0;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.chr-rel-members li {
+  background: #f4f8f4;
+  border: 1px solid #dae5db;
+  border-left: 3px solid #2b7054;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 0.91em;
+  line-height: 1.5;
+  color: #182c23;
+}
+.chr-rel-note {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e7efe8;
+  color: #42594d;
+  font-size: 0.85em;
+}
+.chr-rel-edges {
+  background: linear-gradient(180deg, #f8fbf8 0%, #eff5f0 100%);
+  border: 1px solid #c6d6c7;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.chr-rel-edges-title {
+  font-size: 0.86em;
+  font-weight: 800;
+  color: #0f3628;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #cddbce;
+}
+.chr-rel-edge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chr-rel-edge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid #d5e1d6;
+  border-radius: 6px;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.chr-rel-src,
+.chr-rel-dst {
+  font-weight: 700;
+  color: #122c21;
+  background: #eaf2ec;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.chr-rel-mid {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #0f3628;
+  color: #eef6f0;
+  font-size: 0.84em;
+  font-weight: 600;
+}
+.chr-rel-mid.is-hostile {
+  background: #8b2e27;
+}
+.chr-rel-mid.is-link {
+  background: #dce8de;
+  color: #1a4735;
+}
+
+@media (max-width: 680px) {
+  .chr-timeline {
+    padding-left: 20px;
+  }
+  .chr-timeline::before {
+    left: 5px;
+  }
+  .chr-tl-node {
+    left: -20px;
+    width: 10px;
+    height: 10px;
+  }
+  .chr-tl-card {
+    padding: 10px 11px;
+  }
+  .chr-roster-grid,
+  .chr-matrix-grid,
+  .chr-rel-groups {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .chr-faction-head {
+    padding: 9px 11px;
+  }
+  .chr-faction-body {
+    padding: 8px 9px;
+  }
+  .chr-matrix-card {
+    padding: 10px 11px;
+  }
+  .chr-rel-edge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
