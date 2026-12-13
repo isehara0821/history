@@ -662,7 +662,8 @@ function setupHistoryEditor() {
     form.querySelectorAll("[data-field]").forEach((input) => {
       input.value = record.fields[input.dataset.field] || "";
     });
-    form.querySelector("[data-one-line]").value = record.oneLine || "";
+    const oneLineInput = form.querySelector("[data-one-line]");
+    if (oneLineInput) oneLineInput.value = record.oneLine || "";
     form.querySelector("[data-overview]").value = record.overview || "";
     form.querySelector("[data-source]").value = record.source || "";
     fileNameInput.value = record.fileName.replace(/\.html$/i, "");
@@ -700,9 +701,11 @@ function setupHistoryEditor() {
       badge.textContent = record.fields.dynasty.trim();
       content.append(badge);
     }
-    const summary = document.createElement("p");
-    summary.textContent = record.oneLine || "一言は未入力です。";
-    content.append(summary);
+    if (record.oneLine || template.directoryName !== "person") {
+      const summary = document.createElement("p");
+      summary.textContent = record.oneLine || "一言は未入力です。";
+      content.append(summary);
+    }
     item.append(content);
 
     const actions = document.createElement("div");
@@ -1200,10 +1203,12 @@ function setupHistoryEditor() {
     form.querySelectorAll("[data-field]").forEach((input) => {
       fields[input.dataset.field] = input.value.trim();
     });
+    const oneLineInput = form.querySelector("[data-one-line]");
+    const existingForOneLine = isEditing ? records.find((item) => item.fileName === editingFileName) : null;
     const record = {
       fileName,
       fields,
-      oneLine: form.querySelector("[data-one-line]").value.trim(),
+      oneLine: oneLineInput ? oneLineInput.value.trim() : (existingForOneLine ? existingForOneLine.oneLine || "" : ""),
       overview: form.querySelector("[data-overview]").value.trim(),
       source: form.querySelector("[data-source]").value.trim(),
       savedAt: new Date().toISOString()
