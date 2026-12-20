@@ -1299,3 +1299,257 @@ function setupHistoryEditor() {
 
 setupHistoryEditor();
 setupHistoryDetailFavorite();
+setupMobileBookMode();
+
+function setupMobileBookMode() {
+  if (document.querySelector("[data-history-page]")) return;
+
+  const overviewEl = document.querySelector(".entry-overview");
+  const warSections = !overviewEl
+    ? Array.from(document.querySelectorAll("main.page-grid > section")).filter((sec) => sec.id !== "sec-source")
+    : [];
+
+  if (!overviewEl && warSections.length === 0) return;
+
+  const storageKey = "history-mobile-reading-mode";
+  let mode = "vertical";
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === "horizontal" || saved === "vertical") mode = saved;
+  } catch (e) {}
+
+  const h1 = document.querySelector("h1");
+  const pageTitle = h1 ? h1.textContent.trim() : document.title.split("|")[0].trim();
+
+  function applyTateChuYoko(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.classList.contains("tcy")) continue;
+      if (/\d{2}[月日歳回人万千百州郡県巻条品度騎艘]/.test(node.nodeValue)) {
+        textNodes.push(node);
+      }
+    }
+    const regex = /(^|[^\d])(\d{2})(?=[月日歳回人万千百州郡県巻条品度騎艘])/g;
+    textNodes.forEach((tn) => {
+      const val = tn.nodeValue;
+      let lastIndex = 0;
+      let match;
+      const frag = document.createDocumentFragment();
+      let changed = false;
+      regex.lastIndex = 0;
+      while ((match = regex.exec(val)) !== null) {
+        const prefix = match[1];
+        const digits = match[2];
+        const startIdx = match.index + prefix.length;
+        if (startIdx > lastIndex) {
+          frag.appendChild(document.createTextNode(val.slice(lastIndex, startIdx)));
+        }
+        const span = document.createElement("span");
+        span.className = "tcy";
+        span.textContent = digits;
+        frag.appendChild(span);
+        lastIndex = startIdx + digits.length;
+        changed = true;
+      }
+      if (changed) {
+        if (lastIndex < val.length) {
+          frag.appendChild(document.createTextNode(val.slice(lastIndex)));
+        }
+        tn.parentNode.replaceChild(frag, tn);
+      }
+    });
+  }
+
+  const spreads = [];
+
+  function wrapRunIntoSpread(parent, runNodes, runningLabel) {
+    const textLen = runNodes.reduce((acc, el) => acc + (el.textContent || "").trim().length, 0);
+    if (textLen < 80) return;
+
+    const spread = document.createElement("div");
+    spread.className = "book-spread";
+
+    const head = document.createElement("div");
+    head.className = "book-running-head";
+    const headTitle = document.createElement("span");
+    headTitle.textContent = runningLabel || pageTitle;
+    const headHint = document.createElement("span");
+    headHint.className = "book-running-hint";
+    headHint.textContent = "◀ 右から左へスワイプ";
+    head.append(headTitle, headHint);
+
+    const scroller = document.createElement("div");
+    scroller.className = "book-scroller";
+
+    const pager = document.createElement("div");
+    pager.className = "book-pager";
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "book-page-btn";
+    nextBtn.textContent = "◀ 次頁";
+    const status = document.createElement("span");
+    status.className = "book-page-status";
+    status.textContent = "1 / 1 頁";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "book-page-btn";
+    prevBtn.textContent = "前頁 ▶";
+    pager.append(nextBtn, status, prevBtn);
+
+    parent.insertBefore(spread, runNodes[0]);
+    runNodes.forEach((n) => scroller.appendChild(n));
+    applyTateChuYoko(scroller);
+    spread.append(head, scroller, pager);
+
+    let snapTimer = null;
+    let isProgrammatic = false;
+
+    function getMetrics() {
+      const pw = Math.max(1, scroller.clientWidth);
+      const sw = Math.max(pw, scroller.scrollWidth);
+      const total = Math.max(1, Math.ceil((sw - 6) / pw));
+      const offset = Math.abs(scroller.scrollLeft);
+      const current = Math.min(total, Math.max(1, Math.round(offset / pw) + 1));
+      return { pw, total, current };
+    }
+
+    function updatePager() {
+      if (!document.body.classList.contains("mobile-book-vertical")) return;
+      const { total, current } = getMetrics();
+      status.textContent = `${current} / ${total} 頁`;
+      prevBtn.disabled = current <= 1;
+      nextBtn.disabled = current >= total;
+    }
+
+    function goToPage(targetPage) {
+      const { pw, total } = getMetrics();
+      const clamped = Math.min(total, Math.max(1, targetPage));
+      isProgrammatic = true;
+      scroller.scrollTo({ left: -(clamped - 1) * pw, behavior: "smooth" });
+      window.setTimeout(() => {
+        isProgrammatic = false;
+        updatePager();
+      }, 360);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      const { current } = getMetrics();
+      goToPage(current + 1);
+    });
+    prevBtn.addEventListener("click", () => {
+      const { current } = getMetrics();
+      goToPage(current - 1);
+    });
+
+    scroller.addEventListener("scroll", () => {
+      updatePager();
+      if (isProgrammatic || !document.body.classList.contains("mobile-book-vertical")) return;
+      if (snapTimer) window.clearTimeout(snapTimer);
+      snapTimer = window.setTimeout(() => {
+        const { pw, current } = getMetrics();
+        const targetLeft = -(current - 1) * pw;
+        if (Math.abs(scroller.scrollLeft - targetLeft) > 8) {
+          isProgrammatic = true;
+          scroller.scrollTo({ left: targetLeft, behavior: "smooth" });
+          window.setTimeout(() => { isProgrammatic = false; }, 260);
+        }
+      }, 150);
+    }, { passive: true });
+
+    spreads.push({ scroller, updatePager });
+  }
+
+  if (overviewEl) {
+    const children = Array.from(overviewEl.children);
+    let run = [];
+    for (let i = 0; i < children.length; i++) {
+      const el = children[i];
+      const isHeading = el.tagName === "H3" && el.classList.contains("overview-heading");
+      const isCopy = el.tagName === "P" && el.classList.contains("entry-copy");
+
+      if (isCopy) {
+        run.push(el);
+      } else if (isHeading) {
+        const nextEl = children[i + 1];
+        const nextIsCopy = nextEl && nextEl.tagName === "P" && nextEl.classList.contains("entry-copy");
+        if (nextIsCopy) {
+          run.push(el);
+        } else {
+          if (run.length > 0) {
+            wrapRunIntoSpread(overviewEl, run, pageTitle);
+            run = [];
+          }
+        }
+      } else {
+        if (run.length > 0) {
+          wrapRunIntoSpread(overviewEl, run, pageTitle);
+          run = [];
+        }
+      }
+    }
+    if (run.length > 0) {
+      wrapRunIntoSpread(overviewEl, run, pageTitle);
+    }
+  } else {
+    warSections.forEach((sec) => {
+      const h2 = sec.querySelector("h2");
+      const secTitle = h2 ? `${pageTitle}・${h2.textContent.trim()}` : pageTitle;
+      const children = Array.from(sec.children);
+      let run = [];
+      for (let i = 0; i < children.length; i++) {
+        const el = children[i];
+        if (el.tagName === "P" && el.classList.contains("editorial-copy")) {
+          run.push(el);
+        } else {
+          if (run.length > 0) {
+            wrapRunIntoSpread(sec, run, secTitle);
+            run = [];
+          }
+        }
+      }
+      if (run.length > 0) {
+        wrapRunIntoSpread(sec, run, secTitle);
+      }
+    });
+  }
+
+  if (spreads.length === 0) return;
+
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "book-toggle-btn";
+  toggleBtn.setAttribute("aria-label", "縦書き・横書きを切り替え");
+  document.body.appendChild(toggleBtn);
+
+  function applyMode(nextMode) {
+    mode = nextMode;
+    const isVertical = mode === "vertical";
+    document.body.classList.toggle("mobile-book-vertical", isVertical);
+    toggleBtn.innerHTML = isVertical
+      ? `<span class="book-toggle-icon" aria-hidden="true">横</span><span>横書に切替</span>`
+      : `<span class="book-toggle-icon" aria-hidden="true">縦</span><span>縦書（本）</span>`;
+    try {
+      localStorage.setItem(storageKey, mode);
+    } catch (e) {}
+    if (isVertical) {
+      window.requestAnimationFrame(() => {
+        spreads.forEach((s) => {
+          s.scroller.scrollLeft = 0;
+          s.updatePager();
+        });
+      });
+    }
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    applyMode(mode === "vertical" ? "horizontal" : "vertical");
+  });
+
+  window.addEventListener("resize", () => {
+    spreads.forEach((s) => s.updatePager());
+  });
+
+  applyMode(mode);
+}

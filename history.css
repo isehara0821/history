@@ -2018,3 +2018,161 @@ a.china-timeline-chip.has-records:hover {
     gap: 4px;
   }
 }
+
+/* ============================================================
+   Mobile Vertical Book Mode (文庫本・電子書籍風 縦書きレイアウト)
+   ============================================================ */
+.book-toggle-btn,
+.book-running-head,
+.book-pager {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  /* Floating mode toggle pill (mobile only) */
+  .book-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    right: 14px;
+    bottom: 16px;
+    z-index: 950;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(184, 148, 70, 0.72);
+    background: rgba(15, 54, 40, 0.94);
+    color: #f4f7f2;
+    font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 18px rgba(10, 32, 24, 0.28);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .book-toggle-btn:active {
+    transform: scale(0.96);
+  }
+  .book-toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  /* Active vertical bunko-bon mode */
+  body.mobile-book-vertical {
+    padding-bottom: 64px;
+  }
+  body.mobile-book-vertical .book-spread {
+    position: relative;
+    margin: 14px -4px 20px;
+    background: linear-gradient(90deg, #efe9da 0%, #faf6ec 5%, #fcfaf3 95%, #eae3d2 100%);
+    border: 1px solid #d4cab4;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(32, 26, 16, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    overflow: hidden;
+  }
+  body.mobile-book-vertical .book-running-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px 6px;
+    border-bottom: 1px solid rgba(156, 142, 114, 0.35);
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Jigmo", serif;
+    font-size: 0.74rem;
+    color: #6b614e;
+    letter-spacing: 0.12em;
+    background: rgba(244, 239, 226, 0.55);
+  }
+  body.mobile-book-vertical .book-running-hint {
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: #847861;
+  }
+  body.mobile-book-vertical .book-scroller {
+    writing-mode: vertical-rl;
+    -webkit-writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "BIZ UDPMincho", "Jigmo", serif;
+    font-feature-settings: "vpal" 1;
+    height: min(64vh, 470px);
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding: 18px 18px 16px;
+    box-sizing: border-box;
+    color: #1f1b15;
+    font-size: calc(1rem + 1pt);
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    scrollbar-width: none;
+  }
+  body.mobile-book-vertical .book-scroller::-webkit-scrollbar {
+    display: none;
+  }
+  body.mobile-book-vertical .book-scroller .overview-heading {
+    margin: 0 10px 0 18px;
+    padding: 10px 4px 0 0;
+    border: none;
+    border-top: 3px solid #194d3a;
+    background: transparent;
+    color: #0f3628;
+    font-size: 1.08em;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+  body.mobile-book-vertical .book-scroller .entry-copy {
+    margin: 0 0 0 14px;
+    text-indent: 1em;
+    white-space: pre-wrap;
+    color: #1f1b15;
+    line-height: 1.9;
+  }
+  body.mobile-book-vertical .book-scroller .tcy {
+    text-combine-upright: all;
+    -webkit-text-combine: horizontal;
+  }
+  body.mobile-book-vertical .book-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    border-top: 1px solid rgba(156, 142, 114, 0.35);
+    background: rgba(242, 236, 222, 0.72);
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  }
+  body.mobile-book-vertical .book-page-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #c5b99f;
+    background: #fcfaf3;
+    color: #163d2e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.mobile-book-vertical .book-page-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  body.mobile-book-vertical .book-page-status {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #5b5241;
+    letter-spacing: 0.06em;
+  }
+}
