@@ -1304,12 +1304,15 @@ setupMobileBookMode();
 function setupMobileBookMode() {
   if (document.querySelector("[data-history-page]")) return;
 
-  const overviewEl = document.querySelector(".entry-overview");
-  const warSections = !overviewEl
-    ? Array.from(document.querySelectorAll("main.page-grid > section")).filter((sec) => sec.id !== "sec-source")
-    : [];
+  const mainEl = document.querySelector("main.page-wrap") || document.querySelector("main.page-grid");
+  if (!mainEl) return;
 
-  if (!overviewEl && warSections.length === 0) return;
+  const hasDetailContent = Boolean(
+    mainEl.querySelector(".entry-overview") ||
+    mainEl.querySelector(".editorial-copy") ||
+    mainEl.querySelector(".entry-page-table")
+  );
+  if (!hasDetailContent) return;
 
   const storageKey = "history-mobile-reading-mode";
   let mode = "vertical";
@@ -1318,238 +1321,179 @@ function setupMobileBookMode() {
     if (saved === "horizontal" || saved === "vertical") mode = saved;
   } catch (e) {}
 
-  const h1 = document.querySelector("h1");
+  const h1 = mainEl.querySelector("h1");
   const pageTitle = h1 ? h1.textContent.trim() : document.title.split("|")[0].trim();
 
+  // Find "back to list" href from header nav
+  const backLinkEl = document.querySelector(".site-nav a:last-child, .notebook-nav a:nth-child(2)");
+  const backHref = backLinkEl ? backLinkEl.getAttribute("href") : "index.html";
+
+  // Apply 2-digit tate-chu-yoko to prose paragraphs
   function applyTateChuYoko(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    const textNodes = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.parentElement && node.parentElement.classList.contains("tcy")) continue;
-      if (/\d{2}[月日歳回人万千百州郡県巻条品度騎艘]/.test(node.nodeValue)) {
-        textNodes.push(node);
-      }
-    }
+    const targets = root.querySelectorAll("p.entry-copy, p.editorial-copy, .chr-tl-desc, .ptl-desc, .chr-member-desc");
     const regex = /(^|[^\d])(\d{2})(?=[月日歳回人万千百州郡県巻条品度騎艘])/g;
-    textNodes.forEach((tn) => {
-      const val = tn.nodeValue;
-      let lastIndex = 0;
-      let match;
-      const frag = document.createDocumentFragment();
-      let changed = false;
-      regex.lastIndex = 0;
-      while ((match = regex.exec(val)) !== null) {
-        const prefix = match[1];
-        const digits = match[2];
-        const startIdx = match.index + prefix.length;
-        if (startIdx > lastIndex) {
-          frag.appendChild(document.createTextNode(val.slice(lastIndex, startIdx)));
+    targets.forEach((el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.classList.contains("tcy")) continue;
+        if (/\d{2}[月日歳回人万千百州郡県巻条品度騎艘]/.test(node.nodeValue)) {
+          textNodes.push(node);
         }
-        const span = document.createElement("span");
-        span.className = "tcy";
-        span.textContent = digits;
-        frag.appendChild(span);
-        lastIndex = startIdx + digits.length;
-        changed = true;
       }
-      if (changed) {
-        if (lastIndex < val.length) {
-          frag.appendChild(document.createTextNode(val.slice(lastIndex)));
+      textNodes.forEach((tn) => {
+        const val = tn.nodeValue;
+        let lastIndex = 0;
+        let match;
+        const frag = document.createDocumentFragment();
+        let changed = false;
+        regex.lastIndex = 0;
+        while ((match = regex.exec(val)) !== null) {
+          const prefix = match[1];
+          const digits = match[2];
+          const startIdx = match.index + prefix.length;
+          if (startIdx > lastIndex) {
+            frag.appendChild(document.createTextNode(val.slice(lastIndex, startIdx)));
+          }
+          const span = document.createElement("span");
+          span.className = "tcy";
+          span.textContent = digits;
+          frag.appendChild(span);
+          lastIndex = startIdx + digits.length;
+          changed = true;
         }
-        tn.parentNode.replaceChild(frag, tn);
-      }
+        if (changed) {
+          if (lastIndex < val.length) {
+            frag.appendChild(document.createTextNode(val.slice(lastIndex)));
+          }
+          tn.parentNode.replaceChild(frag, tn);
+        }
+      });
     });
   }
+  applyTateChuYoko(mainEl);
 
-  const spreads = [];
+  // Build sleek mobile Book Chrome: Top Bar (柱), Bottom Pager, and Horizontal-mode Floating Toggle
+  const topBar = document.createElement("div");
+  topBar.className = "book-top-bar";
+  const backLink = document.createElement("a");
+  backLink.className = "book-top-back";
+  backLink.href = backHref;
+  backLink.textContent = "← 一覧";
+  const topTitle = document.createElement("span");
+  topTitle.className = "book-top-title";
+  topTitle.textContent = pageTitle;
+  const topToggle = document.createElement("button");
+  topToggle.type = "button";
+  topToggle.className = "book-top-toggle";
+  topToggle.textContent = "横書";
+  topToggle.setAttribute("aria-label", "横書きに切り替え");
+  topBar.append(backLink, topTitle, topToggle);
 
-  function wrapRunIntoSpread(parent, runNodes, runningLabel) {
-    const textLen = runNodes.reduce((acc, el) => acc + (el.textContent || "").trim().length, 0);
-    if (textLen < 80) return;
+  const bottomBar = document.createElement("div");
+  bottomBar.className = "book-bottom-bar";
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "book-page-btn";
+  nextBtn.textContent = "◀ 次頁";
+  const statusEl = document.createElement("span");
+  statusEl.className = "book-page-status";
+  statusEl.textContent = "1 / 1 頁";
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "book-page-btn";
+  prevBtn.textContent = "前頁 ▶";
+  bottomBar.append(nextBtn, statusEl, prevBtn);
 
-    const spread = document.createElement("div");
-    spread.className = "book-spread";
+  const floatToggle = document.createElement("button");
+  floatToggle.type = "button";
+  floatToggle.className = "book-toggle-btn";
+  floatToggle.setAttribute("aria-label", "縦書き（本モード）に切り替え");
+  const floatIcon = document.createElement("span");
+  floatIcon.className = "book-toggle-icon";
+  floatIcon.setAttribute("aria-hidden", "true");
+  floatIcon.textContent = "縦";
+  const floatLabel = document.createElement("span");
+  floatLabel.textContent = "本モード（縦書）";
+  floatToggle.append(floatIcon, floatLabel);
 
-    const head = document.createElement("div");
-    head.className = "book-running-head";
-    const headTitle = document.createElement("span");
-    headTitle.textContent = runningLabel || pageTitle;
-    const headHint = document.createElement("span");
-    headHint.className = "book-running-hint";
-    headHint.textContent = "◀ 右から左へスワイプ";
-    head.append(headTitle, headHint);
+  document.body.append(topBar, bottomBar, floatToggle);
+  mainEl.classList.add("book-main-stage");
 
-    const scroller = document.createElement("div");
-    scroller.className = "book-scroller";
+  let snapTimer = null;
+  let isProgrammatic = false;
 
-    const pager = document.createElement("div");
-    pager.className = "book-pager";
-    const nextBtn = document.createElement("button");
-    nextBtn.type = "button";
-    nextBtn.className = "book-page-btn";
-    nextBtn.textContent = "◀ 次頁";
-    const status = document.createElement("span");
-    status.className = "book-page-status";
-    status.textContent = "1 / 1 頁";
-    const prevBtn = document.createElement("button");
-    prevBtn.type = "button";
-    prevBtn.className = "book-page-btn";
-    prevBtn.textContent = "前頁 ▶";
-    pager.append(nextBtn, status, prevBtn);
+  function getMetrics() {
+    const pw = Math.max(1, mainEl.clientWidth);
+    const sw = Math.max(pw, mainEl.scrollWidth);
+    const total = Math.max(1, Math.ceil((sw - 6) / pw));
+    const offset = Math.abs(mainEl.scrollLeft);
+    const current = Math.min(total, Math.max(1, Math.round(offset / pw) + 1));
+    return { pw, total, current };
+  }
 
-    parent.insertBefore(spread, runNodes[0]);
-    runNodes.forEach((n) => scroller.appendChild(n));
-    applyTateChuYoko(scroller);
-    spread.append(head, scroller, pager);
+  function updatePager() {
+    if (!document.body.classList.contains("mobile-book-vertical")) return;
+    const { total, current } = getMetrics();
+    statusEl.textContent = `${current} / ${total} 頁`;
+    prevBtn.disabled = current <= 1;
+    nextBtn.disabled = current >= total;
+  }
 
-    let snapTimer = null;
-    let isProgrammatic = false;
-
-    function getMetrics() {
-      const pw = Math.max(1, scroller.clientWidth);
-      const sw = Math.max(pw, scroller.scrollWidth);
-      const total = Math.max(1, Math.ceil((sw - 6) / pw));
-      const offset = Math.abs(scroller.scrollLeft);
-      const current = Math.min(total, Math.max(1, Math.round(offset / pw) + 1));
-      return { pw, total, current };
-    }
-
-    function updatePager() {
-      if (!document.body.classList.contains("mobile-book-vertical")) return;
-      const { total, current } = getMetrics();
-      status.textContent = `${current} / ${total} 頁`;
-      prevBtn.disabled = current <= 1;
-      nextBtn.disabled = current >= total;
-    }
-
-    function goToPage(targetPage) {
-      const { pw, total } = getMetrics();
-      const clamped = Math.min(total, Math.max(1, targetPage));
-      isProgrammatic = true;
-      scroller.scrollTo({ left: -(clamped - 1) * pw, behavior: "smooth" });
-      window.setTimeout(() => {
-        isProgrammatic = false;
-        updatePager();
-      }, 360);
-    }
-
-    nextBtn.addEventListener("click", () => {
-      const { current } = getMetrics();
-      goToPage(current + 1);
-    });
-    prevBtn.addEventListener("click", () => {
-      const { current } = getMetrics();
-      goToPage(current - 1);
-    });
-
-    scroller.addEventListener("scroll", () => {
+  function goToPage(targetPage) {
+    const { pw, total } = getMetrics();
+    const clamped = Math.min(total, Math.max(1, targetPage));
+    isProgrammatic = true;
+    mainEl.scrollTo({ left: -(clamped - 1) * pw, behavior: "smooth" });
+    window.setTimeout(() => {
+      isProgrammatic = false;
       updatePager();
-      if (isProgrammatic || !document.body.classList.contains("mobile-book-vertical")) return;
-      if (snapTimer) window.clearTimeout(snapTimer);
-      snapTimer = window.setTimeout(() => {
-        const { pw, current } = getMetrics();
-        const targetLeft = -(current - 1) * pw;
-        if (Math.abs(scroller.scrollLeft - targetLeft) > 8) {
-          isProgrammatic = true;
-          scroller.scrollTo({ left: targetLeft, behavior: "smooth" });
-          window.setTimeout(() => { isProgrammatic = false; }, 260);
-        }
-      }, 150);
-    }, { passive: true });
-
-    spreads.push({ scroller, updatePager });
+    }, 360);
   }
 
-  if (overviewEl) {
-    const children = Array.from(overviewEl.children);
-    let run = [];
-    for (let i = 0; i < children.length; i++) {
-      const el = children[i];
-      const isHeading = el.tagName === "H3" && el.classList.contains("overview-heading");
-      const isCopy = el.tagName === "P" && el.classList.contains("entry-copy");
+  nextBtn.addEventListener("click", () => {
+    const { current } = getMetrics();
+    goToPage(current + 1);
+  });
+  prevBtn.addEventListener("click", () => {
+    const { current } = getMetrics();
+    goToPage(current - 1);
+  });
 
-      if (isCopy) {
-        run.push(el);
-      } else if (isHeading) {
-        const nextEl = children[i + 1];
-        const nextIsCopy = nextEl && nextEl.tagName === "P" && nextEl.classList.contains("entry-copy");
-        if (nextIsCopy) {
-          run.push(el);
-        } else {
-          if (run.length > 0) {
-            wrapRunIntoSpread(overviewEl, run, pageTitle);
-            run = [];
-          }
-        }
-      } else {
-        if (run.length > 0) {
-          wrapRunIntoSpread(overviewEl, run, pageTitle);
-          run = [];
-        }
+  mainEl.addEventListener("scroll", () => {
+    updatePager();
+    if (isProgrammatic || !document.body.classList.contains("mobile-book-vertical")) return;
+    if (snapTimer) window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(() => {
+      const { pw, current } = getMetrics();
+      const targetLeft = -(current - 1) * pw;
+      if (Math.abs(mainEl.scrollLeft - targetLeft) > 8) {
+        isProgrammatic = true;
+        mainEl.scrollTo({ left: targetLeft, behavior: "smooth" });
+        window.setTimeout(() => { isProgrammatic = false; }, 260);
       }
-    }
-    if (run.length > 0) {
-      wrapRunIntoSpread(overviewEl, run, pageTitle);
-    }
-  } else {
-    warSections.forEach((sec) => {
-      const h2 = sec.querySelector("h2");
-      const secTitle = h2 ? `${pageTitle}・${h2.textContent.trim()}` : pageTitle;
-      const children = Array.from(sec.children);
-      let run = [];
-      for (let i = 0; i < children.length; i++) {
-        const el = children[i];
-        if (el.tagName === "P" && el.classList.contains("editorial-copy")) {
-          run.push(el);
-        } else {
-          if (run.length > 0) {
-            wrapRunIntoSpread(sec, run, secTitle);
-            run = [];
-          }
-        }
-      }
-      if (run.length > 0) {
-        wrapRunIntoSpread(sec, run, secTitle);
-      }
-    });
-  }
-
-  if (spreads.length === 0) return;
-
-  const toggleBtn = document.createElement("button");
-  toggleBtn.type = "button";
-  toggleBtn.className = "book-toggle-btn";
-  toggleBtn.setAttribute("aria-label", "縦書き・横書きを切り替え");
-  document.body.appendChild(toggleBtn);
+    }, 150);
+  }, { passive: true });
 
   function applyMode(nextMode) {
     mode = nextMode;
     const isVertical = mode === "vertical";
     document.body.classList.toggle("mobile-book-vertical", isVertical);
-    toggleBtn.innerHTML = isVertical
-      ? `<span class="book-toggle-icon" aria-hidden="true">横</span><span>横書に切替</span>`
-      : `<span class="book-toggle-icon" aria-hidden="true">縦</span><span>縦書（本）</span>`;
     try {
       localStorage.setItem(storageKey, mode);
     } catch (e) {}
     if (isVertical) {
       window.requestAnimationFrame(() => {
-        spreads.forEach((s) => {
-          s.scroller.scrollLeft = 0;
-          s.updatePager();
-        });
+        mainEl.scrollLeft = 0;
+        updatePager();
       });
     }
   }
 
-  toggleBtn.addEventListener("click", () => {
-    applyMode(mode === "vertical" ? "horizontal" : "vertical");
-  });
-
-  window.addEventListener("resize", () => {
-    spreads.forEach((s) => s.updatePager());
-  });
+  topToggle.addEventListener("click", () => applyMode("horizontal"));
+  floatToggle.addEventListener("click", () => applyMode("vertical"));
+  window.addEventListener("resize", () => updatePager());
 
   applyMode(mode);
 }

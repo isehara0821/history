@@ -2020,17 +2020,17 @@ a.china-timeline-chip.has-records:hover {
 }
 
 /* ============================================================
-   Mobile Vertical Book Mode (文庫本・電子書籍風 縦書きレイアウト)
+   Mobile Full-Page Vertical Book Mode (全ページ文庫本・電子書籍風)
    ============================================================ */
-.book-toggle-btn,
-.book-running-head,
-.book-pager {
+.book-top-bar,
+.book-bottom-bar,
+.book-toggle-btn {
   display: none;
 }
 
 @media (max-width: 680px) {
-  /* Floating mode toggle pill (mobile only) */
-  .book-toggle-btn {
+  /* Floating toggle shown ONLY when in Horizontal mode */
+  body:not(.mobile-book-vertical) .book-toggle-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -2052,9 +2052,6 @@ a.china-timeline-chip.has-records:hover {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .book-toggle-btn:active {
-    transform: scale(0.96);
-  }
   .book-toggle-icon {
     display: inline-flex;
     align-items: center;
@@ -2067,112 +2064,374 @@ a.china-timeline-chip.has-records:hover {
     line-height: 1;
   }
 
-  /* Active vertical bunko-bon mode */
+  /* Full-Screen Book Mode Active */
   body.mobile-book-vertical {
-    padding-bottom: 64px;
-  }
-  body.mobile-book-vertical .book-spread {
-    position: relative;
-    margin: 14px -4px 20px;
-    background: linear-gradient(90deg, #efe9da 0%, #faf6ec 5%, #fcfaf3 95%, #eae3d2 100%);
-    border: 1px solid #d4cab4;
-    border-radius: 6px;
-    box-shadow: 0 4px 14px rgba(32, 26, 16, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    height: 100dvh;
     overflow: hidden;
+    margin: 0;
+    padding: 0;
+    background: #f3eee2;
   }
-  body.mobile-book-vertical .book-running-head {
+  body.mobile-book-vertical .site-header,
+  body.mobile-book-vertical .site-footer {
+    display: none;
+  }
+
+  /* Top Running Header (柱) */
+  body.mobile-book-vertical .book-top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 14px 6px;
-    border-bottom: 1px solid rgba(156, 142, 114, 0.35);
-    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Jigmo", serif;
-    font-size: 0.74rem;
-    color: #6b614e;
-    letter-spacing: 0.12em;
-    background: rgba(244, 239, 226, 0.55);
-  }
-  body.mobile-book-vertical .book-running-hint {
-    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
-    color: #847861;
-  }
-  body.mobile-book-vertical .book-scroller {
-    writing-mode: vertical-rl;
-    -webkit-writing-mode: vertical-rl;
-    text-orientation: mixed;
-    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "BIZ UDPMincho", "Jigmo", serif;
-    font-feature-settings: "vpal" 1;
-    height: min(64vh, 470px);
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-    padding: 18px 18px 16px;
+    gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    padding: 0 12px;
+    z-index: 960;
+    background: linear-gradient(180deg, #efe9da 0%, #f7f3e8 100%);
+    border-bottom: 1px solid #d2c7b0;
     box-sizing: border-box;
-    color: #1f1b15;
-    font-size: calc(1rem + 1pt);
-    line-height: 1.9;
-    letter-spacing: 0.04em;
-    scrollbar-width: none;
   }
-  body.mobile-book-vertical .book-scroller::-webkit-scrollbar {
-    display: none;
-  }
-  body.mobile-book-vertical .book-scroller .overview-heading {
-    margin: 0 10px 0 18px;
-    padding: 10px 4px 0 0;
-    border: none;
-    border-top: 3px solid #194d3a;
-    background: transparent;
-    color: #0f3628;
-    font-size: 1.08em;
+  body.mobile-book-vertical .book-top-back {
+    color: #164432;
+    text-decoration: none;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 0.8rem;
     font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
-  body.mobile-book-vertical .book-scroller .entry-copy {
-    margin: 0 0 0 14px;
-    text-indent: 1em;
-    white-space: pre-wrap;
-    color: #1f1b15;
-    line-height: 1.9;
+  body.mobile-book-vertical .book-top-title {
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Jigmo", serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #3d3528;
+    letter-spacing: 0.12em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  body.mobile-book-vertical .book-scroller .tcy {
-    text-combine-upright: all;
-    -webkit-text-combine: horizontal;
+  body.mobile-book-vertical .book-top-toggle {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #1e5941;
+    background: #0f3628;
+    color: #f3f7f2;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
-  body.mobile-book-vertical .book-pager {
+
+  /* Bottom Pager Footer */
+  body.mobile-book-vertical .book-bottom-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 7px 12px;
-    border-top: 1px solid rgba(156, 142, 114, 0.35);
-    background: rgba(242, 236, 222, 0.72);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46px;
+    padding: 0 14px;
+    z-index: 960;
+    background: linear-gradient(0deg, #ece5d5 0%, #f6f2e6 100%);
+    border-top: 1px solid #d2c7b0;
     font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    box-sizing: border-box;
   }
   body.mobile-book-vertical .book-page-btn {
-    padding: 5px 11px;
+    padding: 6px 13px;
     border-radius: 999px;
-    border: 1px solid #c5b99f;
+    border: 1px solid #c2b59a;
     background: #fcfaf3;
-    color: #163d2e;
+    color: #133c2c;
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   body.mobile-book-vertical .book-page-btn:disabled {
-    opacity: 0.38;
+    opacity: 0.35;
     cursor: default;
   }
   body.mobile-book-vertical .book-page-status {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: #5b5241;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
+  }
+
+  /* Full-Page Vertical Book Stage (<main>) */
+  body.mobile-book-vertical main.book-main-stage {
+    position: fixed;
+    top: 44px;
+    bottom: 46px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - 90px);
+    margin: 0;
+    padding: 20px 20px 18px;
+    box-sizing: border-box;
+    writing-mode: vertical-rl;
+    -webkit-writing-mode: vertical-rl;
+    text-orientation: mixed;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    background: linear-gradient(90deg, #ede6d6 0%, #faf6ec 4%, #fcfaf3 96%, #e9e2d0 100%);
+    color: #1f1b15;
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "BIZ UDPMincho", "Jigmo", serif;
+    font-feature-settings: "vpal" 1;
+    font-size: calc(1rem + 1pt);
+    line-height: 1.88;
+    letter-spacing: 0.04em;
+    scrollbar-width: none;
+  }
+  body.mobile-book-vertical main.book-main-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Cover Title & Eyebrow (扉ページ風) */
+  body.mobile-book-vertical main.book-main-stage > .eyebrow {
+    margin: 0 0 0 8px;
+    color: #6b5e47;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+  body.mobile-book-vertical main.book-main-stage > h1 {
+    margin: 0 4px 0 20px;
+    padding: 14px 8px 14px 10px;
+    border-left: 3px double #194d3a;
+    color: #0e3023;
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+  }
+  body.mobile-book-vertical main.book-main-stage .detail-favorite-bar,
+  body.mobile-book-vertical main.book-main-stage .favorite-toggle-btn {
+    writing-mode: horizontal-tb;
+    -webkit-writing-mode: horizontal-tb;
+  }
+
+  /* Basic Info Table -> Vertical Info Strips */
+  body.mobile-book-vertical .entry-page-table {
+    display: block;
+    width: auto;
+    height: 100%;
+    margin: 0 6px 0 24px;
+    border: none;
+    background: transparent;
+    border-collapse: separate;
+  }
+  body.mobile-book-vertical .entry-page-table tbody {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    height: 100%;
+  }
+  body.mobile-book-vertical .entry-page-table tr {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 6px;
+    background: rgba(255, 253, 247, 0.78);
+    border: 1px solid #d9cfba;
+    border-top: 3px solid #1c5a41;
+    border-radius: 4px;
+    max-height: 100%;
+    box-sizing: border-box;
+  }
+  body.mobile-book-vertical .entry-page-table th {
+    width: auto;
+    padding: 2px 4px;
+    border: none;
+    background: #e9efe9;
+    color: #103a2a;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  body.mobile-book-vertical .entry-page-table td {
+    padding: 2px 2px;
+    border: none;
+    background: transparent;
+    color: #241f18;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  /* Sections & Headings */
+  body.mobile-book-vertical main.book-main-stage > section {
+    margin: 0 0 0 26px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    height: 100%;
+  }
+  body.mobile-book-vertical main.book-main-stage > section > h2 {
+    margin: 0 6px 0 18px;
+    padding: 12px 6px 0 4px;
+    border: none;
+    border-top: 3px solid #194d3a;
+    border-right: 1px solid #c9bea6;
+    color: #0f3628;
+    font-size: 1.24rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  body.mobile-book-vertical .entry-overview {
+    height: 100%;
+  }
+  body.mobile-book-vertical .overview-heading {
+    margin: 0 8px 0 16px;
+    padding: 10px 4px 0 0;
+    border: none;
+    border-top: 3px solid #2b6e55;
+    background: transparent;
+    color: #0f3628;
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  body.mobile-book-vertical .entry-copy {
+    margin: 0 0 0 14px;
+    text-indent: 1em;
+    white-space: pre-wrap;
+    color: #1f1b15;
+    line-height: 1.88;
+  }
+  body.mobile-book-vertical .tcy {
+    text-combine-upright: all;
+    -webkit-text-combine: horizontal;
+  }
+
+  /* Vertical-Adapted Timelines (年表) */
+  body.mobile-book-vertical .person-timeline,
+  body.mobile-book-vertical .chr-timeline {
+    padding: 20px 0 0 0;
+    margin: 0 6px 0 22px;
+    gap: 12px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  body.mobile-book-vertical .person-timeline::before,
+  body.mobile-book-vertical .chr-timeline::before {
+    left: 6px;
+    right: 6px;
+    top: 7px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(270deg, #1b5e43 0%, #7ba88f 60%, #cfc5b0 100%);
+  }
+  body.mobile-book-vertical .ptl-item,
+  body.mobile-book-vertical .chr-tl-item {
+    position: relative;
+    height: 100%;
+  }
+  body.mobile-book-vertical .ptl-dot,
+  body.mobile-book-vertical .chr-tl-node {
+    left: auto;
+    right: 14px;
+    top: -19px;
+    width: 11px;
+    height: 11px;
+  }
+  body.mobile-book-vertical .ptl-card,
+  body.mobile-book-vertical .chr-tl-card {
+    height: 100%;
+    max-height: 100%;
+    padding: 10px 10px;
+    background: rgba(255, 253, 248, 0.85);
+    border: 1px solid #d5cab3;
+    border-left: 1px solid #d5cab3;
+    border-top: 3px solid #1d5d43;
+    border-radius: 5px;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+  body.mobile-book-vertical .chr-tl-head {
+    margin-bottom: 0;
+    margin-left: 6px;
+  }
+  body.mobile-book-vertical .ptl-year,
+  body.mobile-book-vertical .chr-tl-date {
+    padding: 6px 3px;
+    font-size: 0.78rem;
+  }
+
+  /* Vertical-Adapted Cards: Rosters, Matrices, Family Trees, Relations */
+  body.mobile-book-vertical .chr-roster-grid,
+  body.mobile-book-vertical .chr-matrix-grid,
+  body.mobile-book-vertical .chr-rel-groups,
+  body.mobile-book-vertical .person-family-tree,
+  body.mobile-book-vertical .person-rel-phases,
+  body.mobile-book-vertical .pdg-board {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 6px 0 22px;
+    height: 100%;
+  }
+  body.mobile-book-vertical .chr-faction-card,
+  body.mobile-book-vertical .chr-matrix-card,
+  body.mobile-book-vertical .chr-rel-group,
+  body.mobile-book-vertical .chr-rel-edges,
+  body.mobile-book-vertical .pdg-block,
+  body.mobile-book-vertical .pft-group,
+  body.mobile-book-vertical .prp-box {
+    height: 100%;
+    max-height: 100%;
+    background: rgba(255, 253, 248, 0.86);
+    border: 1px solid #d5cab3;
+    border-radius: 6px;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+  body.mobile-book-vertical .chr-faction-head,
+  body.mobile-book-vertical .chr-rel-ghead,
+  body.mobile-book-vertical .pdg-block-head {
+    padding: 10px 8px;
+    border-bottom: none;
+    border-left: 2px solid #b89446;
+  }
+  body.mobile-book-vertical .chr-faction-body,
+  body.mobile-book-vertical .chr-rel-members,
+  body.mobile-book-vertical .chr-rel-edge-list,
+  body.mobile-book-vertical .pdg-tree {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  body.mobile-book-vertical .chr-member,
+  body.mobile-book-vertical .chr-rel-members li,
+  body.mobile-book-vertical .chr-rel-edge,
+  body.mobile-book-vertical .pdg-node {
+    padding: 7px 8px;
+    background: rgba(246, 242, 231, 0.72);
+    border: 1px solid #ddd4c0;
+    border-left: 1px solid #ddd4c0;
+    border-top: 2px solid #2b7054;
+    margin-left: 0;
+  }
+  body.mobile-book-vertical .chr-rel-edge {
+    flex-direction: row;
+    align-items: center;
+  }
+  body.mobile-book-vertical .chr-intro {
+    margin: 0 0 0 12px;
+    color: #5b5241;
   }
 }
