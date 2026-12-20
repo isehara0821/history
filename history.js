@@ -1328,53 +1328,113 @@ function setupMobileBookMode() {
   const backLinkEl = document.querySelector(".site-nav a:last-child, .notebook-nav a:nth-child(2)");
   const backHref = backLinkEl ? backLinkEl.getAttribute("href") : "index.html";
 
-  // Apply 2-digit tate-chu-yoko to prose paragraphs
-  function applyTateChuYoko(root) {
-    const targets = root.querySelectorAll("p.entry-copy, p.editorial-copy, .chr-tl-desc, .ptl-desc, .chr-member-desc");
-    const regex = /(^|[^\d])(\d{2})(?=[月日歳回人万千百州郡県巻条品度騎艘])/g;
-    targets.forEach((el) => {
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-      const textNodes = [];
-      let node;
-      while ((node = walker.nextNode())) {
-        if (node.parentElement && node.parentElement.classList.contains("tcy")) continue;
-        if (/\d{2}[月日歳回人万千百州郡県巻条品度騎艘]/.test(node.nodeValue)) {
-          textNodes.push(node);
-        }
+  // Reversible Kanji numeral conversion for mobile vertical book mode (文庫本風)
+  const kanjiDigits = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+
+  function toDigitKanji(numStr) {
+    return numStr.replace(/\d/g, (d) => kanjiDigits[Number(d)]);
+  }
+
+  function toPositionalKanji(n) {
+    if (n === 0) return "〇";
+    let res = "";
+    const man = Math.floor(n / 10000);
+    if (man > 0) {
+      res += toPositionalKanji(man) + "万";
+      n %= 10000;
+    }
+    const sen = Math.floor(n / 1000);
+    if (sen > 0) {
+      res += (sen === 1 ? "" : kanjiDigits[sen]) + "千";
+      n %= 1000;
+    }
+    const hyaku = Math.floor(n / 100);
+    if (hyaku > 0) {
+      res += (hyaku === 1 ? "" : kanjiDigits[hyaku]) + "百";
+      n %= 100;
+    }
+    const ju = Math.floor(n / 10);
+    if (ju > 0) {
+      res += (ju === 1 ? "" : kanjiDigits[ju]) + "十";
+      n %= 10;
+    }
+    if (n > 0) {
+      res += kanjiDigits[n];
+    }
+    return res;
+  }
+
+  function convertTextToKanjiNumerals(text) {
+    // 1. Year ranges like "291 - 306" or "420-589"
+    let out = text.replace(/(^|[^\d])(\d{3,4})\s*-\s*(\d{3,4})(?!\d)/g, (_, pre, y1, y2) => {
+      return `${pre}${toDigitKanji(y1)}〜${toDigitKanji(y2)}`;
+    });
+    // 2. Years like "311年", "595年", "1142年" (3-4 digits before 年)
+    out = out.replace(/(^|[^\d])(\d{3,4})(?=年)/g, (_, pre, y) => {
+      return `${pre}${toDigitKanji(y)}`;
+    });
+    // 3. Comma-formatted numbers like "1,000", "3,000", "20,000"
+    out = out.replace(/(^|[^\d])(\d{1,3}(?:,\d{3})+)(?!\d)/g, (_, pre, numStr) => {
+      const n = Number(numStr.replace(/,/g, ""));
+      if (!Number.isFinite(n) || n > 99999999) return `${pre}${toDigitKanji(numStr.replace(/,/g, ""))}`;
+      return `${pre}${toPositionalKanji(n)}`;
+    });
+    // 4. Remaining numbers: 1-2 digits -> positional (12->十二), 3-4 digits with counters -> positional (300戸->三百戸), else digit-by-digit (311->三一一)
+    out = out.replace(/(^|[^\d])(\d+)([人騎艘戸里石斤両巻条州郡県城兵余万千百]?)/g, (_, pre, digits, unit) => {
+      if (digits.length <= 2) {
+        return `${pre}${toPositionalKanji(Number(digits))}${unit}`;
       }
-      textNodes.forEach((tn) => {
-        const val = tn.nodeValue;
-        let lastIndex = 0;
-        let match;
-        const frag = document.createDocumentFragment();
-        let changed = false;
-        regex.lastIndex = 0;
-        while ((match = regex.exec(val)) !== null) {
-          const prefix = match[1];
-          const digits = match[2];
-          const startIdx = match.index + prefix.length;
-          if (startIdx > lastIndex) {
-            frag.appendChild(document.createTextNode(val.slice(lastIndex, startIdx)));
-          }
-          const span = document.createElement("span");
-          span.className = "tcy";
-          span.textContent = digits;
-          frag.appendChild(span);
-          lastIndex = startIdx + digits.length;
-          changed = true;
-        }
-        if (changed) {
-          if (lastIndex < val.length) {
-            frag.appendChild(document.createTextNode(val.slice(lastIndex)));
-          }
-          tn.parentNode.replaceChild(frag, tn);
-        }
-      });
+      if (unit && digits.length <= 4) {
+        return `${pre}${toPositionalKanji(Number(digits))}${unit}`;
+      }
+      return `${pre}${toDigitKanji(digits)}${unit}`;
+    });
+    return out;
+  }
+
+  const kanjiNodeRecords = [];
+  function collectKanjiNodes() {
+    const walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+      if (parent.closest(".corr-board, .map-frame, .table-wrap, script, style, button")) continue;
+      if (/\d/.test(node.nodeValue)) {
+        kanjiNodeRecords.push({
+          node,
+          original: node.nodeValue,
+          kanji: convertTextToKanjiNumerals(node.nodeValue)
+        });
+      }
+    }
+  }
+  collectKanjiNodes();
+
+  function syncKanjiNumerals() {
+    const useKanji =
+      document.body.classList.contains("mobile-book-vertical") &&
+      window.matchMedia("(max-width: 680px)").matches;
+    kanjiNodeRecords.forEach((rec) => {
+      const desired = useKanji ? rec.kanji : rec.original;
+      if (rec.node.nodeValue !== desired) {
+        rec.node.nodeValue = desired;
+      }
     });
   }
-  applyTateChuYoko(mainEl);
 
-  // Build sleek mobile Book Chrome: Top Bar (柱), Bottom Pager, and Horizontal-mode Floating Toggle
+  // Build sleek mobile Book Chrome: Top Bar (柱), Bottom Pager, and Horizontal-mode Floating Controls
+  const fontScaleKey = "history-mobile-font-scale";
+  const fontSteps = [0.85, 0.92, 1.0, 1.1, 1.2, 1.3, 1.4];
+  let fontStepIdx = 2; // 1.0 default
+  try {
+    const savedScale = parseFloat(localStorage.getItem(fontScaleKey));
+    if (Number.isFinite(savedScale)) {
+      const idx = fontSteps.findIndex((v) => Math.abs(v - savedScale) < 0.02);
+      if (idx >= 0) fontStepIdx = idx;
+    }
+  } catch (e) {}
+
   const topBar = document.createElement("div");
   topBar.className = "book-top-bar";
   const backLink = document.createElement("a");
@@ -1384,12 +1444,25 @@ function setupMobileBookMode() {
   const topTitle = document.createElement("span");
   topTitle.className = "book-top-title";
   topTitle.textContent = pageTitle;
+  const topActions = document.createElement("div");
+  topActions.className = "book-top-actions";
+  const topFontDown = document.createElement("button");
+  topFontDown.type = "button";
+  topFontDown.className = "book-font-btn";
+  topFontDown.textContent = "A-";
+  topFontDown.setAttribute("aria-label", "文字を小さくする");
+  const topFontUp = document.createElement("button");
+  topFontUp.type = "button";
+  topFontUp.className = "book-font-btn";
+  topFontUp.textContent = "A+";
+  topFontUp.setAttribute("aria-label", "文字を大きくする");
   const topToggle = document.createElement("button");
   topToggle.type = "button";
   topToggle.className = "book-top-toggle";
   topToggle.textContent = "横書";
   topToggle.setAttribute("aria-label", "横書きに切り替え");
-  topBar.append(backLink, topTitle, topToggle);
+  topActions.append(topFontDown, topFontUp, topToggle);
+  topBar.append(backLink, topTitle, topActions);
 
   const bottomBar = document.createElement("div");
   bottomBar.className = "book-bottom-bar";
@@ -1406,6 +1479,18 @@ function setupMobileBookMode() {
   prevBtn.textContent = "前頁 ▶";
   bottomBar.append(nextBtn, statusEl, prevBtn);
 
+  const floatControls = document.createElement("div");
+  floatControls.className = "book-float-controls";
+  const floatFontDown = document.createElement("button");
+  floatFontDown.type = "button";
+  floatFontDown.className = "book-float-font-btn";
+  floatFontDown.textContent = "A-";
+  floatFontDown.setAttribute("aria-label", "文字を小さくする");
+  const floatFontUp = document.createElement("button");
+  floatFontUp.type = "button";
+  floatFontUp.className = "book-float-font-btn";
+  floatFontUp.textContent = "A+";
+  floatFontUp.setAttribute("aria-label", "文字を大きくする");
   const floatToggle = document.createElement("button");
   floatToggle.type = "button";
   floatToggle.className = "book-toggle-btn";
@@ -1415,11 +1500,33 @@ function setupMobileBookMode() {
   floatIcon.setAttribute("aria-hidden", "true");
   floatIcon.textContent = "縦";
   const floatLabel = document.createElement("span");
-  floatLabel.textContent = "本モード（縦書）";
+  floatLabel.textContent = "本モード";
   floatToggle.append(floatIcon, floatLabel);
+  floatControls.append(floatFontDown, floatFontUp, floatToggle);
 
-  document.body.append(topBar, bottomBar, floatToggle);
+  document.body.append(topBar, bottomBar, floatControls);
   mainEl.classList.add("book-main-stage");
+
+  function applyFontScale(nextIdx) {
+    fontStepIdx = Math.min(fontSteps.length - 1, Math.max(0, nextIdx));
+    const scale = fontSteps[fontStepIdx];
+    document.documentElement.style.setProperty("--book-font-scale", String(scale));
+    const atMin = fontStepIdx <= 0;
+    const atMax = fontStepIdx >= fontSteps.length - 1;
+    topFontDown.disabled = atMin;
+    floatFontDown.disabled = atMin;
+    topFontUp.disabled = atMax;
+    floatFontUp.disabled = atMax;
+    try {
+      localStorage.setItem(fontScaleKey, String(scale));
+    } catch (e) {}
+    window.requestAnimationFrame(() => updatePager());
+  }
+
+  topFontDown.addEventListener("click", () => applyFontScale(fontStepIdx - 1));
+  floatFontDown.addEventListener("click", () => applyFontScale(fontStepIdx - 1));
+  topFontUp.addEventListener("click", () => applyFontScale(fontStepIdx + 1));
+  floatFontUp.addEventListener("click", () => applyFontScale(fontStepIdx + 1));
 
   let snapTimer = null;
   let isProgrammatic = false;
@@ -1480,6 +1587,7 @@ function setupMobileBookMode() {
     mode = nextMode;
     const isVertical = mode === "vertical";
     document.body.classList.toggle("mobile-book-vertical", isVertical);
+    syncKanjiNumerals();
     try {
       localStorage.setItem(storageKey, mode);
     } catch (e) {}
@@ -1493,7 +1601,11 @@ function setupMobileBookMode() {
 
   topToggle.addEventListener("click", () => applyMode("horizontal"));
   floatToggle.addEventListener("click", () => applyMode("vertical"));
-  window.addEventListener("resize", () => updatePager());
+  window.addEventListener("resize", () => {
+    syncKanjiNumerals();
+    updatePager();
+  });
 
+  applyFontScale(fontStepIdx);
   applyMode(mode);
 }

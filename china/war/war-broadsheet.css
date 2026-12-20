@@ -700,26 +700,52 @@ h1.hero-title {
    ============================================================ */
 .book-top-bar,
 .book-bottom-bar,
-.book-toggle-btn {
+.book-float-controls {
   display: none;
 }
 
 @media (max-width: 680px) {
-  body:not(.mobile-book-vertical) .book-toggle-btn {
+  body:not(.mobile-book-vertical) main.book-main-stage .editorial-copy {
+    font-size: calc((1rem + 1pt) * var(--book-font-scale, 1));
+  }
+  body:not(.mobile-book-vertical) .book-float-controls {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     position: fixed;
-    right: 14px;
-    bottom: 16px;
+    right: 12px;
+    bottom: 14px;
     z-index: 950;
-    padding: 9px 14px;
+  }
+  .book-float-font-btn {
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(184, 148, 70, 0.72);
+    background: rgba(15, 54, 40, 0.92);
+    color: #f4f7f2;
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(10, 32, 24, 0.25);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .book-float-font-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  body:not(.mobile-book-vertical) .book-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
     border-radius: 999px;
     border: 1px solid rgba(184, 148, 70, 0.72);
     background: rgba(15, 54, 40, 0.94);
     color: #f4f7f2;
     font-family: var(--font-label);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     box-shadow: 0 6px 18px rgba(10, 32, 24, 0.28);
@@ -785,6 +811,28 @@ h1.hero-title {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  body.mobile-book-vertical .book-top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  body.mobile-book-vertical .book-font-btn {
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid #c2b59a;
+    background: #fcfaf3;
+    color: #133c2c;
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.mobile-book-vertical .book-font-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
   body.mobile-book-vertical .book-top-toggle {
     padding: 4px 10px;
@@ -862,7 +910,7 @@ h1.hero-title {
     color: #1f1b15;
     font-family: var(--font-body);
     font-feature-settings: "vpal" 1;
-    font-size: calc(1rem + 1pt);
+    font-size: calc((1rem + 1pt) * var(--book-font-scale, 1));
     line-height: 1.88;
     letter-spacing: 0.04em;
     scrollbar-width: none;
