@@ -191,7 +191,7 @@ const historyTemplates = {
     titleField: "name",
     recordHrefPrefix: "",
     returnHref: "index.html",
-    groupByEras: true,
+    groupByEras: false,
     sortByYearAsc: true,
     allowEdit: true,
     preloadPublished: true,
