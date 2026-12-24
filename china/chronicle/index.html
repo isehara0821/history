@@ -23,7 +23,7 @@
   <main class="page-wrap page-wrap-narrow">
     <p class="eyebrow">CHINA / CHRONICLE</p>
     <h1>年代記</h1>
-    <p class="lead">西暦年の昇順に、年ごとの出来事・年表・人物関係図を年代記として記録します。</p>
+    <p class="lead">世紀ごとに分けて、西暦年ごとの出来事・年表・人物関係図を年代記として記録します。</p>
 
     <section class="storage-panel" aria-label="保存先">
       <div>
@@ -106,11 +106,13 @@
     </details>
 
     <section class="record-panel" aria-labelledby="record-list-heading">
-      <h2 id="record-list-heading">年代記一覧</h2>
+      <h2 id="record-list-heading">年代記一覧（世紀別）</h2>
       <div class="china-list-controls">
         <input type="search" id="china-record-search" class="china-search-input" placeholder="西暦・年号・出来事・一言で絞り込み..." aria-label="年代記を検索">
         <button type="button" id="favorite-filter-toggle" class="favorite-filter-button" aria-pressed="false"><span class="fav-icon" aria-hidden="true">☆</span><span>お気に入りのみ</span><span class="fav-count-badge" id="favorite-count-badge">0</span></button>
+        <button type="button" id="china-toggle-eras" class="secondary-button china-toggle-button">すべて展開</button>
       </div>
+      <nav class="china-era-nav" id="china-era-nav" aria-label="世紀目次"></nav>
       <p class="empty-records" id="empty-records">まだ登録された年次はありません。</p>
       <div class="record-groups" id="record-list"></div>
     </section>

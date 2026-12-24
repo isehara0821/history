@@ -192,6 +192,7 @@ const historyTemplates = {
     recordHrefPrefix: "",
     returnHref: "index.html",
     groupByEras: false,
+    groupByCentury: true,
     sortByYearAsc: true,
     allowEdit: true,
     preloadPublished: true,
@@ -1038,6 +1039,118 @@ function setupHistoryEditor() {
       if (eraNav) eraNav.hidden = renderedCount === 0;
       emptyRecords.hidden = renderedCount !== 0;
       if (renderedCount === 0) {
+        if (favoritesOnly && query) {
+          emptyRecords.textContent = `お気に入りの中で「${searchInput.value.trim()}」に一致する項目はありません。`;
+        } else if (favoritesOnly) {
+          emptyRecords.textContent = "お気に入りに登録された項目はまだありません。各項目右側の「☆」ボタン、または個別ページから登録できます。";
+        } else if (query) {
+          emptyRecords.textContent = `「${searchInput.value.trim()}」に一致する項目はありません。`;
+        } else {
+          emptyRecords.textContent = "まだ登録された項目はありません。";
+        }
+      }
+      return;
+    }
+
+    if (template.groupByCentury) {
+      const parseCenturyYear = (rec) => {
+        const raw = `${(rec.fields && rec.fields.name) || ""} ${rec.fileName || ""}`;
+        const bcMatch = raw.match(/(?:紀元前|前|BC\s*|-)(\d+)/i);
+        if (bcMatch) return -Number(bcMatch[1]);
+        const adMatch = raw.match(/(\d+)/);
+        return adMatch ? Number(adMatch[1]) : null;
+      };
+
+      const centuryMap = new Map();
+      filteredRecords.forEach((record) => {
+        const yr = parseCenturyYear(record);
+        let key = "99999";
+        let label = "年代未入力";
+        let detail = "";
+        if (yr !== null && yr !== 0) {
+          if (yr < 0) {
+            const c = Math.ceil(Math.abs(yr) / 100);
+            key = String(-c).padStart(6, "0");
+            label = `紀元前${c}世紀`;
+            detail = `前${c * 100} - 前${(c - 1) * 100 + 1}年`;
+          } else {
+            const c = Math.ceil(yr / 100);
+            key = String(c).padStart(6, "0");
+            label = `${c}世紀`;
+            detail = `${(c - 1) * 100 + 1} - ${c * 100}年`;
+          }
+        }
+        if (!centuryMap.has(key)) {
+          centuryMap.set(key, { key, label, detail, items: [] });
+        }
+        centuryMap.get(key).items.push(record);
+      });
+
+      const centurySections = [...centuryMap.values()].sort((a, b) => Number(a.key) - Number(b.key));
+      const activeHash = window.location.hash ? window.location.hash.slice(1) : "";
+      const collapseByDefault = !isFiltering && orderedRecords.length > 30 && !allErasExpanded;
+
+      if (eraNav) {
+        eraNav.replaceChildren();
+        centurySections.forEach((sec) => {
+          const sectionId = `century-section-${sec.key}`;
+          const pill = document.createElement("a");
+          pill.className = "china-era-pill has-records";
+          pill.href = `#${sectionId}`;
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = sec.label;
+          pill.append(labelSpan);
+          const countSpan = document.createElement("span");
+          countSpan.className = "china-era-count";
+          countSpan.textContent = String(sec.items.length);
+          pill.append(countSpan);
+          pill.addEventListener("click", () => {
+            const target = document.getElementById(sectionId);
+            if (target && target.tagName === "DETAILS") target.open = true;
+          });
+          eraNav.append(pill);
+        });
+      }
+
+      if (toggleErasButton) {
+        toggleErasButton.hidden = isFiltering || orderedRecords.length <= 30;
+        toggleErasButton.textContent = allErasExpanded ? "すべて折りたたむ" : "すべて展開";
+      }
+
+      centurySections.forEach((sec) => {
+        const sectionId = `century-section-${sec.key}`;
+        const group = document.createElement("details");
+        group.className = "record-group record-group-collapsible";
+        group.id = sectionId;
+        group.open = !collapseByDefault || activeHash === sectionId;
+
+        const heading = document.createElement("summary");
+        heading.className = "record-group-heading";
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = sec.label;
+        heading.append(titleSpan);
+        const countBadge = document.createElement("span");
+        countBadge.className = "era-count-badge";
+        countBadge.textContent = `${sec.items.length}件`;
+        heading.append(countBadge);
+        if (sec.detail) {
+          const subSpan = document.createElement("span");
+          subSpan.className = "era-sub";
+          subSpan.textContent = sec.detail;
+          heading.append(subSpan);
+        }
+        group.append(heading);
+
+        const list = document.createElement("ul");
+        list.className = "record-list";
+        sec.items.forEach((record) => list.append(createRecordListItem(record, favSet)));
+        group.append(list);
+        recordList.append(group);
+      });
+
+      if (eraNav) eraNav.hidden = centurySections.length === 0;
+      emptyRecords.hidden = centurySections.length !== 0;
+      if (centurySections.length === 0) {
         if (favoritesOnly && query) {
           emptyRecords.textContent = `お気に入りの中で「${searchInput.value.trim()}」に一致する項目はありません。`;
         } else if (favoritesOnly) {
