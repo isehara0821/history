@@ -1441,6 +1441,71 @@ function setupMobileBookMode() {
   const backLinkEl = document.querySelector(".site-nav a:last-child, .notebook-nav a:nth-child(2)");
   const backHref = backLinkEl ? backLinkEl.getAttribute("href") : "index.html";
 
+  // Split distinct events inside the same timeline box onto separate lines
+  function formatTimelineLineBreaks(root) {
+    const targets = new Set(root.querySelectorAll(".ptl-body, .chr-tl-desc"));
+    root.querySelectorAll("section").forEach((sec) => {
+      const h2 = sec.querySelector("h2");
+      if (h2 && /年表/.test(h2.textContent || "")) {
+        sec.querySelectorAll(".broadsheet-table td:not(.col-date)").forEach((td) => targets.add(td));
+      }
+    });
+
+    function splitDistinctEvents(text) {
+      const s = (text || "").trim();
+      if (!s) return [];
+      const parts = [];
+      let buf = "";
+      let depth = 0;
+      const openChars = "（(「『〔〈【";
+      const closeChars = "）)」』〕〉】";
+
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        buf += ch;
+        if (openChars.includes(ch)) {
+          depth++;
+        } else if (closeChars.includes(ch)) {
+          if (depth > 0) depth--;
+          if (depth === 0 && buf.endsWith("）") && /。[^。]*）$/.test(buf)) {
+            const rest = s.slice(i + 1).trim();
+            if (rest.length > 0) {
+              parts.push(buf.trim());
+              buf = "";
+            }
+          }
+        } else if (depth === 0 && ch === "。") {
+          const rest = s.slice(i + 1);
+          if (/^\s*[（(]/.test(rest)) {
+            continue;
+          }
+          if (rest.trim().length > 0) {
+            parts.push(buf.trim());
+            buf = "";
+          }
+        }
+      }
+      if (buf.trim()) parts.push(buf.trim());
+      return parts;
+    }
+
+    targets.forEach((el) => {
+      if (el.querySelector(".tl-event-line")) return;
+      if (el.children.length > 0) return;
+      const raw = el.textContent || "";
+      const events = splitDistinctEvents(raw);
+      if (events.length <= 1) return;
+      el.replaceChildren();
+      events.forEach((ev) => {
+        const line = document.createElement("span");
+        line.className = "tl-event-line";
+        line.textContent = ev;
+        el.appendChild(line);
+      });
+    });
+  }
+  formatTimelineLineBreaks(mainEl);
+
   // Reversible Kanji numeral conversion for mobile vertical book mode (文庫本風)
   const kanjiDigits = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 

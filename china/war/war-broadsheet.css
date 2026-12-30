@@ -697,44 +697,75 @@ h1.hero-title {
 }
 
 /* ============================================================
-   Mobile Full-Page Vertical Book Mode (全ページ文庫本・電子書籍風)
+   Desktop & Mobile Font Zoom + Mobile Full-Page Vertical Book Mode
    ============================================================ */
 .book-top-bar,
 .book-bottom-bar,
-.book-float-controls {
+.book-toggle-btn {
   display: none;
+}
+
+main.book-main-stage .editorial-copy {
+  font-size: calc(1rem * var(--book-font-scale, 1));
+}
+.tl-event-line {
+  display: block;
+}
+.tl-event-line + .tl-event-line {
+  margin-top: 0.45em;
+  padding-top: 0.4em;
+  border-top: 1px dashed rgba(29, 93, 67, 0.22);
+}
+
+.book-float-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 950;
+}
+.book-float-font-btn {
+  padding: 8px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 148, 70, 0.72);
+  background: rgba(15, 54, 40, 0.92);
+  color: #f4f7f2;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(10, 32, 24, 0.25);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.book-float-font-btn:hover:not(:disabled) {
+  background: rgba(25, 77, 58, 0.98);
+}
+.book-float-font-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.book-float-font-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 @media (max-width: 680px) {
   body:not(.mobile-book-vertical) main.book-main-stage .editorial-copy {
     font-size: calc((1rem + 1pt) * var(--book-font-scale, 1));
   }
+  body.mobile-book-vertical .book-float-controls {
+    display: none;
+  }
   body:not(.mobile-book-vertical) .book-float-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    position: fixed;
     right: 12px;
     bottom: 14px;
-    z-index: 950;
   }
   .book-float-font-btn {
     padding: 8px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(184, 148, 70, 0.72);
-    background: rgba(15, 54, 40, 0.92);
-    color: #f4f7f2;
-    font-family: var(--font-label);
     font-size: 0.78rem;
-    font-weight: 700;
-    box-shadow: 0 5px 14px rgba(10, 32, 24, 0.25);
-    backdrop-filter: blur(6px);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .book-float-font-btn:disabled {
-    opacity: 0.4;
-    cursor: default;
   }
   body:not(.mobile-book-vertical) .book-toggle-btn {
     display: inline-flex;
