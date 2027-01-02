@@ -1413,6 +1413,130 @@ function setupHistoryEditor() {
 setupHistoryEditor();
 setupHistoryDetailFavorite();
 setupMobileBookMode();
+setupChronicleYearNav();
+
+function setupChronicleYearNav() {
+  if (document.querySelector("[data-history-page]")) return;
+  const path = window.location.pathname || "";
+  const match = path.match(/\/chronicle\/(-?\d+)\.html$/i);
+  if (!match) return;
+
+  const currentYear = Number(match[1]);
+  if (!Number.isFinite(currentYear)) return;
+
+  const mainEl = document.querySelector("main.page-wrap");
+  if (!mainEl) return;
+
+  function buildNavBar(prevYear, nextYear, positionClass) {
+    const nav = document.createElement("nav");
+    nav.className = `chr-year-nav ${positionClass}`;
+    nav.setAttribute("aria-label", "前年・次年ナビゲーション");
+
+    if (prevYear !== null) {
+      const prevA = document.createElement("a");
+      prevA.className = "chr-year-btn chr-year-prev";
+      prevA.href = `${prevYear}.html`;
+      prevA.textContent = `← 前年（${prevYear}年）`;
+      nav.appendChild(prevA);
+    } else {
+      const prevSpan = document.createElement("span");
+      prevSpan.className = "chr-year-btn is-disabled";
+      prevSpan.textContent = "← 前年なし";
+      nav.appendChild(prevSpan);
+    }
+
+    const listA = document.createElement("a");
+    listA.className = "chr-year-list-link";
+    listA.href = "index.html";
+    listA.textContent = "年代記一覧";
+    nav.appendChild(listA);
+
+    if (nextYear !== null) {
+      const nextA = document.createElement("a");
+      nextA.className = "chr-year-btn chr-year-next";
+      nextA.href = `${nextYear}.html`;
+      nextA.textContent = `次年（${nextYear}年） →`;
+      nav.appendChild(nextA);
+    } else {
+      const nextSpan = document.createElement("span");
+      nextSpan.className = "chr-year-btn is-disabled";
+      nextSpan.textContent = "次年なし →";
+      nav.appendChild(nextSpan);
+    }
+    return nav;
+  }
+
+  let topNavEl = null;
+  let bottomNavEl = null;
+  let bookNextYearEl = null;
+  let bookPrevYearEl = null;
+
+  function renderYearNav(prevYear, nextYear) {
+    if (topNavEl) topNavEl.remove();
+    if (bottomNavEl) bottomNavEl.remove();
+
+    topNavEl = buildNavBar(prevYear, nextYear, "is-top");
+    bottomNavEl = buildNavBar(prevYear, nextYear, "is-bottom");
+
+    const tableEl = mainEl.querySelector(".entry-page-table");
+    if (tableEl) {
+      mainEl.insertBefore(topNavEl, tableEl);
+    } else {
+      const h1 = mainEl.querySelector("h1");
+      if (h1 && h1.nextSibling) mainEl.insertBefore(topNavEl, h1.nextSibling);
+      else mainEl.prepend(topNavEl);
+    }
+    mainEl.appendChild(bottomNavEl);
+
+    // Also integrate compact prev/next year links into mobile vertical book bottom bar
+    const bookBottom = document.querySelector(".book-bottom-bar");
+    if (bookBottom) {
+      if (bookNextYearEl) bookNextYearEl.remove();
+      if (bookPrevYearEl) bookPrevYearEl.remove();
+
+      if (nextYear !== null) {
+        bookNextYearEl = document.createElement("a");
+        bookNextYearEl.className = "book-year-link";
+        bookNextYearEl.href = `${nextYear}.html`;
+        bookNextYearEl.textContent = `${nextYear}年`;
+        bookNextYearEl.setAttribute("aria-label", `次年（${nextYear}年）へ`);
+        bookBottom.prepend(bookNextYearEl);
+      }
+      if (prevYear !== null) {
+        bookPrevYearEl = document.createElement("a");
+        bookPrevYearEl.className = "book-year-link";
+        bookPrevYearEl.href = `${prevYear}.html`;
+        bookPrevYearEl.textContent = `${prevYear}年`;
+        bookPrevYearEl.setAttribute("aria-label", `前年（${prevYear}年）へ`);
+        bookBottom.append(bookPrevYearEl);
+      }
+    }
+  }
+
+  // Immediate fallback render so buttons appear without delay
+  renderYearNav(currentYear - 1, currentYear + 1);
+
+  // Refine with exact adjacent existing years from records.json
+  fetch("records.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!Array.isArray(data)) return;
+      const years = data
+        .map((rec) => {
+          const m = String(rec && rec.fileName || "").match(/^(-?\d+)\.html$/i);
+          return m ? Number(m[1]) : null;
+        })
+        .filter((y) => y !== null && Number.isFinite(y))
+        .sort((a, b) => a - b);
+      const uniqueYears = [...new Set(years)];
+      const idx = uniqueYears.indexOf(currentYear);
+      if (idx === -1) return;
+      const prevYear = idx > 0 ? uniqueYears[idx - 1] : null;
+      const nextYear = idx < uniqueYears.length - 1 ? uniqueYears[idx + 1] : null;
+      renderYearNav(prevYear, nextYear);
+    })
+    .catch(() => {});
+}
 
 function setupMobileBookMode() {
   if (document.querySelector("[data-history-page]")) return;

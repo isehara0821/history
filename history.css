@@ -2541,4 +2541,91 @@ main.book-main-stage .entry-page-table td {
     margin: 0 0 0 12px;
     color: #5b5241;
   }
+  body.mobile-book-vertical .chr-year-nav {
+    display: none;
+  }
+  body.mobile-book-vertical .book-year-link {
+    padding: 5px 8px;
+    border-radius: 999px;
+    border: 1px solid #1e5941;
+    background: #0f3628;
+    color: #f3f7f2;
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================
+   Chronicle Previous / Next Year Navigation (.chr-year-nav)
+   ============================================================ */
+.chr-year-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #fafcf9 0%, #eff5ef 100%);
+  border: 1px solid #c9d8ca;
+  border-radius: 8px;
+}
+.chr-year-nav.is-bottom {
+  margin: 26px 0 8px;
+}
+.chr-year-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #1d5740;
+  background: #0f3628;
+  color: #f3f7f2;
+  text-decoration: none;
+  font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.chr-year-btn:hover:not(.is-disabled) {
+  background: #1b5a41;
+}
+.chr-year-btn:active:not(.is-disabled) {
+  transform: scale(0.97);
+}
+.chr-year-btn.is-disabled {
+  border-color: #cbd5cc;
+  background: #e9efe9;
+  color: #7b8c82;
+  cursor: default;
+}
+.chr-year-list-link {
+  color: #164432;
+  text-decoration: none;
+  font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.chr-year-list-link:hover {
+  background: #e3eee5;
+}
+
+@media (max-width: 680px) {
+  .chr-year-nav {
+    gap: 6px;
+    padding: 8px 9px;
+  }
+  .chr-year-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .chr-year-list-link {
+    font-size: 0.76rem;
+    padding: 5px 6px;
+  }
 }
